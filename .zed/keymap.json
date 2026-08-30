@@ -1,0 +1,8 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-b": ["task::Spawn", { "task_name": "start_all" }]
+    }
+  }
+]

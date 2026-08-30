@@ -1,0 +1,89 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "start_frontend",
+      "type": "shell",
+      "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.annotate:app --host 0.0.0.0 --port 8000 --reload",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "start_backend",
+      "type": "shell",
+      "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "start_all",
+      "type": "shell",
+      "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.annotate:app --host 0.0.0.0 --port 8000 --reload & PYTHONPATH=src .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload & echo '' && echo '>>> Frontend : http://localhost:8000' && echo '>>> API      : http://localhost:8001/docs' && echo '>>> Waiting 6s for model...' && sleep 6 && curl -sf http://localhost:8001/ready && echo ' Model ready!' || echo ' Model not loaded (is GARHWALI_MODEL_PATH set?)'; wait",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "generate_synthetic_hi_gbm",
+      "type": "shell",
+      "command": "PYTHONPATH=src .venv/bin/python scripts/generate_synthetic_hi_gbm.py --limit 10",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "generate_synthetic_hi_gbm_dry_run",
+      "type": "shell",
+      "command": "PYTHONPATH=src .venv/bin/python scripts/generate_synthetic_hi_gbm.py --limit 3 --dry-run",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "problemMatcher": []
+    }
+  ]
+}

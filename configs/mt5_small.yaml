@@ -1,0 +1,41 @@
+run_name: garhwali-mt5-small-baseline
+model_name_or_path: google/mt5-small
+model_revision: main
+train_file: data/gold/splits/train.jsonl
+validation_file: data/gold/splits/validation.jsonl
+output_dir: outputs/mt5-small
+seed: 42
+max_source_length: 192
+max_target_length: 192
+learning_rate: 0.0003
+weight_decay: 0.01
+warmup_ratio: 0.05
+num_train_epochs: 5
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+# mT5 overflows in fp16: the smoke test produced eval_loss: nan and train_loss: 0,
+# i.e. training silently does nothing. This is a known issue in the T5/mT5 family,
+# not a bug in this pipeline. docs/05_MODEL_TRAINING_GUIDE.md prescribes fp16, but
+# that guidance predates verification on this hardware. The RTX 4050 is Ada (sm_89)
+# and supports bf16, which has the same memory saving without the overflow.
+fp16: false
+bf16: true
+# AdamW keeps ~8 bytes/param of optimizer state plus fp32 master weights, which
+# OOMs on 6 GB for mT5-small's 300M params (verified via smoke_test_training.py).
+# Adafactor is the original T5 recipe and uses factored second moments instead.
+optim: adafactor
+label_smoothing_factor: 0.1
+evaluation_strategy: epoch
+save_strategy: epoch
+logging_steps: 20
+save_total_limit: 2
+generation_num_beams: 4
+predict_with_generate: true
+load_best_model_at_end: true
+metric_for_best_model: chrf
+greater_is_better: true
+max_train_samples: null
+max_eval_samples: null
+

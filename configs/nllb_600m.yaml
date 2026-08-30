@@ -1,0 +1,76 @@
+# facebook/nllb-200-distilled-600M fine-tune, sized for a single 6 GB GPU (RTX 4050).
+#
+# NLLB has NO Garhwali language code. Repo convention: use `hin_Deva` as the
+# proxy for `gbm` on BOTH sides (see NLLB_LANG_CODES in
+# src/garhwali_mt/normalization.py and scripts/evaluate_model.py). This means
+# gbm->hi degenerates to a Hindi-approximation task and hi->gbm has no true
+# target code. Documented limitation, identical to the M0 baseline convention.
+#
+# VRAM REALITY CHECK (measured on the RTX 4050, 6 GB):
+#   * FULL 600M fine-tune with AdamW: needs ~16 bytes/param of grad+optimizer
+#     state alone (~9.6 GB). Does NOT fit. Confirmed OOM.
+#   * FULL 600M fine-tune, Adafactor + pure bf16, bs1, len128: still OOMs — the
+#     tied 256k x 1024 embedding / lm_head tensor (262M params, ~40% of the
+#     model) blows up on Adafactor's non-factored `grad**2` step (~1 GB temp).
+#     Confirmed OOM twice.
+#   * PARTIAL fine-tune (this config): freeze that one tied embedding tensor
+#     (freeze_param_patterns below), Adafactor + pure bf16, bs1, grad checkpoint.
+#     ~353M params stay trainable (encoder+decoder blocks, the parts that adapt
+#     the Garhwali->Hindi-proxy mapping). Smoke run peak: ~1.95 GB allocated;
+#     expect ~3-4 GB at len128 with real data. Fits with headroom.
+# No PEFT/LoRA dependency was added. If you have a >=16 GB GPU, delete
+# freeze_param_patterns and set dtype: float32 for a true full fine-tune.
+
+run_name: garhwali-nllb-600m-baseline
+model_type: nllb
+model_name_or_path: facebook/nllb-200-distilled-600M
+model_revision: main
+train_file: data/gold/splits/train.jsonl
+validation_file: data/gold/splits/validation.jsonl
+output_dir: outputs/nllb-600m
+seed: 42
+
+max_source_length: 128
+max_target_length: 128
+
+learning_rate: 0.0002
+weight_decay: 0.0
+warmup_steps: 200
+num_train_epochs: 3
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+optim: adafactor
+max_grad_norm: 1.0
+# Freeze the single tied embedding/lm_head tensor (see VRAM note above). This
+# makes the run a PARTIAL fine-tune. NLLB uses the Hindi proxy for Garhwali, so
+# the pretrained Hindi/Devanagari embeddings are already a reasonable starting
+# point; the encoder/decoder layers do the adaptation.
+freeze_param_patterns:
+  - shared
+  - embed_tokens
+  - lm_head
+
+# Pure bf16 (no GradScaler, no fp32 master copy) — the only way NLLB-600M full
+# fine-tuning fits in 6 GB. Weights load in bf16 (dtype) and Adafactor state is
+# bf16 too. Tradeoff: slightly noisier optimization than fp32-master AMP; if you
+# have a bigger GPU, prefer dtype: float32 + bf16: true.
+dtype: bfloat16
+fp16: false
+bf16: true
+label_smoothing_factor: 0.1
+
+evaluation_strategy: epoch
+save_strategy: epoch
+logging_steps: 20
+save_total_limit: 2
+generation_num_beams: 4
+predict_with_generate: true
+load_best_model_at_end: true
+metric_for_best_model: chrf
+greater_is_better: true
+
+max_train_samples: null
+max_eval_samples: null

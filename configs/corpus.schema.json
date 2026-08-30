@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/garhwali-mt-corpus.schema.json",
+  "title": "Garhwali Translation Pair",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "pair_id", "source_text_raw", "source_text_norm", "target_text_raw",
+    "target_text_norm", "source_lang", "target_lang", "direction",
+    "source_id", "source_document_id", "license_id", "quality_status",
+    "split_group"
+  ],
+  "properties": {
+    "pair_id": {"type": "string", "minLength": 1},
+    "source_text_raw": {"type": "string", "minLength": 1},
+    "source_text_norm": {"type": "string", "minLength": 1},
+    "target_text_raw": {"type": "string", "minLength": 1},
+    "target_text_norm": {"type": "string", "minLength": 1},
+    "source_lang": {"enum": ["gbm", "hi", "en"]},
+    "target_lang": {"enum": ["gbm", "hi", "en"]},
+    "source_script": {"enum": ["Deva", "Latn", "mixed", "unknown"]},
+    "target_script": {"enum": ["Deva", "Latn", "mixed", "unknown"]},
+    "direction": {"enum": ["gbm-hi", "hi-gbm", "gbm-en", "en-gbm", "hi-en", "en-hi"]},
+    "dialect": {"type": ["string", "null"]},
+    "region": {"type": ["string", "null"]},
+    "domain": {"type": ["string", "null"]},
+    "register": {"type": ["string", "null"]},
+    "source_id": {"type": "string", "minLength": 1},
+    "source_document_id": {"type": "string", "minLength": 1},
+    "source_segment_id": {"type": ["string", "null"]},
+    "license_id": {"type": "string", "minLength": 1},
+    "provenance_type": {
+      "enum": ["human_original", "human_translation", "human_corrected_synthetic", "aligned_parallel", "unknown"]
+    },
+    "synthetic_model": {"type": ["string", "null"]},
+    "translator_id": {"type": ["string", "null"]},
+    "reviewer_id": {"type": ["string", "null"]},
+    "adjudicator_id": {"type": ["string", "null"]},
+    "quality_status": {"enum": ["candidate", "translated", "reviewed", "adjudicated", "rejected"]},
+    "adequacy": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+    "fluency": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+    "orthography_status": {"type": ["string", "null"]},
+    "pii_status": {"enum": ["none", "review_required", "redacted", "consented"]},
+    "split_group": {"type": "string", "minLength": 1},
+    "content_hash": {"type": ["string", "null"]},
+    "notes": {"type": ["string", "null"]}
+  }
+}
+

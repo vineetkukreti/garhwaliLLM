@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+outputs/
+reports/
+checkpoints/
+data/raw/*
+data/staging/*
+data/gold/*.jsonl
+data/benchmark/*.jsonl
+!data/**/.gitkeep
+!data/samples/*.jsonl
+*.env
+.env
+
