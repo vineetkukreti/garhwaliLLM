@@ -143,3 +143,5 @@ Text-to-speech:
 3. Add model/data cards before public model release.
 4. Publish large artifacts through a proper artifact store, not raw Git.
 5. Add correction feedback collection to the UI so native speakers can improve the corpus.
+
+See also: `docs/13_V2_PLAN.md`, especially section "4A. V2 target data plan" for data-size targets, timeline estimates, dictionary design, and review workflow.

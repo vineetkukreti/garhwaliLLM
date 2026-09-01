@@ -159,6 +159,145 @@ constraint on §5.5 and therefore on the credibility of every V2 number.
 
 ---
 
+## 4A. V2 target data plan
+
+Garhwali and Hindi both use Devanagari, which is helpful: the model does not need to learn a
+new script from zero. But Garhwali is not "Hindi only". The script overlaps, while grammar,
+word forms, local vocabulary, dialect choices, and sentence rhythm differ. V2 should
+therefore collect **sentence pairs plus a dictionary layer**, not only word lists.
+
+### Recommended V2 target
+
+The practical next target is:
+
+| Asset | Target size | Why it matters |
+|---|---:|---|
+| reviewed Hindi-Garhwali sentence pairs | 10,000 | enough for a useful conversational retrain |
+| dictionary / word-meaning entries | 1,000 | supports word lookup, spelling help, and review |
+| hidden reviewed test sentences | 500 | gives an honest metric separate from training |
+| reviewed correction examples from the UI | ongoing | converts real user failures into better data |
+
+The current 3,641 unique text pairs are enough for a prototype. They are not enough for a
+strong general translator because they are short, synthetic, and template-heavy.
+
+### Model quality thresholds by data size
+
+| Reviewed data size | Expected use |
+|---:|---|
+| current: ~3.6k unique candidate pairs | demo/prototype only |
+| 10k-15k reviewed pairs | useful short conversational translator |
+| 25k-30k reviewed pairs | stronger public demo with broader coverage |
+| 50k+ reviewed pairs | beginning of a more general translator |
+
+Use fewer high-quality reviewed rows over more noisy synthetic rows. A 10k reviewed corpus is
+more valuable than 100k unreviewed generated rows.
+
+### Human time estimate
+
+Assuming short everyday sentences and a simple review UI:
+
+| Team | Estimated calendar time for 10k reviewed pairs |
+|---|---:|
+| 1 native speaker, 1-2 hours/day | 2-3 months |
+| 2-3 native speakers, 1-2 hours/day each | 4-6 weeks |
+| 5 focused contributors | 2-3 weeks |
+
+The bottleneck is not GPU time. It is native-speaker judgment.
+
+### Recommended corpus mix
+
+For V2, optimize for a conversational translator first:
+
+| Domain | Target share |
+|---|---:|
+| everyday conversation | 60% |
+| family/social | 15% |
+| travel/local places | 10% |
+| health/basic services | 5% |
+| agriculture/village life | 5% |
+| education/admin | 5% |
+
+Within each domain, include both short and medium sentences. The current corpus is dominated
+by 3-6 word sentences, so V2 must add more 8-15 word sentences even if the product remains
+conversational.
+
+### Dictionary / word-meaning layer
+
+Add a second product mode beside sentence translation:
+
+```text
+1. Sentence Translator
+2. Dictionary / Word Meaning / Spelling
+```
+
+Users will naturally ask:
+
+```text
+How do I say "home" in Garhwali?
+What does "कख" mean?
+How do I write this Garhwali word in Devanagari?
+What is the Hindi meaning of this Garhwali word?
+```
+
+The current sentence model can guess word meanings, but it should not be trusted as a
+dictionary. A dictionary entry should store:
+
+```json
+{
+  "hi": "घर",
+  "gbm_deva": "घर",
+  "gbm_roman": "ghar",
+  "meaning_en": "home, house",
+  "example_hi": "मैं घर जा रहा हूँ।",
+  "example_gbm": "मैं घर जाणु छौं।",
+  "dialect": "unknown",
+  "region": "unknown",
+  "part_of_speech": "noun",
+  "review_status": "needs_native_review"
+}
+```
+
+The existing DOCX glossary gives a starting point of 510 candidate Garhwali -> Hindi lexical
+entries. V2 should convert that into a proper searchable dictionary table, add Roman spelling
+where useful, and attach example sentences. Some words are identical or near-identical in
+Hindi and Garhwali, but sentence grammar still changes; the dictionary should not hide that.
+
+Example:
+
+```text
+Hindi word:    घर
+Garhwali word: घर
+
+Hindi sentence:    मैं घर जा रहा हूँ।
+Garhwali sentence: मैं घर जाणु छौं।
+```
+
+### Recommended data creation workflow
+
+1. Keep the current translator as a draft generator, not the source of truth.
+2. Add a correction button in the UI.
+3. Native speaker reviews or corrects the model output.
+4. Save corrected rows with reviewer, timestamp, domain, and dialect/region if known.
+5. Promote only reviewed rows to the training corpus.
+6. Retrain after every 2k-5k new reviewed pairs.
+7. Keep 500 reviewed rows hidden as a never-train test set.
+
+Each collected sentence pair should have at minimum:
+
+```text
+Hindi sentence
+Garhwali sentence
+domain
+dialect/region if known
+reviewer_id
+review_status
+source/provenance
+```
+
+Do not collect only isolated words. Words help the dictionary; sentences train the translator.
+
+---
+
 ## 5. Data workstream
 
 ### D-1 · De-duplicate the templates (**highest priority, do first**)
