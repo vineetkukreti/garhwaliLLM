@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+import hashlib
 from pathlib import Path
 
 from garhwali_mt.io import read_jsonl, write_jsonl
@@ -27,6 +29,49 @@ def usable_for_text_experiment(record: dict) -> bool:
     if record.get("source_script") != "Deva" or record.get("target_script") != "Deva":
         return False
     return bool(record.get("source_text_norm") and record.get("target_text_norm"))
+
+
+def pair_split_group(record: dict) -> str:
+    """Group both translation directions of one sentence pair together.
+
+    ``pair_id`` embeds the direction (``...-hi-gbm`` / ``...-gbm-hi``), so using
+    it as the split group put ``hi-gbm`` in train and its ``gbm-hi`` twin in
+    validation.  Keying on the *unordered* text pair keeps both directions --
+    and cross-source duplicates of the same pair -- in the same split.
+    """
+    key = "\x1f".join(
+        sorted((record["source_text_norm"], record["target_text_norm"]))
+    )
+    return "pair:" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
+
+
+def conflict_key(record: dict) -> tuple[str, str]:
+    """Rows with the same source and direction should not teach different targets."""
+    return (record["direction"], record["source_text_norm"])
+
+
+def remove_ambiguous_training_rows(records: list[dict]) -> tuple[list[dict], Counter[str]]:
+    """Drop rows that are exact copies or contradictory for supervised MT training."""
+    target_sets: dict[tuple[str, str], set[str]] = {}
+    for record in records:
+        target_sets.setdefault(conflict_key(record), set()).add(record["target_text_norm"])
+
+    conflicting_sources = {
+        key for key, targets in target_sets.items() if len(targets) > 1
+    }
+
+    kept = []
+    counts: Counter[str] = Counter()
+    for record in records:
+        if record["source_text_norm"] == record["target_text_norm"]:
+            counts["dropped_identical_source_target"] += 1
+            continue
+        if conflict_key(record) in conflicting_sources:
+            counts["dropped_conflicting_source_target"] += 1
+            continue
+        kept.append(record)
+
+    return kept, counts
 
 
 def main() -> int:
@@ -56,14 +101,18 @@ def main() -> int:
                 continue
             seen_pairs.add(key)
             output = dict(record)
-            output["split_group"] = output.get("pair_id") or output["content_hash"]
+            output["split_group"] = pair_split_group(record)
             notes = output.get("notes") or ""
             if "EXPERIMENTAL_TRAINING_ONLY_NOT_GOLD" not in notes:
                 output["notes"] = f"{notes} EXPERIMENTAL_TRAINING_ONLY_NOT_GOLD".strip()
             records.append(output)
 
+    records, quality_counts = remove_ambiguous_training_rows(records)
+
     write_jsonl(args.output, records)
     print(f"Wrote {len(records)} experimental Devanagari records to {args.output}")
+    if quality_counts:
+        print(dict(quality_counts))
     return 0
 
 

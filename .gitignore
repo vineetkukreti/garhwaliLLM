@@ -6,6 +6,13 @@ __pycache__/
 outputs/
 reports/
 checkpoints/
+mt5_garhwali_fine_tuned/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+garhwali_mt_colab_train_data_*.zip
+*.ipynb.bak
 data/raw/*
 data/staging/*
 data/gold/*.jsonl
@@ -14,4 +21,3 @@ data/benchmark/*.jsonl
 !data/samples/*.jsonl
 *.env
 .env
-

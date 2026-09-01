@@ -87,20 +87,34 @@ Do not train a new tokenizer immediately. First compare mT5 and ByT5. A new toke
 
 ```yaml
 learning_rate: 0.0003
-num_train_epochs: 5
+num_train_epochs: 10
 per_device_train_batch_size: 4
-per_device_eval_batch_size: 4
+per_device_eval_batch_size: 8
 gradient_accumulation_steps: 8
 max_source_length: 192
 max_target_length: 192
 weight_decay: 0.01
 warmup_ratio: 0.05
-label_smoothing_factor: 0.1
-gradient_checkpointing: true
-fp16: true
-generation_num_beams: 4
+optim: adafactor
+gradient_checkpointing: false
+fp16: false
+bf16: true when the assigned GPU supports it
+generation_num_beams: 1 during training, 4 for final/manual evaluation
 metric_for_best_model: chrf
+save_total_limit: 1
+output_dir: /content/drive/MyDrive/mt5_garhwali_ckpt
 ```
+
+Do not use FP16 for the current mT5-small run. The previous FP16 setup produced unstable/dead training. Use BF16 only on GPUs that support it; otherwise train in FP32.
+
+The standalone notebook `garhwali_llm.ipynb` is the current recommended Colab training path. It includes the fixes that matter most:
+
+- direction prefix is built per row from `source_lang` and `target_lang`
+- labels are tokenized with `padding=False` so the collator pads labels as `-100`
+- training uses `source_text_norm` and `target_text_norm`
+- split grouping uses the unordered normalized text pair, not direction-bearing `pair_id`
+- duplicate/conflicting rows are removed before training
+- checkpoints are written to Google Drive
 
 On a 6 GB GPU, begin with batch size 1, accumulation 16-32, max length 128, gradient checkpointing, and optionally LoRA. Do not use the laptop as the main full-finetuning machine.
 
@@ -185,6 +199,8 @@ Small or noisy monolingual corpora can cause overfitting or forgetting.
 | Hindi output for Garhwali target | Pretraining dominance, weak target data | Add high-quality Garhwali targets; weight target direction |
 | Good BLEU, poor dialect naturalness | Reference/source bias | Dialect-stratified human review and data |
 | Empty/repeated output | LR too high, bad labels, decoding problem | Inspect tokenized labels, reduce LR, check EOS/pad |
+| Low eval loss but bad generation | Label padding scored as target tokens | Ensure target labels use dynamic padding and padded labels are `-100` |
+| High validation score too early | Train/validation leakage | Audit split groups and keep direction twins in the same split |
 | Numbers change | Weak representation/decoding | Add challenge data and constrained post-checks |
 | Training loss falls, validation worsens | Overfitting/duplicates | Early stop, deduplicate, expand gold data |
 | OOM | Length/batch/model too large | Reduce batch/length, checkpointing, LoRA/QLoRA |
@@ -204,4 +220,3 @@ Rank models on:
 - License compatibility.
 
 The “best” research score is not automatically the best laptop/API model.
-

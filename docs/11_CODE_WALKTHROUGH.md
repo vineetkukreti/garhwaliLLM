@@ -84,6 +84,20 @@ Uses a deterministic hash of `seed + split_group`. Every row sharing a source/se
 
 Because small numbers of large groups can make ratios imperfect, inspect `split_report.json` and the subgroup distribution. For strict stratification, extend the script to assign whole groups using a balancing optimizer while preserving group isolation.
 
+### `build_experimental_corpus.py`
+
+Merges current staging candidates into the experimental Hindi-Garhwali corpus.
+
+Current safeguards:
+
+- keeps only Devanagari `hi-gbm` and `gbm-hi` rows with non-empty normalized text
+- deduplicates exact directed pairs
+- assigns `split_group` from the unordered normalized text pair, so both directions stay in the same split
+- removes rows where source and target text are identical
+- removes rows where the same source/direction has multiple different targets
+
+This script is for the experimental training package, not for declaring candidate data as gold.
+
 ### `build_indicgenbench_benchmark.py`
 
 Downloads the official benchmark, filters English-to-language records, and aligns Garhwali and Hindi by exact normalized common English source. It writes four directions only under a path containing `benchmark` and creates a checksum manifest.
@@ -127,6 +141,23 @@ Before a full run:
 
 To add experiment tracking, configure MLflow or Weights & Biases through environment variables and change `report_to=[]`; never put API keys in YAML.
 
+### `garhwali_llm.ipynb`
+
+Standalone Colab notebook for the current mT5-small training run. It includes the important functions inline so it can be shared and run without importing local scripts:
+
+- zip discovery/extraction
+- JSONL loading
+- duplicate/conflict cleaning
+- split leakage audit and optional in-memory re-splitting
+- per-row translation prefix
+- tokenization with dynamic label padding
+- mT5-small training
+- saved-model verification
+- explicit-direction translation helper
+- model packaging for download
+
+The notebook should be preferred for the current Colab prototype. The script path remains useful for reproducible local/cloud automation.
+
 ## 5. Evaluation script
 
 `evaluate_model.py` uses deterministic beam search and writes predictions plus metrics. Extend it with:
@@ -145,10 +176,27 @@ Never tune training based on the hidden test. Use validation data for iteration.
 `app/main.py`:
 
 - Loads from `GARHWALI_MODEL_PATH` at startup.
-- Provides `/health`, `/ready`, and `/v1/translate`.
+- Provides `/`, `/health`, `/ready`, `/v1/translate`, `/v1/transcribe`, and `/v1/tts`.
 - Validates language codes, input length, and beam limits.
 - Serializes GPU generation through a lock.
 - Applies a 60-second timeout.
+- Serves `app/templates/speak.html` as the local translator UI.
+
+`app/speech.py`:
+
+- Loads the Sarvam API key from `SARVAM_API_KEY`, `sarvam_api`, or `SARVAM_API`.
+- Sends microphone audio to Sarvam speech-to-text.
+- Converts browser WebM/Opus audio to WAV with `ffmpeg` before upload.
+- Sends translated text to Sarvam text-to-speech and returns base64 WAV audio.
+- Uses Hindi (`hi-IN`) as the Garhwali speech proxy because Sarvam has no Garhwali code.
+
+`scripts/dev_up.py`:
+
+- Starts the translator UI/API and annotation server together.
+- Picks the next free ports if the preferred ports are busy.
+- Auto-detects `mt5_garhwali_fine_tuned/` as the model path.
+- Opens the translator UI and API docs in the browser.
+- Is bound to `Ctrl+Shift+B` through `.vscode/tasks.json`.
 
 For production, place the app behind Nginx/API Gateway, add authentication and rate limiting, run one worker per GPU-loaded model, and use a job queue for large batches.
 
@@ -200,4 +248,3 @@ Do not put genuine benchmark sentences into public CI fixtures.
 - Store model/data revisions and hashes with every run.
 - Keep raw, gold, and benchmark directories logically and access-wise separate.
 - Preserve backward compatibility for the API or bump its version.
-

@@ -47,10 +47,24 @@ python scripts/build_splits.py \
 ## 4. Run tests
 
 ```bash
-pytest -q
+PYTHONPATH=src:. pytest -q
 ```
 
 ## 5. Train mT5
+
+Current recommended path: open the standalone Colab notebook:
+
+```text
+garhwali_llm.ipynb
+```
+
+Upload the cleaned local package if available:
+
+```text
+garhwali_mt_colab_train_data_2026-08-31.zip
+```
+
+Legacy script path:
 
 ```bash
 python scripts/train_seq2seq.py --config configs/mt5_small.yaml
@@ -80,10 +94,20 @@ python scripts/evaluate_model.py \
 
 ```bash
 python scripts/translate.py \
-  --model-dir outputs/mt5-small/best \
+  --model-dir mt5_garhwali_fine_tuned \
+  --source-lang hi \
+  --target-lang gbm \
+  --text "मैं ठीक हूँ।"
+```
+
+Reverse direction:
+
+```bash
+python scripts/translate.py \
+  --model-dir mt5_garhwali_fine_tuned \
   --source-lang gbm \
   --target-lang hi \
-  --text "YOUR GARHWALI TEXT"
+  --text "मैं ठीक छौं।"
 ```
 
 ## 8. Generate synthetic Hindi -> Garhwali candidates
@@ -113,23 +137,54 @@ reviews/corrects it and promotes it through the review workflow.
 ## 9. Run API
 
 ```bash
-export GARHWALI_MODEL_PATH="outputs/mt5-small/best"
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+export GARHWALI_MODEL_PATH="mt5_garhwali_fine_tuned"
+PYTHONPATH=src:. .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Windows PowerShell:
 
 ```powershell
-$env:GARHWALI_MODEL_PATH="outputs/mt5-small/best"
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+$env:GARHWALI_MODEL_PATH="mt5_garhwali_fine_tuned"
+$env:PYTHONPATH="src;."
+.\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+
+VS Code launcher:
+
+```text
+Ctrl+Shift+B
+```
+
+Manual launcher equivalent:
+
+```bash
+.venv/bin/python scripts/dev_up.py
+```
+
+The launcher starts the translator UI/API and annotation server, auto-detects the local model, and moves to free ports if `8000` or `8001` are busy.
 
 Request:
 
 ```bash
 curl -X POST http://localhost:8000/v1/translate \
   -H "Content-Type: application/json" \
-  -d '{"text":"YOUR TEXT","source_lang":"gbm","target_lang":"hi"}'
+  -d '{"text":"मैं ठीक हूँ।","source_lang":"hi","target_lang":"gbm","num_beams":4}'
+```
+
+Text-to-speech:
+
+```bash
+curl -X POST http://localhost:8000/v1/tts \
+  -H "Content-Type: application/json" \
+  -d '{"text":"मैं ठीक छौं।","language":"gbm","speaker":"shubh"}'
+```
+
+Sarvam speech setup:
+
+```bash
+cat > .env <<'EOF'
+SARVAM_API_KEY=your_key_here
+EOF
 ```
 
 ## 10. Package versions

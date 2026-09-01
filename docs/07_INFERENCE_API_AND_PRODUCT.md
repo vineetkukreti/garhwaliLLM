@@ -34,6 +34,9 @@ Response:
 - Python function for batch work.
 - Command-line interface for testing.
 - FastAPI HTTP endpoint for applications.
+- Browser translator UI served by FastAPI at `/`.
+- Sarvam speech-to-text dictation through `/v1/transcribe`.
+- Sarvam text-to-speech output playback through `/v1/tts`.
 - Optional Gradio/Streamlit demo later.
 - Batch CSV/JSONL endpoint only after request-size and job controls exist.
 
@@ -87,6 +90,27 @@ For a 4B model:
 - Add health (`/health`) and readiness (`/ready`) endpoints.
 - Record model version in every response.
 - Use an API gateway/reverse proxy for TLS, rate limiting, and authentication.
+
+Current local endpoints:
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/` | Browser translator UI |
+| `GET` | `/health` | Process health |
+| `GET` | `/ready` | Model readiness |
+| `POST` | `/v1/translate` | Text translation |
+| `GET` | `/v1/speech/status` | UI check for Sarvam key and model readiness |
+| `POST` | `/v1/transcribe` | Raw browser audio to text through Sarvam STT |
+| `POST` | `/v1/tts` | Text to WAV audio through Sarvam TTS |
+
+Local run command:
+
+```bash
+export GARHWALI_MODEL_PATH=mt5_garhwali_fine_tuned
+PYTHONPATH=src:. .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+VS Code users can press `Ctrl+Shift+B`; `scripts/dev_up.py` starts the translator UI/API and annotation server, picks free ports, and opens the browser.
 
 ## 7. Feedback design
 
@@ -164,7 +188,24 @@ Deployment points to a model alias such as `production`, which can be rolled bac
 
 - Romanized input transliteration.
 - Document translation preserving layout.
-- Speech-to-text-to-translation.
+- Better native Garhwali speech support when an ASR/TTS provider supports `gbm` directly.
 - Mobile/offline model.
 - General Garhwali assistant built as a separate evaluated capability.
 
+## 12. Speech behavior
+
+Sarvam currently uses Hindi (`hi-IN`) as the proxy language for Garhwali speech features in this project.
+
+Speech-to-text flow:
+
+```text
+browser microphone -> WebM/Opus -> backend ffmpeg conversion to WAV -> Sarvam STT -> editable source textarea
+```
+
+Text-to-speech flow:
+
+```text
+translated output -> Sarvam TTS with language_code=hi-IN -> base64 WAV -> browser playback
+```
+
+The UI labels this behavior so users do not assume there is native Garhwali ASR/TTS support.

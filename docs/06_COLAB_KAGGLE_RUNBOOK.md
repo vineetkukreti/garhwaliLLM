@@ -103,6 +103,53 @@ Disable the accelerator during CPU-only preprocessing.
 11. Save configuration, metrics, logs, predictions, and best adapter/model.
 12. Turn off/disconnect GPU.
 
+## 5A. Current Colab notebook procedure
+
+For the current prototype, use the standalone notebook:
+
+```text
+garhwali_llm.ipynb
+```
+
+Upload the cleaned training zip:
+
+```text
+garhwali_mt_colab_train_data_2026-08-31.zip
+```
+
+The notebook is standalone: it does not import local project scripts. It includes data loading, cleaning, leakage checks, tokenization, training, verification, inference helpers, and packaging in the notebook itself.
+
+Expected package counts:
+
+| Split | Rows |
+|---|---:|
+| train | 6,462 |
+| validation | 405 |
+| test | 373 |
+
+Before starting training, the notebook should print checks confirming:
+
+- both direction prefixes are present
+- `direction == source_lang-target_lang` for every row
+- cross-split pair overlap is 0
+- label padding has 0 scored `<pad>` positions
+
+If the notebook reports leakage or ambiguous rows, let it clean/re-split before training. Do not resume a run that used stale or leaked data; start from fresh `google/mt5-small` weights.
+
+Use Google Drive for checkpoints:
+
+```text
+/content/drive/MyDrive/mt5_garhwali_ckpt
+```
+
+Use this final model path:
+
+```text
+/content/drive/MyDrive/mt5_garhwali_fine_tuned
+```
+
+Free Colab runtimes can disconnect. Keeping checkpoints and the final model in Drive prevents losing the run.
+
 ## 6. Memory profiles
 
 | VRAM | Safe starting experiment |
@@ -151,4 +198,3 @@ Use paid GPU hours only when:
 - The experiment answers a specific decision.
 
 One controlled 24 GB GPU run can be cheaper than repeatedly losing free sessions, but free tiers are sufficient for the baseline stage.
-

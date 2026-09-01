@@ -1,5 +1,15 @@
 # Phase 2: Audio, YouTube, Songs, and Video
 
+## Current speech demo
+
+The repository currently includes a convenience speech demo in the local translator UI:
+
+- microphone dictation through Sarvam speech-to-text
+- output playback through Sarvam text-to-speech
+- backend conversion of browser WebM/Opus audio to WAV before Sarvam upload
+
+This is not native Garhwali ASR/TTS. Sarvam is called with Hindi (`hi-IN`) as a proxy for Garhwali because a Garhwali language code is not available in the current integration. Use this for demos and usability testing only; evaluate serious audio work separately as described below.
+
 ## 1. How audio helps the text model
 
 Audio is useful only after it becomes reliable text. The reusable unit is:
@@ -143,4 +153,3 @@ upload/record <= 30 seconds
 ```
 
 Human-correctable intermediate text will improve trust and create better future data.
-

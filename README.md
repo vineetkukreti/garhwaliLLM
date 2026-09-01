@@ -1,103 +1,231 @@
-# Garhwali-Hindi Translation Model Project
+# garhwaliLLM
 
-An end-to-end, research-ready implementation package for building a text translation system between Garhwali (`gbm`, Devanagari) and Hindi (`hi`, Devanagari), with Garhwali-English as a later extension.
+A research and demo package for Garhwali <-> Hindi machine translation.
 
-**Prepared for:** Vineet Kukreti
-**Research snapshot:** 30 August 2026
-**Target hardware:** RTX 4050 Laptop GPU (6 GB VRAM, 40 GB RAM), Google Colab free tier, and Kaggle free tier
+This repository contains the data pipeline, training notebook, evaluation tools, FastAPI service, and a local browser UI for translating between Hindi (`hi`) and Garhwali (`gbm`) in Devanagari. It is not a general chatbot or a foundation model trained from scratch; it fine-tunes multilingual sequence-to-sequence models for a focused low-resource translation task.
 
-## Start here
+## Current Status
 
-Read the documents in this order:
+The project currently has a working mT5-small translator demo and a cleaned experimental corpus.
 
-1. [`docs/00_MASTER_ROADMAP.md`](docs/00_MASTER_ROADMAP.md) - the complete project sequence and decisions.
-2. [`docs/01_DATA_SOURCES_AND_RIGHTS.md`](docs/01_DATA_SOURCES_AND_RIGHTS.md) - verified sources, permissions, and what can be used for training or only evaluation.
-3. [`docs/02_CORPUS_SPECIFICATION.md`](docs/02_CORPUS_SPECIFICATION.md) - canonical data schema, storage layers, normalization, filtering, deduplication, and splits.
-4. [`docs/03_ANNOTATION_HANDBOOK.md`](docs/03_ANNOTATION_HANDBOOK.md) - instructions for translators, reviewers, and adjudicators.
-5. [`docs/04_BENCHMARK_AND_EVALUATION.md`](docs/04_BENCHMARK_AND_EVALUATION.md) - benchmark construction, automatic metrics, human evaluation, and release rules.
-6. [`docs/05_MODEL_TRAINING_GUIDE.md`](docs/05_MODEL_TRAINING_GUIDE.md) - model ladder, experiments, hyperparameters, checkpoints, and failure diagnosis.
-7. [`docs/06_COLAB_KAGGLE_RUNBOOK.md`](docs/06_COLAB_KAGGLE_RUNBOOK.md) - exactly how to use your laptop, Colab, and Kaggle.
-8. [`docs/07_INFERENCE_API_AND_PRODUCT.md`](docs/07_INFERENCE_API_AND_PRODUCT.md) - CLI, FastAPI, UI integration, quantization, and deployment.
-9. [`docs/08_AUDIO_YOUTUBE_PHASE2.md`](docs/08_AUDIO_YOUTUBE_PHASE2.md) - legal and technical path for later audio use.
-10. [`docs/09_RELEASE_AND_RESEARCH_PLAN.md`](docs/09_RELEASE_AND_RESEARCH_PLAN.md) - publication, dataset/model cards, reproducibility, and a 16-week execution plan.
-11. [`docs/10_COMMAND_REFERENCE.md`](docs/10_COMMAND_REFERENCE.md) - copyable setup and run commands.
-12. [`docs/11_CODE_WALKTHROUGH.md`](docs/11_CODE_WALKTHROUGH.md) - how every script fits together and how to extend it.
-13. [`docs/SOURCES.md`](docs/SOURCES.md) - verified source register.
+| Item | Status |
+|---|---|
+| Direction support | Hindi -> Garhwali and Garhwali -> Hindi |
+| Training model | `google/mt5-small` fine-tuned in Colab |
+| Local model folder | `mt5_garhwali_fine_tuned/` if you have the artifact locally |
+| Clean training zip | `garhwali_mt_colab_train_data_2026-08-31.zip` if you have the artifact locally |
+| Training rows | 7,240 experimental rows |
+| Splits | train 6,462 / validation 405 / test 373 |
+| Duplicate audit | exact duplicates 0, identical source-target 0, conflicting targets 0 |
+| Leakage audit | cross-split pair overlap 0 |
+| App | FastAPI + browser translator UI |
+| Speech | Sarvam STT for dictation, Sarvam TTS for listening to output |
+| Tests | `60 passed` in the latest local run |
 
-## What this project builds
+Important limitation: most of the current training corpus is synthetic/experimental, not a native-speaker-adjudicated gold corpus. Treat the demo as a prototype and research baseline, not a production-quality translator.
 
-Phase 1 delivers a **Garhwali <-> Hindi sentence translator**, not a general-purpose LLM trained from scratch. It fine-tunes an existing multilingual encoder-decoder model because this is the most reliable approach for a low-resource translation task and your compute budget.
+## What You Can Share
 
-The recommended model ladder is:
+Share this GitHub repo for the code, docs, and reproducible workflow.
 
-1. `google/mt5-small` - primary baseline.
-2. `google/byt5-small` - robustness baseline for spelling and orthographic variation.
-3. A compact T5Gemma checkpoint - optional newer encoder-decoder comparison.
-4. `google/translategemma-4b-it` with 4-bit QLoRA - advanced cloud experiment after the corpus is large enough.
+Do not commit these large/local artifacts directly to GitHub:
 
-Do not start by pretraining a model from random weights. The first milestone is **10,000 high-quality human-reviewed Garhwali-Hindi pairs**, not a larger architecture.
+- `mt5_garhwali_fine_tuned/` - trained model weights, about 1.2 GB
+- `garhwali_mt_colab_train_data_2026-08-31.zip` - local training data package
+- `.env` - contains private keys such as `SARVAM_API_KEY`
 
-## Repository layout
+Share large artifacts through Google Drive, Hugging Face Hub, GitHub Releases, or another artifact store after checking rights and privacy.
 
-```text
-garhwali_mt_project/
-├── README.md
-├── docs/                     # Detailed specifications and operating guides
-├── configs/                  # Training configuration files
-├── data/
-│   ├── raw/                  # Immutable source snapshots
-│   ├── staging/              # Parsed and normalized candidates
-│   ├── gold/                 # Human-reviewed training/validation records
-│   ├── benchmark/            # Immutable evaluation-only records
-│   ├── manifests/            # Rights, provenance, and version manifests
-│   └── samples/              # Non-production templates
-├── src/garhwali_mt/          # Reusable Python modules
-├── scripts/                  # Dataset, training, evaluation, and inference CLIs
-├── app/                      # FastAPI service
-├── tests/                    # Unit tests
-└── research/                 # Claim/source ledger and experiment templates
-```
-
-## Five non-negotiable rules
-
-1. **Never train on IndicGenBench.** Its dataset card explicitly reserves it for evaluation and includes a benchmark canary.
-2. **Do not treat online availability as permission.** Store an explicit license or written permission for every source.
-3. **Keep raw text and normalized text.** Garhwali spelling variation is linguistic information, not merely noise.
-4. **Split by document, speaker, channel, or collection event**, never randomly by sentence when records share a source.
-5. **Report human evaluation alongside automatic metrics.** BLEU alone is not sufficient for a low-resource, spelling-variable language.
-
-## Quick start
+## Quick Start
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+git clone git@github.com:vineetkukreti/garhwaliLLM.git
+cd garhwaliLLM
+
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-
-python scripts/validate_corpus.py \
-  --input data/gold/corpus.jsonl \
-  --schema configs/corpus.schema.json
-
-python scripts/build_indicgenbench_benchmark.py \
-  --output-dir data/benchmark/indicgenbench
-
-python scripts/check_leakage.py \
-  --training-file data/gold/corpus.jsonl \
-  --benchmark-files data/benchmark/indicgenbench/*.jsonl \
-  --report reports/leakage.json
-
-python scripts/build_splits.py \
-  --input data/gold/corpus.jsonl \
-  --output-dir data/gold/splits
-
-python scripts/train_seq2seq.py \
-  --config configs/mt5_small.yaml
-
-python scripts/evaluate_model.py \
-  --model-dir outputs/mt5-small/best \
-  --test-file data/benchmark/test.jsonl \
-  --output-dir reports/mt5-small
-
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+pip install -e .
 ```
 
-The sample records are templates only. Replace them with native-speaker-reviewed data before training.
+Run tests:
+
+```bash
+PYTHONPATH=src:. pytest -q
+```
+
+Run the translator UI/API with a local model:
+
+```bash
+export GARHWALI_MODEL_PATH=mt5_garhwali_fine_tuned
+PYTHONPATH=src:. .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000/
+```
+
+API docs:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## VS Code Launcher
+
+Press `Ctrl+Shift+B` in VS Code to start the local dev stack.
+
+The launcher:
+
+- starts the translator UI/API
+- starts the annotation server
+- auto-detects `mt5_garhwali_fine_tuned/`
+- moves to the next free ports if `8000` or `8001` are already occupied
+- opens the frontend and API docs in the browser
+
+Manual equivalent:
+
+```bash
+.venv/bin/python scripts/dev_up.py
+```
+
+If ports are busy, it moves automatically, for example:
+
+```text
+translator: http://127.0.0.1:8002/
+backend docs: http://127.0.0.1:8002/docs
+annotate: http://127.0.0.1:8003/
+```
+
+## Speech Setup
+
+The UI supports:
+
+- microphone dictation through Sarvam speech-to-text
+- speaker playback through Sarvam text-to-speech
+
+Create a local `.env` file:
+
+```bash
+SARVAM_API_KEY=your_sarvam_key_here
+```
+
+Garhwali speech support is proxied through Hindi (`hi-IN`) because Sarvam does not currently expose a Garhwali language code. The UI shows this honestly when needed.
+
+Browser note: Chrome/Firefox record microphone audio as WebM/Opus. The backend converts it to WAV with `ffmpeg` before sending it to Sarvam.
+
+Install `ffmpeg` if dictation fails:
+
+```bash
+sudo apt install ffmpeg
+```
+
+## API Examples
+
+Translate:
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/translate \
+  -H "Content-Type: application/json" \
+  -d '{"text":"मैं ठीक हूँ।","source_lang":"hi","target_lang":"gbm","num_beams":4}'
+```
+
+Text to speech:
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/tts \
+  -H "Content-Type: application/json" \
+  -d '{"text":"मैं ठीक छौं।","language":"gbm","speaker":"shubh"}'
+```
+
+Same-language requests are rejected:
+
+```text
+source_lang and target_lang must differ
+```
+
+## Training
+
+Use the standalone notebook:
+
+```text
+garhwali_llm.ipynb
+```
+
+Use the cleaned training zip if you have it locally:
+
+```text
+garhwali_mt_colab_train_data_2026-08-31.zip
+```
+
+The notebook includes all important training logic inline:
+
+- data loading and audit
+- duplicate/conflict cleaning
+- cross-split leakage detection
+- in-memory re-splitting if needed
+- per-row direction prefixes
+- normalized text fields
+- dynamic label padding with `-100`
+- mT5-small training
+- Drive checkpoint saving
+- validation decoding
+- final model packaging
+
+The most important previous training bugs fixed in the notebook are:
+
+- no hardcoded one-way prefix
+- no label padding scored as real target tokens
+- no train/validation leakage through direction-specific `pair_id`
+- no duplicate/conflicting training rows
+
+## Repository Layout
+
+```text
+.
+├── app/                      # FastAPI app, browser UI, Sarvam speech helpers
+├── configs/                  # Model and corpus schemas/configs
+├── data/                     # Raw/staging/gold/benchmark structure
+├── docs/                     # Project docs and runbooks
+├── notebooks/                # Older notebook/runbook material
+├── scripts/                  # Data, training, eval, launcher, translation CLIs
+├── src/garhwali_mt/          # Reusable Python package
+├── tests/                    # Unit and integration tests
+├── garhwali_llm.ipynb        # Standalone Colab training notebook
+└── README.md
+```
+
+## Documentation Map
+
+- [Current project status](docs/12_CURRENT_STATUS.md)
+- [V2 improvement plan](docs/13_V2_PLAN.md)
+- [Master roadmap](docs/00_MASTER_ROADMAP.md)
+- [Data sources and rights](docs/01_DATA_SOURCES_AND_RIGHTS.md)
+- [Corpus specification](docs/02_CORPUS_SPECIFICATION.md)
+- [Annotation handbook](docs/03_ANNOTATION_HANDBOOK.md)
+- [Benchmark and evaluation](docs/04_BENCHMARK_AND_EVALUATION.md)
+- [Training guide](docs/05_MODEL_TRAINING_GUIDE.md)
+- [Colab/Kaggle runbook](docs/06_COLAB_KAGGLE_RUNBOOK.md)
+- [Inference API and product guide](docs/07_INFERENCE_API_AND_PRODUCT.md)
+- [Audio phase 2 notes](docs/08_AUDIO_YOUTUBE_PHASE2.md)
+- [Release and research plan](docs/09_RELEASE_AND_RESEARCH_PLAN.md)
+- [Command reference](docs/10_COMMAND_REFERENCE.md)
+- [Code walkthrough](docs/11_CODE_WALKTHROUGH.md)
+- [Source register](docs/SOURCES.md)
+
+## Project Rules
+
+- Never train on benchmark data.
+- Never commit private keys or `.env`.
+- Never commit large model weights directly to Git.
+- Keep raw and normalized text fields.
+- Keep both translation directions in the same split group.
+- Prefer native-speaker-reviewed data over synthetic data for serious releases.
+- Report chrF++, BLEU, examples, and human review results together.
+
+## License and Data Rights
+
+Code licensing and data/model release rights still need final review before public release. Online availability is not permission. Each data source should have an explicit source registry entry, license/consent status, and training eligibility decision.

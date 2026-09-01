@@ -2,41 +2,10 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "start_frontend",
-      "type": "shell",
-      "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.annotate:app --host 0.0.0.0 --port 8000 --reload",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "echo": true,
-        "reveal": "always",
-        "focus": false,
-        "panel": "dedicated",
-        "clear": false
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "start_backend",
-      "type": "shell",
-      "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "echo": true,
-        "reveal": "always",
-        "focus": false,
-        "panel": "dedicated",
-        "clear": false
-      },
-      "problemMatcher": []
-    },
-    {
       "label": "start_all",
+      "detail": "Ctrl+Shift+B \u2014 translator UI + API and the annotation server, on auto-selected free ports",
       "type": "shell",
-      "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.annotate:app --host 0.0.0.0 --port 8000 --reload & PYTHONPATH=src .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload & echo '' && echo '>>> Frontend : http://localhost:8000' && echo '>>> API      : http://localhost:8001/docs' && echo '>>> Waiting 6s for model...' && sleep 6 && curl -sf http://localhost:8001/ready && echo ' Model ready!' || echo ' Model not loaded (is GARHWALI_MODEL_PATH set?)'; wait",
+      "command": ".venv/bin/python scripts/dev_up.py",
       "options": {
         "cwd": "${workspaceFolder}"
       },
@@ -49,7 +18,94 @@
         "reveal": "always",
         "focus": true,
         "panel": "dedicated",
-        "clear": false
+        "clear": true
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "start_translator",
+      "detail": "Translator UI + API only (no annotation server)",
+      "type": "shell",
+      "command": ".venv/bin/python scripts/dev_up.py --only translator",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "start_annotate",
+      "detail": "Annotation server only",
+      "type": "shell",
+      "command": ".venv/bin/python scripts/dev_up.py --only annotate --no-browser",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "start_all_lan",
+      "detail": "Expose on the LAN (0.0.0.0). Note: microphone needs localhost or https.",
+      "type": "shell",
+      "command": ".venv/bin/python scripts/dev_up.py --host 0.0.0.0 --no-browser",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "test",
+      "detail": "Full pytest suite",
+      "type": "shell",
+      "command": ".venv/bin/python -m pytest -q",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONPATH": "src"
+        }
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
       },
       "problemMatcher": []
     },

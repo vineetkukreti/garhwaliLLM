@@ -1,5 +1,21 @@
 # Master Roadmap: Garhwali-Hindi Translation System
 
+## Current prototype snapshot
+
+As of 2026-09-01, the repository has a working mT5-small prototype for Hindi <-> Garhwali text translation, a cleaned experimental corpus package, a standalone Colab notebook, and a local FastAPI/browser demo.
+
+Current prototype facts:
+
+- Working directions: `hi -> gbm` and `gbm -> hi`.
+- Current experimental training package: `garhwali_mt_colab_train_data_2026-08-31.zip`.
+- Current cleaned split counts: train 6,462 / validation 405 / test 373.
+- Duplicate/conflict audit: 0 exact directed duplicates, 0 identical source-target rows, 0 same-source conflicting target groups.
+- Cross-split leakage audit: 0 pair-group overlap across train/validation/test.
+- Local demo: `app.main:app` serves the translator UI at `/`, API docs at `/docs`, and translation at `/v1/translate`.
+- Speech demo: Sarvam speech-to-text for dictation and Sarvam text-to-speech for output playback; Garhwali speech is proxied through Hindi (`hi-IN`) because Sarvam has no Garhwali code.
+
+This is still a prototype. The current corpus is useful for pipeline validation and demonstration, but it is not a replacement for the 10,000+ native-speaker-reviewed pair target below.
+
 ## 1. Direct recommendation
 
 Build **Garhwali <-> Hindi first**. Hindi and Garhwali use Devanagari, Hindi translators are easier to recruit locally, and Hindi can later serve as a pivot to English. Treat English as a second language pair, not an equal requirement in the first release.
@@ -184,4 +200,3 @@ Day 6: annotate another 200 sentences and run quality analysis.
 Day 7: train a tiny smoke-test model only to validate the pipeline.
 
 The first week optimizes the process, not the score.
-

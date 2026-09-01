@@ -187,6 +187,26 @@ Run four levels:
 
 Group all versions of the same source document, story, video, contributor session, or translated template into one split.
 
+For the current experimental Hindi-Garhwali corpus, the build step also applies a stricter training cleanup:
+
+- exact duplicate directed triples are kept once: `(direction, source_text_norm, target_text_norm)`
+- both directions of one text pair share a split group based on the unordered normalized text pair
+- rows with identical `source_text_norm == target_text_norm` are dropped from training
+- rows where the same `(direction, source_text_norm)` has multiple different targets are dropped from training rather than guessed
+
+This conservative policy removed only a small number of rows in the current package, but it prevents the model from learning copy behavior or contradictory targets.
+
+Current cleaned package audit:
+
+| Check | Result |
+|---|---:|
+| total rows | 7,240 |
+| train / validation / test | 6,462 / 405 / 373 |
+| exact directed duplicate groups | 0 |
+| identical source-target rows | 0 |
+| same-source conflicting target groups | 0 |
+| cross-split pair overlap | 0 |
+
 Benchmark denylist checks should include:
 
 - Exact source hash.
@@ -282,4 +302,3 @@ Before training:
 - Human-reviewed status: 100% for gold.
 - Random audit acceptance: at least 95% for a release candidate.
 - Direction/domain/dialect distribution report generated.
-
