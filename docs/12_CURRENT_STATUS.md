@@ -66,6 +66,19 @@ mt5_garhwali_fine_tuned/
 
 This folder contains large model weights and is not intended to be committed directly to normal Git history. It should be shared as a GitHub Release asset, through Hugging Face Hub, Google Drive, or another artifact store.
 
+Current GitHub Release:
+
+```text
+https://github.com/vineetkukreti/garhwaliLLM/releases/tag/v0.1.0-model
+```
+
+Release assets:
+
+```text
+mt5_garhwali_fine_tuned.tar
+mt5_garhwali_fine_tuned.tar.sha256
+```
+
 Example local inference checks:
 
 ```text

@@ -12,7 +12,7 @@ The project currently has a working mT5-small translator demo and a cleaned expe
 |---|---|
 | Direction support | Hindi -> Garhwali and Garhwali -> Hindi |
 | Training model | `google/mt5-small` fine-tuned in Colab |
-| Local model folder | `mt5_garhwali_fine_tuned/` if you have the artifact locally |
+| Model artifact | GitHub Release `v0.1.0-model` |
 | Clean training zip | `garhwali_mt_colab_train_data_2026-08-31.zip` |
 | Training rows | 7,240 experimental rows |
 | Splits | train 6,462 / validation 405 / test 373 |
@@ -36,6 +36,19 @@ Do not commit these large/local/private artifacts directly to GitHub:
 - `.env` - contains private keys such as `SARVAM_API_KEY`
 
 The trained model is distributed as a GitHub Release asset, not as normal Git files, because the weight file is larger than GitHub's ordinary file-size limits.
+
+Model release:
+
+```text
+https://github.com/vineetkukreti/garhwaliLLM/releases/tag/v0.1.0-model
+```
+
+Download and extract:
+
+```bash
+tar -xf mt5_garhwali_fine_tuned.tar
+sha256sum -c mt5_garhwali_fine_tuned.tar.sha256
+```
 
 ## Quick Start
 
