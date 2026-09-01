@@ -1,0 +1,40 @@
+{"seed_id": "seed-0001", "text_hi": "सुबह-सुबह चाय पीने से पहले मैं थोड़ी देर आँगन में टहलता हूँ।", "domain": "daily_conversation"}
+{"seed_id": "seed-0002", "text_hi": "क्या तुमने आज गाय को चारा डाल दिया?", "domain": "agriculture"}
+{"seed_id": "seed-0003", "text_hi": "बस अड्डे से देहरादून की आखिरी बस शाम सात बजे चलती है।", "domain": "travel"}
+{"seed_id": "seed-0004", "text_hi": "दादी कहती थीं कि पहाड़ का पानी और पहाड़ की हवा सबसे बड़ी दवा है।", "domain": "stories"}
+{"seed_id": "seed-0005", "text_hi": "इस साल गेहूँ की फसल पिछले साल से अच्छी हुई है।", "domain": "agriculture"}
+{"seed_id": "seed-0006", "text_hi": "अस्पताल में डॉक्टर ने कहा कि बच्चे को दिन में तीन बार दवा देनी है।", "domain": "healthcare"}
+{"seed_id": "seed-0007", "text_hi": "मुझे माफ़ करना, मैं कल तुम्हारी शादी में नहीं आ पाऊँगा।", "domain": "family_kinship"}
+{"seed_id": "seed-0008", "text_hi": "स्कूल के मास्टर जी ने कहा कि परीक्षा 15 मार्च से शुरू होगी।", "domain": "education"}
+{"seed_id": "seed-0009", "text_hi": "आज रात बहुत ठंड है, कंबल एक और ले लो।", "domain": "weather"}
+{"seed_id": "seed-0010", "text_hi": "क्या आप बता सकते हैं कि पटवारी का दफ़्तर कहाँ है?", "domain": "public_services"}
+{"seed_id": "seed-0011", "text_hi": "नहीं, यह रास्ता बारिश में बंद हो जाता है, दूसरे रास्ते से जाओ।", "domain": "travel"}
+{"seed_id": "seed-0012", "text_hi": "माँ ने आज झंगोरे की खीर और मंडुवे की रोटी बनाई है।", "domain": "food"}
+{"seed_id": "seed-0013", "text_hi": "गंगोत्री जाने वाले यात्री पहले हरिद्वार में पंजीकरण कराते हैं।", "domain": "travel"}
+{"seed_id": "seed-0014", "text_hi": "बेटा, बड़ों के सामने ऊँची आवाज़ में मत बोलो।", "domain": "family_kinship"}
+{"seed_id": "seed-0015", "text_hi": "गाँव में बिजली तीन दिन से नहीं आई है।", "domain": "public_services"}
+{"seed_id": "seed-0016", "text_hi": "उसने पूछा कि क्या इस नदी में मछली मिलती है।", "domain": "daily_conversation"}
+{"seed_id": "seed-0017", "text_hi": "कृपया अपना आधार कार्ड और राशन कार्ड साथ लेकर आइए।", "domain": "public_services"}
+{"seed_id": "seed-0018", "text_hi": "जब मैं छोटा था तब हम हर साल नंदा देवी राजजात के गीत गाते थे।", "domain": "stories"}
+{"seed_id": "seed-0019", "text_hi": "इस दवा को खाली पेट मत लेना, वरना पेट में जलन होगी।", "domain": "healthcare"}
+{"seed_id": "seed-0020", "text_hi": "खेत की मेड़ टूट गई है, कल सुबह उसे ठीक करना पड़ेगा।", "domain": "agriculture"}
+{"seed_id": "seed-0021", "text_hi": "चाचा जी कब तक ऋषिकेश से लौटेंगे?", "domain": "family_kinship"}
+{"seed_id": "seed-0022", "text_hi": "बारिश तेज़ हो रही है, गायों को जल्दी गोठ में बाँध दो।", "domain": "weather"}
+{"seed_id": "seed-0023", "text_hi": "पंचायत की बैठक रविवार को सुबह दस बजे मंदिर के प्रांगण में होगी।", "domain": "public_services"}
+{"seed_id": "seed-0024", "text_hi": "मैंने बाज़ार से दो किलो आलू, आधा किलो प्याज़ और एक पाव मिर्च खरीदी।", "domain": "daily_conversation"}
+{"seed_id": "seed-0025", "text_hi": "अगर तुम मेहनत से पढ़ोगे तो ज़रूर पास हो जाओगे।", "domain": "education"}
+{"seed_id": "seed-0026", "text_hi": "क्या यहाँ पास में कोई सरकारी अस्पताल है?", "domain": "healthcare"}
+{"seed_id": "seed-0027", "text_hi": "बुज़ुर्गों का कहना है कि इस साल पहली बर्फ़ दिवाली के बाद पड़ी।", "domain": "weather"}
+{"seed_id": "seed-0028", "text_hi": "उसे अंग्रेज़ी नहीं आती, इसलिए फ़ॉर्म भरने में मदद कर दो।", "domain": "public_services"}
+{"seed_id": "seed-0029", "text_hi": "पिताजी सुबह चार बजे उठकर गाय दुहते हैं।", "domain": "agriculture"}
+{"seed_id": "seed-0030", "text_hi": "यह कहानी एक चरवाहे की है जो अपनी बकरियों को बुग्याल ले जाता था।", "domain": "stories"}
+{"seed_id": "seed-0031", "text_hi": "मेहमानों के लिए गुड़ वाली चाय और भाँग की चटनी रख देना।", "domain": "food"}
+{"seed_id": "seed-0032", "text_hi": "क्या आपने कभी केदारनाथ की पैदल यात्रा की है?", "domain": "travel"}
+{"seed_id": "seed-0033", "text_hi": "मुझे नहीं पता कि वह अब भी उसी गाँव में रहती है या नहीं।", "domain": "daily_conversation"}
+{"seed_id": "seed-0034", "text_hi": "बच्चों को बुखार हो तो तुरंत आशा दीदी को बुला लेना।", "domain": "healthcare"}
+{"seed_id": "seed-0035", "text_hi": "इस बार मेले में लगभग पचास हज़ार लोग आए थे।", "domain": "stories"}
+{"seed_id": "seed-0036", "text_hi": "गुरु जी, क्या मैं कल की कक्षा में थोड़ा देर से आ सकता हूँ?", "domain": "education"}
+{"seed_id": "seed-0037", "text_hi": "पानी का स्रोत सूख गया है, अब औरतें दूर गदेरे से पानी लाती हैं।", "domain": "daily_conversation"}
+{"seed_id": "seed-0038", "text_hi": "नानी का घर पौड़ी में है और मौसी का अल्मोड़ा में।", "domain": "family_kinship"}
+{"seed_id": "seed-0039", "text_hi": "फ़सल कटने के बाद हम सब मिलकर खलिहान में अनाज बाँटते हैं।", "domain": "agriculture"}
+{"seed_id": "seed-0040", "text_hi": "कल शाम तक मौसम साफ़ हो जाएगा, ऐसा रेडियो पर बताया गया।", "domain": "weather"}

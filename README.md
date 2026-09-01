@@ -13,7 +13,7 @@ The project currently has a working mT5-small translator demo and a cleaned expe
 | Direction support | Hindi -> Garhwali and Garhwali -> Hindi |
 | Training model | `google/mt5-small` fine-tuned in Colab |
 | Local model folder | `mt5_garhwali_fine_tuned/` if you have the artifact locally |
-| Clean training zip | `garhwali_mt_colab_train_data_2026-08-31.zip` if you have the artifact locally |
+| Clean training zip | `garhwali_mt_colab_train_data_2026-08-31.zip` |
 | Training rows | 7,240 experimental rows |
 | Splits | train 6,462 / validation 405 / test 373 |
 | Duplicate audit | exact duplicates 0, identical source-target 0, conflicting targets 0 |
@@ -28,13 +28,14 @@ Important limitation: most of the current training corpus is synthetic/experimen
 
 Share this GitHub repo for the code, docs, and reproducible workflow.
 
-Do not commit these large/local artifacts directly to GitHub:
+The current raw/staging dataset snapshots and cleaned training zip are included in this repository snapshot for sharing. Review data rights before redistribution or public release.
+
+Do not commit these large/local/private artifacts directly to GitHub:
 
 - `mt5_garhwali_fine_tuned/` - trained model weights, about 1.2 GB
-- `garhwali_mt_colab_train_data_2026-08-31.zip` - local training data package
 - `.env` - contains private keys such as `SARVAM_API_KEY`
 
-Share large artifacts through Google Drive, Hugging Face Hub, GitHub Releases, or another artifact store after checking rights and privacy.
+The trained model is distributed as a GitHub Release asset, not as normal Git files, because the weight file is larger than GitHub's ordinary file-size limits.
 
 ## Quick Start
 

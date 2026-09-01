@@ -34,7 +34,7 @@ Local artifact:
 garhwali_mt_colab_train_data_2026-08-31.zip
 ```
 
-This file is intentionally not committed to Git by default. Share it through an artifact store if the data rights allow it.
+This file is included in the repository snapshot for sharing. Review data rights before redistribution or public release.
 
 Current split counts:
 
@@ -64,7 +64,7 @@ Local artifact:
 mt5_garhwali_fine_tuned/
 ```
 
-This folder contains large model weights and is not intended to be committed directly to GitHub. Use Google Drive, Hugging Face Hub, GitHub Releases, or another artifact store.
+This folder contains large model weights and is not intended to be committed directly to normal Git history. It should be shared as a GitHub Release asset, through Hugging Face Hub, Google Drive, or another artifact store.
 
 Example local inference checks:
 
