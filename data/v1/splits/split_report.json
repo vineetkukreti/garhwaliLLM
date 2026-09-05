@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "test": 187,
+    "train": 3251,
+    "validation": 203
+  },
+  "ratios": {
+    "test": 0.049999999999999975,
+    "train": 0.9,
+    "validation": 0.05
+  },
+  "records": {
+    "test": 373,
+    "train": 6462,
+    "validation": 405
+  },
+  "seed": 42
+}

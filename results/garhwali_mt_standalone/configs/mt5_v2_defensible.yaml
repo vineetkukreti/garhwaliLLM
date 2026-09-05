@@ -1,0 +1,51 @@
+# V2 defensible-silver corpus (data/v2/garhwali_hindi_defensible_10k.csv).
+# Splits are template-grouped by scripts/build_v2_corpus.py, so validation is a
+# genuinely held-out surface pattern — expect much lower (and more honest)
+# chrF++ than the leaky V1 numbers.
+run_name: garhwali-mt5-small-v2-defensible
+model_name_or_path: google/mt5-small
+# Pinned immutable revision (project rule: never train a real run from `main`).
+model_revision: 73fb5dbe4756edadc8fbe8c769b0a109493acf7a
+train_file: data/staging/v2_splits/train.jsonl
+validation_file: data/staging/v2_splits/validation.jsonl
+output_dir: outputs/mt5-small-v2-defensible
+seed: 42
+# Longest observed sequence in the V2 splits is 46 tokens (p99 = 44); 64 leaves
+# headroom for the task prefix with zero truncation. This also caps
+# generation_max_length during in-training eval, which at 192 spent most of the
+# eval budget generating padding for ~20-token sentences.
+max_source_length: 64
+max_target_length: 64
+learning_rate: 0.0003
+weight_decay: 0.01
+warmup_ratio: 0.05
+num_train_epochs: 12
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 4
+# mT5-small (300M) at 64 tokens fits a 16 GB P100/T4 without recompute; keeping
+# checkpointing on cost ~30-40% throughput for memory we do not need.
+gradient_checkpointing: false
+fp16: false
+bf16: true
+optim: adafactor
+label_smoothing_factor: 0.1
+evaluation_strategy: epoch
+save_strategy: epoch
+logging_steps: 20
+save_total_limit: 3
+# Greedy during training: this metric only RANKS checkpoints, and beam-4 over
+# 1,080 rows x 12 epochs was the single largest time sink. Final reported
+# numbers still come from evaluate_model.py with --num-beams 4.
+generation_num_beams: 1
+predict_with_generate: true
+load_best_model_at_end: true
+metric_for_best_model: chrf
+greater_is_better: true
+early_stopping_patience: 3
+max_train_samples: null
+# The repaired domain-stratified validation split is 1,080 directional rows.
+# Use all of it for best-checkpoint selection; the notebook evaluates the
+# separate 980-row test split only after training.
+max_eval_samples: null
+resume_from_checkpoint: null

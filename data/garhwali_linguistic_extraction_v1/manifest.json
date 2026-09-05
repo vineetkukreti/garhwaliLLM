@@ -1,0 +1,29 @@
+{
+  "name": "Garhwali Linguistic Extraction v1",
+  "created": "2026-09-02",
+  "purpose": "Machine-readable linguistic evidence for Hindi↔Garhwali MT, validation, controlled generation, and future grammar extraction.",
+  "source_files_local": [
+    "grammar_rules.jsonl",
+    "dictionary_entries.jsonl",
+    "sentence_pairs.jsonl"
+  ],
+  "source_books": [
+    "uploaded Garhwali grammar book (Dr. Govind Chatak)",
+    "uploaded 32-page categorized Hindi-Garhwali dictionary scan",
+    "uploaded ~150-page Garhwali-Hindi dictionary"
+  ],
+  "record_counts": {
+    "lexicon_core_117": 117,
+    "lexical_relations": 75,
+    "sensory_sound_lexicon": 65,
+    "expanded_grammar_rules": 18,
+    "morphology_paradigms": 11,
+    "dialect_records": 8,
+    "source_sections": 18,
+    "generation_templates": 8,
+    "sentence_pair_references": 120,
+    "review_queue": 9
+  },
+  "quality": "SOURCE-BACKED / NEEDS NATIVE REVIEW — NOT GOLD",
+  "important": "Unknown/unclear grammar was left as extraction_target rather than invented."
+}

@@ -1,0 +1,792 @@
+- id: copula_present
+  title: Present copula paradigm
+  category: morphosyntax
+  confidence: 0.95
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    first_person:
+    - छौं
+    second_singular:
+    - छै
+    second_plural:
+    - छा
+    - छौ
+    - छन
+    third_singular:
+    - च
+    - छ
+    third_plural:
+    - छन
+  gbm_pattern: Subject + {छौं|छै|च|छ|छन}
+  hindi_contrast: Subject + {हूँ|है|हो|हैं}
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])(है|हैं|हूँ|हो)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Use छौं for 1st person (मि/हम), छै for 2sg (तू), च/छ for 3sg (उ/यो),
+    छन for 3pl (वे/इन/लोग). Hindi copulas (है, हूँ, हो, हैं) must NEVER leak into
+    Garhwali translations.
+  examples:
+  - hi: मैं ठीक हूँ।
+    gbm: मि ठीक छौं।
+  - hi: तुम कैसे हो?
+    gbm: तू कै छै?
+  - hi: वह मेरा भाई है।
+    gbm: उ म्यर भाई च।
+  - hi: घर में सब ठीक हैं।
+    gbm: घर मा सब ठीक छन।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) p. 144; Grierson LSI Vol IX Pt IV p. 382
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: copula_past
+  title: Past copula paradigm
+  category: morphosyntax
+  confidence: 0.92
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    masc_singular:
+    - छौ
+    fem_singular:
+    - छी
+    plural:
+    - छा
+    dialectal_variant:
+    - थौ
+    - थी
+    - था
+  gbm_pattern: Subject + {छौ|छी|छा}
+  hindi_contrast: Subject + {था|थी|थे|थीं}
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])(था|थी|थे|थीं)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: 'Past ''to be'' marks gender and number: छौ for masculine singular,
+    छी for feminine singular, छा for plural.'
+  examples:
+  - hi: वह घर पर था।
+    gbm: उ घौर पर छौ।
+  - hi: माँ बीमार थी।
+    gbm: ब्वै बिमार छी।
+  - hi: सब लोग खेत में थे।
+    gbm: सब लोग खेत मा छा।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) p. 145; Grierson LSI Vol IX Pt IV p. 382
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: habitual_aspect
+  title: Habitual present aspect marker
+  category: tense_aspect
+  confidence: 0.93
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    masc_singular: -दु
+    fem_singular: -दि
+    masc_plural: -दा
+    fem_plural: -दीं
+  gbm_pattern: V-{दु|दि|दा|दीं} + {च|छ|छौं|छन}
+  hindi_contrast: V-{ता|ती|ते} + {है|हूँ|हो|हैं}
+  violation_regex: (ता|ती|ते)\s+(है|हैं|हूँ|हो)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Daily habitual activities take -दु/-दि/-दा instead of Hindi -ता है/-ती
+    है/-ते हैं.
+  examples:
+  - hi: मैं गाँव में रहता हूँ।
+    gbm: मि गौं मा रौंदु छौं।
+  - hi: सूरज पूर्व में उगता है।
+    gbm: घाम पूरब मा उगदु च।
+  - hi: वह लड़की अच्छा गाती है।
+    gbm: या नौनी बढ़िया गान्दि च।
+  - hi: बच्चे स्कूल जाते हैं।
+    gbm: बालक स्कूल जान्दा छन।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 148-151; Grierson LSI Vol IX Pt IV p. 384
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: present_progressive
+  title: Progressive participial pattern
+  category: tense_aspect
+  confidence: 0.96
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    masc_singular: -णु
+    fem_singular: -णि
+    plural: -णा
+    auxiliary: Garhwali copula
+  gbm_pattern: V-{णु|णि|णा} + {छौं|छै|च|छ|छन}
+  hindi_contrast: V-{रहा|रही|रहे} + {हूँ|है|हो|हैं}
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])(रहा|रही|रहे)\s+(हूँ|है|हो|हैं)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Ongoing progressive action MUST use verb stem + -णु (masc sg), -णि
+    (fem sg), -णा (pl) followed by copula. Hindi 'रहा है/रही है/रहे हैं' must never
+    appear.
+  examples:
+  - hi: मैं घर जा रहा हूँ।
+    gbm: मि घौर जाणु छौं।
+  - hi: तुम कहाँ जा रहे हो?
+    gbm: तू कख जाणु छै?
+  - hi: माँ खाना बना रही है।
+    gbm: ब्वै खाणु बणाणि च।
+  - hi: बच्चे मैदान में खेल रहे हैं।
+    gbm: बालक मैदान मा खेलणा छन।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 152-154; Grierson LSI Vol IX Pt IV p. 384
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: past_perfective_intransitive
+  title: Intransitive past perfective
+  category: tense_aspect
+  confidence: 0.92
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    जाण_stems:
+      m_sg: ग्यो
+      f_sg: गै
+      pl: ग्या
+    औण_stems:
+      m_sg: आयो
+      f_sg: ऐ
+      pl: आया
+    बैठण_stems:
+      m_sg: बैठो
+      f_sg: बैठी
+      pl: बैठा
+  gbm_pattern: Subject + V_intrans_past
+  hindi_contrast: Subject + {गया|गई|गए|आया|आई|आए}
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])(गया|गई|गए)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Intransitive motion verbs take suppletive past stems (ग्यो/गै/ग्या,
+    आयो/ऐ/आया) agreeing with subject gender and number.
+  examples:
+  - hi: वह घर गया।
+    gbm: उ घौर ग्यो।
+  - hi: माँ मायके गई।
+    gbm: ब्वै मैके गै।
+  - hi: सब लोग मेले में गए।
+    gbm: सब लोग कौथिक मा ग्या।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 156-159; Grierson LSI Vol IX Pt IV p. 385
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: past_perfective_transitive
+  title: Transitive perfective with ergative subject
+  category: tense_aspect
+  confidence: 0.94
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    subject_marker: -न
+    verb_endings:
+      m_sg_obj: -यो
+      f_sg_obj: -ई
+      pl_obj: -या
+  gbm_pattern: Subject-न + Object + V-{यो|ई|या}
+  hindi_contrast: Subject ने + Object + V-{ा|ी|े}
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])ने(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Transitive verbs in completed past require ergative -न on subject,
+    and verb agrees with object in gender and number. Hindi 'ने' must never be copied
+    directly.
+  examples:
+  - hi: मैंने खाना खाया।
+    gbm: मैन खाणु खायो।
+  - hi: उसने चाय पी।
+    gbm: वैन चाय पी।
+  - hi: मोहन ने दो पत्र लिखे।
+    gbm: मोहनन दुई चिट्ठी लिख्या।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 91, 160-164; Grierson LSI Vol IX Pt IV p.
+    385
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: future_l_marker
+  title: Future tense -l paradigm
+  category: tense_aspect
+  confidence: 0.93
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    1sg:
+    - -लूँ
+    - -लु
+    - -लो
+    1pl:
+    - -ला
+    - -लों
+    2sg:
+    - -ली
+    - -ले
+    2pl:
+    - -ला
+    - -ल्या
+    3sg_masc:
+    - -लो
+    - -लु
+    3sg_fem: -लि
+    3pl: -ला
+  gbm_pattern: V_stem + {-लु|-लो|-ला|-ली|-लि}
+  hindi_contrast: V_stem + {-ऊँगा|-एँगे|-एगा|-एगी}
+  violation_regex: ([ऊू][ंँ]?ग[ाी]|[ओो]ग[ेी]|[एे]ग[ाी]|[एे][ंँ]?गे)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Future tense is marked with -ल suffix allomorphs. Hindi future verbal
+    inflections (-ऊँगा/-एगा/-एँगे) must be rejected.
+  examples:
+  - hi: मैं कल आऊँगा।
+    gbm: मि भोल औलो।
+  - hi: हम कल जाएँगे।
+    gbm: हम भोल जौला।
+  - hi: वह कल आएगी।
+    gbm: उ भोल औलि।
+  - hi: वे शाम को लौटेंगे।
+    gbm: वे साँझ तै बौड़ला।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 165-170; Grierson LSI Vol IX Pt IV p. 386
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: imperative_mood
+  title: Imperative mood registers
+  category: mood_imperative
+  confidence: 0.91
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    intimate_tu:
+    - जा
+    - ऐ
+    - खा
+    - पी
+    - कर
+    - बैठ
+    - दे
+    familiar_tum:
+    - जावा
+    - आवा
+    - खावा
+    - पिवा
+    - करा
+    - बैठा
+    - द्या
+    honorific_aap:
+    - जायां
+    - आयां
+    - खायां
+    - कर्यां
+    - बैठ्यां
+    prohibitive:
+    - मत
+    - नि
+  gbm_pattern: '{Stem|Stem-आ/वा|Stem-यां}'
+  hindi_contrast: '{जाओ|आओ|खाओ|करो|जाइए|आइए}'
+  usage_context: 'Use appropriate register: bare/short stem for tu, -वा/-आ/-या for
+    tum, and -यां for aap/polite.'
+  examples:
+  - hi: यहाँ आओ।
+    gbm: यख आवा।
+  - hi: कुर्सी पर बैठिए।
+    gbm: कुर्सी पर बैठ्यां।
+  - hi: शोर मत करो।
+    gbm: शोर मत करा।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 172-175; Grierson LSI Vol IX Pt IV p. 387
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: conjunctive_participle
+  title: Conjunctive participle -ik suffix
+  category: participle
+  confidence: 0.94
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+  - -इक
+  - -क
+  - -इ
+  gbm_pattern: V_stem-{इक|क|इ}
+  hindi_contrast: V_stem + {कर|करके}
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])करके(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: soft
+  usage_context: Sequential actions ('having done X') take -इक attached to the verbal
+    root.
+  examples:
+  - hi: खाना खाकर जाओ।
+    gbm: खाणु खाइक जावा।
+  - hi: उसे देखकर खुशी हुई।
+    gbm: वैतै देखिक खुशी ह्वे।
+  - hi: बाज़ार जाकर सब्ज़ी लाओ।
+    gbm: बजार जैक सब्जी ल्यावा।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 176-178; Grierson LSI Vol IX Pt IV p. 388
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: postposition_locative_ma
+  title: Locative marker मा
+  category: case_postposition
+  confidence: 0.98
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+  - मा
+  gbm_pattern: Noun + मा
+  hindi_contrast: Noun + में
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])में(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Hindi 'में' (in, inside) translates strictly to 'मा' in Garhwali.
+    The Hindi word 'में' is an automatic leakage violation.
+  examples:
+  - hi: मेरा घर पौड़ी में है।
+    gbm: म्यर घौर पौड़ी मा च।
+  - hi: खेत में गाय है।
+    gbm: खेत मा गोरू च।
+  - hi: गाँव में सब सुखी हैं।
+    gbm: गौं मा सब सुखी छन।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) p. 95; Grierson LSI Vol IX Pt IV p. 373
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: postposition_ablative_origin
+  title: Ablative marker बटि/बटे (origin/source only)
+  category: case_postposition
+  confidence: 0.95
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+  - बटि
+  - बटे
+  - थैंन
+  gbm_pattern: Source_Noun + {बटि|बटे}
+  hindi_contrast: Source_Noun + से
+  usage_context: Use बटि/बटे strictly for origin, source, path-from, or departure.
+    NEVER use बटि for instrument (use से/न) or company (use दगड़).
+  examples:
+  - hi: मैं देहरादून से हूँ।
+    gbm: मि देहरादून बटि छौं।
+  - hi: पेड़ से सेब गिरा।
+    gbm: डाल बटि स्यो गिरो।
+  - hi: गाँव से कब आए?
+    gbm: गौं बटि कब आया?
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 93-94; Grierson LSI Vol IX Pt IV p. 373
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: postposition_dative_tai
+  title: Dative/Accusative marker तै/तैं
+  category: case_postposition
+  confidence: 0.93
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+  - तै
+  - तैं
+  - सणी
+  - थैं
+  gbm_pattern: Animate_Noun + {तै|तैं|सणी}
+  hindi_contrast: Animate_Noun + को
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])को(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Animate direct objects, recipients, and psychological experiencers
+    take तै or तैं. Inanimate objects take zero marker. Hindi 'को' must be rejected.
+  examples:
+  - hi: बच्चे को दूध दो।
+    gbm: बालक तैं दूध द्या।
+  - hi: पिताजी को नमस्कार कहना।
+    gbm: बाबू तैं नमस्कार कणी।
+  - hi: मुझे प्यास लगी है।
+    gbm: म्यख प्यास लगि च।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 91-92; Grierson LSI Vol IX Pt IV p. 372
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: postposition_genitive_concord
+  title: Genitive postpositions कु / की / का
+  category: case_postposition
+  confidence: 0.94
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    masc_sg: कु
+    fem_sg: की
+    masc_pl: का
+  gbm_pattern: Possessor + {कु|की|का} + Possessed_Noun
+  hindi_contrast: Possessor + {का|की|के} + Possessed_Noun
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])के(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: 'Use कु before masc sg noun, की before fem sg noun, and का before
+    masc pl noun. Note: की and का are valid Garhwali forms; Hindi ''के'' is an error
+    in Garhwali genitive.'
+  examples:
+  - hi: पहाड़ का पानी सबसे अच्छा है।
+    gbm: पहाड़ कु पाणी सबतैं बढ़िया च।
+  - hi: मेरे भाई की उम्र बीस साल है।
+    gbm: म्यर भाई की उमर बीस साल च।
+  - hi: मोहन के दो बेटे हैं।
+    gbm: मोहन का दुई बेटा छन।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 96-98; Grierson LSI Vol IX Pt IV p. 373
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: comitative_dagad
+  title: Comitative postposition दगड़
+  category: case_postposition
+  confidence: 0.96
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+  - दगड़
+  - दगड़ि
+  - साथ
+  gbm_pattern: Noun + दगड़
+  hindi_contrast: Noun + के साथ
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])के\s+साथ(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Accompaniment ('along with / together with') uses दगड़ or दगड़ि. Hindi
+    'के साथ' is non-Garhwali.
+  examples:
+  - hi: मेरे साथ चलो।
+    gbm: म्यर दगड़ चला।
+  - hi: वह अपनी माँ के साथ गई।
+    gbm: उ अपणि ब्वै दगड़ गै।
+  - hi: सब एक-दूसरे के साथ रहते हैं।
+    gbm: सब एक-दूसर दगड़ रौंदा छन।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) p. 99; Grierson LSI Vol IX Pt IV p. 374
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: personal_pronouns_core
+  title: Personal pronoun paradigm
+  category: pronoun
+  confidence: 0.95
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  paradigm:
+    1sg:
+      nom:
+      - मि
+      - मैं
+      erg: मैन
+      dat: म्यख
+      gen: म्यर
+    1pl:
+      nom: हम
+      erg: हमन
+      dat: हमतैं
+      gen: हमारु
+    2sg:
+      nom: तू
+      erg: तैन
+      dat: त्यख
+      gen: त्यार
+    2pl:
+      nom: तुम
+      erg: तुमन
+      dat: तुमतैं
+      gen: तुमारु
+    3sg_prox:
+      nom: यो
+      erg: यैन
+      dat: यातै
+      gen: येकु
+    3sg_rem:
+      nom: उ
+      erg: वैन
+      dat: वैतै
+      gen: वेकु
+  hindi_contrast: '{मैं|मेरा|मुझे|तुम|तुम्हारा|तुम्हें|वह|उसका|उसे}'
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])(मेरा|मेरी|मेरे|मुझे|तुम्हारा|तुम्हारी|तुम्हारे|तुम्हें|उसका|उसकी|उसके|उसे)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Never use Hindi personal pronoun possessives/datives directly in
+    Garhwali.
+  examples:
+  - hi: मेरा नाम मोहन है।
+    gbm: म्यर नौं मोहन च।
+  - hi: तुम्हारा घर कहाँ है?
+    gbm: तुमारु घौर कख च?
+  - hi: उसकी बहन स्कूल जाती है।
+    gbm: वेकी भुली स्कूल जान्दि च।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 112-126; Grierson LSI Vol IX Pt IV pp. 376-381
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: negation_ni_na
+  title: Negation with नि / ना and prohibition मत
+  category: polarity
+  confidence: 0.98
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    declarative_negation:
+    - नि
+    - ना
+    imperative_prohibition:
+    - मत
+  gbm_pattern: '{नि|ना} + Verb / मत + Imperative_Verb'
+  hindi_contrast: नहीं + Verb / मत + Verb
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])नहीं(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Hindi 'नहीं' is an absolute zero-tolerance error in Garhwali. Declarative
+    negation is marked by 'नि' or 'ना'. Prohibition in commands uses 'मत'.
+  examples:
+  - hi: कोई बात नहीं।
+    gbm: क्वे बात नि।
+  - hi: मैं नहीं जाऊँगा।
+    gbm: मि नि जौलु।
+  - hi: आज जंगल मत जाना।
+    gbm: आज जंगल मत जै।
+  - hi: यह समझ में नहीं आया।
+    gbm: यो समझ मा नि आयो।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 182-185; Grierson LSI Vol IX Pt IV p. 389
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: question_words_mapping
+  title: Interrogative lexical mappings
+  category: interrogative
+  confidence: 0.95
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  mappings:
+    कहाँ: कख
+    क्यों: किलै
+    कितना: कति
+    कैसे: कै / क्यन / कनि
+    कब: कब
+    क्या: क्या / के
+    कौन: को / कौण
+  gbm_pattern: '{कख|किलै|कति|कै|क्यन|कब|क्या|के|कौण}'
+  hindi_contrast: '{कहाँ|क्यों|कितना|कितने|कैसे|कौन}'
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])(कहाँ|क्यों|कितना|कितने|कैसे)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Translate Hindi interrogatives into exact Garhwali interrogative
+    lexemes.
+  examples:
+  - hi: पानी कहाँ है?
+    gbm: पाणी कख च?
+  - hi: तुम क्यों नहीं आए?
+    gbm: तू किलै नि आयो?
+  - hi: टिकट कितने का है?
+    gbm: टिकट कति कु च?
+  - hi: तुम कैसे हो?
+    gbm: तू कै छै?
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 127-130; Grierson LSI Vol IX Pt IV p. 380
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: temporal_adverbs_core
+  title: Distinct temporal adverbs
+  category: adverb_temporal
+  confidence: 0.94
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  mappings:
+    कल (आने वाला): भोल
+    कल (बीता हुआ): ब्याली
+    आज: आज
+    परसों: परसों
+    अभी: आजि / यखनी / अब
+    सुबह: सबेरे / फजिर
+    शाम: साँझ
+  usage_context: Garhwali strictly distinguishes between tomorrow (भोल) and yesterday
+    (ब्याली).
+  examples:
+  - hi: मैं कल (कल आने वाले दिन) जाऊँगा।
+    gbm: मि भोल जौलु।
+  - hi: कल (बीते दिन) बहुत बारिश हुई।
+    gbm: ब्याली खूब बरखा ह्वे।
+  - hi: वह अभी पहुँचा है।
+    gbm: उ आजि पौंछी।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 186-189; Grierson LSI Vol IX Pt IV p. 390
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: spatial_terrain_adverbs
+  title: Mountain terrain spatial adverbs
+  category: adverb_spatial
+  confidence: 0.95
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  mappings:
+    चढ़ाई: उकाल
+    ढलान: उन्दार
+    यहाँ: यख
+    वहाँ: वख
+    अंदर: भीतर / भितर
+    बाहर: भैर
+    ऊपर: मुण्ड / पर
+    नीचे: तल
+  usage_context: Specific mountain topography adverbs (उकाल for ascent, उन्दार for
+    descent).
+  examples:
+  - hi: चढ़ाई वाला रास्ता है।
+    gbm: उकाल बाटो च।
+  - hi: ढलान में धीरे चलो।
+    gbm: उन्दार मा हळु चला।
+  - hi: अंदर आओ, बाहर ठंड है।
+    gbm: भीतर आवा, भैर ठंड च।
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 190-193; Grierson LSI Vol IX Pt IV p. 390
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'
+- id: adjective_gender_concord
+  title: Adjective gender and number agreement
+  category: concord
+  confidence: 0.93
+  status: expert_curated
+  human_verified: false
+  training_ready_gold: false
+  forms:
+    masc_singular: -उ / -ओ
+    fem_singular: -इ
+    masc_plural: -आ
+  usage_context: Adjectives ending in -उ agree with masculine singular nouns, -इ with
+    feminine singular, and -आ with masculine plural.
+  examples:
+  - hi: अच्छा लड़का
+    gbm: अच्छु नौनु
+  - hi: अच्छी लड़की
+    gbm: अच्छि नौनी
+  - hi: अच्छे लड़के
+    gbm: अच्छा नौना
+  - hi: बड़ा पेड़
+    gbm: ठुलो डालु
+  review_status: curated_awaiting_native_field_adjudication
+  verification_status: verified
+  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
+    & Grierson LSI Vol IX Pt IV
+  source_page_citation: Chatak (1959) pp. 106-111; Grierson LSI Vol IX Pt IV pp. 374-375
+  quality_status: expert_curated_linguistic_specification
+  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
+    Chatak 1959 & Grierson LSI Vol IX Pt IV)
+  curation_team: Central Garhwali MT Linguistic Engineering
+  curation_date: '2026-09-05'

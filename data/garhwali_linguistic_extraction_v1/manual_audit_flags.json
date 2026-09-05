@@ -1,0 +1,57 @@
+{
+  "version": "linguistic-manual-audit-v1",
+  "status": "review_queue_only",
+  "description": "Conservative non-native audit flags found after the source package was assembled. These flags quarantine rows; they do not assert a corrected Garhwali form.",
+  "overrides": [
+    {
+      "reference_id": "PAIR-REF-00040",
+      "flags": ["CASE_ROLE_RULE_TAG_UNRELIABLE"],
+      "note": "Temporal Hindi 'रात को' is tagged as dative; the rule metadata needs linguistic review."
+    },
+    {
+      "reference_id": "PAIR-REF-00042",
+      "flags": ["UNNATURAL_HINDI_SOURCE"],
+      "note": "The Hindi phrase 'दरवाज़े का ढक्कन' is unnatural/semantically suspect."
+    },
+    {
+      "reference_id": "PAIR-REF-00058",
+      "flags": ["SEMANTIC_FIDELITY_REVIEW", "CASE_ROLE_RULE_TAG_UNRELIABLE"],
+      "note": "The construction 'संकट से भरा' is not an ablative source/origin use and needs meaning review."
+    },
+    {
+      "reference_id": "PAIR-REF-00095",
+      "flags": ["CASE_ROLE_RULE_TAG_UNRELIABLE"],
+      "note": "The row mixes source/origin and purpose/cause uses of Hindi 'से' under one ablative tag."
+    },
+    {
+      "reference_id": "PAIR-REF-00098",
+      "flags": ["CASE_ROLE_RULE_TAG_UNRELIABLE"],
+      "note": "Temporal Hindi 'रात को' is tagged as dative; the rule metadata needs linguistic review."
+    },
+    {
+      "reference_id": "PAIR-REF-00099",
+      "flags": ["HINDI_SOURCE_LANGUAGE_CONTAMINATION"],
+      "note": "The Hindi source contains Garhwali-looking 'म्यरा'."
+    },
+    {
+      "reference_id": "PAIR-REF-00105",
+      "flags": ["CASE_ROLE_RULE_TAG_UNRELIABLE"],
+      "note": "Instrumental Hindi 'गाड़ी से' is tagged as ablative."
+    },
+    {
+      "reference_id": "PAIR-REF-00108",
+      "flags": ["UNNATURAL_HINDI_SOURCE"],
+      "note": "The Hindi source repeats 'बैठकर ... बैठकर'."
+    },
+    {
+      "reference_id": "PAIR-REF-00117",
+      "flags": ["CASE_ROLE_RULE_TAG_UNRELIABLE"],
+      "note": "Instrumental sickle usage is tagged as ablative."
+    },
+    {
+      "reference_id": "PAIR-REF-00119",
+      "flags": ["SEMANTIC_FIDELITY_REVIEW"],
+      "note": "The Hindi concept 'संशय' appears weakened to 'डर' in the Garhwali reference."
+    }
+  ]
+}

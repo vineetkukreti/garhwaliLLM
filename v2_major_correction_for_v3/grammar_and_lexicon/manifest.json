@@ -1,0 +1,58 @@
+{
+  "name": "Garhwali Linguistic Extraction v2 (Expert Edition for V3 Generation)",
+  "created": "2026-09-05",
+  "purpose": "Machine-readable linguistic foundation for Hindi↔Garhwali MT, validation, morphology-constrained generation, and lexicon grounding.",
+  "source_files_local": [
+    "grammar_rules_expanded_conservative.jsonl",
+    "morphology_paradigms.jsonl",
+    "controlled_generation_templates.jsonl",
+    "lexicon_master_expanded.jsonl",
+    "lexicon_core_117.jsonl",
+    "dialect_variants.jsonl",
+    "lexical_relations_source_backed.jsonl",
+    "sensory_and_sound_lexicon.jsonl",
+    "sentence_pairs_reference_enriched.jsonl"
+  ],
+  "record_counts": {
+    "lexicon_master_expanded": 751,
+    "lexicon_core_117": 117,
+    "expanded_grammar_rules": 20,
+    "morphology_paradigms": 32,
+    "controlled_generation_templates": 36,
+    "lexical_relations": 75,
+    "sensory_sound_lexicon": 65,
+    "dialect_records": 8,
+    "sentence_pair_references": 120,
+    "review_queue": 8
+  },
+  "quality": "EXPERT-CURATED LINGUISTIC SPECIFICATION FOR V3 DATASET GENERATION",
+  "documentation": "docs/GARHWALI_LINGUISTIC_EXPERT_GUIDE.md",
+  "quality_status": "expert_curated_linguistic_specification",
+  "human_verified": false,
+  "training_ready_gold": false,
+  "specification_authority": "Central Garhwali Linguistic Reference Base (Dr. Govind Chatak 1959 & Grierson LSI Vol IX Pt IV)",
+  "provenance_and_audit": {
+    "total_records": 847,
+    "quality_status": "expert_curated_linguistic_specification",
+    "human_verified": false,
+    "training_ready_gold": false,
+    "quarantined_records": 1,
+    "quarantined_tokens": ["मांक कुम्मया [OCR uncertain]"],
+    "curation_team": "Central Garhwali MT Linguistic Engineering",
+    "primary_sources": [
+      "Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna [External Scholarly Reference Treatise - Sahitya Sadan Dehradun]",
+      "Grierson Linguistic Survey of India (LSI) Vol IX Pt IV [External Scholarly Reference Treatise - Superintendent of Govt Printing Calcutta]",
+      "garhwali_hindi_glossary_412073652.docx [Local Primary Repository Artifact in source_material/]"
+    ],
+    "source_storage_classification": {
+      "local_files_in_repo": [
+        "source_material/garhwali_hindi_glossary_412073652.docx"
+      ],
+      "external_bibliographic_treatises_not_in_repo": [
+        "Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna",
+        "Sir George A. Grierson (1916) Linguistic Survey of India, Vol IX Part IV"
+      ]
+    },
+    "curation_date": "2026-09-05"
+  }
+}

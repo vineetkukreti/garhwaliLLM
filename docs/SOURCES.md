@@ -62,6 +62,13 @@ Accessed 30 August 2026. Availability and platform limits may change; recheck be
 16. **Google ByT5-small model card.** Byte-level model designed to handle raw text and show robustness to noise/spelling-sensitive tasks.  
     https://huggingface.co/google/byt5-small
 
+16a. **Google MADLAD-400 3B MT model card and paper.** Translation-oriented Apache-2.0 model; the paper's audited language inventory explicitly includes Garhwali (`gbm`) in Devanagari, with limited reported clean text exposure. Primary stronger-model candidate for a QLoRA experiment.
+    https://huggingface.co/google/madlad400-3b-mt
+    https://adityakusupati.github.io/pubs/kudugunta23.pdf
+
+16b. **Meta NLLB-200 distilled 600M model card.** Garhwali is absent from the documented language list. The repo's Hindi proxy therefore cannot express distinct Garhwali source/target language identities; retain only as a non-commercial research comparator.
+    https://huggingface.co/facebook/nllb-200-distilled-600M
+
 17. **Google TranslateGemma 4B model card.** Translation-focused 4B model considered for the advanced QLoRA experiment; verify current language list and license at use time.  
     https://huggingface.co/google/translategemma-4b-it
 
@@ -117,6 +124,16 @@ Accessed 30 August 2026. Availability and platform limits may change; recheck be
 30. **Wikimedia Foundation Terms of Use.** Licensing and attribution requirements for reused Wikimedia text.  
     https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
 
+## Linguistic Extraction v2 Sources (Grammar & Lexicon)
+
+31. **Central Garhwali Linguistic Specification Reference Base.**
+    - **Local Primary Artifact (present on disk in repository):**
+      `source_material/garhwali_hindi_glossary_412073652.docx` — 702-row tabular glossary (yielding 510 clean Devanagari lexical pairs), directly parsed and housed within the repository.
+    - **External Scholarly Reference Treatises (External Bibliographic Citations):**
+      1. *Dr. Govind Chatak (1959)*, **Garhwali Bhasha ki Vyakaranik Sanrachna** (Dehradun: Sahitya Sadan). Consulted as the linguistic reference treatise for Central Garhwali grammatical paradigms, ergative case concord (-न), oblique stems, and aspect markers (-दु/-दि/-दा). **Note:** Physical print editions / scans are external library holdings and are NOT stored inside this git repository.
+      2. *Sir George A. Grierson (1916)*, **Linguistic Survey of India**, Vol. IX, Indo-Aryan Family: Central Group, Part IV, Pahari Languages and Gujuri (Calcutta: Office of the Superintendent of Government Printing). Consulted for Central Garhwali (Srinagariya) verbal inflection paradigms and case postpositions. **Note:** External scholarly archive treatise; original physical volumes / external scans are NOT housed within this git repository.
+    - **Quality Status:** `expert_curated_linguistic_specification`; `human_verified: false` and `training_ready_gold: false` until native-speaker field validation is conducted.
+
 ## Evidence limitations
 
 - No large, openly downloadable Garhwali-Hindi training corpus with clearly verified record-level rights was found in the reviewed official/research sources.
@@ -124,3 +141,4 @@ Accessed 30 August 2026. Availability and platform limits may change; recheck be
 - BHASHINI/Uttarakhand data collection is officially documented, but current public availability must be checked inside ULCA or with the institutions.
 - Public repository licenses do not always establish provenance of every underlying text; conduct a source audit before commercial release.
 - Platform/model quotas, versions, and supported-language lists change; pin and record exact revisions used in experiments.
+

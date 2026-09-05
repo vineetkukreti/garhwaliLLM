@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: garhwali-mt
+Version: 0.1.0
+Summary: Data, training, evaluation, and inference toolkit for Garhwali-Hindi translation
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.2
+Requires-Dist: transformers<6,>=4.48
+Requires-Dist: datasets<5,>=3
+Requires-Dist: accelerate<3,>=1
+Requires-Dist: sentencepiece>=0.2
+Requires-Dist: sacrebleu<3,>=2.5
+Requires-Dist: PyYAML<7,>=6
+Requires-Dist: jsonschema<5,>=4
+Requires-Dist: fastapi<1,>=0.115
+Requires-Dist: uvicorn[standard]<1,>=0.34
+Requires-Dist: pydantic<3,>=2.10
+Provides-Extra: qlora
+Requires-Dist: peft<1,>=0.14; extra == "qlora"
+Requires-Dist: bitsandbytes<1,>=0.45; extra == "qlora"
+Requires-Dist: trl<2,>=0.16; extra == "qlora"
+Provides-Extra: dev
+Requires-Dist: pytest<10,>=8; extra == "dev"
+Requires-Dist: ruff<1,>=0.9; extra == "dev"

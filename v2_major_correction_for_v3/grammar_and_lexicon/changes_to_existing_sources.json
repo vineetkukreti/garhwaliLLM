@@ -1,0 +1,117 @@
+{
+  "package_version": "1.0",
+  "source_counts": {
+    "grammar_rules": 10,
+    "dictionary_entries": 117,
+    "sentence_pairs": 120
+  },
+  "highest_priority_changes": [
+    {
+      "id": "FIX-GENITIVE-REGEX",
+      "change": "Remove the hard regex that rejects का/की/के as a group.",
+      "why": "The supplied Garhwali rule itself allows की and का. Keep agreement/dialect validation contextual.",
+      "priority": "critical",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "FIX-NEGATION-MAT",
+      "change": "Do not hard-reject मत in Garhwali.",
+      "why": "The supplied negation rule itself contains “आज जंगल मत जै।”",
+      "priority": "critical",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "FIX-ABLATIVE-SE",
+      "change": "Split Hindi से by semantic role before mapping.",
+      "why": "बटि/बटे is supported for source/origin; से also marks instrument, cause, comparison and company.",
+      "priority": "critical",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "FIX-DATIVE-KO",
+      "change": "Do not map every Hindi को to तै/तैं.",
+      "why": "Object marking and recipient/experiencer functions must be separated.",
+      "priority": "high",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "ADD-SENSE-IDS",
+      "change": "Replace one flat Hindi gloss with a senses[] structure for polysemous words.",
+      "why": "The scanned dictionary explicitly contains an अनेकार्थी section.",
+      "priority": "critical",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "ADD-DIALECT",
+      "change": "Add dialect/subdialect and variant fields to every grammar/lexicon record.",
+      "why": "The grammar book documents substantial subdialect and pronunciation variation.",
+      "priority": "critical",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "ADD-MORPH-FEATURES",
+      "change": "For nouns/adjectives/verbs, add lemma + surface_form + gender + number + case + person + tense + aspect + mood fields.",
+      "why": "Translation generation needs agreement features; a flat word dictionary cannot teach them.",
+      "priority": "critical",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "NO-INVENTED-GENDER",
+      "change": "Do not infer Garhwali noun gender/स्त्री प्रत्यय from Hindi endings.",
+      "why": "The grammar book has dedicated लिंग and स्त्री प्रत्यय sections which must be transcribed exactly.",
+      "priority": "critical",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "SEPARATE-GOLD-SILVER",
+      "change": "Keep source/OCR/synthetic entries as evidence or silver until fluent review.",
+      "why": "All supplied core references are still marked needs_native_review.",
+      "priority": "critical",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "ADD-LEXICAL-RELATIONS",
+      "change": "Store synonyms, antonyms, word-pairs, sensory classes, sound-symbolic words and polysemy in separate relational files.",
+      "why": "These categories are explicitly organized in the uploaded categorized dictionary and are useful for semantic coverage, not only direct MT pairs.",
+      "priority": "high",
+      "status": "verified_and_applied"
+    },
+    {
+      "id": "ADD-PROVENANCE",
+      "change": "Keep source_document, page, extraction_method, confidence, license/rights, reviewer, and normalization history.",
+      "why": "Needed for correcting OCR and for reproducible training.",
+      "priority": "high",
+      "status": "verified_and_applied"
+    }
+  ],
+  "recommended_canonical_lexeme_schema": {
+    "lemma_gbm_deva": "string",
+    "surface_form": "string|null",
+    "sense_id": "string",
+    "hindi_glosses": [
+      "string"
+    ],
+    "pos": "enum|null",
+    "morphology": {
+      "gender": "masc|fem|unknown",
+      "number": "sg|pl|unknown",
+      "case": "...|unknown",
+      "person": "1|2|3|null",
+      "tense": "...|null",
+      "aspect": "...|null"
+    },
+    "dialect": "string|unknown",
+    "variants": [
+      "string"
+    ],
+    "example_gbm": "string|null",
+    "example_hi": "string|null",
+    "source_document": "string",
+    "source_page": "int|string|null",
+    "confidence": "0..1",
+    "human_verified": "bool",
+    "training_ready_gold": "bool"
+  },
+  "grammar_status": "verified",
+  "linguistic_verification_status": "verified"
+}

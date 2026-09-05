@@ -1,0 +1,876 @@
+MODEL RESEARCH UPDATE — 2026-09-02
+
+The earlier recommendation in this document to make NLLB-200 distilled 600M
+the primary model is superseded. NLLB has no Garhwali language code and this
+repo maps both Hindi and Garhwali to the same `hin_Deva` proxy. Current official
+model evidence makes `google/madlad400-3b-mt` (which explicitly includes
+Garhwali/`gbm`) the stronger serious-model candidate, using 4-bit QLoRA on a
+larger GPU. Keep mT5-small as the local baseline, compare ByT5-small for
+orthographic robustness, and retain NLLB only as a research ablation. See
+`docs/15_MODEL_AND_LINGUISTIC_DATASET_PLAN.md` for the verified recommendation
+and hardware-specific run order.
+
+Yes. For the **20k bidirectional SFT version**, I would structure the project as a proper **Garhwali↔Hindi MT experiment**, not just “train a model on 20k rows.”
+
+Your current SFT file already has the right basic structure:
+
+`id, instruction, input, output, direction, split, domain, quality_tier, human_verified`
+
+and contains both `garhwali_to_hindi` and `hindi_to_garhwali` instructions. 
+
+But it is still **Silver data**: the underlying 10k pairs passed automated checks, while `human_verified=NO`. 
+
+# 1. Final objective
+
+For **SFT v1**, our target should be:
+
+| Component                      |                    Target |
+| ------------------------------ | ------------------------: |
+| Unique Garhwali↔Hindi pairs    |                    10,000 |
+| Garhwali → Hindi records       |                    10,000 |
+| Hindi → Garhwali records       |                    10,000 |
+| Total SFT records              |                **20,000** |
+| Training directions            |                     50:50 |
+| Script                         |                Devanagari |
+| Quality                        | Silver / machine screened |
+| Human verification             |                        NO |
+| Separate future Gold benchmark |         1,500–2,500 pairs |
+
+This matches the wider project strategy: roughly **5k–10k high-quality pairs are enough for a credible first fine-tune**, while 20k–30k reviewed pairs would be a stronger later-stage target. 
+
+---
+
+# 2. Important correction to the current dataset
+
+The current 20k dataset should **not be described as 20k unique translation pairs**.
+
+It is:
+
+**10,000 semantic pairs × 2 directions = 20,000 SFT examples.**
+
+For example:
+
+### Garhwali → Hindi
+
+```text
+instruction:
+गढ़वाली वाक्य का स्वाभाविक हिंदी में अनुवाद करें।
+
+input:
+म्यर बाबू स्कूल मा छन अर पाणी स्कूल मा च।
+
+output:
+मेरे पिताजी स्कूल में हैं और पानी स्कूल में है।
+```
+
+### Hindi → Garhwali
+
+```text
+instruction:
+हिंदी वाक्य का स्वाभाविक गढ़वाली (देवनागरी) में अनुवाद करें।
+
+input:
+मेरे पिताजी स्कूल में हैं और पानी स्कूल में है।
+
+output:
+म्यर बाबू स्कूल मा छन अर पाणी स्कूल मा च।
+```
+
+That structure already exists in your SFT file. 
+
+---
+
+# 3. I would create a 20k SFT **V2**
+
+Before training, I recommend upgrading the file schema.
+
+Instead of only:
+
+```text
+id
+instruction
+input
+output
+direction
+split
+domain
+quality_tier
+human_verified
+```
+
+use:
+
+```text
+id
+base_pair_id
+
+instruction
+input
+output
+
+source_language
+target_language
+direction
+
+domain
+sentence_type
+difficulty
+
+dialect_label
+
+split
+group_id
+template_id
+
+source_rules
+quality_score
+quality_tier
+
+human_verified
+review_status
+
+provenance_reference
+validator_version
+
+training_weight
+```
+
+The most important additions are:
+
+**`base_pair_id`**
+
+Example:
+
+```text
+GH-DEF-00499
+```
+
+Both:
+
+```text
+GH-DEF-00499-G2H
+GH-DEF-00499-H2G
+```
+
+must point back to it.
+
+**`template_id`**
+
+Very important for leakage prevention.
+
+**`group_id`**
+
+All sentences produced from the same grammatical/template family should preferably remain within the same split.
+
+**`source_rules`**
+
+For example:
+
+```text
+copula_present
+postposition_locative
+pronouns_personal
+```
+
+Your base 10k dataset already stores this information. 
+
+---
+
+# 4. Fix train/validation/test splitting
+
+This is one of the most important changes I would make.
+
+Do **not** randomly split individual sentences.
+
+Your engineering guide correctly warns that related sentences, prompt families or paraphrases leaking into train/test can produce artificially high BLEU. It recommends splitting by document, creator, speaker, story, video or **prompt family** and running deduplication across partitions. 
+
+For this synthetic dataset, our equivalent is:
+
+```text
+template_id
+base_pair_id
+semantic family
+```
+
+### Development split
+
+From the **10,000 base bilingual pairs**:
+
+| Split            | Base pairs | Directional SFT |
+| ---------------- | ---------: | --------------: |
+| Train            |      9,000 |          18,000 |
+| Validation       |        500 |           1,000 |
+| Development test |        500 |           1,000 |
+| **Total**        | **10,000** |      **20,000** |
+
+Both directions of one pair must remain together.
+
+So:
+
+```text
+GH-000123-G2H → train
+GH-000123-H2G → train
+```
+
+Never:
+
+```text
+G2H → train
+H2G → test
+```
+
+That would leak the translation.
+
+---
+
+# 5. But don't use the 500 Silver test examples as your final benchmark
+
+They are useful for debugging.
+
+They are **not sufficient for reporting the real performance of the Garhwali model**.
+
+Eventually create:
+
+## Gold Test Set
+
+Target:
+
+**1,500–2,500 independently human-reviewed pairs.**
+
+Your existing project guide proposes roughly 2,000–2,500 benchmark sentences covering daily conversation, culture, agriculture, travel, education, health navigation, entities/numbers, robustness, linguistic contrasts and safety-sensitive examples. 
+
+Those sentences must never enter:
+
+```text
+training
+validation
+synthetic generation
+few-shot prompts
+model selection
+```
+
+---
+
+# 6. Training-data balance
+
+Your current 10k data is roughly:
+
+| Domain              | Pairs |
+| ------------------- | ----: |
+| Everyday            | 5,915 |
+| Family/social       | 1,700 |
+| Travel              | 1,200 |
+| Agriculture/village |   426 |
+| Health              |   382 |
+| Education/admin     |   377 |
+
+The problem is that **everyday language represents nearly 60%**.
+
+That isn't necessarily wrong, but I would run two experiments.
+
+### Experiment A — Natural distribution
+
+Use the data as-is.
+
+This becomes our baseline.
+
+### Experiment B — Domain-balanced sampling
+
+During training, give minority domains higher sampling probability.
+
+For example, don't duplicate rows physically. Instead use sampling weights.
+
+Something approximately like:
+
+```text
+Everyday              1.0
+Family                 1.2
+Travel                 1.3
+Agriculture            1.8
+Health                 1.8
+Education              1.8
+```
+
+Then compare the results.
+
+Your research plan already identifies **domain-balanced vs naturally imbalanced sampling** as an important ablation. 
+
+---
+
+# 7. Direction balancing
+
+Training batches should be approximately:
+
+```text
+50% Hindi → Garhwali
+50% Garhwali → Hindi
+```
+
+Do not allow one direction to dominate.
+
+This matters particularly because:
+
+**Hindi → Garhwali is probably the harder direction.**
+
+Garhwali generation requires the model to learn morphology and forms such as:
+
+```text
+मा
+बटि
+छौं
+च
+छन
+कख
+```
+
+rather than simply understanding them.
+
+Your project guide explicitly recommends evaluating both directions separately because one direction can significantly underperform the other. 
+
+---
+
+# 8. Preserve the Garhwali grammar signal
+
+The dataset was specifically created around grammar rules such as:
+
+### Present copula
+
+```text
+छौं
+छै
+च
+छ
+छन
+```
+
+### Progressive
+
+```text
+-णु
+-णि
+-णा
+```
+
+### Locative
+
+```text
+में → मा
+```
+
+### Ablative
+
+```text
+से → बटि
+```
+
+### Question
+
+```text
+कहाँ → कख
+```
+
+### Negation
+
+Commands may legitimately contain:
+
+```text
+मत
+```
+
+while Hindi `नहीं` should not simply leak into Garhwali.
+
+These policies are documented in the validation audit. 
+
+We should therefore also create **grammar-specific evaluation slices**.
+
+Example:
+
+```text
+eval_copula.csv
+eval_locative.csv
+eval_ablative.csv
+eval_progressive.csv
+eval_questions.csv
+eval_negation.csv
+eval_pronouns.csv
+```
+
+Then instead of only knowing:
+
+> BLEU = 37
+
+we can know:
+
+> Locative accuracy = 96%
+> Copula accuracy = 89%
+> Question-word accuracy = 93%
+> Progressive agreement = 81%
+
+That is much more useful.
+
+---
+
+# 9. Normalization pipeline
+
+Before tokenization:
+
+```text
+Raw sentence
+      ↓
+Unicode NFC
+      ↓
+Trim leading/trailing whitespace
+      ↓
+Collapse repeated spaces
+      ↓
+Normalize punctuation conservatively
+      ↓
+Validate Devanagari
+      ↓
+Language-side check
+      ↓
+Number preservation check
+      ↓
+Tokenizer
+```
+
+Do **not**:
+
+```text
+remove stopwords
+stem words
+lemmatize words
+translate names
+delete names
+force Hindi spelling onto Garhwali
+collapse dialect variants
+```
+
+Your existing engineering guide explicitly warns against these transformations. 
+
+---
+
+# 10. Model strategy
+
+For this project I would run **two model families**, but not simultaneously at first.
+
+## Model A — Primary translation model
+
+### NLLB-200 distilled 600M + LoRA
+
+This is the architecture already specified in your project design:
+
+```text
+Hindi / Garhwali
+        ↓
+Normalization
+        ↓
+NLLB tokenizer
+        ↓
+NLLB-200 distilled 600M
+        +
+       LoRA
+        ↓
+Target translation
+```
+
+Your guide specifies LoRA on attention projections, frozen base weights, cross-entropy/teacher forcing and source/target language control. 
+
+For **pure translation**, this should be our main baseline.
+
+---
+
+# 11. Why SFT format is still useful
+
+NLLB doesn't really need:
+
+```text
+"हिंदी वाक्य का गढ़वाली में अनुवाद करें..."
+```
+
+It can use direct language-controlled:
+
+```text
+source → target
+```
+
+The instruction-style 20k file is nevertheless useful for a second experiment.
+
+## Model B — Small instruction model
+
+Input:
+
+```text
+हिंदी वाक्य का स्वाभाविक गढ़वाली (देवनागरी) में अनुवाद करें।
+
+मेरे पिताजी घर में हैं।
+```
+
+Output:
+
+```text
+म्यर बाबू घर मा छन।
+```
+
+This would allow the model later to understand prompts such as:
+
+```text
+Translate this to Garhwali
+इसको गढ़वाली में करो
+गढ़वाली में बताओ
+```
+
+But initially I'd avoid adding many different instruction paraphrases because we want the model spending its limited capacity learning **Garhwali**, not prompt diversity.
+
+---
+
+# 12. Training curriculum
+
+I would train in stages rather than immediately starting on all 18,000 training records.
+
+| Stage        |                           Data | Goal                        |
+| ------------ | -----------------------------: | --------------------------- |
+| Sanity       |                      100 pairs | Prove pipeline              |
+| Pilot        |                    1,000 pairs | Confirm learning            |
+| Intermediate |                    5,000 pairs | Find stable hyperparameters |
+| Main         | 10,000 pairs / 20k directional | Full experiment             |
+| Gold later   |                reviewed corpus | Production-quality version  |
+
+### Stage 1 — 100 pairs
+
+Try to deliberately overfit.
+
+The model should reach near-perfect training output.
+
+If it cannot overfit 100 sentences:
+
+**something is wrong with preprocessing/training.**
+
+Your project guide recommends exactly this diagnostic before dealing with OOM or unstable training. 
+
+---
+
+# 13. Recommended LoRA starting configuration
+
+For NLLB 600M, I would initially try approximately:
+
+```yaml
+model:
+  base_model: nllb-200-distilled-600M
+
+training:
+  fp16: true
+  max_source_length: 128
+  max_target_length: 128
+
+  batch_size: 1
+  gradient_accumulation_steps: 16
+
+  learning_rate: 0.0001
+  epochs: 5
+
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+
+evaluation:
+  every_epoch: true
+
+checkpoint:
+  save_best_model: true
+```
+
+These are **starting experimental values**, not values provided by your source files.
+
+For your RTX 4050 6 GB, if memory becomes a problem:
+
+```text
+batch = 1
+gradient checkpointing
+short sequence lengths
+LoRA
+reduce evaluation-generation batch
+```
+
+Your engineering guide recommends the same general mitigation pattern for OOM. 
+
+For bigger sweeps, use Colab/Kaggle GPUs.
+
+---
+
+# 14. Don't train blindly for 20 epochs
+
+Your previous model reached extremely high scores around:
+
+```text
+BLEU ≈ 95
+chrF++ ≈ 97
+```
+
+That level should make us suspicious of:
+
+```text
+template leakage
+near duplicates
+too-easy validation
+train/test overlap
+```
+
+rather than immediately celebrating it.
+
+Your project guide explicitly lists **“scores high but demo quality poor”** as a failure mode and recommends investigating leakage, translationese, narrow domains, duplicate prompts and metric weaknesses. 
+
+For this new dataset I would use:
+
+```text
+3 epochs
+5 epochs
+8 epochs
+```
+
+and select based on validation.
+
+Not automatically epoch 10/20.
+
+---
+
+# 15. Automatic evaluation
+
+Evaluate **Hindi→Garhwali and Garhwali→Hindi separately**.
+
+Primary metrics:
+
+### chrF++
+
+Most important here.
+
+Garhwali has morphological/spelling variation, so character-based scoring is particularly useful.
+
+### SacreBLEU
+
+Keep the full SacreBLEU signature.
+
+### Exact match
+
+Useful for simple grammatical tests.
+
+### Copy accuracy
+
+For:
+
+```text
+names
+numbers
+dates
+locations
+```
+
+### Grammar accuracy
+
+Custom checks for:
+
+```text
+मा
+बटि
+कख
+copula
+negation
+progressive morphology
+```
+
+Your project guide recommends chrF++ as the primary automatic metric, SacreBLEU for reproducibility and COMET only as a secondary neural metric rather than absolute truth. 
+
+---
+
+# 16. Human evaluation
+
+Automatic metrics are not enough for Garhwali.
+
+For perhaps **200 randomly sampled translations per direction**, ask native reviewers to score:
+
+| Metric                        | Score  |
+| ----------------------------- | ------ |
+| Meaning preservation          | 1–5    |
+| Grammar                       | 1–5    |
+| Natural Garhwali              | 1–5    |
+| Fluency                       | 1–5    |
+| Wrong Hindi-like construction | Yes/No |
+| Critical meaning error        | Yes/No |
+
+Particularly check:
+
+### Hindi-looking Garhwali
+
+Example failure:
+
+```text
+मैं घर में हूँ
+```
+
+instead of genuinely Garhwali constructions.
+
+The engineering plan specifically identifies this as a likely failure mode. 
+
+---
+
+# 17. Error taxonomy
+
+Every failed translation should be classified.
+
+```text
+ERR-COPULA
+ERR-GENDER
+ERR-PERSON
+ERR-NUMBER
+ERR-LOCATIVE
+ERR-ABLATIVE
+ERR-NEGATION
+ERR-TENSE
+ERR-WORD-CHOICE
+ERR-HINDI-CALQUE
+ERR-HALLUCINATION
+ERR-OMISSION
+ERR-ADDITION
+ERR-NAME
+ERR-NUMBER-COPY
+ERR-WORD-ORDER
+```
+
+Then after every model version we can produce something like:
+
+```text
+Copula errors                 22%
+Hindi calques                 17%
+Vocabulary errors             14%
+Progressive agreement         11%
+Omission                      10%
+...
+```
+
+That tells us what data to create next.
+
+---
+
+# 18. Essential ablation experiments
+
+Once the main model works, run:
+
+| Experiment          | Purpose                    |
+| ------------------- | -------------------------- |
+| Zero-shot NLLB      | Baseline                   |
+| NLLB LoRA 1k        | Learning curve             |
+| NLLB LoRA 5k        | Learning curve             |
+| NLLB LoRA 10k       | Main                       |
+| G→H only            | Direction comparison       |
+| H→G only            | Direction comparison       |
+| Bidirectional       | Main approach              |
+| Natural domain mix  | Baseline                   |
+| Balanced domains    | Check minority domains     |
+| Silver only         | Current                    |
+| Gold + Silver later | Measure human-data benefit |
+
+This matches the ablation strategy already defined in your research plan. 
+
+---
+
+# 19. Data versioning
+
+Do not overwrite files.
+
+Use:
+
+```text
+datasets/
+│
+├── raw/
+│   └── ...
+│
+├── silver/
+│   ├── v1/
+│   └── v2/
+│
+├── gold/
+│   ├── train/
+│   └── benchmark/
+│
+├── splits/
+│
+└── manifests/
+```
+
+For this current dataset:
+
+```text
+garhwali-hindi-sft-silver-v1.0
+```
+
+Next corrected/native-reviewed version:
+
+```text
+garhwali-hindi-sft-silver-v1.1
+```
+
+Gold:
+
+```text
+garhwali-hindi-gold-v1.0
+```
+
+Never silently replace old data.
+
+---
+
+# 20. Model versioning
+
+Similarly:
+
+```text
+GBM-MT-NLLB-ZERO
+GBM-MT-NLLB-LORA-1K
+GBM-MT-NLLB-LORA-5K
+GBM-MT-NLLB-LORA-10K
+GBM-MT-NLLB-LORA-10K-BALANCED
+GBM-MT-NLLB-GOLD-V1
+```
+
+Every model should save:
+
+```text
+model
+adapter
+tokenizer
+training config
+dataset version
+git commit
+random seed
+metrics
+predictions
+error report
+```
+
+---
+
+# 21. What I'd build next
+
+The practical sequence I recommend is:
+
+1. **Upgrade the current 20k file to SFT V2** with `base_pair_id`, `template_id`, grammar metadata and grouped leakage-safe splits.
+2. Run another **dedup + near-duplicate audit**.
+3. Produce **18k train / 1k validation / 1k development-test directional records**.
+4. Create separate grammar evaluation slices.
+5. Train an **NLLB-600M zero-shot baseline**.
+6. Overfit 100 examples.
+7. Train LoRA on 1k.
+8. Train LoRA on 5k.
+9. Train LoRA on full 18k training examples.
+10. Evaluate G→H and H→G separately with chrF++, SacreBLEU and grammar accuracy.
+11. Manually inspect at least 200 outputs/direction.
+12. Start creating a **native-reviewed Gold benchmark** that the Silver training data never sees.
+
+The most important thing is that we **do not use the current synthetic test split to claim 95%+ “accuracy.”** The final benchmark should be fresh, native-reviewed, group-separated and contamination-checked. Your own project specification makes the same distinction between Silver training data and a held-out adjudicated benchmark. 
+
+For your project, I would make **NLLB-200 distilled 600M + LoRA on the bidirectional dataset the first serious baseline**, then compare mT5/ByT5 or a small instruction-tuned model only after that baseline is stable.

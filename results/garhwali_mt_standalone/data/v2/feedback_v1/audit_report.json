@@ -1,0 +1,259 @@
+{
+  "audit_version": "feedback_v1",
+  "canonical_csv_audit": {
+    "column_count": 24,
+    "columns": [
+      "id",
+      "garhwali_devanagari",
+      "hindi_devanagari",
+      "direction_supported",
+      "domain",
+      "sentence_type",
+      "difficulty",
+      "dialect_label",
+      "split",
+      "quality_tier",
+      "validation_status",
+      "quality_score",
+      "human_verified",
+      "review_status",
+      "silver_training_candidate",
+      "usable_for_silver_training",
+      "training_ready_gold",
+      "template_id",
+      "source_rules",
+      "provenance_reference",
+      "semantic_gate",
+      "validator_version",
+      "source_candidate_id",
+      "notes"
+    ],
+    "gold_guardrail": {
+      "human_verified_no": 10000,
+      "promotions": 0,
+      "training_ready_gold_no": 10000
+    },
+    "issue_counts": {
+      "LEXEME_SCHEMA_NOT_PRESENT": 1,
+      "MISSING_SOURCE_RULES_METADATA": 1
+    },
+    "issues": [
+      {
+        "code": "MISSING_SOURCE_RULES_METADATA",
+        "count": 492,
+        "description": "Rows have no source_rules value; the feedback requires provenance and rule context to remain reviewable.",
+        "severity": "warning"
+      },
+      {
+        "applicable_schema": "recommended_canonical_lexeme_schema",
+        "code": "LEXEME_SCHEMA_NOT_PRESENT",
+        "description": "The recommended lexeme schema is not represented by this sentence-pair CSV; no fields were invented.",
+        "missing_fields": [
+          "lemma_gbm_deva",
+          "surface_form",
+          "sense_id",
+          "hindi_glosses",
+          "pos",
+          "morphology",
+          "dialect",
+          "variants",
+          "example_gbm",
+          "example_hi",
+          "source_document",
+          "source_page",
+          "confidence"
+        ],
+        "severity": "info"
+      }
+    ],
+    "missing_required_columns": [],
+    "row_count": 10000,
+    "status": "pass"
+  },
+  "change_classifications": [
+    {
+      "action": "record_missing_lexeme_fields",
+      "applied": false,
+      "change": "Add dialect/subdialect and variant fields to every grammar/lexicon record.",
+      "classification": "lexeme_schema_gap",
+      "disposition": "deferred_schema_extension",
+      "gold_promoted": false,
+      "id": "ADD-DIALECT",
+      "priority": "critical"
+    },
+    {
+      "action": "record_missing_lexeme_fields",
+      "applied": false,
+      "change": "Store synonyms, antonyms, word-pairs, sensory classes, sound-symbolic words and polysemy in separate relational files.",
+      "classification": "lexeme_schema_gap",
+      "disposition": "deferred_schema_extension",
+      "gold_promoted": false,
+      "id": "ADD-LEXICAL-RELATIONS",
+      "priority": "high"
+    },
+    {
+      "action": "record_missing_lexeme_fields",
+      "applied": false,
+      "change": "For nouns/adjectives/verbs, add lemma + surface_form + gender + number + case + person + tense + aspect + mood fields.",
+      "classification": "lexeme_schema_gap",
+      "disposition": "deferred_schema_extension",
+      "gold_promoted": false,
+      "id": "ADD-MORPH-FEATURES",
+      "priority": "critical"
+    },
+    {
+      "action": "record_provenance_gaps",
+      "applied": false,
+      "change": "Keep source_document, page, extraction_method, confidence, license/rights, reviewer, and normalization history.",
+      "classification": "provenance_schema_gap",
+      "disposition": "deferred_schema_extension",
+      "gold_promoted": false,
+      "id": "ADD-PROVENANCE",
+      "priority": "high"
+    },
+    {
+      "action": "record_missing_lexeme_fields",
+      "applied": false,
+      "change": "Replace one flat Hindi gloss with a senses[] structure for polysemous words.",
+      "classification": "lexeme_schema_gap",
+      "disposition": "deferred_schema_extension",
+      "gold_promoted": false,
+      "id": "ADD-SENSE-IDS",
+      "priority": "critical"
+    },
+    {
+      "action": "queue_hindi_se",
+      "applied": false,
+      "change": "Split Hindi से by semantic role before mapping.",
+      "classification": "semantic_role_review",
+      "disposition": "queued_for_native_review",
+      "gold_promoted": false,
+      "id": "FIX-ABLATIVE-SE",
+      "priority": "critical"
+    },
+    {
+      "action": "queue_hindi_ko",
+      "applied": false,
+      "change": "Do not map every Hindi को to तै/तैं.",
+      "classification": "semantic_role_review",
+      "disposition": "queued_for_native_review",
+      "gold_promoted": false,
+      "id": "FIX-DATIVE-KO",
+      "priority": "high"
+    },
+    {
+      "action": "record_advisory_only",
+      "applied": false,
+      "change": "Remove the hard regex that rejects का/की/के as a group.",
+      "classification": "validator_policy",
+      "disposition": "deferred_policy_change",
+      "gold_promoted": false,
+      "id": "FIX-GENITIVE-REGEX",
+      "priority": "critical"
+    },
+    {
+      "action": "record_advisory_only",
+      "applied": false,
+      "change": "Do not hard-reject मत in Garhwali.",
+      "classification": "validator_policy",
+      "disposition": "deferred_policy_change",
+      "gold_promoted": false,
+      "id": "FIX-NEGATION-MAT",
+      "priority": "critical"
+    },
+    {
+      "action": "do_not_infer_or_edit",
+      "applied": false,
+      "change": "Do not infer Garhwali noun gender/स्त्री प्रत्यय from Hindi endings.",
+      "classification": "safety_guardrail",
+      "disposition": "enforced_as_non_action",
+      "gold_promoted": false,
+      "id": "NO-INVENTED-GENDER",
+      "priority": "critical"
+    },
+    {
+      "action": "verify_no_gold_promotion",
+      "applied": false,
+      "change": "Keep source/OCR/synthetic entries as evidence or silver until fluent review.",
+      "classification": "tier_guardrail",
+      "disposition": "already_enforced",
+      "gold_promoted": false,
+      "id": "SEPARATE-GOLD-SILVER",
+      "priority": "critical"
+    }
+  ],
+  "classification_counts": {
+    "lexeme_schema_gap": 4,
+    "provenance_schema_gap": 1,
+    "safety_guardrail": 1,
+    "semantic_role_review": 2,
+    "tier_guardrail": 1,
+    "validator_policy": 2
+  },
+  "disposition_counts": {
+    "already_enforced": 1,
+    "deferred_policy_change": 2,
+    "deferred_schema_extension": 5,
+    "enforced_as_non_action": 1,
+    "queued_for_native_review": 2
+  },
+  "feedback_validation": {
+    "issue_count": 0,
+    "issues": [],
+    "status": "pass"
+  },
+  "inputs": {
+    "canonical_csv": {
+      "path": "data/v2/garhwali_hindi_defensible_10k.csv",
+      "sha256": "sha256:d815eb4b45e415086b30254f7f18349ff09b4e900fe0db13ebb3602d11bc6fba"
+    },
+    "feedback": {
+      "path": "changes_to_existing_sources.json",
+      "sha256": "sha256:a9fc850005f5837ed00889e58a917ad9771d2f9d03ebcecaf8b70ae7f9028b2e"
+    },
+    "summary": {
+      "path": "data/v2/garhwali_hindi_defensible_10k_summary.json",
+      "sha256": "sha256:eeed50e44b6656737a2a1056863decd38ee48ec89a05c05433a32c6f1ef93e07"
+    }
+  },
+  "non_actions": [
+    "Canonical V2 CSVs were read only and are not rewritten by this audit.",
+    "No Garhwali form, gender, sense, dialect, morphology, or case role was inferred.",
+    "No row was promoted to human_verified=YES or training_ready_gold=YES.",
+    "Validator policy changes remain deferred until a separately reviewed validator change."
+  ],
+  "review_queue": {
+    "by_feedback_id": {
+      "FIX-ABLATIVE-SE": 267,
+      "FIX-DATIVE-KO": 5
+    },
+    "by_issue_type": {
+      "hindi_ko_semantic_role": 5,
+      "hindi_se_semantic_role": 267
+    },
+    "path": "data/v2/feedback_v1/review_queue.csv",
+    "row_count": 272,
+    "semantic_role_policy": "review only; no automatic correction or gold promotion"
+  },
+  "status": "advisory_only_no_version_bump",
+  "summary_validation": {
+    "comparable": true,
+    "feedback_source_counts": {
+      "dictionary_entries": 117,
+      "grammar_rules": 10,
+      "sentence_pairs": 120
+    },
+    "field_mapping": {
+      "dictionary_entries": "dictionary_entries",
+      "grammar_rules": "grammar_rules",
+      "sentence_pairs": "sentence_pair_references"
+    },
+    "issues": [],
+    "status": "pass",
+    "summary_generation_basis_counts": {
+      "dictionary_entries": 117,
+      "grammar_rules": 10,
+      "sentence_pairs": 120
+    }
+  }
+}

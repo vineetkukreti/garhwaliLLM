@@ -1,0 +1,9 @@
+{"id": "RQ-001", "item": "Noun gender rules", "task": "Transcribe exact §लिंग examples/paradigms from the grammar book, then derive machine-readable rules.", "priority": "critical"}
+{"id": "RQ-002", "item": "Feminine suffixes", "task": "Transcribe exact स्त्री प्रत्यय section; link each suffix to examples and exceptions.", "priority": "critical"}
+{"id": "RQ-003", "item": "Noun number/oblique paradigms", "task": "Extract singular/plural and oblique forms, including strong noun classes.", "priority": "critical"}
+{"id": "RQ-004", "item": "Case system", "task": "Separate कर्ता, कर्म, करण, सम्प्रदान, अपादान, सम्बन्ध, अधिकरण and map postpositions by semantic function.", "priority": "critical"}
+{"id": "RQ-005", "item": "Verb paradigm", "task": "Extract person/number/gender forms for present, past, future, progressive, participles, auxiliaries and voice.", "priority": "critical"}
+{"id": "RQ-006", "item": "Dialect mapping", "task": "Assign forms to districts/subdialects rather than treating all variants as interchangeable.", "priority": "high"}
+{"id": "RQ-007", "item": "Antonym page", "task": "Transcribe page 28 relational pairs exactly into lexical_relations with relation_type=antonym.", "priority": "high"}
+{"id": "RQ-008", "item": "Full 150-page dictionary", "task": "Continue page-by-page extraction beyond the current 117 supplied entries; split senses and retain printed page provenance.", "priority": "high"}
+{"id": "RQ-009", "item": "Current 120 sentence pairs", "task": "Native-review semantic fidelity; examples such as Hindi “मौसम बहुत अच्छा है।” vs Garhwali “आज मौसम बढ़िया च।” may add information.", "priority": "high"}

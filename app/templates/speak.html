@@ -65,8 +65,15 @@
     background:var(--surface-sunken);border-radius:var(--radius);padding:12px 12px 10px;
     font-feature-settings:"kern" 1,"liga" 1}
   .out.empty{color:var(--placeholder);opacity:.75;font-size:1.0625rem}
-  .panel-caption{margin-top:10px;color:var(--muted);font:500 .6875rem/1.4 var(--font-ui)}
+  .panel-caption{margin-top:10px;color:var(--muted);font:500 .6875rem/1.4 var(--font-ui);
+    display:flex;align-items:center;gap:8px}
   .panel-caption span{font-family:var(--font-latin);text-transform:uppercase;letter-spacing:.06em}
+  .flag{margin-left:auto;background:none;border:1px solid var(--border);border-radius:999px;
+    padding:3px 10px;font:500 .6875rem/1.4 var(--font-ui);color:var(--muted);cursor:pointer}
+  .flag:disabled{opacity:.4;cursor:default}
+  #flagBox{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+  #flagCorrection{font:400 1rem/1.5 var(--font-deva);background:var(--surface-sunken);
+    border-radius:var(--radius);padding:10px;min-height:64px;resize:vertical;border:1px solid var(--border)}
 
   .swap{display:flex;align-items:center;justify-content:center}
   .swap button{width:38px;height:38px;padding:0;border-radius:50%;font-size:16px;line-height:1;
@@ -152,6 +159,45 @@
           <option value="hi">हिन्दी · Hindi</option>
         </select>
         <span class="mic">
+          <select id="voice" aria-label="Voice" title="Choose a voice">
+            <option value="shubh" selected>Shubh</option>
+            <option value="aditya">Aditya</option>
+            <option value="ritu">Ritu</option>
+            <option value="priya">Priya</option>
+            <option value="neha">Neha</option>
+            <option value="rahul">Rahul</option>
+            <option value="pooja">Pooja</option>
+            <option value="rohan">Rohan</option>
+            <option value="simran">Simran</option>
+            <option value="kavya">Kavya</option>
+            <option value="amit">Amit</option>
+            <option value="dev">Dev</option>
+            <option value="ishita">Ishita</option>
+            <option value="shreya">Shreya</option>
+            <option value="ratan">Ratan</option>
+            <option value="varun">Varun</option>
+            <option value="manan">Manan</option>
+            <option value="sumit">Sumit</option>
+            <option value="roopa">Roopa</option>
+            <option value="kabir">Kabir</option>
+            <option value="aayan">Aayan</option>
+            <option value="ashutosh">Ashutosh</option>
+            <option value="advait">Advait</option>
+            <option value="anand">Anand</option>
+            <option value="tanya">Tanya</option>
+            <option value="tarun">Tarun</option>
+            <option value="sunny">Sunny</option>
+            <option value="mani">Mani</option>
+            <option value="gokul">Gokul</option>
+            <option value="vijay">Vijay</option>
+            <option value="shruti">Shruti</option>
+            <option value="suhani">Suhani</option>
+            <option value="mohit">Mohit</option>
+            <option value="kavitha">Kavitha</option>
+            <option value="rehan">Rehan</option>
+            <option value="soham">Soham</option>
+            <option value="rupali">Rupali</option>
+          </select>
           <button id="speakOut" class="speaker" title="Listen to translation" disabled>
             <span>🔊</span><span>सुनें · Listen</span>
           </button>
@@ -159,8 +205,18 @@
         </span>
       </div>
       <div class="out empty" id="tgtText">अनुवाद यहाँ दिखेगा…</div>
-      <div class="panel-caption">मशीनी अनुवाद · <span>unreviewed</span></div>
+      <div class="panel-caption">मशीनी अनुवाद · <span>unreviewed</span>
+        <button id="flagBtn" class="flag" disabled title="Report a wrong translation">🚩 गलत? ठीक करें</button>
+      </div>
       <div class="bar"><span class="spin" id="mtSpin" hidden></span><span class="status" id="mtStatus"></span></div>
+      <div id="flagBox" hidden>
+        <textarea id="flagCorrection" placeholder="सही अनुवाद यहाँ लिखें…"></textarea>
+        <div class="bar">
+          <button id="flagSubmit">Submit correction</button>
+          <button id="flagCancel">Cancel</button>
+          <span class="status" id="flagStatus"></span>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -189,6 +245,9 @@ let activeAudio = null, activeAudioUrl = null;
 const setStatus = (el, msg, isErr) => { el.textContent = msg || ''; el.classList.toggle('err', !!isErr); };
 const syncGo = () => { go.disabled = !srcText.value.trim() || srcLang.value === tgtLang.value; };
 const syncSpeak = () => { speakOut.disabled = tgtText.classList.contains('empty') || !tgtText.textContent.trim(); };
+const flagBtn = $('flagBtn'), flagBox = $('flagBox'), flagCorrection = $('flagCorrection'), flagStatus = $('flagStatus');
+let lastTranslation = null;
+const syncFlag = () => { flagBtn.disabled = tgtText.classList.contains('empty') || !tgtText.textContent.trim(); };
 
 function stopPlayback(){
   if (activeAudio){
@@ -246,6 +305,9 @@ function clearOutput(){
   tgtText.classList.add('empty');
   setStatus($('mtStatus'), ''); $('lat').textContent = '';
   syncSpeak();
+  lastTranslation = null;
+  flagBox.hidden = true;
+  syncFlag();
 }
 
 srcText.addEventListener('input', syncGo);
@@ -352,9 +414,18 @@ async function translate(){
     tgtText.textContent = data.translation || '(empty output)';
     tgtText.classList.remove('empty');
     syncSpeak();
+    lastTranslation = {
+      source_text: text, source_lang: srcLang.value, target_lang: tgtLang.value,
+      model_translation: data.translation || ''
+    };
+    flagBox.hidden = true;
+    setStatus(flagStatus, '');
+    syncFlag();
     $('lat').textContent = data.latency_ms ? Math.round(data.latency_ms) + ' ms' : '';
-    const w = data.warnings || [];
-    setStatus($('mtStatus'), w.length ? 'Warnings: ' + w.join('; ') : '', w.length > 0);
+    const gf = data.grammar_flags || [];
+    const otherWarnings = (data.warnings || []).filter(w => !w.startsWith('grammar:'));
+    const parts = gf.map(f => (f.severity === 'hard' ? '⚠ ' : '· ') + f.description).concat(otherWarnings);
+    setStatus($('mtStatus'), parts.join('  '), parts.length > 0);
   }catch(e){
     setStatus($('mtStatus'), String(e.message || e), true);
   }finally{
@@ -364,6 +435,41 @@ async function translate(){
 }
 
 go.addEventListener('click', translate);
+
+flagBtn.addEventListener('click', () => {
+  if (!lastTranslation) return;
+  flagCorrection.value = lastTranslation.model_translation;
+  flagBox.hidden = false;
+  setStatus(flagStatus, '');
+  flagCorrection.focus();
+});
+
+$('flagCancel').addEventListener('click', () => { flagBox.hidden = true; });
+
+$('flagSubmit').addEventListener('click', async () => {
+  if (!lastTranslation) return;
+  const corrected = flagCorrection.value.trim();
+  if (!corrected) { setStatus(flagStatus, 'सही अनुवाद लिखें', true); return; }
+  setStatus(flagStatus, 'Saving…');
+  try{
+    const r = await fetch('/v1/feedback', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        source_text: lastTranslation.source_text,
+        source_lang: lastTranslation.source_lang,
+        target_lang: lastTranslation.target_lang,
+        model_translation: lastTranslation.model_translation,
+        corrected_translation: corrected
+      })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.detail || ('HTTP ' + r.status));
+    setStatus(flagStatus, 'धन्यवाद! Saved for next training run.');
+    setTimeout(() => { flagBox.hidden = true; }, 1500);
+  }catch(e){
+    setStatus(flagStatus, String(e.message || e), true);
+  }
+});
 
 async function listenTranslation(){
   const text = tgtText.classList.contains('empty') ? '' : tgtText.textContent.trim();
@@ -377,7 +483,7 @@ async function listenTranslation(){
   try{
     const r = await fetch('/v1/tts', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({text, language: tgtLang.value, speaker: 'shubh'})
+      body: JSON.stringify({text, language: tgtLang.value, speaker: $('voice').value})
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.detail || ('HTTP ' + r.status));

@@ -1,73 +1,92 @@
 <claude-mem-context>
 # Memory Context
 
-# [Garhwali_MT_Project_Package_2026-08-30] recent context, 2026-08-31 1:11am GMT+5:30
+# [Garhwali MT model] recent context, 2026-09-05 5:20pm GMT+5:30
 
 Legend: 🎯session 🔴bugfix 🟣feature 🔄refactor ✅change 🔵discovery ⚖️decision 🚨security_alert 🔐security_note
 Format: ID TIME TYPE TITLE
 Fetch details: get_observations([IDs]) | Search: mem-search skill
 
-Stats: 50 obs (17,814t read) | 836,736t work | 98% savings
+Stats: 50 obs (22,221t read) | 644,692t work | 97% savings
 
-### Aug 30, 2026
-S2312 Garhwali MT: NLLB-600M OOM persists after bfloat16 fix — now trying parameter freezing to reduce gradient memory (Aug 30, 2:42 PM)
-S2310 Session opened with a greeting — no substantive work requested yet (Aug 30, 2:42 PM)
-S2311 Session greeting only — user said "hi", no task requested yet (Aug 30, 2:42 PM)
-S2313 Garhwali MT: All systems green — annotation server verified live on LAN, 42/42 tests passing, training pipeline complete (Aug 30, 7:45 PM)
-S2314 Garhwali MT: Full pipeline complete — all three training configs corrected to bf16+Adafactor, both smoke tests PASS, 42/42 tests, annotation server live (Aug 30, 7:48 PM)
-S2315 Import new dataset: garhwali_hindi_3000_dataset (1).csv — adding a 3000-row AI-generated corpus on top of the completed DOCX glossary + seed CSV pipeline (Aug 30, 7:58 PM)
-4894 11:50p 🟣 Synthetic Hi→Garhwali Corpus Generated (40 Sentences)
-4895 " 🟣 Experimental Hi-GBM Corpus Assembled (44 Records) with Train/Val/Test Splits
-4896 " 🟣 MT5-Small Synthetic Experiment Config Created
-4897 " 🟣 MT5-Small First Training Run Completed on CPU
-### Aug 31, 2026
-4901 12:09a 🔵 Data Status Assessment: 44 Total Records — Well Below Viable Training Threshold
-4899 12:11a 🔵 First Inference Test Returns <extra_id_0> Sentinel — Model Not Yet Functional
-4900 " 🔵 Translator Class Architecture in garhwali_mt/inference.py
-4902 12:40a 🔵 Gold Corpus Is Empty — 0 Reviewed Pairs, M1 Milestone Needs 2000
-4903 " 🔵 Benchmark Dataset: 8336 Lines Across IndicGenBench + Challenge Pool — Evaluation-Only
-4904 " 🔵 Source Registry Documents 6 Potential Data Sources — Most Quarantined
-4905 " 🔵 Annotation Prompt Pool: 40 Bilingual Prompts Across 10 Domains Ready for Annotators
-4906 12:44a 🔵 Three HuggingFace Garhwali Resources Identified for Evaluation
-4907 " 🔵 hikinegi/Garhwali-Dataset Is Tiny: <1K Records, Single train.jsonl, ~2MB
-4908 " 🔵 hikinegi/Garhwali-Dataset: English→Romanized Garhwali, ~50 Pairs, No Devanagari
-4909 " 🔵 srivassid/whisper-small-garhwali: Apache-2.0 ASR Model, Trained on ARTPARK-IISc/Vaani
-4910 " 🔵 akritidhasmana Wav2Vec2-BERT Garhwali ASR: No License, Minimal Documentation
-4911 12:45a 🟣 import_hikinegi_garhwali_dataset.py — 53 Quarantined en-gbm Candidates Imported
-4912 " 🔵 Corpus Validator Correctly Flags All 53 hikinegi Records as low_devanagari_fraction
-4913 " ✅ source_registry.csv Updated with 3 New HuggingFace Garhwali Sources
-4914 " 🔴 docs/SOURCES.md Patch Failed — Line Mismatch in apply_patch Context
-4915 12:46a ✅ docs/SOURCES.md Successfully Updated with 3 New HuggingFace Entries
-4918 " ⚖️ AI-Generated garhwali_hindi_seed_dataset.csv Approved for Current Use
-4916 12:48a 🔴 hikinegi_en_gbm_candidates.jsonl: Validation Passes, All 53 Records Romanized
-4917 " 🔴 Full Test Suite Green: 45 Passed, 1 Non-Blocking Deprecation Warning
-4919 12:51a 🔵 garhwali_hindi_seed_dataset.csv: 183 Devanagari hi-gbm Pairs, Rich Metadata Schema
-4920 " 🟣 scripts/import_ai_seed_csv.py: Importer for AI-Generated Garhwali-Hindi Seed CSV
-4921 " 🔴 Validation Fails: 2 Duplicate Pairs Where Hindi=Garhwali Text Causes Bidirectional Hash Collision
-4922 " 🔵 Staging Corpus Now at 463 Total Records Across 4 Files
-4923 12:52a 🔴 import_ai_seed_csv.py: Identical-Text Guard Fixes Duplicate Hash Collision
-4924 " 🔵 AI Seed Corpus: 26 Domains, Strong Coverage of Health, Agriculture, Daily Life
-4925 " 🟣 scripts/build_experimental_corpus.py: Reproducible Experimental Corpus Merger
-4926 " ✅ Experimental Splits Rebuilt: 328 Train / 44 Val / 36 Test (was 36/5/3)
-4927 12:53a 🟣 tests/test_import_ai_seed_csv.py: 3 Unit Tests for AI Seed Importer, All Passing
-4929 " 🔵 New Potential Corpus Source: Hindi-Garhwali Translation DOCX File
-4928 " ✅ Full Test Suite: 48 Passed (up from 45) After AI Seed Import Session
-4930 12:58a 🔵 DOCX File Is Valid Word 2007+; python-docx Not Installed, lxml Available
-4931 " 🔵 DOCX Is a 702-Row Garhwali-Hindi Glossary Table, Not Sentence-Level Parallel Corpus
-4932 " 🔵 DOCX Glossary: 523 Clean Devanagari Pairs, 37 Romanized, 6 Mixed-Script Out of 566 Usable Rows
-4934 " 🟣 DOCX Glossary Pipeline Complete: 510 Validated gbm-hi Lexical Candidates + --include-lexicon Flag
-4935 " 🟣 configs/mt5_lexicon_experiment.yaml + 2 New Tests for DOCX Glossary Importer
-4933 12:59a ✅ DOCX Glossary Copied into Project Raw Data Directory
-4937 1:03a 🔴 With-lexicon corpus direction imbalance: gbm-hi=691 vs hi-gbm=227 (3:1)
-4939 1:06a 🟣 New dataset introduced: garhwali_hindi_3000_dataset (1).csv — ~16x larger than seed CSV
-S2316 Inspect and characterize garhwali_hindi_3000_dataset (1).csv before importing into the corpus pipeline (Aug 31, 1:07 AM)
-4940 1:07a 🔄 import_ai_seed_csv.py refactored to generic multi-CSV importer with CLI parameters and in-script dedup
-4941 " 🟣 garhwali_hindi_3000_dataset.csv imported: 4900 records → data/staging/ai_3000_hi_gbm_candidates.jsonl
-4942 1:08a 🟣 ai_3000_hi_gbm_candidates.jsonl validates clean: 4900 records, 0 warnings — perfectly balanced directions
-4943 " 🟣 Experimental corpus rebuilt: base 408→5286 records, with-lexicon 918→5796 records after 3000-dataset ingestion
-4944 " 🔴 Final corpus state: 5286 base (4242/510/534), 5796 with-lexicon (4650/557/589) — near-perfect direction balance
-4945 " 🔴 test_import_ai_seed_csv.py broke after make_record() refactor — fixed by passing new required kwargs
-4946 1:09a 🔴 Full pytest suite restored to 50 passed after test_import_ai_seed_csv.py fix
+### Sep 5, 2026
+5276 3:25a 🚨 Plaintext API keys exposed in .env — OpenAI and Sarvam credentials readable by session tooling
+5277 " ⚖️ NLLB-200 superseded by google/madlad400-3b-mt as primary serious-model candidate
+5278 " 🔵 Full project directory structure mapped — evaluation results and research artifacts already exist
+5279 " 🔄 Project root cleaned — 7 files moved to new archive/ directory
+5280 3:26a ✅ Archive/ root cleanup reverted — all files restored to project root
+5281 3:28a 🔵 garhwali_llm.ipynb is git-tracked; its .bak counterpart is not
+5282 3:29a 🔵 Archive revert confirmed — all 7 files back in Garhwali MT model root
+5283 " 🔄 Root cleanup completed — 8 files archived including git-tracked garhwali_llm.ipynb
+5284 " 🔵 garhwali_llm.ipynb referenced in 6 docs — explains why archive move keeps being reverted
+5285 " 🔵 Session history reveals prior Kaggle and Garhwali MT data loading sessions
+5286 3:31a ✅ colab_mt5_synthetic_experiment.ipynb staged deletion reversed — notebook restored from HEAD
+5287 9:38a 🔵 Kaggle Notebook NameError: RUN_TUNING Undefined
+5288 " 🔵 RUN_TUNING NameError Root Cause: Cell Execution Order in Kaggle
+5289 9:39a 🔵 configs/mt5_v2_defensible.yaml Is Written by %%writefile in Cell 17, Not from Data Zip
+5290 9:46a 🔵 Kaggle Dataset Structure Mismatch Causes Double-Nesting in Data Copy
+S2425 Debug `cudaErrorNoKernelImageForDevice` crash during mT5 training on Kaggle — identified as P100 GPU incompatibility with current PyTorch wheels, added early smoke-test guard (Sep 5, 9:48 AM)
+5291 9:57a 🔵 CUDA Kernel Compatibility Error on Kaggle GPU During mT5 Training
+5292 " 🔵 Notebook Does Not Install PyTorch — Relies on Kaggle Pre-installed Version
+S2427 User asked which cell to change for hyperparameter tuning — cell 31, set `RUN_TUNING = True` (Sep 5, 9:57 AM)
+S2429 User asked if the new trained model is connected to the Garhwali MT app (Sep 5, 10:44 AM)
+S2426 User asked how to enable hyperparameter tuning — answered: set `RUN_TUNING = True` in cell 31 (Sep 5, 10:44 AM)
+5300 4:22p 🔵 New Trained Model NOT Connected — GARHWALI_MODEL_PATH Env Var Missing
+5301 " 🔵 Trained v2 Model Weights Found in results/ Directory — Not Yet Wired to App
+S2430 User reported model failing on out-of-domain data (place names like "Kotdwar") — diagnosed two failure classes and fixed the decoding duplication artifact (Sep 5, 4:23 PM)
+5302 4:24p 🔵 App's Correct venv is ./.venv — Not the Broken Package Path in VIRTUAL_ENV
+5303 " 🔵 Garhwali MT App Full Architecture — Speech UI, Sarvam TTS/ASR, Translation API
+5304 4:25p 🟣 v2-Defensible-Tuned Model Successfully Connected and Serving on Port 8000
+5305 4:26p 🟣 Live Translation Test Confirmed — Hindi→Garhwali Working End-to-End
+5306 4:29p 🔵 Two Competing Uvicorn Processes — Root's backend.main vs Garhwali's app.main on Port 8000
+5307 4:30p 🔵 Poor Translation Quality Traced to Synthetic-Only Training Data with Template Overfitting
+5308 4:44p 🔵 Sarvam TTS Implementation in speech.py — Model and Speaker Are Configurable Parameters
+5309 " 🔵 TTS Speaker Hardcoded in Frontend Template — Two Locations Need Changing for Voice Switch
+5310 4:45p 🔵 Sarvam bulbul:v3 Has 37 Available Speakers — Full List Retrieved from API Docs
+5311 " 🟣 Voice Picker Added to speak.html — All 37 Sarvam bulbul:v3 Speakers Now Selectable in UI
+5312 4:48p 🔵 Model Halluccinates Proper Nouns — Out-of-Domain Named Entities Not Passed Through
+5313 4:49p 🔵 Proper Noun Hallucination Traced — "Kotdwar" Preserved But Predicate Hallucinated as "अस्पताल"
+5314 " 🔵 Four Distinct MT Failure Modes Identified from Kotdwar Proper Noun Tests
+5315 4:50p 🔵 Systematic Hallucination Confirmed Across Multiple Garhwal Place Names — Not Kotdwar-Specific
+5316 " 🔵 no_repeat_ngram_size=3 Eliminates AGRI_COMPOUND Duplication — Semantic Hallucinations Persist
+5317 4:51p 🔴 AGRI_COMPOUND Duplication Fixed — no_repeat_ngram_size=3 and repetition_penalty=1.3 Added as Defaults to inference.py
+5318 " 🔴 Anti-Duplication Fix Confirmed Live — AGRI_COMPOUND "अर" Repetition Eliminated in Production
+S2431 User reported out-of-domain failures (place names like "Kotdwar") — diagnosed two failure classes, fixed decoding duplication, confirmed live (Sep 5, 4:51 PM)
+S2432 OOV hallucination fix + live feedback loop — built POST /v1/feedback endpoint and 🚩 correction UI so bad translations are captured as training candidates (Sep 5, 4:52 PM)
+5319 4:53p 🔵 Annotation Tool Architecture — Phone-First Native Speaker Data Collection System
+5320 " 🔵 Annotation-to-Training Pipeline — Corpus Schema and Review Script Define Quality Gate
+5321 " 🔵 Annotation Submit Pipeline Detail — Human Records Tagged provenance_type="human_translation" with Full Schema Compliance
+5322 4:54p 🔵 app/main.py Being Extended — New Imports Signal Contribution/Feedback Endpoint Under Construction
+5323 4:55p 🔵 Live Feedback Loop End-to-End Verified — /v1/feedback POST Writes Schema-Valid Records to annotations.jsonl, Validation Passes
+S2433 Grammar-based Hindi leakage detection added to Garhwali MT inference pipeline — grammar_flags() integrated into quality.py and UI (Sep 5, 4:56 PM)
+5324 4:57p 🔵 10 Grammar Rule Violation Regexes — Machine-Checkable Hindi Leakage Detectors for Garhwali Inference Output
+5325 " 🔵 grammar_rules_expanded_conservative.jsonl Contains Nuanced validator_policy — Several Raw violation_regex Rules Are Overly Strict and Would Cause False Positives
+5327 4:58p 🔵 Dataset Quality Investigation Initiated — User Reports Model Failures on Out-of-Domain Input
+S2434 Garhwali MT — corpus audit root cause diagnosis + gold dataset expansion plan (docs/16) (Sep 5, 5:01 PM)
+5328 5:05p 🔵 Training Dataset Has Only 27 Templates With Zero Train/Val/Test Overlap — Root Cause of OOV Failure
+5329 5:06p 🔵 Entire 19,982-Record Dataset Is 100% Unreviewed Synthetic — Zero Human-Verified Records
+5330 5:08p 🔵 Two Existing Planning Documents Found — Grammar/Dictionary Plan (284 lines) and Model/Linguistic Dataset Plan (115 lines)
+5331 " 🔵 docs/15_MODEL_AND_LINGUISTIC_DATASET_PLAN.md Contains Full Data Quality Fix Plan — 7-Step Route to Clean Data Already Written
+5332 5:09p 🔵 scripts/ Directory Contains Full Data Pipeline — import_ai_seed_csv.py Marks AI Records do_not_train_until_human_corrected=True
+5334 5:10p ✅ User Requested v2_major_correction_for_v3 Folder — Consolidation of Grammar Docs, Dataset, and Notebook
+S2435 Create v2_major_correction_for_v3 folder consolidating docs/16, grammar files, V2 dataset, and notebooks (Sep 5, 5:17 PM)
+**Investigated**: - Full data/ directory structure discovered via find commands
+    - data/v2/ contains: garhwali_hindi_defensible_10k.csv, garhwali_hindi_defensible_10k_training.csv, garhwali_hindi_defensible_10k_sft_20k.csv, garhwali_hindi_defensible_10k_audit.xlsx, garhwali_hindi_defensible_10k_summary.json, README.md, feedback_v1/ (review_queue.csv, audit_report.json)
+    - data/garhwali_linguistic_extraction_v1/ contains: grammar_rules_expanded_conservative.jsonl, lexicon_core_117.jsonl, morphology_paradigms.jsonl, dialect_variants.jsonl, sentence_pairs_reference_enriched.jsonl, controlled_generation_templates.jsonl, sensory_and_sound_lexicon.jsonl, lexical_relations_source_backed.jsonl, native_review_queue.jsonl, manifest.json, README.md; raw_supplied_sources/ (grammar_rules.jsonl, dictionary_entries.jsonl, sentence_pairs.jsonl); derived_diagnostic_v1/ (native_review_sheet.csv, audit_report.json, all_reference_candidates.jsonl, quarantine.jsonl, diagnostic_candidates.jsonl, validation_warnings.json, rule_slices/)
+    - data/staging/ contains data/staging/v2_splits (the active training splits)
+    - notebooks/ contains: mt5_v2_defensible_silver.ipynb and colab_mt5_synthetic_experiment.ipynb
 
-Access 837k tokens of past work via get_observations([IDs]) or mem-search skill.
+**Learned**: - The V2 dataset lives in two separate locations: data/v2/ (the original CSVs and audit files) and data/staging/v2_splits/ (the JSONL splits used for training)
+    - Two notebooks exist: mt5_v2_defensible_silver.ipynb (local training) and colab_mt5_synthetic_experiment.ipynb (Colab/cloud training)
+    - The grammar/lexicon data lives entirely in data/garhwali_linguistic_extraction_v1/ with a clear raw_supplied_sources vs. derived structure
+
+**Completed**: - docs/16_GOLD_DATASET_EXPANSION_PLAN.md written and confirmed (created twice — appears to be a write confirmation, not duplication)
+    - v2_major_correction_for_v3/ folder created with four subdirectories: docs/, grammar_and_lexicon/, current_dataset_v2/, notebooks/
+    - Directory structure confirmed created successfully (mkdir exit "made dirs")
+
+**Next Steps**: - Copy files into the v2_major_correction_for_v3 subdirectories: docs/16 into docs/, grammar_rules_expanded_conservative.jsonl + lexicon files into grammar_and_lexicon/, data/v2 files + data/staging/v2_splits into current_dataset_v2/, both .ipynb files into notebooks/
+    - Likely also copying docs/15 alongside docs/16 since it is the parent plan document
+
+
+Access 645k tokens of past work via get_observations([IDs]) or mem-search skill.
 </claude-mem-context>

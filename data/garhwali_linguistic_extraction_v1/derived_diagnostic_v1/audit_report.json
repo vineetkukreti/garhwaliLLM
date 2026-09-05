@@ -1,0 +1,52 @@
+{
+  "base_pairs": 120,
+  "contamination_sources": {
+    "data/v1/splits/train.jsonl": {
+      "rows": 6462
+    },
+    "data/v2/garhwali_hindi_defensible_10k.csv": {
+      "rows": 10000
+    }
+  },
+  "dataset_name": "garhwali-linguistic-diagnostic-v1-candidate",
+  "diagnostic_base_pairs": 78,
+  "diagnostic_directional_records": 156,
+  "directional_records": 240,
+  "human_verified_base_pairs": 0,
+  "limitations": [
+    "All references still require native-speaker review.",
+    "Only compact-normalized exact contamination is screened automatically.",
+    "Near-duplicate, semantic contamination, and source-rights review remain required.",
+    "Metrics on this set are diagnostic and must not be reported as gold benchmark scores."
+  ],
+  "manual_audit_flagged_base_pairs": 10,
+  "quarantined_base_pairs": 42,
+  "quarantined_directional_records": 84,
+  "reason_counts": {
+    "exact_pair_contamination": 25,
+    "garhwali_side_contamination": 28,
+    "hindi_side_contamination": 27,
+    "manual_audit:CASE_ROLE_RULE_TAG_UNRELIABLE": 6,
+    "manual_audit:HINDI_SOURCE_LANGUAGE_CONTAMINATION": 1,
+    "manual_audit:SEMANTIC_FIDELITY_REVIEW": 2,
+    "manual_audit:UNNATURAL_HINDI_SOURCE": 2,
+    "source_flag:POSSIBLE_ADDED_TEMPORAL_INFO": 2,
+    "source_flag:QUESTION_PUNCT_MISMATCH": 1
+  },
+  "rule_slice_directional_records": {
+    "copula_present": 96,
+    "negation": 18,
+    "past_perfective": 88,
+    "postposition_ablative": 26,
+    "postposition_dative": 26,
+    "postposition_genitive": 78,
+    "postposition_locative": 70,
+    "present_progressive": 38,
+    "pronouns_personal": 80,
+    "question_words": 10
+  },
+  "source": "data/garhwali_linguistic_extraction_v1/sentence_pairs_reference_enriched.jsonl",
+  "source_flagged_base_pairs": 3,
+  "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD_NOT_TRAINING_DATA",
+  "training_ready_gold_base_pairs": 0
+}

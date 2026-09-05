@@ -1,0 +1,135 @@
+{
+  "accepted_base_pairs": 9991,
+  "conflicts": {
+    "test": [],
+    "train": [],
+    "validation": []
+  },
+  "input": "data/v2/garhwali_hindi_defensible_10k.csv",
+  "input_base_pairs": 10000,
+  "rejected_ambiguous_base_pairs": 9,
+  "rejected_ambiguous_pair_ids": [
+    "GH-DEF-00221",
+    "GH-DEF-01324",
+    "GH-DEF-01346",
+    "GH-DEF-01388",
+    "GH-DEF-01396",
+    "GH-DEF-01402",
+    "GH-DEF-01443",
+    "GH-DEF-06692",
+    "GH-DEF-06730"
+  ],
+  "removed_conflicting_records": {
+    "test": 0,
+    "train": 0,
+    "validation": 0
+  },
+  "requested_fractions": {
+    "test": 0.05,
+    "validation": 0.05
+  },
+  "seed": 42,
+  "split_by": "template",
+  "splits": {
+    "test": {
+      "base_pairs": 490,
+      "directions": {
+        "gbm-hi": 490,
+        "hi-gbm": 490
+      },
+      "domains": {
+        "agriculture_village": 42,
+        "education_admin": 36,
+        "everyday": 590,
+        "family_social": 170,
+        "health": 22,
+        "travel": 120
+      },
+      "records": 980,
+      "rules": {
+        "copula_present": 546,
+        "negation": 34,
+        "past_perfective": 4,
+        "postposition_ablative": 56,
+        "postposition_genitive": 64,
+        "postposition_locative": 588,
+        "present_progressive": 40,
+        "pronouns_personal": 204,
+        "question_words": 82
+      },
+      "sentence_types": {
+        "command": 206,
+        "question": 82,
+        "statement": 692
+      },
+      "templates": 28
+    },
+    "train": {
+      "base_pairs": 8961,
+      "directions": {
+        "gbm-hi": 8961,
+        "hi-gbm": 8961
+      },
+      "domains": {
+        "agriculture_village": 724,
+        "education_admin": 676,
+        "everyday": 10636,
+        "family_social": 3054,
+        "health": 668,
+        "travel": 2164
+      },
+      "records": 17922,
+      "rules": {
+        "copula_present": 15246,
+        "past_perfective": 190,
+        "postposition_ablative": 370,
+        "postposition_genitive": 1866,
+        "postposition_locative": 13938,
+        "present_progressive": 1578,
+        "pronouns_personal": 6058,
+        "question_words": 3652
+      },
+      "sentence_types": {
+        "command": 2722,
+        "question": 5174,
+        "statement": 10026
+      },
+      "templates": 27
+    },
+    "validation": {
+      "base_pairs": 540,
+      "directions": {
+        "gbm-hi": 540,
+        "hi-gbm": 540
+      },
+      "domains": {
+        "agriculture_village": 84,
+        "education_admin": 42,
+        "everyday": 590,
+        "family_social": 174,
+        "health": 74,
+        "travel": 116
+      },
+      "records": 1080,
+      "rules": {
+        "copula_present": 680,
+        "negation": 14,
+        "past_perfective": 94,
+        "postposition_ablative": 106,
+        "postposition_dative": 6,
+        "postposition_genitive": 44,
+        "postposition_locative": 706,
+        "present_progressive": 116,
+        "pronouns_personal": 310,
+        "question_words": 42
+      },
+      "sentence_types": {
+        "command": 302,
+        "question": 244,
+        "statement": 534
+      },
+      "templates": 23
+    }
+  },
+  "status": "EXPERIMENTAL_TRAINING_ONLY_NOT_GOLD"
+}

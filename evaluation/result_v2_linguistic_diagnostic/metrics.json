@@ -1,0 +1,96 @@
+{
+  "count": 156,
+  "sample_size": 156,
+  "seed": 13,
+  "model_dir": "result/v2/best",
+  "model_type": "mt5",
+  "revision": "main",
+  "device": "cuda",
+  "fp16": true,
+  "num_beams": 4,
+  "overall": {
+    "sacrebleu": 0.72597178610374,
+    "chrf++": 6.699476723318583,
+    "exact_match_pct": 0.0
+  },
+  "by_direction": {
+    "gbm-hi": {
+      "sacrebleu": 0.606244621155882,
+      "chrf++": 6.2922933849914475,
+      "exact_match_pct": 0.0
+    },
+    "hi-gbm": {
+      "sacrebleu": 0.733607937982615,
+      "chrf++": 7.201297596048716,
+      "exact_match_pct": 0.0
+    }
+  },
+  "by_rule": {
+    "copula_present": {
+      "count": 96,
+      "sacrebleu": 0.918457555741952,
+      "chrf++": 6.6612711884846725,
+      "exact_match_pct": 0.0
+    },
+    "negation": {
+      "count": 18,
+      "sacrebleu": 0.6350743268663716,
+      "chrf++": 5.707134787684192,
+      "exact_match_pct": 0.0
+    },
+    "past_perfective": {
+      "count": 88,
+      "sacrebleu": 0.44969419181608117,
+      "chrf++": 6.281225409255521,
+      "exact_match_pct": 0.0
+    },
+    "postposition_ablative": {
+      "count": 26,
+      "sacrebleu": 0.7215715082625295,
+      "chrf++": 4.974305129273148,
+      "exact_match_pct": 0.0
+    },
+    "postposition_dative": {
+      "count": 26,
+      "sacrebleu": 0.34434256543009856,
+      "chrf++": 5.367915910885503,
+      "exact_match_pct": 0.0
+    },
+    "postposition_genitive": {
+      "count": 78,
+      "sacrebleu": 0.6452167648175284,
+      "chrf++": 7.062609472017247,
+      "exact_match_pct": 0.0
+    },
+    "postposition_locative": {
+      "count": 70,
+      "sacrebleu": 0.6351080839766894,
+      "chrf++": 7.530527827879251,
+      "exact_match_pct": 0.0
+    },
+    "present_progressive": {
+      "count": 38,
+      "sacrebleu": 0.898985460257304,
+      "chrf++": 7.805759362379453,
+      "exact_match_pct": 0.0
+    },
+    "pronouns_personal": {
+      "count": 80,
+      "sacrebleu": 0.48182530418021,
+      "chrf++": 6.073051445883628,
+      "exact_match_pct": 0.0
+    },
+    "question_words": {
+      "count": 10,
+      "sacrebleu": 0.47019280032133404,
+      "chrf++": 5.415317858966201,
+      "exact_match_pct": 0.0
+    }
+  },
+  "mean_latency_ms": 90.96437646154206,
+  "warning_counts": {
+    "numbers_changed": 156,
+    "unexpected_script": 84
+  },
+  "sacrebleu_version": "2.6.0"
+}

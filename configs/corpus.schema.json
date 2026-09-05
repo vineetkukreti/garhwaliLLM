@@ -30,7 +30,7 @@
     "source_segment_id": {"type": ["string", "null"]},
     "license_id": {"type": "string", "minLength": 1},
     "provenance_type": {
-      "enum": ["human_original", "human_translation", "human_corrected_synthetic", "aligned_parallel", "unknown"]
+      "enum": ["human_original", "human_translation", "human_corrected_synthetic", "aligned_parallel", "synthetic_controlled_generation", "reference_evidence", "unknown"]
     },
     "synthetic_model": {"type": ["string", "null"]},
     "translator_id": {"type": ["string", "null"]},
@@ -46,4 +46,3 @@
     "notes": {"type": ["string", "null"]}
   }
 }
-

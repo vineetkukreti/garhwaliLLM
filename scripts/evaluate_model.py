@@ -23,9 +23,14 @@ NLLB_LANG_CODES = {"gbm": "hin_Deva", "hi": "hin_Deva", "en": "eng_Latn"}
 
 
 def score(predictions: list[str], references: list[str]) -> dict:
+    exact = sum(
+        prediction.strip() == reference.strip()
+        for prediction, reference in zip(predictions, references)
+    )
     return {
         "sacrebleu": sacrebleu.corpus_bleu(predictions, [references]).score,
         "chrf++": sacrebleu.corpus_chrf(predictions, [references], word_order=2).score,
+        "exact_match_pct": 100.0 * exact / max(len(references), 1),
     }
 
 
@@ -112,6 +117,8 @@ def main() -> int:
                     "direction": row["direction"],
                     "domain": row.get("domain"),
                     "dialect": row.get("dialect"),
+                    "rules_used": row.get("rules_used", []),
+                    "evaluation_role": row.get("evaluation_role"),
                     "warnings": output_warnings(
                         row["source_text_norm"], prediction, row["target_lang"]
                     ),
@@ -131,6 +138,20 @@ def main() -> int:
         subgroup[direction] = score(
             [row["prediction"] for row in rows], [row["reference"] for row in rows]
         )
+    by_rule_rows: dict[str, list[dict]] = defaultdict(list)
+    for row in output_records:
+        for rule in row.get("rules_used", []):
+            by_rule_rows[rule].append(row)
+    by_rule = {
+        rule: {
+            "count": len(rows),
+            **score(
+                [row["prediction"] for row in rows],
+                [row["reference"] for row in rows],
+            ),
+        }
+        for rule, rows in sorted(by_rule_rows.items())
+    }
     metrics = {
         "count": len(output_records),
         "sample_size": args.sample_size or len(output_records),
@@ -143,6 +164,7 @@ def main() -> int:
         "num_beams": args.num_beams,
         "overall": overall,
         "by_direction": subgroup,
+        "by_rule": by_rule,
         "mean_latency_ms": sum(latencies) / max(len(latencies), 1),
         "warning_counts": {
             warning: sum(warning in row["warnings"] for row in output_records)

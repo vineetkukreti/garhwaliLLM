@@ -30,3 +30,38 @@ def test_select_frozen_matches_substrings():
 def test_select_frozen_empty_patterns_freezes_nothing():
     assert select_frozen(["a.weight", "b.weight"], None) == set()
     assert select_frozen(["a.weight"], []) == set()
+
+
+class _FakeTokenizer:
+    """Minimal stand-in: a 100-token vocab whose pad id is 0."""
+
+    pad_token_id = 0
+
+    def __len__(self) -> int:
+        return 100
+
+
+def test_decodable_replaces_minus_100_padding():
+    # -100 is what Trainer pads labels and gathered generations with.
+    out = train_seq2seq.decodable([[5, 7, -100, -100]], _FakeTokenizer())
+    assert out.tolist() == [[5, 7, 0, 0]]
+
+
+def test_decodable_replaces_out_of_vocab_ids():
+    out = train_seq2seq.decodable([[5, 100, 12345, -3]], _FakeTokenizer())
+    assert out.tolist() == [[5, 0, 0, 0]]
+
+
+def test_decodable_leaves_valid_ids_untouched():
+    rows = [[1, 2, 3], [97, 98, 99]]
+    assert train_seq2seq.decodable(rows, _FakeTokenizer()).tolist() == rows
+
+
+def test_v2_config_defaults_to_full_training():
+    cfg = train_seq2seq.load_config(
+        Path(__file__).resolve().parent.parent / "configs" / "mt5_v2_defensible.yaml"
+    )
+    assert cfg["max_train_samples"] is None
+    assert cfg["max_eval_samples"] is None
+    assert cfg["num_train_epochs"] >= 8
+    assert cfg["output_dir"].endswith("mt5-small-v2-defensible")

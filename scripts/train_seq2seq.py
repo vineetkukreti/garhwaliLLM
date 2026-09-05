@@ -43,6 +43,21 @@ def select_frozen(param_names, patterns) -> set:
     return {name for name in param_names if any(p in name for p in patterns)}
 
 
+def decodable(token_ids, tokenizer):
+    """Return ``token_ids`` with every non-decodable id replaced by pad.
+
+    Transformers pads *both* labels and gathered generation output with -100 so
+    ragged batches can be stacked. Passing those to ``batch_decode`` raises
+    ``OverflowError: out of range integral type conversion`` because the
+    tokenizer casts to an unsigned type. Ids at or above the vocabulary size are
+    mapped to pad for the same reason.
+    """
+
+    token_ids = np.asarray(token_ids)
+    valid = (token_ids >= 0) & (token_ids < len(tokenizer))
+    return np.where(valid, token_ids, tokenizer.pad_token_id)
+
+
 def load_config(path: Path) -> dict:
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
     required = ["model_name_or_path", "train_file", "validation_file", "output_dir"]
@@ -96,10 +111,17 @@ def main() -> int:
     print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU")
     data_files = {"train": cfg["train_file"], "validation": cfg["validation_file"]}
     dataset = load_dataset("json", data_files=data_files)
+    # Pilot/smoke limits must be representative. Selecting the first N rows is
+    # biased because corpus rows are grouped by template/domain upstream.
+    sample_seed = int(cfg.get("seed", 42))
     if cfg.get("max_train_samples"):
-        dataset["train"] = dataset["train"].select(range(min(cfg["max_train_samples"], len(dataset["train"]))))
+        dataset["train"] = dataset["train"].shuffle(seed=sample_seed).select(
+            range(min(cfg["max_train_samples"], len(dataset["train"])))
+        )
     if cfg.get("max_eval_samples"):
-        dataset["validation"] = dataset["validation"].select(range(min(cfg["max_eval_samples"], len(dataset["validation"]))))
+        dataset["validation"] = dataset["validation"].shuffle(seed=sample_seed + 1).select(
+            range(min(cfg["max_eval_samples"], len(dataset["validation"])))
+        )
 
     # NLLB ships only a fast tokenizer; mT5/ByT5 use the slow SentencePiece one.
     tokenizer = AutoTokenizer.from_pretrained(
@@ -215,9 +237,12 @@ def main() -> int:
         predictions, labels = eval_prediction
         if isinstance(predictions, tuple):
             predictions = predictions[0]
-        labels = np.where(labels != -100, labels, tokenizer.pad_token_id)
-        pred_text = tokenizer.batch_decode(predictions, skip_special_tokens=True)
-        ref_text = tokenizer.batch_decode(labels, skip_special_tokens=True)
+        pred_text = tokenizer.batch_decode(
+            decodable(predictions, tokenizer), skip_special_tokens=True
+        )
+        ref_text = tokenizer.batch_decode(
+            decodable(labels, tokenizer), skip_special_tokens=True
+        )
         bleu = sacrebleu.corpus_bleu(pred_text, [ref_text]).score
         chrf = sacrebleu.corpus_chrf(pred_text, [ref_text], word_order=2).score
         return {"bleu": round(bleu, 4), "chrf": round(chrf, 4)}
@@ -236,6 +261,19 @@ def main() -> int:
 
     warmup_kwargs = resolve_warmup(cfg, n_train=len(tokenized["train"]))
 
+    use_cuda = torch.cuda.is_available()
+    use_bf16 = bool(
+        cfg.get("bf16", False)
+        and use_cuda
+        and torch.cuda.is_bf16_supported()
+    )
+    use_fp16 = bool(cfg.get("fp16", False) and use_cuda)
+    if cfg.get("bf16", False) and use_cuda and not use_bf16:
+        print(
+            "bf16 requested but unsupported by this GPU; using fp32 "
+            "(mT5 fp16 is intentionally not enabled automatically)"
+        )
+
     training_args = Seq2SeqTrainingArguments(
         output_dir=str(output_dir),
         run_name=cfg.get("run_name"),
@@ -249,8 +287,8 @@ def main() -> int:
         per_device_train_batch_size=int(cfg.get("per_device_train_batch_size", 4)),
         per_device_eval_batch_size=int(cfg.get("per_device_eval_batch_size", 4)),
         gradient_accumulation_steps=int(cfg.get("gradient_accumulation_steps", 8)),
-        fp16=bool(cfg.get("fp16", False) and torch.cuda.is_available()),
-        bf16=bool(cfg.get("bf16", False) and torch.cuda.is_available()),
+        fp16=use_fp16,
+        bf16=use_bf16,
         label_smoothing_factor=float(cfg.get("label_smoothing_factor", 0.0)),
         eval_strategy=cfg.get("evaluation_strategy", "epoch"),
         save_strategy=cfg.get("save_strategy", "epoch"),
@@ -273,9 +311,16 @@ def main() -> int:
         processing_class=tokenizer,
         data_collator=collator,
         compute_metrics=compute_metrics,
-        callbacks=[EarlyStoppingCallback(early_stopping_patience=3)],
+        callbacks=[
+            EarlyStoppingCallback(
+                early_stopping_patience=int(cfg.get("early_stopping_patience", 3))
+            )
+        ],
     )
-    trainer.train()
+    resume = cfg.get("resume_from_checkpoint") or None
+    if isinstance(resume, str) and not Path(resume).exists():
+        raise FileNotFoundError(f"resume_from_checkpoint does not exist: {resume}")
+    trainer.train(resume_from_checkpoint=resume)
     trainer.save_model(output_dir / "best")
     tokenizer.save_pretrained(output_dir / "best")
     metrics = trainer.evaluate()
