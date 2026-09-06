@@ -1,3 +1,4 @@
+
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
@@ -54,6 +55,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000    # /health /ready /v1/translat
 **Data layers are access-separated and must stay that way** (`data/raw` immutable snapshots → `data/staging` parsed candidates → `data/gold` human-reviewed training data → `data/benchmark` immutable eval-only). Never copy benchmark rows into gold/staging; never train on IndicGenBench (it carries a canary and an eval-only license).
 
 **`src/garhwali_mt/` is the shared core; scripts and `app/` are thin CLIs over it:**
+
 - `normalization.py` — `normalize_text()` does conservative NFC-only cleanup that *preserves* Garhwali spelling variation (raw text is kept alongside normalized). `task_prefix()` builds the direction prefix (`"translate Garhwali to Hindi: "`) and is the contract shared by data prep, training, and inference — changing it defines a new experiment. `NLLB_LANG_CODES` maps `gbm → hin_Deva` (Hindi proxy, since NLLB has no Garhwali code).
 - `io.py` — streaming JSONL read/write + SHA-256 helpers. JSONL is the canonical format.
 - `quality.py` — deterministic explainable *warnings* (not auto-reject): script fraction, length ratio, benchmark near-dup, etc.

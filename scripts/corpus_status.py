@@ -3,7 +3,7 @@
 
 Counts staging candidates, gold (reviewed/adjudicated) pairs, and rejects, broken
 down by quality_status, direction, domain, dialect and annotator, and shows
-progress against the milestone ladder in docs/00_MASTER_ROADMAP.md
+progress against the milestone ladder in docs/specifications/00_MASTER_ROADMAP.md
 (M1 = 2,000 gold pairs, M2 = 5,000, M3 = 10,000).
 
 Run:
@@ -74,7 +74,7 @@ def run(args: argparse.Namespace, *, print_fn=print) -> int:
         print_fn(f"  acceptance rate    : {rate:>5.1f}%  (gold / (gold + rejected))")
 
     print_fn("\n" + "-" * 72)
-    print_fn("  MILESTONE LADDER (gold pairs -- docs/00_MASTER_ROADMAP.md)")
+    print_fn("  MILESTONE LADDER (gold pairs -- docs/specifications/00_MASTER_ROADMAP.md)")
     print_fn("-" * 72)
     have = len(gold_pairs)
     for name, target in MILESTONES:

@@ -324,7 +324,7 @@ def _build_record(body: SubmitBody, it: dict, warnings: list[str]) -> dict:
         "pair_warnings": warnings,
         "flag_note": (body.flag_note or "").strip() or None,
         "review_required": True,
-        "handbook_version": "docs/03_ANNOTATION_HANDBOOK.md",
+        "handbook_version": "docs/guides/03_ANNOTATION_HANDBOOK.md",
     }
     pair_id = "annot-" + sha256_text(f"{it['item_id']}|{body.annotator_id}|{now}")[7:27]
     return {

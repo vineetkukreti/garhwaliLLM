@@ -24,7 +24,7 @@ passes.
   until reviewer identities and source rights are verified.
 - Benchmark data is evaluation-only and must never enter training splits.
 
-See [data versioning](docs/data_versioning.md) and [current historical status](docs/12_CURRENT_STATUS.md)
+See [data versioning](docs/data_versioning.md) and [current historical status](docs/guides/12_CURRENT_STATUS.md)
 before selecting a corpus.
 
 ## Architecture
@@ -180,14 +180,13 @@ smoke test remains available through `scripts/smoke_test_training.py`.
 
 ## Documentation
 
-- [Architecture](docs/architecture.md)
-- [Data versioning](docs/data_versioning.md)
-- [Experiment workflow](docs/experiments.md)
-- [Training guide](docs/05_MODEL_TRAINING_GUIDE.md)
-- [Benchmark and evaluation](docs/04_BENCHMARK_AND_EVALUATION.md)
-- [API and product guide](docs/07_INFERENCE_API_AND_PRODUCT.md)
-- [Command reference](docs/10_COMMAND_REFERENCE.md)
-- [Source and rights register](docs/01_DATA_SOURCES_AND_RIGHTS.md)
+Explore the complete **[Documentation Index (docs/README.md)](docs/README.md)**.
+
+* **Core Architecture**: [Architecture](docs/architecture.md) · [Data Versioning](docs/data_versioning.md) · [Experiment Workflow](docs/experiments.md)
+* **Specifications**: [Master Roadmap](docs/specifications/00_MASTER_ROADMAP.md) · [Corpus Spec](docs/specifications/02_CORPUS_SPECIFICATION.md) · [Linguistic Expert Guide](docs/specifications/17_GARHWALI_LINGUISTIC_EXPERT_GUIDE.md)
+* **Operational Guides**: [Model Training Guide](docs/guides/05_MODEL_TRAINING_GUIDE.md) · [Evaluation Benchmark](docs/guides/04_BENCHMARK_AND_EVALUATION.md) · [Command Reference](docs/guides/10_COMMAND_REFERENCE.md)
+* **Handbook**: [Technical Engineering Handbook (PDF/TeX/HTML)](docs/technical_handbook/)
+
 
 Code licensing and dataset/model redistribution rights still require a final
 release review. Public availability alone is not permission to train or publish.
