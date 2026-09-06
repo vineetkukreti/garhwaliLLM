@@ -61,7 +61,7 @@ configs/experiment -> data load/validate -> shared preprocessing -> model factor
 └── tests/                       # CPU-safe unit and integration test suite
 ```
 
-The detailed map and ownership rules are in [architecture.md](docs/architecture.md).
+The detailed map and ownership rules are in [architecture.md](docs/architecture.md) and the comprehensive [Developer and Agent Architecture Guide](docs/specifications/DEVELOPER_AND_AGENT_ARCHITECTURE_GUIDE.md).
 
 ## Installation
 

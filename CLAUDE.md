@@ -7,9 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 An end-to-end toolkit for building a **Garhwali (`gbm`, Devanagari) ↔ Hindi (`hi`, Devanagari)** sentence translator by fine-tuning an existing multilingual encoder-decoder model (mT5-small is the primary baseline; byT5-small, NLLB-600M, and a QLoRA TranslateGemma path also have configs). It is **not** a from-scratch LLM. Garhwali–English is a later extension. Target hardware is a 6 GB laptop GPU plus Colab/Kaggle free tiers.
 
-`docs/00_MASTER_ROADMAP.md` → `docs/11_CODE_WALKTHROUGH.md` are the authoritative design docs; `docs/10_COMMAND_REFERENCE.md` has copyable commands. Read the walkthrough before extending any script.
-
-Note: `.git/` exists but is empty — this is **not currently a git repository**. `AGENTS.md` has been overwritten by a claude-mem hook and contains no project guidance.
+`docs/00_MASTER_ROADMAP.md` → `docs/11_CODE_WALKTHROUGH.md` and `docs/specifications/DEVELOPER_AND_AGENT_ARCHITECTURE_GUIDE.md` are the authoritative design docs; `docs/10_COMMAND_REFERENCE.md` has copyable commands. Read the architecture guide before extending any script or modifying data.
 
 ## Setup & commands
 
