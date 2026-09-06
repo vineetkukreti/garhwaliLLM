@@ -86,6 +86,34 @@ def _source_paths(path: Path, seen: set[Path] | None = None) -> list[Path]:
     return sources
 
 
+def apply_overrides(config: dict[str, Any], overrides: Iterable[str]) -> dict[str, Any]:
+    """Apply repeatable ``--set key=value`` CLI overrides onto a loaded config.
+
+    Values are parsed as YAML scalars, so ``num_beams=4`` becomes an ``int`` and
+    ``fp16=true`` becomes a ``bool``. Dotted keys address nested mappings, e.g.
+    ``--set model.dropout=0.1`` sets ``config["model"]["dropout"]``.
+    """
+
+    result = deepcopy(config)
+    for item in overrides:
+        if "=" not in item:
+            raise ConfigurationError(f"Invalid override (expected key=value): {item!r}")
+        key, raw_value = item.split("=", 1)
+        parts = key.strip().split(".")
+        if not key.strip() or any(not part for part in parts):
+            raise ConfigurationError(f"Invalid override key: {item!r}")
+        value = yaml.safe_load(raw_value)
+        target = result
+        for part in parts[:-1]:
+            nested = target.get(part)
+            if not isinstance(nested, dict):
+                nested = {}
+                target[part] = nested
+            target = nested
+        target[parts[-1]] = value
+    return result
+
+
 def load_config(
     path: str | Path,
     *,

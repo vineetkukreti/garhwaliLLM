@@ -1,5 +1,5 @@
 """Configuration loading and validation."""
 
-from .settings import load_config
+from .settings import apply_overrides, load_config
 
-__all__ = ["load_config"]
+__all__ = ["apply_overrides", "load_config"]

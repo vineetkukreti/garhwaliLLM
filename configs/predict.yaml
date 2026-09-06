@@ -1,0 +1,9 @@
+# Default template for scripts/predict.py. Override per call with --set, e.g.:
+#   .venv/bin/python scripts/predict.py --config configs/predict.yaml \
+#       --set model_dir=artifacts/promoted_models/mt5-small/best \
+#       --set source_lang=gbm --set target_lang=hi --set text="..."
+model_dir: artifacts/promoted_models/mt5-small/best
+source_lang: gbm
+target_lang: hi
+text: ""
+num_beams: 4
