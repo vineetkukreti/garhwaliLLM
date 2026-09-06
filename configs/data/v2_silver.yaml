@@ -1,5 +1,5 @@
 dataset_version: v2-defensible-silver
 data_tier: silver
-train_file: data/staging/v2_splits/train.jsonl
-validation_file: data/staging/v2_splits/validation.jsonl
-test_file: data/staging/v2_splits/test.jsonl
+train_file: data/curated/v2/splits/train.jsonl
+validation_file: data/curated/v2/splits/validation.jsonl
+test_file: data/curated/v2/splits/test.jsonl

@@ -30,10 +30,19 @@ releases/**/*.zip
 !releases/**/README.md
 
 # Artifacts & Outputs (Ignore all generated runs, weights, checkpoints)
-outputs
-outputs/
 artifacts/*
 !artifacts/README.md
+artifacts/**/*.safetensors
+artifacts/**/*.pt
+artifacts/**/*.pth
+artifacts/**/*.bin
+artifacts/**/*.model
+
+# Scratch / tmp (personal throwaway work, machine-generated intermediates)
+scratch/*
+!scratch/README.md
+tmp/*
+!tmp/README.md
 
 # Heavy Reports (Ignore multi-MB jsonl ledgers, keep audit JSONs & READMEs)
 reports/**/*.jsonl
@@ -41,18 +50,22 @@ reports/**/*.jsonl
 !reports/**/*.json
 
 # Datasets (Ignore heavy data files, keep small samples, schemas, and split reports)
-data/raw/*
+data/raw/**
 !data/raw/**/README.md
 !data/raw/linguistic_sources/web_source_links.txt
-data/staging/*
+data/staging/**
 !data/staging/**/.gitkeep
+data/curated/**
+!data/curated/**/.gitkeep
 data/**/*.jsonl
 data/**/*.csv
 data/**/*.xlsx
 !data/**/.gitkeep
 !data/samples/*.jsonl
 !data/samples/*.csv
+!data/**/README.md
+!data/**/manifest.json
 !data/**/split_report.json
 !data/**/leakage_report.json
-!data/manifests/*
+!data/manifests/**
 !data/DATASET_VERSIONS.md

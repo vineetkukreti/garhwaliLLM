@@ -1,5 +1,5 @@
 dataset_version: v4.1-golden-adjudicated
 data_tier: gold
-train_file: data/gold/v4_1_golden/train.jsonl
-validation_file: data/gold/v4_1_golden/validation.jsonl
-test_file: data/gold/v4_1_golden/test.jsonl
+train_file: data/curated/gold/v4_1_golden/train.jsonl
+validation_file: data/curated/gold/v4_1_golden/validation.jsonl
+test_file: data/curated/gold/v4_1_golden/test.jsonl

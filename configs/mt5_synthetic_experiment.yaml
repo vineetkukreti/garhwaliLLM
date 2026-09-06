@@ -1,9 +1,9 @@
 run_name: garhwali-mt5-small-synthetic-experiment
 model_name_or_path: google/mt5-small
 model_revision: main
-train_file: data/staging/experimental_splits/train.jsonl
-validation_file: data/staging/experimental_splits/validation.jsonl
-output_dir: outputs/mt5-small-synthetic-experiment
+train_file: data/curated/v1/splits/train.jsonl
+validation_file: data/curated/v1/splits/validation.jsonl
+output_dir: artifacts/outputs/mt5-small-synthetic-experiment
 seed: 42
 max_source_length: 192
 max_target_length: 192

@@ -7,10 +7,10 @@ model_name_or_path: facebook/nllb-200-distilled-600M
 model_revision: main
 
 # Certified V4.1 Golden Splits
-train_file: data/staging/v4_splits/train.jsonl
-validation_file: data/staging/v4_splits/validation.jsonl
-test_file: data/staging/v4_splits/test.jsonl
-output_dir: outputs/nllb-600m-v4-production
+train_file: data/curated/v4/train.jsonl
+validation_file: data/curated/v4/validation.jsonl
+test_file: data/curated/v4/test.jsonl
+output_dir: artifacts/outputs/nllb-600m-v4-production
 seed: 42
 
 # Sequence Lengths (99.4% coverage at half compute)

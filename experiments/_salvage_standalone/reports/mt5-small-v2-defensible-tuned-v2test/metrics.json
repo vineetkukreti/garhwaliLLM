@@ -1,0 +1,87 @@
+{
+  "count": 980,
+  "sample_size": 980,
+  "seed": 13,
+  "model_dir": "outputs/mt5-small-v2-defensible-tuned/best",
+  "model_type": "mt5",
+  "revision": "main",
+  "device": "cuda",
+  "fp16": false,
+  "num_beams": 4,
+  "overall": {
+    "sacrebleu": 82.57396655936003,
+    "chrf++": 85.51752938074924,
+    "exact_match_pct": 74.38775510204081
+  },
+  "by_direction": {
+    "gbm-hi": {
+      "sacrebleu": 81.70248119953327,
+      "chrf++": 84.98494988306037,
+      "exact_match_pct": 74.48979591836735
+    },
+    "hi-gbm": {
+      "sacrebleu": 83.478120646895,
+      "chrf++": 86.09593932542381,
+      "exact_match_pct": 74.28571428571429
+    }
+  },
+  "by_rule": {
+    "copula_present": {
+      "count": 546,
+      "sacrebleu": 89.13544183707647,
+      "chrf++": 93.14319976259355,
+      "exact_match_pct": 86.81318681318682
+    },
+    "negation": {
+      "count": 34,
+      "sacrebleu": 2.102034662683796,
+      "chrf++": 22.177004636773603,
+      "exact_match_pct": 0.0
+    },
+    "past_perfective": {
+      "count": 4,
+      "sacrebleu": 11.758544259598832,
+      "chrf++": 39.26046569125442,
+      "exact_match_pct": 0.0
+    },
+    "postposition_ablative": {
+      "count": 56,
+      "sacrebleu": 60.59883464452863,
+      "chrf++": 73.78821655182692,
+      "exact_match_pct": 0.0
+    },
+    "postposition_genitive": {
+      "count": 64,
+      "sacrebleu": 100.00000000000004,
+      "chrf++": 100.0,
+      "exact_match_pct": 100.0
+    },
+    "postposition_locative": {
+      "count": 588,
+      "sacrebleu": 99.31809716818886,
+      "chrf++": 99.58585435730724,
+      "exact_match_pct": 98.29931972789116
+    },
+    "present_progressive": {
+      "count": 40,
+      "sacrebleu": 87.93281864441761,
+      "chrf++": 92.30237424807163,
+      "exact_match_pct": 80.0
+    },
+    "pronouns_personal": {
+      "count": 204,
+      "sacrebleu": 98.76884949408146,
+      "chrf++": 99.09905486128187,
+      "exact_match_pct": 99.01960784313725
+    },
+    "question_words": {
+      "count": 82,
+      "sacrebleu": 88.80698070963938,
+      "chrf++": 94.29129471992714,
+      "exact_match_pct": 92.6829268292683
+    }
+  },
+  "mean_latency_ms": 42.86064101326553,
+  "warning_counts": {},
+  "sacrebleu_version": "2.6.0"
+}

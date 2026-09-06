@@ -1,0 +1,5 @@
+{
+  "run_mode": "full",
+  "is_final_run": true,
+  "config": "configs/_active_full_tuned.yaml"
+}

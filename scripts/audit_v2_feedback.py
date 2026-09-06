@@ -21,9 +21,9 @@ from typing import Any, Iterable
 
 
 DEFAULT_FEEDBACK = Path("changes_to_existing_sources.json")
-DEFAULT_CANONICAL = Path("data/v2/garhwali_hindi_defensible_10k.csv")
-DEFAULT_SUMMARY = Path("data/v2/garhwali_hindi_defensible_10k_summary.json")
-DEFAULT_OUTPUT = Path("data/v2/feedback_v1")
+DEFAULT_CANONICAL = Path("data/curated/v2/garhwali_hindi_defensible_10k.csv")
+DEFAULT_SUMMARY = Path("data/curated/v2/garhwali_hindi_defensible_10k_summary.json")
+DEFAULT_OUTPUT = Path("data/curated/v2/feedback_v1")
 
 CANONICAL_REQUIRED_COLUMNS = (
     "id",
@@ -610,7 +610,7 @@ def make_report(
         "classification_counts": dict(sorted(class_counts.items())),
         "disposition_counts": dict(sorted(disposition_counts.items())),
         "review_queue": {
-            "path": "data/v2/feedback_v1/review_queue.csv",
+            "path": "data/curated/v2/feedback_v1/review_queue.csv",
             "row_count": len(queue),
             "by_feedback_id": dict(sorted(queue_counts.items())),
             "by_issue_type": dict(sorted(Counter(item["issue_type"] for item in queue).items())),

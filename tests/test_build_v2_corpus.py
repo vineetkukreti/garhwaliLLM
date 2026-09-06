@@ -1,4 +1,4 @@
-"""Tests for the data/v2 defensible-silver CSV -> JSONL converter."""
+"""Tests for the data/curated/v2 defensible-silver CSV -> JSONL converter."""
 
 import csv
 import importlib.util

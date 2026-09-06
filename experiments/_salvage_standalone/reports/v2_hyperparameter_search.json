@@ -1,0 +1,50 @@
+{
+  "selection_metric": "eval_chrf",
+  "winner": {
+    "name": "lr5e-4_ls01",
+    "learning_rate": 0.0005,
+    "label_smoothing_factor": 0.1,
+    "eval_chrf": 59.5756,
+    "eval_bleu": 38.6136,
+    "eval_loss": 2.7399489879608154,
+    "minutes": 6.7
+  },
+  "all_results": [
+    {
+      "name": "lr5e-4_ls01",
+      "learning_rate": 0.0005,
+      "label_smoothing_factor": 0.1,
+      "eval_chrf": 59.5756,
+      "eval_bleu": 38.6136,
+      "eval_loss": 2.7399489879608154,
+      "minutes": 6.7
+    },
+    {
+      "name": "lr3e-4_ls0",
+      "learning_rate": 0.0003,
+      "label_smoothing_factor": 0.0,
+      "eval_chrf": 38.333,
+      "eval_bleu": 10.3414,
+      "eval_loss": 1.5853056907653809,
+      "minutes": 6.3
+    },
+    {
+      "name": "lr3e-4_ls01",
+      "learning_rate": 0.0003,
+      "label_smoothing_factor": 0.1,
+      "eval_chrf": 37.555,
+      "eval_bleu": 9.9234,
+      "eval_loss": 3.608835220336914,
+      "minutes": 6.9
+    },
+    {
+      "name": "lr1e-4_ls0",
+      "learning_rate": 0.0001,
+      "label_smoothing_factor": 0.0,
+      "eval_chrf": 8.1834,
+      "eval_bleu": 0.6268,
+      "eval_loss": 4.335926532745361,
+      "minutes": 7.3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{"source": "Gadwali-Bhasha grammar book", "section": "शब्दकोष/word stock", "topics": ["तत्सम", "अर्ध-तत्सम", "तद्भव", "अनार्य/देशज", "आधुनिक बोलियों से उधार", "विदेशी"], "extraction_priority": "medium"}
+{"source": "Gadwali-Bhasha grammar book", "section": "स्वर ध्वनियाँ", "topics": ["स्वर सूची", "अनुनासिक/अनुस्वार", "स्वर संयोग", "अर्धस्वर", "स्वर उत्पत्ति", "स्वर परिवर्तन", "आदि/मध्य/अंत्य स्वर", "स्वराघात"], "extraction_priority": "medium"}
+{"source": "Gadwali-Bhasha grammar book", "section": "व्यंजन ध्वनियाँ", "topics": ["व्यंजन सूची", "व्यंजन उत्पत्ति", "व्यंजन परिवर्तन", "व्यंजन विपर्यय"], "extraction_priority": "medium"}
+{"source": "Gadwali-Bhasha grammar book", "section": "संज्ञा के रूप", "topics": ["लिंग", "स्त्री प्रत्यय", "वचन", "बहुवचन ज्ञापक शब्दावली", "कारक"], "extraction_priority": "CRITICAL", "note": "This is the exact section needed for gender/object/noun agreement; do not infer missing paradigms from Hindi."}
+{"source": "Gadwali-Bhasha grammar book", "section": "सर्वनाम", "topics": ["उत्तम पुरुष", "मध्यम पुरुष", "निश्चयवाचक", "सम्बन्धवाचक", "प्रश्नवाचक", "अनिश्चयवाचक", "सर्वनाम-मूलक विशेषण"], "extraction_priority": "CRITICAL"}
+{"source": "Gadwali-Bhasha grammar book", "section": "विशेषण", "topics": ["विशेष्य-विशेषण सम्बन्ध", "तुलनात्मक श्रेणियाँ", "संख्यावाचक विशेषण"], "extraction_priority": "high"}
+{"source": "Gadwali-Bhasha grammar book", "section": "क्रिया-पद", "topics": ["सिद्ध धातु", "साधित धातु", "नाम धातु", "सप्रत्यय धातु", "अनुकरणात्मक धातु", "वाच्य", "सामान्य वर्तमान", "सामान्य भूत", "सामान्य भविष्य", "प्रत्यययुक्त काल", "घटमान काल समूह", "कृदन्त", "सहायक क्रिया"], "extraction_priority": "CRITICAL"}
+{"source": "Gadwali-Bhasha grammar book", "section": "अव्यय", "topics": ["काल", "स्थान", "रीति", "परिमाण", "स्वीकृति", "निषेध", "आह्वान", "सम्बन्धसूचक", "विस्मयादिबोधक", "अनुकारसूचक"], "extraction_priority": "high"}
+{"source": "Gadwali-Bhasha grammar book", "section": "प्रत्यय और उपसर्ग", "topics": ["प्रत्यय", "उपसर्ग"], "extraction_priority": "CRITICAL", "note": "Needed for productive morphology/new-form generation."}
+{"source": "Gadwali-Bhasha grammar book", "section": "परिशिष्ट", "topics": ["उपबोलियाँ", "उच्चारण विभेद", "साहित्यिक रूप", "चयनिका"], "extraction_priority": "high"}
+{"source": "32-page categorized dictionary", "section": "शब्द युग्म", "page": 2, "extraction_priority": "high"}
+{"source": "32-page categorized dictionary", "section": "स्वाद बोधक शब्द", "page": 3, "extraction_priority": "high"}
+{"source": "32-page categorized dictionary", "section": "गंध/स्पर्श बोधक शब्द", "pages": [5, 12], "extraction_priority": "high"}
+{"source": "32-page categorized dictionary", "section": "ध्वन्यर्थक शब्द", "page": 17, "extraction_priority": "high"}
+{"source": "32-page categorized dictionary", "section": "अनेकार्थी शब्द", "pages": [18, 29], "extraction_priority": "CRITICAL"}
+{"source": "32-page categorized dictionary", "section": "पर्यायवाची शब्द", "page": 26, "extraction_priority": "CRITICAL"}
+{"source": "32-page categorized dictionary", "section": "विलोम शब्द", "page": 28, "extraction_priority": "CRITICAL", "note": "Relational data should be stored as pairs, not flattened as translations."}
+{"source": "32-page categorized dictionary", "section": "समानता सूचक शब्द", "page": 15, "extraction_priority": "high"}

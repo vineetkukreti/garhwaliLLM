@@ -177,13 +177,13 @@ def test_devanagari_pronouns_negation_question_words():
 
 def test_v3_grammar_rules_yaml_jsonl_parity():
     bundle_root = Path(__file__).resolve().parent.parent
-    if (bundle_root / "grammar_and_lexicon").exists():
+    if (bundle_root / "resources" / "grammar").exists():
         v3_root = bundle_root
     else:
         v3_root = bundle_root / "v2_major_correction_for_v3"
 
     yaml_path = v3_root / "configs" / "gbm_grammar_rules.yaml"
-    jsonl_path = v3_root / "grammar_and_lexicon" / "grammar_rules_expanded_conservative.jsonl"
+    jsonl_path = v3_root / "resources" / "grammar" / "grammar_rules_expanded_conservative.jsonl"
 
     assert yaml_path.exists(), f"Missing {yaml_path}"
     assert jsonl_path.exists(), f"Missing {jsonl_path}"

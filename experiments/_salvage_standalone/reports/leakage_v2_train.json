@@ -1,0 +1,16 @@
+{
+  "training_file": "data/staging/v2_splits/train.jsonl",
+  "benchmark_files": [
+    "data/benchmark/indicgenbench/dev.en-gbm.jsonl",
+    "data/benchmark/indicgenbench/dev.gbm-en.jsonl",
+    "data/benchmark/indicgenbench/dev.gbm-hi.jsonl",
+    "data/benchmark/indicgenbench/dev.hi-gbm.jsonl",
+    "data/benchmark/indicgenbench/test.en-gbm.jsonl",
+    "data/benchmark/indicgenbench/test.gbm-en.jsonl",
+    "data/benchmark/indicgenbench/test.gbm-hi.jsonl",
+    "data/benchmark/indicgenbench/test.hi-gbm.jsonl"
+  ],
+  "collision_count": 0,
+  "collisions": [],
+  "note": "Exact compact-normalized check only; also run near-duplicate and semantic review."
+}

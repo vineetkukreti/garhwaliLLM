@@ -25,9 +25,9 @@ run_name: garhwali-nllb-600m-baseline
 model_type: nllb
 model_name_or_path: facebook/nllb-200-distilled-600M
 model_revision: main
-train_file: data/gold/splits/train.jsonl
-validation_file: data/gold/splits/validation.jsonl
-output_dir: outputs/nllb-600m
+train_file: data/curated/gold/splits/train.jsonl
+validation_file: data/curated/gold/splits/validation.jsonl
+output_dir: artifacts/outputs/nllb-600m
 seed: 42
 
 max_source_length: 128

@@ -2,7 +2,7 @@
 """
 Generate notebooks/mt5_v4_production.ipynb by adapting mt5_v3_gold_expansion.ipynb
 with:
-  - V4 staged corpus paths (data/staging/v4_splits/)
+  - V4 staged corpus paths (data/curated/v4/)
   - V4 mT5-small training configuration
   - Inlined validate_v4_corpus.py with the 6 Quality Gates
   - Live evaluation metrics (SacreBLEU, chrF++, Exact Match, Grammar Compliance)
@@ -90,7 +90,7 @@ if src_path not in sys.path:
     sys.path.insert(0, src_path)
 os.environ["PYTHONPATH"] = src_path + ":" + os.environ.get("PYTHONPATH", "")
 
-for d in ["src/garhwali_mt", "scripts", "v4_preparation/scripts", "configs", "reports", "outputs", "data/staging/v4_splits"]:
+for d in ["src/garhwali_mt", "scripts", "v4_preparation/scripts", "configs", "reports", "outputs", "data/curated/v4"]:
     os.makedirs(os.path.join(PROJECT_DIR, d), exist_ok=True)
 
 print(f"Platform detected: {PLATFORM.upper()}")
@@ -184,7 +184,7 @@ else:
     cells.append(new_markdown_cell(
         "## 3. Data Acquisition & Staging (V4 Production Corpus)\n"
         "Locates or unpacks the V4 dataset splits:\n"
-        "* If running locally, verifies `data/staging/v4_splits/train.jsonl`.\n"
+        "* If running locally, verifies `data/curated/v4/train.jsonl`.\n"
         "* If on Kaggle, searches attached Kaggle inputs or extracts `garhwali_v4_data.zip`.\n"
         "* If on Google Colab, prompts upload or extracts from `/content/`."
     ))
@@ -193,7 +193,7 @@ else:
 import glob, os, shutil, zipfile
 
 REQUIRED_SPLIT = "train.jsonl"
-v4_splits_dir = os.path.join(PROJECT_DIR, "data", "staging", "v4_splits")
+v4_splits_dir = os.path.join(PROJECT_DIR, "data", "curated", "v4")
 have_data = os.path.isfile(os.path.join(v4_splits_dir, REQUIRED_SPLIT))
 
 if have_data:
@@ -206,10 +206,10 @@ elif PLATFORM == "kaggle":
     if hits:
         train_path = min(hits, key=len)
         print(f"Found V4 splits: {train_path}")
-        idx = train_path.find("data/staging/v4_splits")
+        idx = train_path.find("data/curated/v4")
         if idx != -1:
             base_dir = train_path[:idx]
-            for folder in ["data", "grammar_and_lexicon", "configs", "v4_preparation"]:
+            for folder in ["data", "resources", "configs", "v4_preparation"]:
                 src_folder = os.path.join(base_dir, folder)
                 dst_folder = os.path.join(PROJECT_DIR, folder)
                 if os.path.isdir(src_folder):
@@ -256,7 +256,7 @@ import collections, json, os, subprocess, sys
 
 split_counts = {}
 for s in ("train", "validation", "test"):
-    fpath = f"data/staging/v4_splits/{s}.jsonl"
+    fpath = f"data/curated/v4/{s}.jsonl"
     rows = [json.loads(line) for line in open(fpath, encoding="utf-8")]
     dirs = collections.Counter(r["direction"] for r in rows)
     doms = collections.Counter(r.get("domain", "unknown") for r in rows)
@@ -269,7 +269,7 @@ env = os.environ.copy()
 env["PYTHONPATH"] = os.path.join(PROJECT_DIR, "src") + ":" + env.get("PYTHONPATH", "")
 
 for s in ("train", "validation", "test"):
-    fpath = f"data/staging/v4_splits/{s}.jsonl"
+    fpath = f"data/curated/v4/{s}.jsonl"
     cmd = [
         sys.executable, "v4_preparation/scripts/validate_v4_corpus.py",
         "--input", fpath,
@@ -287,9 +287,9 @@ bench_test = "data/benchmark/indicgenbench/test.gbm-hi.jsonl"
 if os.path.exists(bench_test):
     subprocess.check_call([
         sys.executable, "scripts/check_leakage.py",
-        "--training-file", "data/staging/v4_splits/train.jsonl",
+        "--training-file", "data/curated/v4/train.jsonl",
         "--benchmark-files", bench_test, "data/benchmark/indicgenbench/test.hi-gbm.jsonl",
-        "--report", "data/staging/v4_splits/leakage_report.json"
+        "--report", "data/curated/v4/leakage_report.json"
     ], env=env)
     print("  ✓ Zero benchmark contamination verified!")
 """
@@ -419,7 +419,7 @@ print('Evaluating best checkpoint on held-out V4 test set...')
 subprocess.check_call([
     sys.executable, 'scripts/evaluate_model.py',
     '--model-dir', best_model_dir,
-    '--test-file', 'data/staging/v4_splits/test.jsonl',
+    '--test-file', 'data/curated/v4/test.jsonl',
     '--output-dir', v4_report_dir,
     '--batch-size', '16',
     '--num-beams', '4',

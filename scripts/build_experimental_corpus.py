@@ -77,7 +77,7 @@ def remove_ambiguous_training_rows(records: list[dict]) -> tuple[list[dict], Cou
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, action="append", default=[])
-    parser.add_argument("--output", type=Path, default=Path("data/staging/experimental_hi_gbm_corpus.jsonl"))
+    parser.add_argument("--output", type=Path, default=Path("data/curated/v1/experimental_hi_gbm_corpus.jsonl"))
     parser.add_argument("--include-lexicon", action="store_true")
     args = parser.parse_args()
 

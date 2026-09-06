@@ -1,4 +1,4 @@
-# V2 defensible-silver corpus (data/v2/garhwali_hindi_defensible_10k.csv).
+# V2 defensible-silver corpus (data/curated/v2/garhwali_hindi_defensible_10k.csv).
 # Splits are template-grouped by scripts/build_v2_corpus.py, so validation is a
 # genuinely held-out surface pattern — expect much lower (and more honest)
 # chrF++ than the leaky V1 numbers.
@@ -6,9 +6,9 @@ run_name: garhwali-mt5-small-v2-defensible
 model_name_or_path: google/mt5-small
 # Pinned immutable revision (project rule: never train a real run from `main`).
 model_revision: 73fb5dbe4756edadc8fbe8c769b0a109493acf7a
-train_file: data/staging/v2_splits/train.jsonl
-validation_file: data/staging/v2_splits/validation.jsonl
-output_dir: outputs/mt5-small-v2-defensible
+train_file: data/curated/v2/splits/train.jsonl
+validation_file: data/curated/v2/splits/validation.jsonl
+output_dir: artifacts/outputs/mt5-small-v2-defensible
 seed: 42
 # Longest observed sequence in the V2 splits is 46 tokens (p99 = 44); 64 leaves
 # headroom for the task prefix with zero truncation. This also caps

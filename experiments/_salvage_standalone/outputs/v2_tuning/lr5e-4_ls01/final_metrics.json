@@ -1,0 +1,10 @@
+{
+  "epoch": 3.0,
+  "eval_bleu": 38.6136,
+  "eval_chrf": 59.5756,
+  "eval_loss": 2.7399489879608154,
+  "eval_runtime": 17.5615,
+  "eval_samples_per_second": 22.777,
+  "eval_steps_per_second": 1.424,
+  "peak_vram_mib": 4945.0
+}

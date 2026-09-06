@@ -3,9 +3,9 @@
 run_name: garhwali-mt5-small-v3-gold-expansion
 model_name_or_path: google/mt5-small
 model_revision: 73fb5dbe4756edadc8fbe8c769b0a109493acf7a
-train_file: data/staging/v3_splits/train.jsonl
-validation_file: data/staging/v3_splits/validation.jsonl
-output_dir: outputs/mt5-small-v3-gold-expansion
+train_file: data/curated/v3/train.jsonl
+validation_file: data/curated/v3/validation.jsonl
+output_dir: artifacts/outputs/mt5-small-v3-gold-expansion
 seed: 42
 
 # Increased to 128 to accommodate long sentences and multi-sentence discourse pairs with task prefix

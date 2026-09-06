@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Convert the ``data/v2`` defensible-silver CSV into project JSONL splits.
+"""Convert the ``data/curated/v2`` defensible-silver CSV into project JSONL splits.
 
 The V2 drop (``garhwali_hindi_defensible_10k*.csv``) is a machine-screened
 *silver* corpus: every row passed an automated grammar/semantic gate but
 ``human_verified`` is ``NO`` for all 10k rows, so nothing here may be written to
-``data/gold/``. Output lands in ``data/staging/v2_splits/`` and every row keeps
+``data/curated/gold/``. Output lands in ``data/curated/v2/splits/`` and every row keeps
 ``quality_status: candidate`` plus an ``EXPERIMENTAL_TRAINING_ONLY_NOT_GOLD``
 stamp, exactly like the other staging corpora.
 
@@ -234,11 +234,11 @@ def main() -> int:
     parser.add_argument(
         "--input",
         type=Path,
-        default=Path("data/v2/garhwali_hindi_defensible_10k.csv"),
+        default=Path("data/curated/v2/garhwali_hindi_defensible_10k.csv"),
         help="V2 CSV. The full 10k file carries template_id (needed for "
         "--split-by template); the *_training.csv variant does not.",
     )
-    parser.add_argument("--output-dir", type=Path, default=Path("data/staging/v2_splits"))
+    parser.add_argument("--output-dir", type=Path, default=Path("data/curated/v2/splits"))
     parser.add_argument(
         "--split-by", choices=("template", "provided"), default="template",
         help="template (default): regroup so no template family spans splits. "

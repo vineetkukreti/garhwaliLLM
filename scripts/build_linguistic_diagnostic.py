@@ -39,9 +39,9 @@ DEFAULT_SOURCE = Path(
 DEFAULT_OUTPUT = Path(
     "data/garhwali_linguistic_extraction_v1/derived_diagnostic_v1"
 )
-DEFAULT_CONTAMINATION_JSONL = (Path("data/v1/splits/train.jsonl"),)
+DEFAULT_CONTAMINATION_JSONL = (Path("data/curated/v1/splits/train.jsonl"),)
 DEFAULT_CONTAMINATION_CSV = (
-    Path("data/v2/garhwali_hindi_defensible_10k.csv"),
+    Path("data/curated/v2/garhwali_hindi_defensible_10k.csv"),
 )
 DEFAULT_MANUAL_FLAGS = Path(
     "data/garhwali_linguistic_extraction_v1/manual_audit_flags.json"

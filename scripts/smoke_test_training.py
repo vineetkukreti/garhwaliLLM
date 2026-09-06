@@ -7,7 +7,7 @@ of epochs on a few dozen samples, checks that the expected artifacts appear, the
 runs ``scripts/evaluate_model.py`` against the resulting checkpoint to prove the
 train -> evaluate handoff works.
 
-NEVER touches data/benchmark, data/gold, or data/staging. Everything is written
+NEVER touches data/benchmark, data/curated/gold, or data/staging. Everything is written
 to a scratch directory that is removed on success unless ``--keep`` is passed.
 
 Usage:

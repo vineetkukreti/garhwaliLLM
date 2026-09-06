@@ -1,9 +1,9 @@
 run_name: garhwali-mt5-small-baseline
 model_name_or_path: google/mt5-small
 model_revision: main
-train_file: data/gold/splits/train.jsonl
-validation_file: data/gold/splits/validation.jsonl
-output_dir: outputs/mt5-small
+train_file: data/curated/gold/splits/train.jsonl
+validation_file: data/curated/gold/splits/validation.jsonl
+output_dir: artifacts/outputs/mt5-small
 seed: 42
 max_source_length: 192
 max_target_length: 192

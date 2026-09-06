@@ -1,0 +1,5 @@
+sha256,size_bytes,path,origin
+f7a7a9dff987c328ecf80ef32226964e0071f608931f76450d8bb6ca11cf9065,12966189,data/curated/v1/experimental_with_lexicon_corpus.jsonl,data/v1 (pre-refactor path)
+bfc96b00af955a1e61bc6f8647858cb14a8c690613e7164aa4ad6665a95b246b,11781645,data/curated/v1/splits_with_lexicon/train.jsonl,data/v1 (pre-refactor path)
+12398df52b8305df1ea1a41611ce2e0cc79a1633fcbfe1b08bd6bf0cbf78d2db,12241299,data/curated/v1/experimental_hi_gbm_corpus.jsonl,data/v1 (pre-refactor path)
+6d4a343e9fb330188aa949860bc7ce7ed7f3a24cff67c02055a9d9b28d4b345b,11045847,data/curated/v1/splits/train.jsonl,data/v1 (pre-refactor path)

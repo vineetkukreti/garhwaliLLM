@@ -405,7 +405,7 @@ def skip(body: SkipBody) -> dict:
 
 @app.get("/", response_class=HTMLResponse)
 def index() -> str:
-    return (Path(__file__).resolve().parent / "templates" / "annotate.html").read_text("utf-8")
+    return (Path(__file__).resolve().parent / "ui" / "templates" / "annotate.html").read_text("utf-8")
 
 
 def main() -> None:

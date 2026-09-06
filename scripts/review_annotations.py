@@ -4,8 +4,8 @@
 Reads ``data/staging/annotations.jsonl`` (``quality_status: "candidate"``),
 shows the reviewer one record at a time, and lets them:
 
-    [a]ccept   promote as-is                -> data/gold/corpus.jsonl
-    [e]dit     correct the target inline    -> data/gold/corpus.jsonl
+    [a]ccept   promote as-is                -> data/curated/gold/corpus.jsonl
+    [e]dit     correct the target inline    -> data/curated/gold/corpus.jsonl
     [r]eject   with a reason                -> data/staging/rejected.jsonl
     [s]kip     decide later                 (re-presented next run)
     [q]uit
