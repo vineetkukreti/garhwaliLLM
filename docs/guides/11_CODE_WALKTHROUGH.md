@@ -141,8 +141,9 @@ Before a full run:
 
 To add experiment tracking, configure MLflow or Weights & Biases through environment variables and change `report_to=[]`; never put API keys in YAML.
 
-`scripts/train.py` is the canonical thin CLI. `scripts/train_seq2seq.py` remains
-as a compatibility alias for existing notebooks and automation.
+`scripts/train.py` is the canonical thin CLI (argparse + `--set` overrides +
+one call into `garhwali_mt.models.training.train`). The historical
+`train_seq2seq.py` compatibility script was merged into it in Phase 3.
 
 ### Historical standalone notebooks
 
@@ -165,8 +166,9 @@ belongs in `src/` and should be imported by new notebooks.
 ## 5. Evaluation pipeline
 
 `garhwali_mt.evaluation.evaluator` uses deterministic beam search and writes
-predictions plus metrics. `scripts/evaluate.py` is the thin CLI, while
-`evaluate_model.py` is retained for compatibility. Extend the package with:
+predictions plus metrics. `scripts/evaluate.py` is the thin CLI (the historical
+`evaluate_model.py` compatibility script was merged into it in Phase 3).
+Extend the package with:
 
 - Batched named-entity extraction.
 - Dialect/domain subgroup tables.
@@ -177,7 +179,8 @@ Never tune training based on the hidden test. Use validation data for iteration.
 
 ## 6. CLI and API
 
-`predict.py` is the canonical test interface; `translate.py` remains compatible.
+`predict.py` is the canonical test interface (the historical `translate.py`
+compatibility script was merged into it in Phase 3).
 
 `app/main.py`:
 

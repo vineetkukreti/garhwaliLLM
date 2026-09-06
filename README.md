@@ -102,10 +102,10 @@ Run the composable example from any working directory after installation:
 python scripts/train.py --config configs/experiments/exp_v2_mt5.yaml
 ```
 
-Legacy notebooks can continue to call:
+Override any hyperparameter with a repeatable `--set key=value`, e.g.:
 
 ```bash
-python scripts/train_seq2seq.py --config configs/mt5_v2_defensible.yaml
+python scripts/train.py --config configs/mt5_v2_defensible.yaml --set learning_rate=0.0001
 ```
 
 Every new run should have a unique `experiment_id` and `output_dir`. The output
@@ -116,11 +116,11 @@ timestamp, and relevant package versions.
 ## Evaluation
 
 ```bash
-python scripts/evaluate.py \
-  --model-dir artifacts/experiments/exp-v2-mt5-defensible/best \
-  --test-file data/staging/v2_splits/test.jsonl \
-  --output-dir artifacts/reports/exp-v2-mt5-defensible-test \
-  --model-type mt5 --num-beams 4
+python scripts/evaluate.py --config configs/evaluate.yaml \
+  --set model_dir=artifacts/experiments/exp-v2-mt5-defensible/best \
+  --set test_file=data/staging/v2_splits/test.jsonl \
+  --set output_dir=artifacts/reports/exp-v2-mt5-defensible-test \
+  --set model_type=mt5 --set num_beams=4
 ```
 
 This writes `predictions.jsonl` and `metrics.json` with SacreBLEU, chrF++, exact
@@ -130,9 +130,9 @@ Scores on synthetic/SILVER references must be labeled accordingly.
 ## Inference and application
 
 ```bash
-python scripts/predict.py \
-  --model-dir artifacts/experiments/exp-v2-mt5-defensible/best \
-  --source-lang hi --target-lang gbm --text 'मैं ठीक हूँ।'
+python scripts/predict.py --config configs/predict.yaml \
+  --set model_dir=artifacts/experiments/exp-v2-mt5-defensible/best \
+  --set source_lang=hi --set target_lang=gbm --set text='मैं ठीक हूँ।'
 ```
 
 Start the complete local stack with `Ctrl+Shift+B` in VS Code or:

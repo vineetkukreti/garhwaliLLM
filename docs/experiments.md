@@ -35,6 +35,9 @@ Run it:
 python scripts/train.py --config configs/experiments/exp_v2_mt5_lr1e4.yaml
 ```
 
+Override any single value with `--set key=value` instead of editing the config,
+e.g. `--set learning_rate=0.0002` for a quick sweep point.
+
 ## Reproduce a run
 
 Use `run_manifest.json` to recover the exact composed values, config hashes,

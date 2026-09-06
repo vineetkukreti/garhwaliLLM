@@ -7,7 +7,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build_linguistic_diagnostic.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "workflows" / "data_generation" / "build_linguistic_diagnostic.py"
 spec = importlib.util.spec_from_file_location("build_linguistic_diagnostic", SCRIPT)
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)

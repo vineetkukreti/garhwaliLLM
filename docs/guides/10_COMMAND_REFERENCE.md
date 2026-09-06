@@ -69,48 +69,46 @@ Canonical configuration-driven path:
 python scripts/train.py --config configs/experiments/exp_v2_mt5.yaml
 ```
 
-`scripts/train_seq2seq.py` remains a compatibility entry point for historical
-notebooks. Hosted notebooks should call the same reusable package where the
-runtime bundle permits it.
+`train_seq2seq.py` was merged into `train.py`; use `--set` for any override
+instead of a second script. Hosted notebooks should call the same reusable
+package where the runtime bundle permits it.
 
-For a smoke test, edit/override:
+For a smoke test, override via `--set`:
 
-```text
-max_train_samples=100
-max_eval_samples=50
-max_steps=20
-save_steps=10
-eval_steps=10
+```bash
+python scripts/train.py --config configs/mt5_small.yaml \
+  --set max_train_samples=100 --set max_eval_samples=50 \
+  --set max_steps=20 --set save_steps=10 --set eval_steps=10
 ```
 
 ## 6. Evaluate
 
 ```bash
-python scripts/evaluate.py \
-  --model-dir artifacts/experiments/exp-v2-mt5-defensible/best \
-  --test-file data/staging/v2_splits/test.jsonl \
-  --output-dir artifacts/reports/exp-v2-mt5-defensible-test \
-  --batch-size 8
+python scripts/evaluate.py --config configs/evaluate.yaml \
+  --set model_dir=artifacts/experiments/exp-v2-mt5-defensible/best \
+  --set test_file=data/staging/v2_splits/test.jsonl \
+  --set output_dir=artifacts/reports/exp-v2-mt5-defensible-test \
+  --set batch_size=8
 ```
 
 ## 7. Translate
 
 ```bash
-python scripts/predict.py \
-  --model-dir mt5_garhwali_fine_tuned \
-  --source-lang hi \
-  --target-lang gbm \
-  --text "मैं ठीक हूँ।"
+python scripts/predict.py --config configs/predict.yaml \
+  --set model_dir=mt5_garhwali_fine_tuned \
+  --set source_lang=hi \
+  --set target_lang=gbm \
+  --set text="मैं ठीक हूँ।"
 ```
 
 Reverse direction:
 
 ```bash
-python scripts/predict.py \
-  --model-dir mt5_garhwali_fine_tuned \
-  --source-lang gbm \
-  --target-lang hi \
-  --text "मैं ठीक छौं।"
+python scripts/predict.py --config configs/predict.yaml \
+  --set model_dir=mt5_garhwali_fine_tuned \
+  --set source_lang=gbm \
+  --set target_lang=hi \
+  --set text="मैं ठीक छौं।"
 ```
 
 ## 8. Generate synthetic Hindi -> Garhwali candidates
@@ -119,13 +117,13 @@ The agent reads `GARHWALI_SONG_API` from `.env` or the environment and writes
 draft records to `data/staging/synthetic_hi_gbm.jsonl`.
 
 ```bash
-PYTHONPATH=src python scripts/generate_synthetic_hi_gbm.py --limit 10
+PYTHONPATH=src python workflows/data_generation/generate_synthetic_hi_gbm.py --limit 10
 ```
 
 Dry-run without calling the API:
 
 ```bash
-PYTHONPATH=src python scripts/generate_synthetic_hi_gbm.py --limit 3 --dry-run
+PYTHONPATH=src python workflows/data_generation/generate_synthetic_hi_gbm.py --limit 3 --dry-run
 ```
 
 If `GARHWALI_SONG_API` is an API key instead of a URL, also set:

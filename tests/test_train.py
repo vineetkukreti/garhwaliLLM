@@ -3,10 +3,10 @@ import sys
 from pathlib import Path
 
 _SPEC = importlib.util.spec_from_file_location(
-    "train_seq2seq", Path(__file__).resolve().parent.parent / "scripts" / "train_seq2seq.py"
+    "train", Path(__file__).resolve().parent.parent / "scripts" / "train.py"
 )
 train_seq2seq = importlib.util.module_from_spec(_SPEC)
-sys.modules.setdefault("train_seq2seq", train_seq2seq)
+sys.modules.setdefault("train", train_seq2seq)
 _SPEC.loader.exec_module(train_seq2seq)
 
 select_frozen = train_seq2seq.select_frozen

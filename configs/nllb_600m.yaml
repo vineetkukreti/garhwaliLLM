@@ -2,7 +2,7 @@
 #
 # NLLB has NO Garhwali language code. Repo convention: use `hin_Deva` as the
 # proxy for `gbm` on BOTH sides (see NLLB_LANG_CODES in
-# src/garhwali_mt/normalization.py and scripts/evaluate_model.py). This means
+# src/garhwali_mt/normalization.py and scripts/evaluate.py). This means
 # gbm->hi degenerates to a Hindi-approximation task and hi->gbm has no true
 # target code. Documented limitation, identical to the M0 baseline convention.
 #

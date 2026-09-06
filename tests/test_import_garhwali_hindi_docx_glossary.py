@@ -7,7 +7,7 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location(
     "import_garhwali_hindi_docx_glossary",
-    _ROOT / "scripts" / "import_garhwali_hindi_docx_glossary.py",
+    _ROOT / "workflows" / "extraction" / "import_garhwali_hindi_docx_glossary.py",
 )
 importer = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(importer)

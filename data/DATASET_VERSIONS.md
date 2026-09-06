@@ -27,7 +27,7 @@ carries a canary. Never copy benchmark rows into any version above.
 
 The advisory file `changes_to_existing_sources.json` is tracked as a
 read-only feedback input, not as `v3` or a replacement for V2. Run
-`PYTHONPATH=src python scripts/audit_v2_feedback.py` to create the deterministic
+`PYTHONPATH=src python workflows/audit/audit_v2_feedback.py` to create the deterministic
 artifacts under `data/v2/feedback_v1/`:
 
 * `audit_report.json` validates the advisory and canonical V2 schema, records

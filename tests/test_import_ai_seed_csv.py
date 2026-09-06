@@ -6,7 +6,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location(
-    "import_ai_seed_csv", _ROOT / "scripts" / "import_ai_seed_csv.py"
+    "import_ai_seed_csv", _ROOT / "workflows" / "extraction" / "import_ai_seed_csv.py"
 )
 importer = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(importer)

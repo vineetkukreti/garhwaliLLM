@@ -1,3 +1,4 @@
+
 # Repository Rules — Garhwali MT
 
 Binding conventions for this repository. If a situation is not covered here, follow
@@ -14,30 +15,31 @@ before merging. Nothing merges from `scratch/`. Nothing stays in `scratch/` afte
 Every top-level directory has exactly one purpose. If your file does not clearly belong
 to one of these, it belongs in `scratch/`.
 
-| Directory | Contains | Git | Mutable? |
-|---|---|---|---|
-| `src/garhwali_mt/` | Reusable, tested, importable ML code | Tracked | Yes |
-| `app/` | API + UI serving layer. No ML logic. | Tracked | Yes |
-| `configs/` | YAML/JSON configuration and schemas | Tracked | Yes |
-| `data/raw/` | Untouched source material | Ignored | Append-only |
-| `data/staging/` | Candidates awaiting audit | Ignored | Yes |
-| `data/curated/` | Released dataset versions | Ignored (metadata tracked) | **Frozen** |
-| `data/benchmark/` | Evaluation sets | Ignored (metadata tracked) | **Frozen** |
-| `data/manifests/` | Checksums, source registry | Tracked | Append-only |
-| `resources/` | Lexicon, grammar, matrices — inputs, not splits | Tracked | Yes |
-| `experiments/` | Research records, one dir per experiment | Tracked | **Frozen once complete** |
-| `artifacts/runs/` | Checkpoints, optimizer state, run manifests | Ignored | **Frozen** |
-| `artifacts/promoted_models/` | Models that passed promotion gates | Ignored | **Frozen** |
-| `workflows/` | Research/generation code. May be messy. | Tracked | Yes |
-| `scripts/` | Thin CLI entrypoints only | Tracked | Yes |
-| `reports/` | Generated metrics, audits, predictions | Tracked | **Generated only** |
-| `releases/` | Packaged zips for distribution | Ignored | **Frozen** |
-| `notebooks/` | Exploration and analysis | Tracked | Yes |
-| `docs/` | Specifications, guides, ADRs | Tracked | Yes |
-| `tests/` | Test suite mirroring `src/` | Tracked | Yes |
-| `archive/` | Dead code and data kept for history | Tracked | **Read-only** |
-| `scratch/` | Personal throwaway work | Ignored | Yes |
-| `tmp/` | Machine-generated intermediates | Ignored | Yes |
+
+| Directory                    | Contains                                         | Git                        | Mutable?                 |
+| ------------------------------ | -------------------------------------------------- | ---------------------------- | -------------------------- |
+| `src/garhwali_mt/`           | Reusable, tested, importable ML code             | Tracked                    | Yes                      |
+| `app/`                       | API + UI serving layer. No ML logic.             | Tracked                    | Yes                      |
+| `configs/`                   | YAML/JSON configuration and schemas              | Tracked                    | Yes                      |
+| `data/raw/`                  | Untouched source material                        | Ignored                    | Append-only              |
+| `data/staging/`              | Candidates awaiting audit                        | Ignored                    | Yes                      |
+| `data/curated/`              | Released dataset versions                        | Ignored (metadata tracked) | **Frozen**               |
+| `data/benchmark/`            | Evaluation sets                                  | Ignored (metadata tracked) | **Frozen**               |
+| `data/manifests/`            | Checksums, source registry                       | Tracked                    | Append-only              |
+| `resources/`                 | Lexicon, grammar, matrices — inputs, not splits | Tracked                    | Yes                      |
+| `experiments/`               | Research records, one dir per experiment         | Tracked                    | **Frozen once complete** |
+| `artifacts/runs/`            | Checkpoints, optimizer state, run manifests      | Ignored                    | **Frozen**               |
+| `artifacts/promoted_models/` | Models that passed promotion gates               | Ignored                    | **Frozen**               |
+| `workflows/`                 | Research/generation code. May be messy.          | Tracked                    | Yes                      |
+| `scripts/`                   | Thin CLI entrypoints only                        | Tracked                    | Yes                      |
+| `reports/`                   | Generated metrics, audits, predictions           | Tracked                    | **Generated only**       |
+| `releases/`                  | Packaged zips for distribution                   | Ignored                    | **Frozen**               |
+| `notebooks/`                 | Exploration and analysis                         | Tracked                    | Yes                      |
+| `docs/`                      | Specifications, guides, ADRs                     | Tracked                    | Yes                      |
+| `tests/`                     | Test suite mirroring`src/`                       | Tracked                    | Yes                      |
+| `archive/`                   | Dead code and data kept for history              | Tracked                    | **Read-only**            |
+| `scratch/`                   | Personal throwaway work                          | Ignored                    | Yes                      |
+| `tmp/`                       | Machine-generated intermediates                  | Ignored                    | Yes                      |
 
 **Frozen** means: never edit in place. Create a new version instead.
 **Generated only** means: never hand-edit. If a number is wrong, fix the script and rerun.
@@ -62,11 +64,13 @@ to one of these, it belongs in `scratch/`.
 Archive when the artifact carries research information. Delete when it does not.
 
 **Archive** (`archive/code/`, `archive/data/`):
+
 - Superseded generation scripts that produced a released dataset
 - Failed pipelines whose failure is documented
 - Data that was quarantined for linguistic reasons
 
 **Delete outright**:
+
 - Duplicate copies of files that exist elsewhere in the repo
 - Symlinked shadow trees
 - `scratch/` and `tmp/` contents
@@ -99,19 +103,20 @@ it is a historical record.
 
 ## 5. Naming
 
-| Thing | Pattern | Example |
-|---|---|---|
-| Experiment ID | `EXP-NNN` | `EXP-014` |
-| Experiment dir | `exp_NNN_<model>_<data>_<change>` | `exp_014_mt5_v2_tuned` |
-| Experiment config | matches dir name | `configs/experiments/exp_014_mt5_v2_tuned.yaml` |
-| Run dir | `artifacts/runs/<exp_dir_name>/` | — |
-| Report dir | `reports/evaluation/<exp_dir_name>/` | — |
-| Dataset version | `vN` or `vN_M`, no adjectives | `v4_1` not `v4_1_golden` |
-| Resource file | `<domain>_<content>.jsonl` | `lexicon_core_117.jsonl` |
-| Notebook | `NN_<topic>.ipynb` | `03_v4_error_analysis.ipynb` |
-| ADR | `ADR-NNN-<slug>.md` | `ADR-004-freeze-v4-splits.md` |
-| Branch | `<type>/<short-slug>` | `data/v5-candidates`, `exp/014-mt5-tuned` |
-| Release tag | `data-v4.1`, `model-v4-mt5`, `code-v1.2.0` | — |
+
+| Thing             | Pattern                                    | Example                                         |
+| ------------------- | -------------------------------------------- | ------------------------------------------------- |
+| Experiment ID     | `EXP-NNN`                                  | `EXP-014`                                       |
+| Experiment dir    | `exp_NNN_<model>_<data>_<change>`          | `exp_014_mt5_v2_tuned`                          |
+| Experiment config | matches dir name                           | `configs/experiments/exp_014_mt5_v2_tuned.yaml` |
+| Run dir           | `artifacts/runs/<exp_dir_name>/`           | —                                              |
+| Report dir        | `reports/evaluation/<exp_dir_name>/`       | —                                              |
+| Dataset version   | `vN` or `vN_M`, no adjectives              | `v4_1` not `v4_1_golden`                        |
+| Resource file     | `<domain>_<content>.jsonl`                 | `lexicon_core_117.jsonl`                        |
+| Notebook          | `NN_<topic>.ipynb`                         | `03_v4_error_analysis.ipynb`                    |
+| ADR               | `ADR-NNN-<slug>.md`                        | `ADR-004-freeze-v4-splits.md`                   |
+| Branch            | `<type>/<short-slug>`                      | `data/v5-candidates`, `exp/014-mt5-tuned`       |
+| Release tag       | `data-v4.1`, `model-v4-mt5`, `code-v1.2.0` | —                                              |
 
 **Banned in any tracked filename**: `final`, `new`, `old`, `latest`, `real`, `fixed`,
 `copy`, `temp`, `test_<n>`, `v2` as a suffix on a script, dates in a script name,
@@ -406,36 +411,36 @@ location, date, notes.
 
 ## Checklist — new dataset version
 
-- [ ] Sources listed in `data/manifests/source_registry.csv` with licence status
-- [ ] Rights confirmed in `DATA_LICENSES.md`
-- [ ] Candidates built into `data/staging/`
-- [ ] Schema validation passes
-- [ ] Dialect / quality audit run, quarantine ledger written
-- [ ] Splits built with a fixed seed, `split_report.json` produced
-- [ ] Leakage gate passes against all prior test sets and benchmarks
-- [ ] `manifest.json` complete, SHA256 committed to `data/manifests/`
-- [ ] `README.md` written, `data/DATASET_VERSIONS.md` updated
-- [ ] Frozen, tagged, `CHANGELOG.md` updated
+- [ ]  Sources listed in `data/manifests/source_registry.csv` with licence status
+- [ ]  Rights confirmed in `DATA_LICENSES.md`
+- [ ]  Candidates built into `data/staging/`
+- [ ]  Schema validation passes
+- [ ]  Dialect / quality audit run, quarantine ledger written
+- [ ]  Splits built with a fixed seed, `split_report.json` produced
+- [ ]  Leakage gate passes against all prior test sets and benchmarks
+- [ ]  `manifest.json` complete, SHA256 committed to `data/manifests/`
+- [ ]  `README.md` written, `data/DATASET_VERSIONS.md` updated
+- [ ]  Frozen, tagged, `CHANGELOG.md` updated
 
 ## Checklist — new experiment
 
-- [ ] Next free `EXP-NNN` reserved in the registry
-- [ ] Config written, validated, committed
-- [ ] Working tree clean before launch
-- [ ] Hypothesis written in `notes.md` **before** the run
-- [ ] Run completes; `metadata.json` and `metrics.json` written
-- [ ] Evaluated on the frozen test set and diagnostic slices
-- [ ] Result and interpretation written, including if it failed
-- [ ] Registry regenerated
-- [ ] Promotion considered against Rule 12, decision recorded
+- [ ]  Next free `EXP-NNN` reserved in the registry
+- [ ]  Config written, validated, committed
+- [ ]  Working tree clean before launch
+- [ ]  Hypothesis written in `notes.md` **before** the run
+- [ ]  Run completes; `metadata.json` and `metrics.json` written
+- [ ]  Evaluated on the frozen test set and diagnostic slices
+- [ ]  Result and interpretation written, including if it failed
+- [ ]  Registry regenerated
+- [ ]  Promotion considered against Rule 12, decision recorded
 
 ## Checklist — promoting a model
 
-- [ ] Beats current production model on held-out test
-- [ ] No unexplained regression on any diagnostic slice
-- [ ] Stress-test report written
-- [ ] Experiment record complete, `git_dirty: false`
-- [ ] Weights pushed to external storage, checksum committed
-- [ ] `configs/base.yaml` default updated
-- [ ] ADR written if the serving default changed
-- [ ] Tagged and recorded in `CHANGELOG.md`
+- [ ]  Beats current production model on held-out test
+- [ ]  No unexplained regression on any diagnostic slice
+- [ ]  Stress-test report written
+- [ ]  Experiment record complete, `git_dirty: false`
+- [ ]  Weights pushed to external storage, checksum committed
+- [ ]  `configs/base.yaml` default updated
+- [ ]  ADR written if the serving default changed
+- [ ]  Tagged and recorded in `CHANGELOG.md`

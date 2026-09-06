@@ -34,9 +34,9 @@ python scripts/validate_corpus.py --input data/gold/corpus.jsonl --schema config
 python scripts/build_indicgenbench_benchmark.py --output-dir data/benchmark/indicgenbench
 python scripts/check_leakage.py               # nonzero exit on train/benchmark collision — CI gate
 python scripts/build_splits.py --input data/gold/corpus.jsonl --output-dir data/gold/splits --seed 42
-python scripts/train_seq2seq.py --config configs/mt5_small.yaml
-python scripts/evaluate_model.py --model-dir outputs/mt5-small/best --test-file data/benchmark/test.jsonl --output-dir reports/mt5-small
-python scripts/translate.py --model-dir outputs/mt5-small/best --source-lang gbm --target-lang hi --text "..."
+python scripts/train.py --config configs/mt5_small.yaml
+python scripts/evaluate.py --config configs/evaluate.yaml --set model_dir=outputs/mt5-small/best --set test_file=data/benchmark/test.jsonl --set output_dir=reports/mt5-small
+python scripts/predict.py --config configs/predict.yaml --set model_dir=outputs/mt5-small/best --set source_lang=gbm --set target_lang=hi --set text="..."
 
 PYTHONPATH=src .venv/bin/python scripts/smoke_test_training.py   # throwaway end-to-end plumbing check
 ```
@@ -59,12 +59,12 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000    # /health /ready /v1/translat
 - `normalization.py` — `normalize_text()` does conservative NFC-only cleanup that *preserves* Garhwali spelling variation (raw text is kept alongside normalized). `task_prefix()` builds the direction prefix (`"translate Garhwali to Hindi: "`) and is the contract shared by data prep, training, and inference — changing it defines a new experiment. `NLLB_LANG_CODES` maps `gbm → hin_Deva` (Hindi proxy, since NLLB has no Garhwali code).
 - `io.py` — streaming JSONL read/write + SHA-256 helpers. JSONL is the canonical format.
 - `quality.py` — deterministic explainable *warnings* (not auto-reject): script fraction, length ratio, benchmark near-dup, etc.
-- `inference.py` — `Translator` loads tokenizer/model once and exposes `.translate()`; both `scripts/translate.py` and `app/main.py` call it so manual tests and production can't drift.
+- `inference.py` — `Translator` loads tokenizer/model once and exposes `.translate()`; both `scripts/predict.py` and `app/main.py` call it so manual tests and production can't drift.
 - `review.py` — annotation review / adjudication workflow logic.
 
-**Training** (`scripts/train_seq2seq.py`): YAML config → HF `datasets` → per-direction prefix → separate source/target tokenization → `Seq2SeqTrainer` → SacreBLEU + chrF++ at eval → best checkpoint by **chrF++** → writes dataset/config hashes + metrics. Configs in `configs/*.yaml` differ by model + experiment (synthetic, lexicon-augmented, etc.). For QLoRA, create a *separate* `train_qlora.py` — do not modify the baseline script.
+**Training** (`scripts/train.py`): YAML config → HF `datasets` → per-direction prefix → separate source/target tokenization → `Seq2SeqTrainer` → SacreBLEU + chrF++ at eval → best checkpoint by **chrF++** → writes dataset/config hashes + metrics. Configs in `configs/*.yaml` differ by model + experiment (synthetic, lexicon-augmented, etc.). For QLoRA, create a *separate* `train_qlora.py` — do not modify the baseline script.
 
-**Corpus building**: `scripts/import_*.py` parse a specific source (AI seed CSV, DOCX glossary, hikinegi HF dataset) into staging JSONL; `build_experimental_corpus.py` merges sources into reproducible splits (`--include-lexicon` adds DOCX glossary entries). `corpus_status.py` / `aggregate_m0_baseline.py` report state.
+**Corpus building**: `workflows/extraction/import_*.py` parse a specific source (AI seed CSV, DOCX glossary, hikinegi HF dataset) into staging JSONL; `workflows/data_generation/build_experimental_corpus.py` merges sources into reproducible splits (`--include-lexicon` adds DOCX glossary entries). `corpus_status.py` / `workflows/audit/aggregate_m0_baseline.py` report state.
 
 ## Project-specific rules
 
@@ -73,4 +73,4 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000    # /health /ready /v1/translat
 - Split by document/speaker/channel/collection group, never randomly by sentence.
 - Pin immutable model revisions for real training runs (not `main`). Keep `report_to=[]`; wire MLflow/W&B via env vars only.
 - Always report human evaluation alongside BLEU/chrF++; never call a result "accuracy".
-- Synthetic output (`scripts/generate_synthetic_hi_gbm.py`, reads `GARHWALI_SONG_API` from `.env`) stays in staging until a native speaker reviews it.
+- Synthetic output (`workflows/data_generation/generate_synthetic_hi_gbm.py`, reads `GARHWALI_SONG_API` from `.env`) stays in staging until a native speaker reviews it.

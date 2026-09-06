@@ -6,7 +6,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location(
-    "generate_synthetic_hi_gbm", _ROOT / "scripts" / "generate_synthetic_hi_gbm.py"
+    "generate_synthetic_hi_gbm", _ROOT / "workflows" / "data_generation" / "generate_synthetic_hi_gbm.py"
 )
 agent = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(agent)

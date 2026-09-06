@@ -2,9 +2,9 @@
 """End-to-end plumbing test for the fine-tuning pipeline.
 
 Generates a tiny THROWAWAY synthetic corpus (nonsense text is fine — this tests
-wiring, not translation quality), runs ``scripts/train_seq2seq.py`` for a couple
+wiring, not translation quality), runs ``scripts/train.py`` for a couple
 of epochs on a few dozen samples, checks that the expected artifacts appear, then
-runs ``scripts/evaluate_model.py`` against the resulting checkpoint to prove the
+runs ``scripts/evaluate.py`` against the resulting checkpoint to prove the
 train -> evaluate handoff works.
 
 NEVER touches data/benchmark, data/curated/gold, or data/staging. Everything is written
@@ -223,8 +223,8 @@ def main() -> int:
         config_path = build_config(scratch, args.model_type, train_file, val_file)
         output_dir = scratch / "run"
 
-        train_rc = run([python, "scripts/train_seq2seq.py", "--config", str(config_path)])
-        checks.append(("train_seq2seq.py exits 0", train_rc == 0))
+        train_rc = run([python, "scripts/train.py", "--config", str(config_path)])
+        checks.append(("train.py exits 0", train_rc == 0))
 
         best_dir = output_dir / "best"
         has_model = (best_dir / "config.json").exists() and any(
@@ -250,26 +250,29 @@ def main() -> int:
             eval_rc = run(
                 [
                     python,
-                    "scripts/evaluate_model.py",
-                    "--model-dir",
-                    str(best_dir),
-                    "--model-type",
-                    args.model_type,
-                    "--test-file",
-                    str(val_file),
-                    "--output-dir",
-                    str(eval_out),
-                    "--batch-size",
-                    "4",
-                    "--num-beams",
-                    "1",
-                    "--max-new-tokens",
-                    "64",
-                    "--fp16",
+                    "scripts/evaluate.py",
+                    "--config",
+                    "configs/evaluate.yaml",
+                    "--set",
+                    f"model_dir={best_dir}",
+                    "--set",
+                    f"model_type={args.model_type}",
+                    "--set",
+                    f"test_file={val_file}",
+                    "--set",
+                    f"output_dir={eval_out}",
+                    "--set",
+                    "batch_size=4",
+                    "--set",
+                    "num_beams=1",
+                    "--set",
+                    "max_new_tokens=64",
+                    "--set",
+                    "fp16=true",
                 ]
             )
             eval_ok = eval_rc == 0 and (eval_out / "metrics.json").exists()
-        checks.append(("evaluate_model.py train->eval handoff works", eval_ok))
+        checks.append(("evaluate.py train->eval handoff works", eval_ok))
 
         vram = peak_vram_mib()
         if vram is not None:

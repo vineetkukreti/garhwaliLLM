@@ -74,6 +74,7 @@ ID/output path instead of overwriting them.
 
 ## Backward compatibility
 
-`scripts/train_seq2seq.py`, `evaluate_model.py`, and `translate.py` remain valid
-for existing notebooks. Canonical aliases are `train.py`, `evaluate.py`, and
-`predict.py`. Existing data/model files were not moved or deleted.
+`train_seq2seq.py`, `evaluate_model.py`, and `translate.py` were merged into
+their canonical counterparts (`train.py`, `evaluate.py`, `predict.py`) during
+the Phase 3 script consolidation; the separate compatibility scripts no longer
+exist. Existing data/model files were not moved or deleted.

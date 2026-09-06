@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build_v2_corpus.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "workflows" / "data_generation" / "build_v2_corpus.py"
 spec = importlib.util.spec_from_file_location("build_v2_corpus", SCRIPT)
 build_v2 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_v2)

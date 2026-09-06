@@ -3,7 +3,7 @@ from pathlib import Path
 
 _spec = importlib.util.spec_from_file_location(
     "build_experimental_corpus",
-    Path(__file__).resolve().parents[1] / "scripts" / "build_experimental_corpus.py",
+    Path(__file__).resolve().parents[1] / "workflows" / "data_generation" / "build_experimental_corpus.py",
 )
 _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)

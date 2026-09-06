@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "audit_v2_feedback.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "workflows" / "audit" / "audit_v2_feedback.py"
 spec = importlib.util.spec_from_file_location("audit_v2_feedback", SCRIPT)
 audit_module = importlib.util.module_from_spec(spec)
 assert spec.loader is not None

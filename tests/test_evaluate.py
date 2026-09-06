@@ -3,8 +3,8 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "evaluate_model.py"
-spec = importlib.util.spec_from_file_location("evaluate_model", SCRIPT)
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "evaluate.py"
+spec = importlib.util.spec_from_file_location("evaluate", SCRIPT)
 evaluate_model = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evaluate_model)
 score = evaluate_model.score
