@@ -1,0 +1,30 @@
+[
+  {
+    "line": 2,
+    "pair_id": "annot-5f2e81b28a729596baaa",
+    "warnings": [
+      "number_mismatch"
+    ]
+  },
+  {
+    "line": 45,
+    "pair_id": "ai-seed-gh-00001-hi-gbm",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 214,
+    "pair_id": "ai-seed-gh-00086-hi-gbm",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5321,
+    "pair_id": "ai-seed-gh-fam-00026-hi-gbm",
+    "warnings": [
+      "identical_source_target"
+    ]
+  }
+]

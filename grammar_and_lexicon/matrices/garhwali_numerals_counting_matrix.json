@@ -1,0 +1,305 @@
+{
+  "metadata": {
+    "title": "Garhwali Numerals, Counting & Measure Matrix",
+    "source": "Govind Chatak (Garhwali Bhasha §116), LSI Vol IX Pt IV, and native speaker verification",
+    "version": "v4.0"
+  },
+  "cardinals_1_to_30": {
+    "1": {
+      "hi": "एक",
+      "gbm": "एक / यख",
+      "translit": "ek / yakh"
+    },
+    "2": {
+      "hi": "दो",
+      "gbm": "दुई / द्वी",
+      "translit": "dui / dwi"
+    },
+    "3": {
+      "hi": "तीन",
+      "gbm": "तीन",
+      "translit": "teen"
+    },
+    "4": {
+      "hi": "चार",
+      "gbm": "चार",
+      "translit": "chaar"
+    },
+    "5": {
+      "hi": "पाँच",
+      "gbm": "पांच",
+      "translit": "paanch"
+    },
+    "6": {
+      "hi": "छह",
+      "gbm": "छव / छ",
+      "translit": "chhav / chha"
+    },
+    "7": {
+      "hi": "सात",
+      "gbm": "सात",
+      "translit": "saat"
+    },
+    "8": {
+      "hi": "आठ",
+      "gbm": "आठ",
+      "translit": "aath"
+    },
+    "9": {
+      "hi": "नौ",
+      "gbm": "नौ",
+      "translit": "nau"
+    },
+    "10": {
+      "hi": "दस",
+      "gbm": "दस",
+      "translit": "das"
+    },
+    "11": {
+      "hi": "ग्यारह",
+      "gbm": "ग्यार / ग्यारा",
+      "translit": "gyaar"
+    },
+    "12": {
+      "hi": "बारह",
+      "gbm": "बार / बारा",
+      "translit": "baar"
+    },
+    "13": {
+      "hi": "तेरह",
+      "gbm": "तेर / तेरा",
+      "translit": "ter"
+    },
+    "14": {
+      "hi": "चौदह",
+      "gbm": "चौद / चौदा",
+      "translit": "chaud"
+    },
+    "15": {
+      "hi": "पंद्रह",
+      "gbm": "पनर / पंदरा",
+      "translit": "panar"
+    },
+    "16": {
+      "hi": "सोलह",
+      "gbm": "सोळ / सोला",
+      "translit": "sol"
+    },
+    "17": {
+      "hi": "सत्रह",
+      "gbm": "सत्तर / सतरा",
+      "translit": "sattar"
+    },
+    "18": {
+      "hi": "अठारह",
+      "gbm": "अठार / अठारा",
+      "translit": "athaar"
+    },
+    "19": {
+      "hi": "उन्नीस",
+      "gbm": "उन्नीस / उनैस",
+      "translit": "unnees / unais"
+    },
+    "20": {
+      "hi": "बीस",
+      "gbm": "बीस",
+      "translit": "bees"
+    },
+    "21": {
+      "hi": "इक्कीस",
+      "gbm": "इक्कीस / इकईस",
+      "translit": "ikkees"
+    },
+    "22": {
+      "hi": "बाईस",
+      "gbm": "बाईस / बईस",
+      "translit": "baees"
+    },
+    "23": {
+      "hi": "तेईस",
+      "gbm": "तेईस",
+      "translit": "te-ees"
+    },
+    "24": {
+      "hi": "चौबीस",
+      "gbm": "चौबीस",
+      "translit": "chaubees"
+    },
+    "25": {
+      "hi": "पच्चीस",
+      "gbm": "पच्चीस / पचीस",
+      "translit": "pachchees"
+    },
+    "26": {
+      "hi": "छब्बीस",
+      "gbm": "छब्बीस",
+      "translit": "chhabbees"
+    },
+    "27": {
+      "hi": "सत्ताईस",
+      "gbm": "सत्ताईस",
+      "translit": "sattaees"
+    },
+    "28": {
+      "hi": "अट्ठाईस",
+      "gbm": "अट्ठाईस / अठ्ठैस",
+      "translit": "atthaees"
+    },
+    "29": {
+      "hi": "उनतीस",
+      "gbm": "उनतीस / उनती",
+      "translit": "unatees"
+    },
+    "30": {
+      "hi": "तीस",
+      "gbm": "तीस",
+      "translit": "tees"
+    }
+  },
+  "higher_cardinals": {
+    "40": {
+      "hi": "चालीस",
+      "gbm": "चालीस / चाळिस",
+      "translit": "chaalees"
+    },
+    "50": {
+      "hi": "पचास",
+      "gbm": "पचास",
+      "translit": "pachaas"
+    },
+    "60": {
+      "hi": "साठ",
+      "gbm": "साठ",
+      "translit": "saath"
+    },
+    "70": {
+      "hi": "सत्तर",
+      "gbm": "सत्तर",
+      "translit": "sattar"
+    },
+    "80": {
+      "hi": "अस्सी",
+      "gbm": "अस्सी",
+      "translit": "assee"
+    },
+    "90": {
+      "hi": "नब्बे",
+      "gbm": "नब्बे / नब्बै",
+      "translit": "nabbe"
+    },
+    "100": {
+      "hi": "सौ",
+      "gbm": "सौ / सै",
+      "translit": "sau / sai"
+    },
+    "1000": {
+      "hi": "हज़ार",
+      "gbm": "हजार / हजारू",
+      "translit": "hajaar"
+    },
+    "100000": {
+      "hi": "लाख",
+      "gbm": "लाख",
+      "translit": "laakh"
+    }
+  },
+  "fractions": {
+    "0.25": {
+      "hi": "चौथाई / पाव",
+      "gbm": "पाव / चोत",
+      "example": "एक पाव तेल"
+    },
+    "0.5": {
+      "hi": "आधा",
+      "gbm": "अध्धो / आधो",
+      "example": "अध्धो गिलास दूध"
+    },
+    "0.75": {
+      "hi": "पौन",
+      "gbm": "पौण / पौणा",
+      "example": "पौणा घण्टा"
+    },
+    "1.25": {
+      "hi": "सवा",
+      "gbm": "सवा",
+      "example": "सवा किलो चवळ"
+    },
+    "1.5": {
+      "hi": "डेढ़",
+      "gbm": "देड / डेढ",
+      "example": "देड बजे बस आळी"
+    },
+    "2.5": {
+      "hi": "ढाई",
+      "gbm": "अढाई / ढाई",
+      "example": "अढाई किलो आलू"
+    }
+  },
+  "ordinals": {
+    "1st": {
+      "hi": "पहला",
+      "gbm_m": "पैलो",
+      "gbm_f": "पैली",
+      "example": "पैलो नौना (पहला बेटा)"
+    },
+    "2nd": {
+      "hi": "दूसरा",
+      "gbm_m": "दूजो / दोसरो",
+      "gbm_f": "दूजी / दोसरी",
+      "example": "दूजो कमरो"
+    },
+    "3rd": {
+      "hi": "तीसरा",
+      "gbm_m": "तीजो",
+      "gbm_f": "तीजी",
+      "example": "तीजो दिन"
+    },
+    "4th": {
+      "hi": "चौथा",
+      "gbm_m": "चौथो",
+      "gbm_f": "चौथी",
+      "example": "चौथो घर"
+    }
+  },
+  "aggregatives_and_collectives": {
+    "both": {
+      "hi": "दोनों",
+      "gbm": "दुय्यौं / द्वी / दोनू",
+      "example": "हाम दुय्यौं (हम दोनों)"
+    },
+    "all_three": {
+      "hi": "तीनों",
+      "gbm": "तीय्यौं / तीनू",
+      "example": "वे तीय्यौं भै (वे तीनों भाई)"
+    },
+    "all_four": {
+      "hi": "चारों",
+      "gbm": "चौय्यौं / चारू",
+      "example": "चारू दिशा मा"
+    },
+    "all_five": {
+      "hi": "पाँचों",
+      "gbm": "पंच्यौं / पांचू",
+      "example": "पंच्यौं पाण्डव"
+    }
+  },
+  "currency_and_measures": {
+    "rupee": {
+      "hi": "रुपया",
+      "gbm": "टका",
+      "plural_hi": "रुपये",
+      "plural_gbm": "टका",
+      "example": "दस टका (दस रुपये)"
+    },
+    "person_classifier": {
+      "hi": "लोग / आदमी",
+      "gbm": "जाणा / मनखि",
+      "example": "चार जाणा (चार लोग)"
+    },
+    "cattle_classifier": {
+      "hi": "पशु / बकरियां",
+      "gbm": "मणा",
+      "example": "तीन मणा बाखरि (तीन बकरियां)"
+    }
+  }
+}

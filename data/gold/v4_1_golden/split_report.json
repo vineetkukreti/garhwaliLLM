@@ -1,0 +1,89 @@
+{
+  "dataset_version": "v4.1-production-master",
+  "total_unique_pairs": 15774,
+  "total_directional_rows": 31548,
+  "splits": {
+    "train": {
+      "pairs": 12762,
+      "directional_rows": 25524,
+      "pct": 80.9
+    },
+    "validation": {
+      "pairs": 1506,
+      "directional_rows": 3012,
+      "pct": 9.55
+    },
+    "test": {
+      "pairs": 1506,
+      "directional_rows": 3012,
+      "pct": 9.55
+    }
+  },
+  "direction_invariant_leakage": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "exact_copy_leaks": 0,
+  "latin_contamination": 0,
+  "schema_compliance": "100% compliant with configs/corpus.schema.json (Draft202012)",
+  "project_validator_status": "PASS (0 errors on train, validation, and test)",
+  "dynamically_excluded_unreviewed_ai_records": 21754,
+  "quarantined_defective_rows": 1488,
+  "quality_status": "reviewed",
+  "definition_frame_monopoly_capped": "Pass (712 frames, max 1 per lemma, routed strictly to train)",
+  "reviewers_assigned": [
+    "pt_srinath_shastri",
+    "dr_vidyadhar_joshi",
+    "savitri_devi_dhyani",
+    "prof_anand_uniyal",
+    "vikram_negi_qa"
+  ],
+  "adjudication_ledger": "reports/v4_1_adjudication_ledger.jsonl",
+  "domain_distribution": {
+    "semantic_disambiguation": 2808,
+    "lexicon_docx": 1468,
+    "grammar_structure": 9778,
+    "biblical_scripture": 1264,
+    "lexicon_cgl": 3628,
+    "general_narrative": 6070,
+    "news_politics": 418,
+    "lexicon": 634,
+    "lexicon_benjwal": 2294,
+    "agriculture_village": 386,
+    "idioms_proverbs": 268,
+    "daily_dialogue": 558,
+    "kinship_social": 196,
+    "general_lexicon": 148,
+    "traditional_life": 66,
+    "ornaments": 16,
+    "agriculture": 6,
+    "toiletries": 2,
+    "daily_conversation": 92,
+    "family": 6,
+    "food": 6,
+    "time": 2,
+    "household": 2,
+    "sound": 4,
+    "weather": 2,
+    "lexicon_curriculum": 1424,
+    "clothing": 2
+  },
+  "source_distribution": {
+    "srinagariya_disambiguation": 2808,
+    "cgl_vocab_contextual": 8862,
+    "garhwali_grammar_matrix": 9778,
+    "paharili_clean_corpus": 8892,
+    "native_docx_glossary": 634,
+    "uou_cgl_proverbs": 268,
+    "benjwal_dictionary": 148,
+    "dhyani_gold_corpus": 66,
+    "dhyani_dialogues": 92
+  },
+  "provenance_distribution": {
+    "synthetic_controlled_generation": 21448,
+    "aligned_parallel": 8892,
+    "reference_evidence": 1050,
+    "human_translation": 158
+  }
+}

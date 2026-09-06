@@ -1,0 +1,221 @@
+{
+  "metadata": {
+    "title": "Kumaoni Dialect Contamination Screening and Purge Audit Report",
+    "project": "Garhwali Machine Translation v4",
+    "target_dialect": "Srinagariya (Central / Pauri) Garhwali",
+    "execution_timestamp": "2026-09-06T14:46:46.374604",
+    "status": "COMPLETED_PURGE_ENFORCED",
+    "quarantine_store": "data/staging/quarantine_kumaoni_contaminated.jsonl"
+  },
+  "summary": {
+    "total_corpus_screened": 54204,
+    "total_quarantined": 8,
+    "total_clean_retained": 54196,
+    "overall_contamination_rate_pct": 0.015,
+    "srinagariya_purity_level_pct": 99.985
+  },
+  "rule_violations_breakdown": {
+    "KUM_LEX_BUBU": 2,
+    "KUM_PRON_HAMRO": 6
+  },
+  "file_statistics": {
+    "data/staging/v4_splits/train.jsonl": {
+      "total_records": 28496,
+      "passed_clean": 28488,
+      "quarantined": 8,
+      "contamination_rate_pct": 0.028,
+      "status": "PURGED_AND_CLEAN"
+    },
+    "data/staging/v4_splits/validation.jsonl": {
+      "total_records": 3560,
+      "passed_clean": 3560,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "data/staging/v4_splits/test.jsonl": {
+      "total_records": 3560,
+      "passed_clean": 3560,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "v4_preparation/data_splits/paharili_aligned_pairs.jsonl": {
+      "total_records": 4967,
+      "passed_clean": 4967,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "v4_preparation/linguistic_source_books/paharili_aligned_pairs_batch1.jsonl": {
+      "total_records": 4967,
+      "passed_clean": 4967,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "v4_preparation/grammar_matrices/matrix_synthetic_pairs.jsonl": {
+      "total_records": 831,
+      "passed_clean": 831,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "data/staging/docx_glossary_gbm_hi_candidates.jsonl": {
+      "total_records": 509,
+      "passed_clean": 509,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "data/staging/ai_family_1000_hi_gbm_candidates.jsonl": {
+      "total_records": 1957,
+      "passed_clean": 1957,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "data/staging/ai_3000_hi_gbm_candidates.jsonl": {
+      "total_records": 4900,
+      "passed_clean": 4900,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "data/staging/ai_seed_hi_gbm_candidates.jsonl": {
+      "total_records": 364,
+      "passed_clean": 364,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "data/staging/synthetic_hi_gbm.jsonl": {
+      "total_records": 40,
+      "passed_clean": 40,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    },
+    "data/staging/hikinegi_en_gbm_candidates.jsonl": {
+      "total_records": 53,
+      "passed_clean": 53,
+      "quarantined": 0,
+      "contamination_rate_pct": 0.0,
+      "status": "CLEAN_PASS"
+    }
+  },
+  "sample_quarantined_violations": [
+    {
+      "id": "v4-90ab69598772-hi-gbm",
+      "file": "data/staging/v4_splits/train.jsonl",
+      "garhwali_text": "बूबू जी बैंक कब ग्या?",
+      "violations": [
+        {
+          "rule_id": "KUM_LEX_BUBU",
+          "rule_name": "Kumaoni Lexeme 'बूबू' (grandfather)",
+          "matched_token": "बूबू",
+          "severity": "HIGH",
+          "srinagariya_fix": "Use Srinagariya 'दादू' / 'बाबा'."
+        }
+      ]
+    },
+    {
+      "id": "v4-90ab69598772-gbm-hi",
+      "file": "data/staging/v4_splits/train.jsonl",
+      "garhwali_text": "बूबू जी बैंक कब ग्या?",
+      "violations": [
+        {
+          "rule_id": "KUM_LEX_BUBU",
+          "rule_name": "Kumaoni Lexeme 'बूबू' (grandfather)",
+          "matched_token": "बूबू",
+          "severity": "HIGH",
+          "srinagariya_fix": "Use Srinagariya 'दादू' / 'बाबा'."
+        }
+      ]
+    },
+    {
+      "id": "v4-9f5ac1c41877-hi-gbm",
+      "file": "data/staging/v4_splits/train.jsonl",
+      "garhwali_text": "बिमारि अर बुढापा का कारण हमरो पुराणा ब्ळद ब्याळ सबेर मरो।",
+      "violations": [
+        {
+          "rule_id": "KUM_PRON_HAMRO",
+          "rule_name": "Kumaoni Pronoun 'हमरो' / 'तमरो' / 'योले' / 'वोले'",
+          "matched_token": "हमरो",
+          "severity": "CRITICAL",
+          "srinagariya_fix": "Use Srinagariya pronouns 'हमार / हमारो / हमा', 'तुमार / तुमारो', 'यु बि', 'उ बि'."
+        }
+      ]
+    },
+    {
+      "id": "v4-9f5ac1c41877-gbm-hi",
+      "file": "data/staging/v4_splits/train.jsonl",
+      "garhwali_text": "बिमारि अर बुढापा का कारण हमरो पुराणा ब्ळद ब्याळ सबेर मरो।",
+      "violations": [
+        {
+          "rule_id": "KUM_PRON_HAMRO",
+          "rule_name": "Kumaoni Pronoun 'हमरो' / 'तमरो' / 'योले' / 'वोले'",
+          "matched_token": "हमरो",
+          "severity": "CRITICAL",
+          "srinagariya_fix": "Use Srinagariya pronouns 'हमार / हमारो / हमा', 'तुमार / तुमारो', 'यु बि', 'उ बि'."
+        }
+      ]
+    },
+    {
+      "id": "v4-ea0e5b8d400b-hi-gbm",
+      "file": "data/staging/v4_splits/train.jsonl",
+      "garhwali_text": "हमरो कुकुर रति का बगत परदेसी तैं देखिक जोर से भुकी।",
+      "violations": [
+        {
+          "rule_id": "KUM_PRON_HAMRO",
+          "rule_name": "Kumaoni Pronoun 'हमरो' / 'तमरो' / 'योले' / 'वोले'",
+          "matched_token": "हमरो",
+          "severity": "CRITICAL",
+          "srinagariya_fix": "Use Srinagariya pronouns 'हमार / हमारो / हमा', 'तुमार / तुमारो', 'यु बि', 'उ बि'."
+        }
+      ]
+    },
+    {
+      "id": "v4-ea0e5b8d400b-gbm-hi",
+      "file": "data/staging/v4_splits/train.jsonl",
+      "garhwali_text": "हमरो कुकुर रति का बगत परदेसी तैं देखिक जोर से भुकी।",
+      "violations": [
+        {
+          "rule_id": "KUM_PRON_HAMRO",
+          "rule_name": "Kumaoni Pronoun 'हमरो' / 'तमरो' / 'योले' / 'वोले'",
+          "matched_token": "हमरो",
+          "severity": "CRITICAL",
+          "srinagariya_fix": "Use Srinagariya pronouns 'हमार / हमारो / हमा', 'तुमार / तुमारो', 'यु बि', 'उ बि'."
+        }
+      ]
+    },
+    {
+      "id": "v4-053a623f885a-hi-gbm",
+      "file": "data/staging/v4_splits/train.jsonl",
+      "garhwali_text": "हमरो नाति फजिर छिटो उठिक स्कूल की उकाल चढ़लो।",
+      "violations": [
+        {
+          "rule_id": "KUM_PRON_HAMRO",
+          "rule_name": "Kumaoni Pronoun 'हमरो' / 'तमरो' / 'योले' / 'वोले'",
+          "matched_token": "हमरो",
+          "severity": "CRITICAL",
+          "srinagariya_fix": "Use Srinagariya pronouns 'हमार / हमारो / हमा', 'तुमार / तुमारो', 'यु बि', 'उ बि'."
+        }
+      ]
+    },
+    {
+      "id": "v4-053a623f885a-gbm-hi",
+      "file": "data/staging/v4_splits/train.jsonl",
+      "garhwali_text": "हमरो नाति फजिर छिटो उठिक स्कूल की उकाल चढ़लो।",
+      "violations": [
+        {
+          "rule_id": "KUM_PRON_HAMRO",
+          "rule_name": "Kumaoni Pronoun 'हमरो' / 'तमरो' / 'योले' / 'वोले'",
+          "matched_token": "हमरो",
+          "severity": "CRITICAL",
+          "srinagariya_fix": "Use Srinagariya pronouns 'हमार / हमारो / हमा', 'तुमार / तुमारो', 'यु बि', 'उ बि'."
+        }
+      ]
+    }
+  ]
+}

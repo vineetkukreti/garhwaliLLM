@@ -6,9 +6,11 @@ import time
 from pathlib import Path
 
 import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-from .normalization import normalize_text, task_prefix
+from .data.preprocessing import format_source_text
+from .models.factory import load_model, load_tokenizer
+from .models.generation import generation_kwargs
+from .normalization import normalize_text
 from .quality import grammar_flags, output_warnings
 
 
@@ -16,8 +18,8 @@ class Translator:
     def __init__(self, model_path: str | Path, *, device: str | None = None) -> None:
         self.model_path = str(model_path)
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-        self.tokenizer = AutoTokenizer.from_pretrained(self.model_path, use_fast=False)
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(self.model_path)
+        self.tokenizer = load_tokenizer(self.model_path, model_type="mt5")
+        self.model = load_model(self.model_path)
         self.model.to(self.device).eval()
 
     def translate(
@@ -35,7 +37,7 @@ class Translator:
         normalized = normalize_text(text)
         if not normalized:
             raise ValueError("Text must not be empty")
-        prompt = task_prefix(source_lang, target_lang) + normalized
+        prompt = format_source_text(normalized, source_lang, target_lang, model_type="mt5")
         inputs = self.tokenizer(
             prompt,
             return_tensors="pt",
@@ -46,11 +48,12 @@ class Translator:
         with torch.inference_mode():
             output = self.model.generate(
                 **inputs,
-                num_beams=num_beams,
-                do_sample=False,
-                max_new_tokens=max_new_tokens,
-                no_repeat_ngram_size=no_repeat_ngram_size,
-                repetition_penalty=repetition_penalty,
+                **generation_kwargs(
+                    num_beams=num_beams,
+                    max_new_tokens=max_new_tokens,
+                    no_repeat_ngram_size=no_repeat_ngram_size,
+                    repetition_penalty=repetition_penalty,
+                ),
             )
         prediction = self.tokenizer.decode(output[0], skip_special_tokens=True)
         latency_ms = (time.perf_counter() - started) * 1000
@@ -64,3 +67,16 @@ class Translator:
             "latency_ms": round(latency_ms, 2),
         }
 
+
+class GarhwaliTranslator(Translator):
+    """Backwards-compatible alias for Kaggle notebooks and evaluation scripts."""
+
+    @classmethod
+    def from_checkpoint(cls, checkpoint_path: str | Path, **kwargs) -> GarhwaliTranslator:
+        return cls(checkpoint_path, **kwargs)
+
+    def translate_text(
+        self, text: str, source_lang: str = "hi", target_lang: str = "gbm", **kwargs
+    ) -> str:
+        res = self.translate(text, source_lang, target_lang, **kwargs)
+        return res.get("translation", "")

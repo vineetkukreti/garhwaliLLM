@@ -1,0 +1,16 @@
+[
+  {
+    "line": 1,
+    "pair_id": "ai-seed-gh-00001-hi-gbm",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 170,
+    "pair_id": "ai-seed-gh-00086-hi-gbm",
+    "warnings": [
+      "identical_source_target"
+    ]
+  }
+]

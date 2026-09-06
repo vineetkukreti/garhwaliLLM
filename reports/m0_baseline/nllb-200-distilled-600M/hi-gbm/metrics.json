@@ -1,0 +1,27 @@
+{
+  "count": 300,
+  "sample_size": 300,
+  "seed": 13,
+  "model_dir": "facebook/nllb-200-distilled-600M",
+  "model_type": "nllb",
+  "revision": "main",
+  "device": "cuda",
+  "fp16": true,
+  "num_beams": 4,
+  "overall": {
+    "sacrebleu": 8.674514431373229,
+    "chrf++": 36.019094584138315
+  },
+  "by_direction": {
+    "hi-gbm": {
+      "sacrebleu": 8.674514431373229,
+      "chrf++": 36.019094584138315
+    }
+  },
+  "mean_latency_ms": 316.40199082666794,
+  "warning_counts": {
+    "numbers_changed": 5,
+    "source_copy": 4
+  },
+  "sacrebleu_version": "2.6.0"
+}

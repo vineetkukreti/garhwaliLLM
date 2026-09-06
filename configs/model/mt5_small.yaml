@@ -1,0 +1,7 @@
+model_type: mt5
+model_name_or_path: google/mt5-small
+model_revision: 73fb5dbe4756edadc8fbe8c769b0a109493acf7a
+gradient_checkpointing: false
+fp16: false
+bf16: true
+optim: adafactor

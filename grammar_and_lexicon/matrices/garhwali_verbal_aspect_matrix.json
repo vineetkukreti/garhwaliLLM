@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "title": "Garhwali Verbal Aspect and Conjugation Matrix",
+    "source": "Govind Chatak (Garhwali Bhasha §131-150) and field linguistics",
+    "version": "v4.0"
+  },
+  "habitual_aspect_zero_copula": {
+    "description": "Authentic Garhwali habitual statements DO NOT use a copula \"च\" after the habitual verb form. The tense/aspect is completely encoded in the synthetic verb inflection ending in -द (masc. sg.), -दि (fem. sg.), -दा/-दान (plur.). Redundant addition of \"च\" is a Hindi calque (\"जाता है\" -> \"जांद च\" is BAD; \"जांद\" is authentic).",
+    "endings": {
+      "3sg_masc": "-द / -दु (e.g. जांद, खांद, करद)",
+      "3sg_fem": "-दि (e.g. जांदि, खांदि, करदि)",
+      "3pl_masc": "-दा / -दान (e.g. जांदा, खांदा, खेलदान)",
+      "3pl_fem": "-दिन (e.g. जांदिन, खांदिन)"
+    },
+    "paradigms": [
+      {
+        "hi": "सूरज पूर्व से निकलता है",
+        "gbm": "घाम पूर्व बटि उग्गद",
+        "bad_calque": "सूरज बटि निकळु च"
+      },
+      {
+        "hi": "नदी नीचे बहती है",
+        "gbm": "गाड़ उन्यार बग्गदि",
+        "bad_calque": "नदी नीचे बहदि च"
+      },
+      {
+        "hi": "वह रोज़ मंदिर जाता है",
+        "gbm": "वो रोज मंदर जांद",
+        "bad_calque": "वो रोज मंदिर जादु च"
+      },
+      {
+        "hi": "चिड़ियाँ घोंसले में रहती हैं",
+        "gbm": "चिड़ियां कुड़ मा रौंदिन",
+        "bad_calque": "चिड़ियां घोंसळा मा रौन्दीं छन"
+      },
+      {
+        "hi": "गाय दूध देती है",
+        "gbm": "गौ दूध देदि",
+        "bad_calque": "गाय दूध देदि च"
+      }
+    ]
+  },
+  "continuous_aspect": {
+    "description": "Progressive actions use the participle suffix -णु (masc), -णी (fem), -णा (plur) followed by the present copula (छ / छौं / छन) or past copula (छौ / छै / छा).",
+    "paradigms": [
+      {
+        "hi": "लड़का खेल रहा है",
+        "gbm": "नौन्याळ खेलणु च"
+      },
+      {
+        "hi": "लड़की गा रही है",
+        "gbm": "नौनी गाणी च"
+      },
+      {
+        "hi": "बच्चे पढ़ रहे हैं",
+        "gbm": "नौना पढ़णा छन"
+      },
+      {
+        "hi": "हवा चल रही थी",
+        "gbm": "हवा चलणी छै"
+      }
+    ]
+  },
+  "future_tense": {
+    "description": "Future in Garhwali uses -लो (1sg/3sg masc), -ळी (fem), -ला (plur/familiar).",
+    "paradigms": [
+      {
+        "hi": "मैं कल आऊँगा",
+        "gbm": "मी भोल औंलो"
+      },
+      {
+        "hi": "वह कल जाएगी",
+        "gbm": "वो भोल जाळी"
+      },
+      {
+        "hi": "हम सब मिलकर काम करेंगे",
+        "gbm": "हाम सब मिलिकै काम करला"
+      }
+    ]
+  }
+}

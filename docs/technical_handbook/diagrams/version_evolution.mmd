@@ -1,0 +1,13 @@
+flowchart LR
+  V1["V1 · experimental\n7,240 synthetic pairs\n~71% near-duplicate test rows"] -->|"audit provenance + split leakage"| V2["V2 · SILVER\n10,000 machine-screened pairs\nclosed template vocabulary"]
+  V2 -->|"OOV hallucination + 136-type collapse"| V3["V3 · candidate/SILVER\n5,000 diverse pairs\nNER and ergative gains"]
+  V3 -->|"stress tests expose जन, टका, lexical leakage, habitual calques"| V4["V4 · multi-source staging\ngrammar matrices + lexicons\n6 deterministic gates"]
+  V4 -->|"dedupe, quarantine, grouped splits"| V41["V4.1 · auto-validated candidate\n14,894 unique pairs\n29,788 directional rows"]
+  V41 -->|"native translation + adjudication + hidden test"| GOLD["True Gold release\nnot reached yet"]
+
+  classDef bad fill:#fff0ed,stroke:#d55c4b,color:#47221c;
+  classDef mid fill:#fff8dc,stroke:#c59b22,color:#473b17;
+  classDef good fill:#eaf7f1,stroke:#26846b,color:#173f35;
+  class V1,V2 bad;
+  class V3,V4,V41 mid;
+  class GOLD good;

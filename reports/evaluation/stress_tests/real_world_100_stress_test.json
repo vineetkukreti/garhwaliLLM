@@ -1,0 +1,1178 @@
+[
+  {
+    "id": 1,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "नमस्ते, आप सब कैसे हैं?",
+    "gold_gbm": "प्रणाम, आप सब कना छन?",
+    "model_pred": "नमस्ते, आप सब कैसे छन?",
+    "target_phenomena": "Honorific pronoun + interrogative manner + plural copula",
+    "grammar_flags": [
+      {
+        "rule_id": "question_words",
+        "severity": "hard",
+        "description": "Hindi question word leaked in; Garhwali uses कख/किलै/कति."
+      }
+    ],
+    "warnings": [
+      "grammar:question_words"
+    ],
+    "latency_ms": 777.38
+  },
+  {
+    "id": 2,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "मेरा नाम विपिन है और मैं यहीं रहता हूँ।",
+    "gold_gbm": "म्यर नौं बिपिन च अर मि येखि रोंदौं।",
+    "model_pred": "म्यरा नाम कटौणु च अर मैं यहीं रौन्दु च।",
+    "target_phenomena": "Genitive pronoun + copula + conjunctive + habitual verb",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 205.91
+  },
+  {
+    "id": 3,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "तुम कब आए और कब जाओगे?",
+    "gold_gbm": "तुम कब ऐया अर कब जाला?",
+    "model_pred": "तुम कब आया अर कब जालो?",
+    "target_phenomena": "Past perfective + future inflection",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 116.3
+  },
+  {
+    "id": 4,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "बहुत दिनों बाद तुमसे मिलकर बहुत खुशी हुई।",
+    "gold_gbm": "भौत दिन बाद तुम दगड़ि मिलिक भौत खुशी ह्वे।",
+    "model_pred": "भौत दिनों बाद तुम बटि मिलिक भौत खुशी ह्वे।",
+    "target_phenomena": "Comitative 'दगड़ि' + conjunctive '-इक' + past 'ह्वे'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 179.74
+  },
+  {
+    "id": 5,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "अंदर आ जाओ और यहाँ बैठो।",
+    "gold_gbm": "भितर ऐ जा अर येखि बैठा।",
+    "model_pred": "अंदर आ जाओ अर यख बैठो।",
+    "target_phenomena": "Directional 'भितर' + imperative verb",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 137.79
+  },
+  {
+    "id": 6,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "क्या आपको मेरी बात समझ आई?",
+    "gold_gbm": "क्या तुम तैं म्यारी बात समझ ऐ?",
+    "model_pred": "आपतैं मेरी बात समझ आई?",
+    "target_phenomena": "Dative experiencer 'तैं' + genitive feminine",
+    "grammar_flags": [
+      {
+        "rule_id": "pronouns_personal",
+        "severity": "hard",
+        "description": "Hindi possessive/dative pronoun leaked in; Garhwali uses म्यार/म्यख/त्यार/तै."
+      }
+    ],
+    "warnings": [
+      "grammar:pronouns_personal"
+    ],
+    "latency_ms": 112.89
+  },
+  {
+    "id": 7,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "कोई बात नहीं, सब ठीक हो जाएगा।",
+    "gold_gbm": "कोई बात नि, सब ठीक ह्वे जालू।",
+    "model_pred": "कोई बात नि, सब ठीक होला।",
+    "target_phenomena": "Negation 'नि' + future potential 'ह्वे जालू'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 129.35
+  },
+  {
+    "id": 8,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "थोड़ी देर यहीं रुको, मैं अभी आता हूँ।",
+    "gold_gbm": "अल्का बखत येखि रुका, मि आजि औंदौं।",
+    "model_pred": "थोड़ी देर यहीं रुको, मैं अभी आन्दु छौ।",
+    "target_phenomena": "Temporal modifier + adverb 'आजि' + habitual",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 190.22
+  },
+  {
+    "id": 9,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "आप कहाँ से आ रहे हैं?",
+    "gold_gbm": "आप कख बटि औणा छन?",
+    "model_pred": "आप कख बटि आणा छन?",
+    "target_phenomena": "Interrogative 'कख' + ablative 'बटि' + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 109.1
+  },
+  {
+    "id": 10,
+    "category": "Greetings & Dialogue",
+    "hindi_input": "जल्दी करो, हमें देर हो रही है।",
+    "gold_gbm": "उबौ करा, हम तैं अबेर हुणी च।",
+    "model_pred": "जल्दी करो, हमा देर होणि च।",
+    "target_phenomena": "Colloquial haste + dative experiencer + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 130.76
+  },
+  {
+    "id": 11,
+    "category": "Kinship & Family",
+    "hindi_input": "दादी धूप में बैठकर स्वेटर बुन रही हैं।",
+    "gold_gbm": "बड्डी घाम मा बैठिक स्वेटर बुण्णी च।",
+    "model_pred": "दादी धूप मा बैठिक स्वेटर बुणणि छन।",
+    "target_phenomena": "Kinship 'बड्डी' + locative 'मा' + participle + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 155.81
+  },
+  {
+    "id": 12,
+    "category": "Kinship & Family",
+    "hindi_input": "मेरे चाचाजी कल देहरादून से गांव लौटेंगे।",
+    "gold_gbm": "म्यार काकाजी भोल देहरादून बटि गौं लौटुला।",
+    "model_pred": "म्यरा चाचाजी कल देहरादून बटि गौं लौटला।",
+    "target_phenomena": "Kinship 'काका' + ablative 'बटि' + future '-उला'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 211.83
+  },
+  {
+    "id": 13,
+    "category": "Kinship & Family",
+    "hindi_input": "छोटा भाई आंगन में गेंद खेल रहा है।",
+    "gold_gbm": "नानु भाई कौथि मा गेंद खेलणु च।",
+    "model_pred": "नौनु भै आंगन मा गेंद खेलणु च।",
+    "target_phenomena": "Size adjective 'नानु' + locative + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 139.65
+  },
+  {
+    "id": 14,
+    "category": "Kinship & Family",
+    "hindi_input": "बड़ी बहन ससुराल से मायके आई है।",
+    "gold_gbm": "बडि ब्वैरी ससुरळ बटि मैति ऐ च।",
+    "model_pred": "बडि भैणि ससुराल बटि मायका आई च।",
+    "target_phenomena": "Kinship / social terms 'ससुरळ', 'मैति' + perfective",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 145.97
+  },
+  {
+    "id": 15,
+    "category": "Kinship & Family",
+    "hindi_input": "पिताजी खेत में हल चला रहे हैं।",
+    "gold_gbm": "बुबा सारि मा हळ चलावाणा छन।",
+    "model_pred": "पिताजी सारि मा हल चलाणा छन।",
+    "target_phenomena": "Kinship 'बुबा' + agricultural noun 'सारि' + causative progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 137.23
+  },
+  {
+    "id": 16,
+    "category": "Kinship & Family",
+    "hindi_input": "माँ ने चूल्हे में सूखी लकड़ियां जलाईं।",
+    "gold_gbm": "ब्वै न चुल्हा मा सुखि लक्कड़ि बळाणीं।",
+    "model_pred": "ब्वै न चूल्हे मा सूखी लकड़ियां जलाईं।",
+    "target_phenomena": "Kinship 'ब्वै' + ergative '-न' + past transitive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 159.63
+  },
+  {
+    "id": 17,
+    "category": "Kinship & Family",
+    "hindi_input": "हमारे दादाजी बहुत पुरानी कहानियां सुनाते हैं।",
+    "gold_gbm": "हमार बड्डा भौत पुराणि कथा सुणौंदा छन।",
+    "model_pred": "हमार दादाजी भौत पुराणि कहानियां सुणदा छन।",
+    "target_phenomena": "Kinship 'बड्डा' + habitual inflection '-ौंदा छन'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 176.82
+  },
+  {
+    "id": 18,
+    "category": "Kinship & Family",
+    "hindi_input": "बहू रसोई में सबके लिए चाय बना रही है।",
+    "gold_gbm": "ब्वारी रसै मा सबि खुणि चा बणाणी च।",
+    "model_pred": "ब्वै रसोई मा सबकु खातिर चाय बणौणि च।",
+    "target_phenomena": "Kinship 'ब्वारी' + dative 'खुणि' + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 187.83
+  },
+  {
+    "id": 19,
+    "category": "Kinship & Family",
+    "hindi_input": "बच्चे रात को जल्दी सो जाते हैं।",
+    "gold_gbm": "नौना रति तैं उबौ सुति जान्दा।",
+    "model_pred": "नौना रात तैं जल्दी सो जादा छन।",
+    "target_phenomena": "Plural 'नौना' + temporal + compound verb",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 138.97
+  },
+  {
+    "id": 20,
+    "category": "Kinship & Family",
+    "hindi_input": "मामा जी हमारे घर नए कपड़े लाए।",
+    "gold_gbm": "मामा जी हमार घौर नौ लत्ता ल्याया।",
+    "model_pred": "मामा जी हमार घौर नौ कपड़े ल्है।",
+    "target_phenomena": "Colloquial 'नौ लत्ता' + past transitive 'ल्याया'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 142.49
+  },
+  {
+    "id": 21,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "पहाड़ का रास्ता बहुत संकरा और घुमावदार है।",
+    "gold_gbm": "डांडा कु बाट भौत सोंकडू अर घुमावदार च।",
+    "model_pred": "पहाड़ कु रास्ता भौत संकरा अर घुमावदार च।",
+    "target_phenomena": "Mountain noun 'डांडा' + genitive 'कु' + road 'बाट' + copula 'च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 166.19
+  },
+  {
+    "id": 22,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "कल सुबह बस ऋषिकेश से बद्रीनाथ जाएगी।",
+    "gold_gbm": "भोल फजिर बस ऋषिकेश बटि बद्रीनाथ जालि।",
+    "model_pred": "कल सुबह बस ऋषिकेश बटि बद्रीनाथ जालि।",
+    "target_phenomena": "Temporal 'भोल फजिर' + ablative 'बटि' + feminine future 'जालि'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 164.24
+  },
+  {
+    "id": 23,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "पैदल चढ़ाई चढ़ते समय सांस फूलने लगती है।",
+    "gold_gbm": "पैदळ उकाळ चड़दा बखत सांस फूलण लगदि।",
+    "model_pred": "पैदल चढ़ाई चढ़दा समय सांस फूलणा लगदि च।",
+    "target_phenomena": "Ascent 'उकाळ' + participle 'चड़दा बखत' + inchoative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 185.32
+  },
+  {
+    "id": 24,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "उतरते समय संभलकर चलना, फिसलन बहुत है।",
+    "gold_gbm": "उतार मा संभळिक हिंडा, रपशण भौत च।",
+    "model_pred": "उतरदा बखत संभळिक चलण, फिसलन भौत च।",
+    "target_phenomena": "Descent 'उतार' + verb 'हिंडा' + slip noun 'रपशण'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 193.24
+  },
+  {
+    "id": 25,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "नदी के उस पार एक छोटा सा गांव बसा है।",
+    "gold_gbm": "गाड का उ पार एक नानु गौं बस्युं च।",
+    "model_pred": "नदी का उ पार एक नौनु सा गौं बसा च।",
+    "target_phenomena": "River noun 'गाड' + stative perfective 'बस्युं च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 158.91
+  },
+  {
+    "id": 26,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "पहाड़ों पर रात में बहुत घना कोहरा छा जाता है।",
+    "gold_gbm": "डांडा पर रति भौत घणु कुज्जु पै जांद।",
+    "model_pred": "पहाड़ों पर रात मा भौत घणा कोहरा छा जादु च।",
+    "target_phenomena": "Fog noun 'कुज्जु' + habitual compound 'पै जांद'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 200.37
+  },
+  {
+    "id": 27,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "गाड़ी खराब हो गई, इसलिए हम पैदल ही चल पड़े।",
+    "gold_gbm": "गाड़ी खराब ह्वे गे, ये खातिर हम पैदळ हि चलि पण्यां।",
+    "model_pred": "गाड़ी खराब हो गई, उसकि हम पैदल ही चलि पड्या।",
+    "target_phenomena": "Compound past + connector 'ये खातिर' + plural past",
+    "grammar_flags": [
+      {
+        "rule_id": "copula_present",
+        "severity": "hard",
+        "description": "Hindi copula leaked in; Garhwali uses छौं/छै/च/छन depending on person and number."
+      },
+      {
+        "rule_id": "past_perfective",
+        "severity": "hard",
+        "description": "Possible Hindi past-tense form; Garhwali often uses a -यो/-ई/-या suffix or ग्यो/गै/ग्या."
+      }
+    ],
+    "warnings": [
+      "grammar:copula_present",
+      "grammar:past_perfective"
+    ],
+    "latency_ms": 233.8
+  },
+  {
+    "id": 28,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "यह सड़क आगे जाकर जंगल की तरफ मुड़ती है।",
+    "gold_gbm": "ये सड़क अगने जाइक जंगळ का तरफ मुड़दि।",
+    "model_pred": "यो सड़क आगे जािक जंगल की तरफ मुड़दि च।",
+    "target_phenomena": "Conjunctive 'जाइक' + habitual feminine",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 198.16
+  },
+  {
+    "id": 29,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "ऊंचे पहाड़ की चोटी पर बर्फ चमक रही है।",
+    "gold_gbm": "ऊंचा डांडा की डांग पर ह्युं चमकणी च।",
+    "model_pred": "ऊंचे डांडा की चोटी पर बर्फ चमकणि च।",
+    "target_phenomena": "Peak noun 'डांग' + snow noun 'ह्युं' + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 226.79
+  },
+  {
+    "id": 30,
+    "category": "Travel & Mountain Roads",
+    "hindi_input": "पुल के पास एक झरना बह रहा है।",
+    "gold_gbm": "पुल का छैड़ा एक छड़ा बगणु च।",
+    "model_pred": "पुल का नजीक एक झरना बणौणु च।",
+    "target_phenomena": "Proximity 'छैड़ा' + waterfall 'छड़ा' + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 276.61
+  },
+  {
+    "id": 31,
+    "category": "Food & Cooking",
+    "hindi_input": "आज रात के खाने में मंडुवे की रोटी और झंगोरे की खीर बनी है।",
+    "gold_gbm": "आज रति का ब्याळू मा कोदे की रोटी अर झंगोरा की खीर बणि च।",
+    "model_pred": "आज रात का खाणा मा मंडुवे की रोटी अर झंगोरा की खीर बणि च।",
+    "target_phenomena": "Millet 'कोदा' + local grains + meal 'ब्याळू' + copula",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 344.07
+  },
+  {
+    "id": 32,
+    "category": "Food & Cooking",
+    "hindi_input": "दाल में थोड़ा नमक कम है, थोड़ा और डाल दो।",
+    "gold_gbm": "दाल मा अल्का लूण कम च, अल्का और पाड़ा।",
+    "model_pred": "दाल मा थोडा नमक कम च, थोड़ा अर डाळि दुई।",
+    "target_phenomena": "Salt 'लूण' + imperative 'पाड़ा'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 219.55
+  },
+  {
+    "id": 33,
+    "category": "Food & Cooking",
+    "hindi_input": "गर्म दूध पी लो, ठंड लग जाएगी।",
+    "gold_gbm": "तातो दूध पी ल्या, जाड़ लगि जालु।",
+    "model_pred": "तातो दूध पी लो, ठंड लगौलि।",
+    "target_phenomena": "Hot 'तातो' + cold noun 'जाड़' + potential future",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 163.22
+  },
+  {
+    "id": 34,
+    "category": "Food & Cooking",
+    "hindi_input": "सिलबट्टे पर पिसा हुआ नमक बहुत स्वादिष्ट होता है।",
+    "gold_gbm": "सिलौटा मा पिस्स्युं लूण भौत स्वादि हुंद।",
+    "model_pred": "सिलबट्टा पर पिसा ह्वे नमक भौत स्वादिष्ट होदु च।",
+    "target_phenomena": "Mortar 'सिलौटा' + participial adjective 'पिस्स्युं'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 233.78
+  },
+  {
+    "id": 35,
+    "category": "Food & Cooking",
+    "hindi_input": "पानी बहुत ठंडा है, इसे थोड़ा गर्म कर दो।",
+    "gold_gbm": "पाणी भौत ठंडु च, ये तैं अल्का तातो करि द्या।",
+    "model_pred": "पानी भौत ठंडा च, वैतैं थोड़ा गर्म करदु।",
+    "target_phenomena": "Water 'पाणी' + dative 'तैं' + compound imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 219.96
+  },
+  {
+    "id": 36,
+    "category": "Food & Cooking",
+    "hindi_input": "थाली में खाना परोस दिया गया है, सब लोग आ जाओ।",
+    "gold_gbm": "थालि मा भात परुसि गे, सब मनखि ऐ जावा।",
+    "model_pred": "थाली मा खाणा परोस दियो च, सब लोग आ जाणु।",
+    "target_phenomena": "Rice/food 'भात' + people 'मनखि' + imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 215.09
+  },
+  {
+    "id": 37,
+    "category": "Food & Cooking",
+    "hindi_input": "कच्चा आम बहुत खट्टा होता है।",
+    "gold_gbm": "काचु आम भौत खट्टु हुंद।",
+    "model_pred": "कच्चा आम भौत खट्टा होदु च।",
+    "target_phenomena": "Adjective inflection 'काचु' + 'खट्टु' + habitual 'हुंद'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 176.22
+  },
+  {
+    "id": 38,
+    "category": "Food & Cooking",
+    "hindi_input": "तवे पर घी चुपड़ी हुई रोटी बहुत अच्छी लगती है।",
+    "gold_gbm": "तवा पर घ्यू चुपड़्युं रोटी भौत भली लगदि।",
+    "model_pred": "तवे पर घी चुपड़ी हुई रोटी भौत अच्छी लगदि च।",
+    "target_phenomena": "Ghee 'घ्यू' + adjective 'भली' + habitual",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 250.29
+  },
+  {
+    "id": 39,
+    "category": "Food & Cooking",
+    "hindi_input": "भूख लगी है, कुछ खाने को दो।",
+    "gold_gbm": "भुख लगि च, कै खाणा खुणि द्या।",
+    "model_pred": "भूख लगी च, कुछ खाण तैं दो।",
+    "target_phenomena": "Indefinite pronoun 'कै' + purpose 'खुणि' + imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 186.55
+  },
+  {
+    "id": 40,
+    "category": "Food & Cooking",
+    "hindi_input": "पहाड़ी ककड़ी का रायता भांग के बीज डालकर बनाया जाता है।",
+    "gold_gbm": "पहाड़ी कांकड़ी कु रायता भांग का दाना पाड़िक बणायें जांद।",
+    "model_pred": "पहाड़ी ककड़ी कु रायता भांग का बीज डालिक बणौन्दु च।",
+    "target_phenomena": "Cucumber 'कांकड़ी' + participle 'पाड़िक' + passive habitual",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 364.82
+  },
+  {
+    "id": 41,
+    "category": "Farming & Livestock",
+    "hindi_input": "गाय को गौशाला से निकाल कर हरी घास डालो।",
+    "gold_gbm": "गौ तैं ग्वठ बटि निकालिक हरु घास पाड़ा।",
+    "model_pred": "गाय तैं गौशाला बटि निकाल कर हरी घास डालो।",
+    "target_phenomena": "Cow 'गौ' + cowshed 'ग्वठ' + ablative + imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 376.4
+  },
+  {
+    "id": 42,
+    "category": "Farming & Livestock",
+    "hindi_input": "खेतों में गेहूं की फसल पक कर तैयार हो गई है।",
+    "gold_gbm": "सार्यूं मा ग्युं की फसल पकिक त्यार ह्वे गे च।",
+    "model_pred": "खेतों मा गेहूं की फसल पक कर तैयार ह्वे च।",
+    "target_phenomena": "Terraces 'सार्यूं' + wheat 'ग्युं' + compound perfect",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 301.18
+  },
+  {
+    "id": 43,
+    "category": "Farming & Livestock",
+    "hindi_input": "बैल खेत में हल खींच रहे हैं।",
+    "gold_gbm": "बौळ सारि मा हळ खैंचणा छन।",
+    "model_pred": "बैल सारि मा हल खींचणा छन।",
+    "target_phenomena": "Ox 'बौळ' + progressive plural 'खैंचणा छन'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 172.47
+  },
+  {
+    "id": 44,
+    "category": "Farming & Livestock",
+    "hindi_input": "जंगली सूअर रात को सारी फसल बर्बाद कर देते हैं।",
+    "gold_gbm": "जंगळी सुवड़ रति सारी फसल बर्बाद करि देन्दा।",
+    "model_pred": "जंगली सूअर रात तैं सारि फसल बर्बाद करदा छन।",
+    "target_phenomena": "Wild boar 'सुवड़' + nocturnal 'रति' + habitual plural",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 239.26
+  },
+  {
+    "id": 45,
+    "category": "Farming & Livestock",
+    "hindi_input": "बकरियों को जंगल में चरने के लिए छोड़ दिया।",
+    "gold_gbm": "बाखर्यूं तैं जंगळ मा चरण खुणि छोड़ि दे।",
+    "model_pred": "बकरियों तैं जंगल मा चरणा खातिर छोड़ दी।",
+    "target_phenomena": "Goats 'बाखर्यूं' + dative + purposive infinitive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 274.68
+  },
+  {
+    "id": 46,
+    "category": "Farming & Livestock",
+    "hindi_input": "आजकल खेतों की निराई-गुड़ाई का काम चल रहा है।",
+    "gold_gbm": "आजकाल्ह सार्यूं की गुड़ाई कु काम चल्लो च।",
+    "model_pred": "आजकल सारि की निराई-गुड़ाई कु काम चलणु च।",
+    "target_phenomena": "Temporal 'आजकाल्ह' + progressive marker 'चल्लो च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 306.34
+  },
+  {
+    "id": 47,
+    "category": "Farming & Livestock",
+    "hindi_input": "पेड़ से पके हुए अखरोट नीचे गिर रहे हैं।",
+    "gold_gbm": "बोट बटि पक्यां अखरोट तळे गिण्णा छन।",
+    "model_pred": "पेड़ बटि पका नौळो अखरोट नीचे गिरणा छन।",
+    "target_phenomena": "Tree 'बोट' + downward 'तळे' + progressive plural",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 301.12
+  },
+  {
+    "id": 48,
+    "category": "Farming & Livestock",
+    "hindi_input": "घास काटने के लिए दरांती की धार तेज कर लो।",
+    "gold_gbm": "घास काटणा खुणि दथुड़ि की धार तेज करि ल्या।",
+    "model_pred": "घास काटणा खातिर दरांती की धार तेज करलो।",
+    "target_phenomena": "Sickle 'दथुड़ि' + compound imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 295.77
+  },
+  {
+    "id": 49,
+    "category": "Farming & Livestock",
+    "hindi_input": "बारिश न होने के कारण खेत सूख रहे हैं।",
+    "gold_gbm": "बरखा नि होणा का कारण सारि सुख्खणी च।",
+    "model_pred": "बारिश न होणा का कारण सारि सूखणा छन।",
+    "target_phenomena": "Rain 'बरखा' + negation + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 257.48
+  },
+  {
+    "id": 50,
+    "category": "Farming & Livestock",
+    "hindi_input": "मुर्गी के छोटे चूजे आंगन में घूम रहे हैं।",
+    "gold_gbm": "कुकड़ी का नाना चुज्जा कौथि मा घुम्णा छन।",
+    "model_pred": "मुर्गी का नौना चूजे आंगन मा घूमणा छन।",
+    "target_phenomena": "Hen 'कुकड़ी' + yard 'कौथि' + progressive",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 363.03
+  },
+  {
+    "id": 51,
+    "category": "Weather & Nature",
+    "hindi_input": "आज आसमान में काले बादल घिरे हुए हैं।",
+    "gold_gbm": "आज बादळ मा काळा बादळ घिर्यां छन।",
+    "model_pred": "आज आसमान मा काले बादल घिरो छन।",
+    "target_phenomena": "Cloud/sky + participial stative 'घिर्यां छन'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 276.6
+  },
+  {
+    "id": 52,
+    "category": "Weather & Nature",
+    "hindi_input": "हवा बहुत तेज चल रही है, खिड़कियां बंद कर दो।",
+    "gold_gbm": "हवा भौत तेज चल्लणी च, बारी बंद करि द्या।",
+    "model_pred": "हवा भौत तेज चलणि च, खिड़कियां बंद करदु।",
+    "target_phenomena": "Window 'बारी' + progressive + imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 641.39
+  },
+  {
+    "id": 53,
+    "category": "Weather & Nature",
+    "hindi_input": "सर्दियों में पहाड़ों पर बहुत बर्फ गिरती है।",
+    "gold_gbm": "ह्यूंद मा डांड्यूं पर भौत ह्युं पौंद।",
+    "model_pred": "सर्दियों मा पहाड़ों पर भौत बर्फ गिरदि च।",
+    "target_phenomena": "Winter 'ह्यूंद' + snow 'ह्युं' + habitual 'पौंद'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 231.76
+  },
+  {
+    "id": 54,
+    "category": "Weather & Nature",
+    "hindi_input": "बिजली कड़क रही है, बाहर मत जाओ।",
+    "gold_gbm": "बिजळि चमकणी च, भैर जन जा।",
+    "model_pred": "बिजली कड़कणि च, बाहर मत जाओ।",
+    "target_phenomena": "Outside 'भैर' + prohibition particle 'जन'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 197.97
+  },
+  {
+    "id": 55,
+    "category": "Weather & Nature",
+    "hindi_input": "सुबह की धूप में बैठना सबको अच्छा लगता है।",
+    "gold_gbm": "फजिर की घाम मा बैठण सब तैं भलु लगद।",
+    "model_pred": "सुबह की धूप मा बैठण सबको अच्छा लगदु च।",
+    "target_phenomena": "Sunlight 'घाम' + good 'भलु' + habitual 'लगद'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 276.22
+  },
+  {
+    "id": 56,
+    "category": "Weather & Nature",
+    "hindi_input": "पहाड़ों में अचानक मौसम बदल जाता है।",
+    "gold_gbm": "डांडा मा अचकच मौसम बदळि जांद।",
+    "model_pred": "पहाड़ों मा अचानक मौसम बदल जादु च।",
+    "target_phenomena": "Suddenly 'अचकच' + compound habitual",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 306.74
+  },
+  {
+    "id": 57,
+    "category": "Weather & Nature",
+    "hindi_input": "नदी का पानी बारिश के बाद मटमैला हो गया।",
+    "gold_gbm": "गाड कु पाणी बरखा बाद गंदो ह्वे गे।",
+    "model_pred": "नदी कु पाणी बारिश का बाद मटमैला हो गे।",
+    "target_phenomena": "River 'गाड' + rain 'बरखा' + perfective",
+    "grammar_flags": [
+      {
+        "rule_id": "copula_present",
+        "severity": "hard",
+        "description": "Hindi copula leaked in; Garhwali uses छौं/छै/च/छन depending on person and number."
+      }
+    ],
+    "warnings": [
+      "grammar:copula_present"
+    ],
+    "latency_ms": 380.51
+  },
+  {
+    "id": 58,
+    "category": "Weather & Nature",
+    "hindi_input": "रात को बहुत ठंडी हवा बहती है।",
+    "gold_gbm": "रति भौत ठंडि हवा बग्गदि।",
+    "model_pred": "रात तैं भौत ठंडी हवा बणदी च।",
+    "target_phenomena": "Temporal 'रति' + habitual feminine 'बग्गदि'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 408.84
+  },
+  {
+    "id": 59,
+    "category": "Weather & Nature",
+    "hindi_input": "जंगल में बुरांश के लाल फूल खिले हैं।",
+    "gold_gbm": "जंगळ मा बुरांस का राता फूल फुल्यां छन।",
+    "model_pred": "जंगल मा बुरांश का लाल फूल खिला छन।",
+    "target_phenomena": "Rhododendron 'बुरांस' + red 'राता' + stative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 458.29
+  },
+  {
+    "id": 60,
+    "category": "Weather & Nature",
+    "hindi_input": "गर्मी के मौसम में पानी के सारे स्रोत सूख जाते हैं।",
+    "gold_gbm": "रौड़ि का बखत पाणी का सब धारा सुख्खि जान्दा।",
+    "model_pred": "पहाड़ का मौसम मा पाणी का सारा स्रोत सूख जादा छन।",
+    "target_phenomena": "Summer 'रौड़ि' + natural spring 'धारा' + compound verb",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 286.87
+  },
+  {
+    "id": 61,
+    "category": "Health & Medicine",
+    "hindi_input": "मुझे कल से बहुत तेज बुखार और सिरदर्द है।",
+    "gold_gbm": "म्यतैं ब्याळि बटि भौत तेज ज्वर अर मुंडपीड़ा च।",
+    "model_pred": "म्यर तैं भोल बटि भौत तेज बुखार अर सिरदर्द च।",
+    "target_phenomena": "Dative 'म्यतैं' + yesterday 'ब्याळि' + fever 'ज्वर' + head 'मुंड'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 363.45
+  },
+  {
+    "id": 62,
+    "category": "Health & Medicine",
+    "hindi_input": "डॉक्टर ने मरीज को समय पर दवाई खाने को कहा।",
+    "gold_gbm": "डाक्टर न बिमार तैं बखत पर ओखद खाणा खुणि बोलि।",
+    "model_pred": "डॉक्टर न मरीज तैं समय पर दवाई खाण तैं कहा।",
+    "target_phenomena": "Medicine 'ओखद' + ergative '-न' + past",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 608.95
+  },
+  {
+    "id": 63,
+    "category": "Health & Medicine",
+    "hindi_input": "दिनभर काम करने के बाद शरीर में बहुत थकावट हो गई।",
+    "gold_gbm": "दिनभर काम करणा बाद गात मा भौत थकावट ह्वे गे।",
+    "model_pred": "दिनभर काम करणा का बाद शरीर मा भौत थकावट हो गई।",
+    "target_phenomena": "Body 'गात' + compound change of state",
+    "grammar_flags": [
+      {
+        "rule_id": "copula_present",
+        "severity": "hard",
+        "description": "Hindi copula leaked in; Garhwali uses छौं/छै/च/छन depending on person and number."
+      },
+      {
+        "rule_id": "past_perfective",
+        "severity": "hard",
+        "description": "Possible Hindi past-tense form; Garhwali often uses a -यो/-ई/-या suffix or ग्यो/गै/ग्या."
+      }
+    ],
+    "warnings": [
+      "grammar:copula_present",
+      "grammar:past_perfective"
+    ],
+    "latency_ms": 517.14
+  },
+  {
+    "id": 64,
+    "category": "Health & Medicine",
+    "hindi_input": "बूढ़े बाबा की आंखों से ठीक से दिखाई नहीं देता।",
+    "gold_gbm": "बूढ़ा बब्बा की आंख्यूं बटि ठीक से नि दिख्येंद।",
+    "model_pred": "बूढ़ा बाबा की आंखों बटि ठीक से दिखाई नि देदु।",
+    "target_phenomena": "Passive/potential 'नि दिख्येंद' + ablative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 456.65
+  },
+  {
+    "id": 65,
+    "category": "Health & Medicine",
+    "hindi_input": "चोट पर हल्दी और तेल लगाने से आराम मिलेगा।",
+    "gold_gbm": "चोट पर हळ्दि अर तेल लगौणा से आराम मिललू।",
+    "model_pred": "चोट पर हल्दी अर तेल लगणा से आराम मिललो।",
+    "target_phenomena": "Turmeric 'हळ्दि' + future potential 'मिललू'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 197.03
+  },
+  {
+    "id": 66,
+    "category": "Health & Medicine",
+    "hindi_input": "ठंडा पानी मत पियो, गला खराब हो जाएगा।",
+    "gold_gbm": "ठंडु पाणी जन पिया, घोंटु खराब ह्वे जालु।",
+    "model_pred": "ठंडा पाणी मत पियो, गला खराब होणु।",
+    "target_phenomena": "Prohibition 'जन' + throat 'घोंटु' + future",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 154.65
+  },
+  {
+    "id": 67,
+    "category": "Health & Medicine",
+    "hindi_input": "गांव में कोई अच्छा अस्पताल नहीं है।",
+    "gold_gbm": "गौं मा कोई भलु अस्पताल नि च।",
+    "model_pred": "गौं मा कोई अस्पताल नि च।",
+    "target_phenomena": "Good 'भलु' + negative copula 'नि च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 136.44
+  },
+  {
+    "id": 68,
+    "category": "Health & Medicine",
+    "hindi_input": "दवाई पीने के बाद थोड़ा सो जाना।",
+    "gold_gbm": "ओखद पीणा बाद अल्का सुति जावा।",
+    "model_pred": "दवाई पीणा का बाद थोड़ा सो जाण।",
+    "target_phenomena": "Medicine 'ओखद' + compound imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 162.15
+  },
+  {
+    "id": 69,
+    "category": "Health & Medicine",
+    "hindi_input": "चलते-चलते उसके पैरों में छाले पड़ गए।",
+    "gold_gbm": "हिंडदा-हिंडदा व्विका खुट्यूं मा फोड़ा पै ग्या।",
+    "model_pred": "चलदा-चलदा उसका पैरों मा छाळो पड़िन।",
+    "target_phenomena": "Walking 'हिंडदा' + legs/feet 'खुट्यूं' + past plural",
+    "grammar_flags": [
+      {
+        "rule_id": "pronouns_personal",
+        "severity": "hard",
+        "description": "Hindi possessive/dative pronoun leaked in; Garhwali uses म्यार/म्यख/त्यार/तै."
+      }
+    ],
+    "warnings": [
+      "grammar:pronouns_personal"
+    ],
+    "latency_ms": 184.05
+  },
+  {
+    "id": 70,
+    "category": "Health & Medicine",
+    "hindi_input": "उसकी तबीयत अब पहले से काफी बेहतर है।",
+    "gold_gbm": "व्विकि तबियत अब पैलि बटि भौत भलि च।",
+    "model_pred": "उकी तबीयत अब पहळा बटि काफी बेहतर च।",
+    "target_phenomena": "Genitive feminine 'व्विकि' + comparative 'पैलि बटि' + 'भलि च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 193.86
+  },
+  {
+    "id": 71,
+    "category": "Market & Money",
+    "hindi_input": "यह सेब कितने रुपये किलो दिया?",
+    "gold_gbm": "ये स्यो कति रुपया किलो दिनी?",
+    "model_pred": "यो सेब कितणा रुप्या किलो दियो?",
+    "target_phenomena": "Apple 'स्यो' + interrogative price 'कति' + past",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 152.02
+  },
+  {
+    "id": 72,
+    "category": "Market & Money",
+    "hindi_input": "दुकानदार ने सही दाम नहीं लगाया।",
+    "gold_gbm": "दुकानदार न सांचु मोल नि लगै।",
+    "model_pred": "दुकानदार न सही दाम नि लगै।",
+    "target_phenomena": "Ergative '-न' + price 'मोल' + negation",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 165.14
+  },
+  {
+    "id": 73,
+    "category": "Market & Money",
+    "hindi_input": "बाज़ार से थोड़ा तेल और चीनी ले आना।",
+    "gold_gbm": "हाट बटि अल्का तेल अर खांड ल्याइ द्या।",
+    "model_pred": "बाज़ार बटि थोड़ा तेल अर चीनी ले आणु।",
+    "target_phenomena": "Market 'हाट' + sugar 'खांड' + compound imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 231.72
+  },
+  {
+    "id": 74,
+    "category": "Market & Money",
+    "hindi_input": "मेरे पास इस समय बिल्कुल भी पैसे नहीं हैं।",
+    "gold_gbm": "म्यख ये बखत टका-पैसा रत्ति भी नि छन।",
+    "model_pred": "म्यरा पास ये समय बिल्कुल भी पैसा नि छन।",
+    "target_phenomena": "Locative pronoun 'म्यख' + money 'टका-पैसा' + negative copula",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 175.25
+  },
+  {
+    "id": 75,
+    "category": "Market & Money",
+    "hindi_input": "उधार का सामान वापस कर दो।",
+    "gold_gbm": "पैंचु कु सामान उलटा करि द्या।",
+    "model_pred": "उधार कु सामान वापस करदु।",
+    "target_phenomena": "Borrowed/credit 'पैंचु' + imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 116.86
+  },
+  {
+    "id": 76,
+    "category": "Market & Money",
+    "hindi_input": "सब्जी मंडी में बहुत भीड़ लगी है।",
+    "gold_gbm": "सब्जी मंडी मा भौत भीड़ लाग्गि च।",
+    "model_pred": "सब्जी मंडी मा भौत भीड़ लगी च।",
+    "target_phenomena": "Locative 'मा' + perfective feminine 'लाग्गि च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 172.76
+  },
+  {
+    "id": 77,
+    "category": "Market & Money",
+    "hindi_input": "दस रुपये खुले हैं क्या आपके पास?",
+    "gold_gbm": "दस टका खुल्ला छन क्या तुम दगड़ि?",
+    "model_pred": "दस रुप्या खुला छन क्या आपका पास?",
+    "target_phenomena": "Currency 'टका' + comitative 'दगड़ि' + copula plural 'छन'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 162.88
+  },
+  {
+    "id": 78,
+    "category": "Market & Money",
+    "hindi_input": "मेले में बच्चों ने नए खिलौने खरीदे।",
+    "gold_gbm": "कौथिग मा नौनों न नौ खिलोना मोल ल्हीनी।",
+    "model_pred": "मेळा मा नौनों न नौ खिलौण खरीदे।",
+    "target_phenomena": "Fair 'कौथिग' + ergative 'नौनों न' + buy 'मोल ल्हीनी'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 186.32
+  },
+  {
+    "id": 79,
+    "category": "Market & Money",
+    "hindi_input": "इतना महंगा सामान हम नहीं खरीद सकते।",
+    "gold_gbm": "इत्तु मंहगु सामान हम नि खरीद सकदा।",
+    "model_pred": "काका महंगा सामान हम नि खरीददा।",
+    "target_phenomena": "Degree 'इत्तु' + inflected adjective 'मंहगु' + habitual plural",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 160.79
+  },
+  {
+    "id": 80,
+    "category": "Market & Money",
+    "hindi_input": "हिसाब साफ रखना बहुत जरूरी है।",
+    "gold_gbm": "लेखा-जोखा साफ रखण भौत जरूरी च।",
+    "model_pred": "हिसाब साफ रखण भौत जरूरी च।",
+    "target_phenomena": "Account 'लेखा-जोखा' + infinitive + copula",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 150.04
+  },
+  {
+    "id": 81,
+    "category": "Complex Syntax",
+    "hindi_input": "अगर तुम सच बोलोगे तो कोई तुम्हें कुछ नहीं कहेगा।",
+    "gold_gbm": "अगर तुम सांचु बोलाला त कोई तुम तैं कै नि बोललू।",
+    "model_pred": "अगर तुम सच बोला तो तैं कुछ नि बोललो।",
+    "target_phenomena": "Conditional 'अगर... त' + truth 'सांचु' + dative + future",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 177.99
+  },
+  {
+    "id": 82,
+    "category": "Complex Syntax",
+    "hindi_input": "जो मेहनत करेगा, वही आगे बढ़ेगा।",
+    "gold_gbm": "जो मिहनत करलू, उयि अगने बढ़लू।",
+    "model_pred": "जु मेहनत करलो, वही आगे बढ़लो।",
+    "target_phenomena": "Correlative 'जो... उयि' + future '-लू'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 156.66
+  },
+  {
+    "id": 83,
+    "category": "Complex Syntax",
+    "hindi_input": "जब तक तुम नहीं आओगे, तब तक मैं खाना नहीं खाऊंगा।",
+    "gold_gbm": "जब तक तुम नि औला, तब तक मि भात नि खांल।",
+    "model_pred": "जै तक तुम नि आलो, तब तक मैं खाण नि खाऊलो।",
+    "target_phenomena": "Temporal correlative + negation 'नि' + first person future",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 226.83
+  },
+  {
+    "id": 84,
+    "category": "Complex Syntax",
+    "hindi_input": "यद्यपि वह बहुत गरीब है, फिर भी वह ईमानदार है।",
+    "gold_gbm": "चाहे उ भौत गरीब च, तब भी उ ईमानदार च।",
+    "model_pred": "यद्यपि वह भौत गरीब च, फिर भी वह ईमानदार च।",
+    "target_phenomena": "Concessive clause + copula agreement",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 225.37
+  },
+  {
+    "id": 85,
+    "category": "Complex Syntax",
+    "hindi_input": "उसने मुझसे कहा कि वह कल नहीं आ सकता।",
+    "gold_gbm": "उन म्यतैं बोलि कि उ भोल नि ऐ सकद।",
+    "model_pred": "वैन मुझ बटि कहि कि वे भोल नि आणु।",
+    "target_phenomena": "Ergative pronoun 'उन' + dative 'म्यतैं' + subordinate clause",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 178.55
+  },
+  {
+    "id": 86,
+    "category": "Complex Syntax",
+    "hindi_input": "जिस रास्ते से तुम गए थे, वह रास्ता बंद था।",
+    "gold_gbm": "जै बाटा बटि तुम गया छा, उ बाट बंद छौ।",
+    "model_pred": "जै रास्ते बटि तुम गौं छा, वे रास्ता बंद छौ।",
+    "target_phenomena": "Relative oblique 'जै बाटा बटि' + past copula 'छौ'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 204.2
+  },
+  {
+    "id": 87,
+    "category": "Complex Syntax",
+    "hindi_input": "अगर बारिश हुई तो हम घर से बाहर नहीं निकलेंगे।",
+    "gold_gbm": "अगर बरखा ह्वे त हम घौर बटि भैर नि निकळला।",
+    "model_pred": "अगर बारिश ह्वे हम घौर बटि बाहर नि निकला।",
+    "target_phenomena": "Conditional + ablative + outside 'भैर' + 1st pl future",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 202.29
+  },
+  {
+    "id": 88,
+    "category": "Complex Syntax",
+    "hindi_input": "मैंने उसे कई बार समझाया पर उसने मेरी बात नहीं मानी।",
+    "gold_gbm": "मैंन व्वैतैं कई बार समझै पर उन म्यारी बात नि मानी।",
+    "model_pred": "मैन उसे कई बार समझै पर वैन मेरी बात नि मानी।",
+    "target_phenomena": "Ergative 'मैंन' + dative 'व्वैतैं' + contrastive 'पर'",
+    "grammar_flags": [
+      {
+        "rule_id": "pronouns_personal",
+        "severity": "hard",
+        "description": "Hindi possessive/dative pronoun leaked in; Garhwali uses म्यार/म्यख/त्यार/तै."
+      }
+    ],
+    "warnings": [
+      "grammar:pronouns_personal"
+    ],
+    "latency_ms": 225.24
+  },
+  {
+    "id": 89,
+    "category": "Complex Syntax",
+    "hindi_input": "जैसे ही घंटी बजी, वैसे ही सारे बच्चे दौड़ पड़े।",
+    "gold_gbm": "जैसि घंटी बजि, वैसि सब नौना दौड़ि पण्यां।",
+    "model_pred": "जैसा ही घंटी बजी, वैसे ही सारा नौना दौड़ पड़ा।",
+    "target_phenomena": "Immediate correlative + compound inchoative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 284.07
+  },
+  {
+    "id": 90,
+    "category": "Complex Syntax",
+    "hindi_input": "बिना पूछे किसी का सामान हाथ मत लगाओ।",
+    "gold_gbm": "बिना पूछ्यां कसै कु सामान हाथ जन लगावा।",
+    "model_pred": "बिना पूछा किसी कु सामान हाथ मत लगै।",
+    "target_phenomena": "Negative participle 'बिना पूछ्यां' + prohibition 'जन'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 171.25
+  },
+  {
+    "id": 91,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "अरे भाई! यह तुमने क्या अनर्थ कर दिया!",
+    "gold_gbm": "हे भाइ! ये तुम क्या अनर्थ करि दे!",
+    "model_pred": "अरे भै! ये तुमन क्या अनर्थ करि!",
+    "target_phenomena": "Vocative particle + exclamation + compound past",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 180.97
+  },
+  {
+    "id": 92,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "उसकी बातों पर बिल्कुल भरोसा मत करना।",
+    "gold_gbm": "व्विकि बात्यूं पर रत्ति भी भरौंस जन करया।",
+    "model_pred": "वैकी बातों पर बिल्कुल भरोसा मत करण।",
+    "target_phenomena": "Degree 'रत्ति भी' + prohibition 'जन करया'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 231.51
+  },
+  {
+    "id": 93,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "अपनी मातृभूमि और अपनी संस्कृति को कभी मत भूलना।",
+    "gold_gbm": "अपणी मैति-माटि अर अपणी संस्कृति तैं कबि जन बिसर्या।",
+    "model_pred": "अपणि मातृभूमि अर अपणि संस्कृति तैं कभी मत भूलो।",
+    "target_phenomena": "Cultural phrase 'मैति-माटि' + forget 'बिसर्या' + prohibition",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 402.82
+  },
+  {
+    "id": 94,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "पहाड़ों की जिंदगी जितनी सुंदर है, उतनी ही कठिन भी है।",
+    "gold_gbm": "डांड्यूं की जिंदगी जति सुघड़ च, उत्ति हि औखी भी च।",
+    "model_pred": "पहाड़ों कि जिंदगी जैणि सुघड़ च, उतनी ही कठिन भी च।",
+    "target_phenomena": "Correlative 'जति... उत्ति' + difficult 'औखी' + copula 'च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 304.42
+  },
+  {
+    "id": 95,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "बात का बतंगड़ मत बनाओ, शांति से बैठो।",
+    "gold_gbm": "बात कु बतंगड़ जन बणावा, धीरज से बैठा।",
+    "model_pred": "बात कु बतंगड़ मत बणै, शांति से बैठो।",
+    "target_phenomena": "Idiomatic expression + prohibition + patience 'धीरज'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 248.94
+  },
+  {
+    "id": 96,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "वह बहुत सीधा और भोला इंसान है।",
+    "gold_gbm": "उ भौत सीधु अर सोझु मनखि च।",
+    "model_pred": "उ भौत सीधा अर भोला इंसान च।",
+    "target_phenomena": "Adjective inflection 'सीधु अर सोझु' + 'मनखि च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 231.66
+  },
+  {
+    "id": 97,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "आज मेरा मन बहुत उदास हो रहा है।",
+    "gold_gbm": "आज म्यर ज्यु भौत उदास हुणु च।",
+    "model_pred": "आज म्यरा मन भौत उदास होणु च।",
+    "target_phenomena": "Heart/mind 'ज्यु' + progressive 'हुणु च'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 466.0
+  },
+  {
+    "id": 98,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "मुसीबत के समय ही सच्चे दोस्त की पहचान होती है।",
+    "gold_gbm": "विपदा का बखत हि सांचा भायुबंद की पिछ्याण हुंदि।",
+    "model_pred": "मुसीबत का बखत ही नौना की पहचान होदि च।",
+    "target_phenomena": "Trouble 'विपदा' + friend 'भायुबंद' + recognition 'पिछ्याण'",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 816.54
+  },
+  {
+    "id": 99,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "जो बीत गया, उसे भूल जाओ और आगे बढ़ो।",
+    "gold_gbm": "जो बीति गे, तैं बिसरि जावा अर अगने बढ़ा।",
+    "model_pred": "जु बीत गया, उ तैं भूल जाण अर आगे बढ़ो।",
+    "target_phenomena": "Past correlative + forget 'बिसरि जावा' + imperative",
+    "grammar_flags": [
+      {
+        "rule_id": "past_perfective",
+        "severity": "hard",
+        "description": "Possible Hindi past-tense form; Garhwali often uses a -यो/-ई/-या suffix or ग्यो/गै/ग्या."
+      }
+    ],
+    "warnings": [
+      "grammar:past_perfective"
+    ],
+    "latency_ms": 637.37
+  },
+  {
+    "id": 100,
+    "category": "Expressive & Idiomatic",
+    "hindi_input": "ईश्वर सब पर अपनी दया दृष्टि बनाए रखे।",
+    "gold_gbm": "भगवान सब्यूं पर अपणी दया दृष्टि बणायें रखो।",
+    "model_pred": "ईश्वर सब पर अपणि दया दृष्टि बणै।",
+    "target_phenomena": "Prayer / blessing modal imperative",
+    "grammar_flags": [],
+    "warnings": [],
+    "latency_ms": 339.64
+  }
+]

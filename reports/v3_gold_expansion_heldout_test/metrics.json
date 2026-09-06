@@ -1,0 +1,40 @@
+{
+  "count": 1004,
+  "sample_size": 1004,
+  "seed": 13,
+  "model_dir": "outputs/mt5-small-v3-gold-expansion/best",
+  "model_type": "mt5",
+  "revision": "main",
+  "device": "cuda",
+  "fp16": false,
+  "num_beams": 4,
+  "overall": {
+    "sacrebleu": 24.87862543900591,
+    "chrf++": 48.4742264923923,
+    "exact_match_pct": 2.589641434262948
+  },
+  "by_direction": {
+    "hi-gbm": {
+      "sacrebleu": 20.390450026814886,
+      "chrf++": 47.14405175342649,
+      "exact_match_pct": 1.593625498007968
+    },
+    "gbm-hi": {
+      "sacrebleu": 27.241545921066905,
+      "chrf++": 49.673873384172246,
+      "exact_match_pct": 3.585657370517928
+    }
+  },
+  "by_rule": {},
+  "grammar_compliance_pct": 94.62,
+  "mean_latency_ms": 74.17407120619936,
+  "warning_counts": {
+    "grammar:copula_present": 3,
+    "grammar:future_hindi": 7,
+    "grammar:past_perfective": 4,
+    "grammar:pronouns_personal": 8,
+    "grammar:question_words": 6,
+    "source_copy": 24
+  },
+  "sacrebleu_version": "2.6.0"
+}

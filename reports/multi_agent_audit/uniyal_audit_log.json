@@ -1,0 +1,1265 @@
+{
+  "total_flags": 126,
+  "flags": [
+    {
+      "pair_id": "v4-d9932b93e58a-hi-gbm",
+      "split": "train.jsonl",
+      "line": 7307,
+      "hi": "पहाड़ में खुद लगना को खुदैन कहा जाता है।",
+      "gbm": "पहाड़ मा खुद लगना तैं खुदैन बोलि जांद।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-d9932b93e58a-gbm-hi",
+      "split": "train.jsonl",
+      "line": 7308,
+      "hi": "पहाड़ में खुद लगना को खुदैन कहा जाता है।",
+      "gbm": "पहाड़ मा खुद लगना तैं खुदैन बोलि जांद।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-5ebf8000d410-hi-gbm",
+      "split": "train.jsonl",
+      "line": 7309,
+      "hi": "गढ़वाल की बोली में खुद लगना को खुदैन बोलते हैं।",
+      "gbm": "गढ़वाळ की बोली मा खुद लगना तैं खुदैन बोलदान।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-5ebf8000d410-gbm-hi",
+      "split": "train.jsonl",
+      "line": 7310,
+      "hi": "गढ़वाल की बोली में खुद लगना को खुदैन बोलते हैं।",
+      "gbm": "गढ़वाळ की बोली मा खुद लगना तैं खुदैन बोलदान।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-8e78da533f08-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9367,
+      "hi": "सुरेश खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "सुरेश अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-8e78da533f08-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9368,
+      "hi": "सुरेश खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "सुरेश अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3d2f134db737-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9369,
+      "hi": "राम ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "रामन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3d2f134db737-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9370,
+      "hi": "राम ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "रामन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-f7c7533d2258-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9371,
+      "hi": "मोहन खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "मोहन अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-f7c7533d2258-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9372,
+      "hi": "मोहन खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "मोहन अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-174be0c0c2f5-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9373,
+      "hi": "मामा ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "मामान अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-174be0c0c2f5-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9374,
+      "hi": "मामा ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "मामान अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-0eabf29f87b7-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9375,
+      "hi": "मुझे खुद काका की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी काका कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-0eabf29f87b7-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9376,
+      "hi": "मुझे खुद काका की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी काका कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-5f73f8560140-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9377,
+      "hi": "सुरेश खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "सुरेश अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-5f73f8560140-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9378,
+      "hi": "सुरेश खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "सुरेश अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-342249c7d172-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9379,
+      "hi": "मुझे खुद राम की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी राम कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-342249c7d172-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9380,
+      "hi": "मुझे खुद राम की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी राम कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-b4d8762b5051-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9381,
+      "hi": "मोहन ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "मोहनन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-b4d8762b5051-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9382,
+      "hi": "मोहन ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "मोहनन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-b026c3630980-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9383,
+      "hi": "राम खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "राम अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-b026c3630980-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9384,
+      "hi": "राम खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "राम अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-72815af83402-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9385,
+      "hi": "सुरेश ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "सुरेशन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-72815af83402-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9386,
+      "hi": "सुरेश ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "सुरेशन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-282205b5dcf3-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9387,
+      "hi": "दोस्त ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "संगीन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-282205b5dcf3-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9388,
+      "hi": "दोस्त ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "संगीन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-bb8976defe7f-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9389,
+      "hi": "दोस्त ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "संगीन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-bb8976defe7f-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9390,
+      "hi": "दोस्त ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "संगीन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3bc8eb197b29-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9391,
+      "hi": "मुझे खुद दोस्त की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी संगी कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3bc8eb197b29-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9392,
+      "hi": "मुझे खुद दोस्त की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी संगी कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-9e3359b4cc0f-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9393,
+      "hi": "भाई ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "भैन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-9e3359b4cc0f-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9394,
+      "hi": "भाई ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "भैन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-1e451d023041-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9395,
+      "hi": "मामा ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "मामान अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-1e451d023041-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9396,
+      "hi": "मामा ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "मामान अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-68b1569434cc-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9397,
+      "hi": "मामा खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "मामा अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-68b1569434cc-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9398,
+      "hi": "मामा खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "मामा अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-7ec662c1bea2-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9399,
+      "hi": "तुम खुद बताओ तुम्हें दोस्त की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं संगी कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-7ec662c1bea2-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9400,
+      "hi": "तुम खुद बताओ तुम्हें दोस्त की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं संगी कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-6abbfc89b9dd-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9401,
+      "hi": "तुम खुद बताओ तुम्हें काका की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं काका कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-6abbfc89b9dd-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9402,
+      "hi": "तुम खुद बताओ तुम्हें काका की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं काका कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-49afece9992f-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9403,
+      "hi": "तुम खुद बताओ तुम्हें मामा की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं मामा कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-49afece9992f-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9404,
+      "hi": "तुम खुद बताओ तुम्हें मामा की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं मामा कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-326f22d60e4b-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9405,
+      "hi": "सुरेश खुद चलकर आया क्योंकि उसे घर की याद आई।",
+      "gbm": "सुरेश अफी हिंडिकै ऐ किलैकि वैतैं घर कि खुद ऐ।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-326f22d60e4b-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9406,
+      "hi": "सुरेश खुद चलकर आया क्योंकि उसे घर की याद आई।",
+      "gbm": "सुरेश अफी हिंडिकै ऐ किलैकि वैतैं घर कि खुद ऐ।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-4e8ea97e60f8-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9407,
+      "hi": "काका खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "काका अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-4e8ea97e60f8-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9408,
+      "hi": "काका खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "काका अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-30e53af193c1-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9409,
+      "hi": "बहन खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "भैणि अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-30e53af193c1-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9410,
+      "hi": "बहन खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "भैणि अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-963c20197b6a-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9411,
+      "hi": "मुझे खुद सुरेश की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी सुरेश कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-963c20197b6a-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9412,
+      "hi": "मुझे खुद सुरेश की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी सुरेश कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-0a743cc91c0f-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9413,
+      "hi": "काका ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "काकान अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-0a743cc91c0f-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9414,
+      "hi": "काका ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "काकान अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-e7f66f68ae8d-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9415,
+      "hi": "काका ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "काकान अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-e7f66f68ae8d-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9416,
+      "hi": "काका ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "काकान अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-4acdd2fe33e8-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9417,
+      "hi": "बहन खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "भैणि अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-4acdd2fe33e8-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9418,
+      "hi": "बहन खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "भैणि अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-2d7c2d6d162a-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9419,
+      "hi": "तुम खुद बताओ तुम्हें सुरेश की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं सुरेश कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-2d7c2d6d162a-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9420,
+      "hi": "तुम खुद बताओ तुम्हें सुरेश की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं सुरेश कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-887cfa0b68e0-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9421,
+      "hi": "काका खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "काका अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-887cfa0b68e0-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9422,
+      "hi": "काका खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "काका अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-8330d78b8160-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9423,
+      "hi": "मामा खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "मामा अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-8330d78b8160-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9424,
+      "hi": "मामा खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "मामा अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-4f94a6d16963-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9425,
+      "hi": "भाई खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "भै अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-4f94a6d16963-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9426,
+      "hi": "भाई खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "भै अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-0b75a0bd764e-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9427,
+      "hi": "मुझे खुद भाई की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी भै कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-0b75a0bd764e-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9428,
+      "hi": "मुझे खुद भाई की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी भै कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-683ecb3d18f5-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9429,
+      "hi": "दोस्त खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "संगी अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-683ecb3d18f5-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9430,
+      "hi": "दोस्त खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "संगी अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-e6a315c74442-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9431,
+      "hi": "तुम खुद बताओ तुम्हें मोहन की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं मोहन कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-e6a315c74442-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9432,
+      "hi": "तुम खुद बताओ तुम्हें मोहन की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं मोहन कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3c730eaa0a48-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9433,
+      "hi": "मुझे खुद मामा की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी मामा कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3c730eaa0a48-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9434,
+      "hi": "मुझे खुद मामा की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी मामा कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-1d7132d2b9fe-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9435,
+      "hi": "सुरेश ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "सुरेशन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-1d7132d2b9fe-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9436,
+      "hi": "सुरेश ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "सुरेशन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-4549f21966ea-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9437,
+      "hi": "राम ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "रामन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-4549f21966ea-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9438,
+      "hi": "राम ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "रामन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-597c86cc1a25-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9439,
+      "hi": "मोहन ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "मोहनन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-597c86cc1a25-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9440,
+      "hi": "मोहन ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "मोहनन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3d68feaa1982-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9441,
+      "hi": "राम खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "राम अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3d68feaa1982-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9442,
+      "hi": "राम खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "राम अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-2cf7b02bae6d-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9443,
+      "hi": "भाई ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "भैन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-2cf7b02bae6d-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9444,
+      "hi": "भाई ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "भैन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-50a6a0cc3c56-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9445,
+      "hi": "राम खुद चलकर आया क्योंकि उसे घर की याद आई।",
+      "gbm": "राम अफी हिंडिकै ऐ किलैकि वैतैं घर कि खुद ऐ।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-50a6a0cc3c56-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9446,
+      "hi": "राम खुद चलकर आया क्योंकि उसे घर की याद आई।",
+      "gbm": "राम अफी हिंडिकै ऐ किलैकि वैतैं घर कि खुद ऐ।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-bea54f4b29c5-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9447,
+      "hi": "बहन ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "भैणिन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-bea54f4b29c5-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9448,
+      "hi": "बहन ने खुद कहा कि मुझे घर की याद सताती है।",
+      "gbm": "भैणिन अफी बोलि कि म्यतैं घर कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-416f8d95ea2a-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9449,
+      "hi": "दोस्त खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "संगी अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-416f8d95ea2a-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9450,
+      "hi": "दोस्त खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "संगी अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-c6d8a4fd1c65-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9451,
+      "hi": "भाई खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "भै अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-c6d8a4fd1c65-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9452,
+      "hi": "भाई खुद परदेस गया पर उसे गाँव की याद सताती है।",
+      "gbm": "भै अफी परदेस गे पर वैतैं गौं कि खुद सतांदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-2d1c61444e49-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9453,
+      "hi": "मुझे खुद मोहन की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी मोहन कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-2d1c61444e49-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9454,
+      "hi": "मुझे खुद मोहन की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी मोहन कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-848f177a9f23-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9455,
+      "hi": "तुम खुद बताओ तुम्हें राम की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं राम कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-848f177a9f23-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9456,
+      "hi": "तुम खुद बताओ तुम्हें राम की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं राम कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-eb7e726deac3-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9457,
+      "hi": "मोहन खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "मोहन अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-eb7e726deac3-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9458,
+      "hi": "मोहन खुद बोला कि मुझे गाँव की याद आ रही है।",
+      "gbm": "मोहन अफी बोलि कि म्यतैं गौं कि खुद आणि च।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-0c5c4947bca9-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9459,
+      "hi": "बहन ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "भैणिन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-0c5c4947bca9-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9460,
+      "hi": "बहन ने खुद माँ की याद में चिट्ठी लिखी।",
+      "gbm": "भैणिन अफी ब्वै कि खुद मा चिट्ठी लिखि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-1ec6c4f8529c-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9461,
+      "hi": "मुझे खुद बहन की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी भैणि कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-1ec6c4f8529c-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9462,
+      "hi": "मुझे खुद बहन की बहुत याद आती है।",
+      "gbm": "म्यतैं अफी भैणि कि भौत खुद आंदि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-881680025777-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9463,
+      "hi": "तुम खुद बताओ तुम्हें बहन की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं भैणि कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-881680025777-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9464,
+      "hi": "तुम खुद बताओ तुम्हें बहन की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं भैणि कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-748a06eabd6e-hi-gbm",
+      "split": "train.jsonl",
+      "line": 9465,
+      "hi": "तुम खुद बताओ तुम्हें भाई की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं भै कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-748a06eabd6e-gbm-hi",
+      "split": "train.jsonl",
+      "line": 9466,
+      "hi": "तुम खुद बताओ तुम्हें भाई की याद आ रही है या नहीं।",
+      "gbm": "तुम अफी बोला तुमतैं भै कि खुद आणि च कि नि।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3f0477d07188-hi-gbm",
+      "split": "train.jsonl",
+      "line": 19851,
+      "hi": "यह मौसम आंदो और हम दुयुं को अपनी दक्खण देश की खुद लगण मिसे जाता है।",
+      "gbm": "यु मौसम आंदो अर हम दुयुं तैं अपण दक्खण देस की खुद लगण मिसे जांद।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-3f0477d07188-gbm-hi",
+      "split": "train.jsonl",
+      "line": 19852,
+      "hi": "यह मौसम आंदो और हम दुयुं को अपनी दक्खण देश की खुद लगण मिसे जाता है।",
+      "gbm": "यु मौसम आंदो अर हम दुयुं तैं अपण दक्खण देस की खुद लगण मिसे जांद।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-80679670dc54-hi-gbm",
+      "split": "train.jsonl",
+      "line": 20333,
+      "hi": "खुद भी छक्वे दारू पीणि और अपने रागस गणों को भी पिलाणी।",
+      "gbm": "खुद बि छक्वे दारू पीणि अर अपणा रागस गणों तै बि पिलाणी।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-80679670dc54-gbm-hi",
+      "split": "train.jsonl",
+      "line": 20334,
+      "hi": "खुद भी छक्वे दारू पीणि और अपने रागस गणों को भी पिलाणी।",
+      "gbm": "खुद बि छक्वे दारू पीणि अर अपणा रागस गणों तै बि पिलाणी।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-59bf09d68107-hi-gbm",
+      "split": "train.jsonl",
+      "line": 21263,
+      "hi": "क्योंकि मनुष्य का नौनु इसलिए नहीं ऐ कि वेकि सेवा-टैळ करे जो पर इसलिए ऐ कि खुद सेवा टैळ कैरु, और भौतु के छुटकारा का अपने प्राण द्यो।",
+      "gbm": "किलैकि मनिखि को नौनु इलै नि ऐ कि वेकि सेवा-टैळ करे जौ पर इलै ऐ कि खुद सेवा टैळ कैरु, अर भौतु का छुटकारा कु अपड़ा प्राण द्यो।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-59bf09d68107-gbm-hi",
+      "split": "train.jsonl",
+      "line": 21264,
+      "hi": "क्योंकि मनुष्य का नौनु इसलिए नहीं ऐ कि वेकि सेवा-टैळ करे जो पर इसलिए ऐ कि खुद सेवा टैळ कैरु, और भौतु के छुटकारा का अपने प्राण द्यो।",
+      "gbm": "किलैकि मनिखि को नौनु इलै नि ऐ कि वेकि सेवा-टैळ करे जौ पर इलै ऐ कि खुद सेवा टैळ कैरु, अर भौतु का छुटकारा कु अपड़ा प्राण द्यो।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-8bc8d46a9501-hi-gbm",
+      "split": "train.jsonl",
+      "line": 21977,
+      "hi": "पर जनु परमेश्वर खुद ही उज्याळा में चलां तो एक हैंका के साथ हमारी संगति है, और उस के नौंना यीशु का ल्वे हम को सब पापों से शुद्ध करता हूँ।",
+      "gbm": "पर जनु परमेश्वर खुद ही उज्याळा मां चलां त एक हैंका दगड़ी हमारी संगति च, अर वे का नौंना यीशु को ल्वे हम तैं सब पापों से शुद्ध करदु।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-8bc8d46a9501-gbm-hi",
+      "split": "train.jsonl",
+      "line": 21978,
+      "hi": "पर जनु परमेश्वर खुद ही उज्याळा में चलां तो एक हैंका के साथ हमारी संगति है, और उस के नौंना यीशु का ल्वे हम को सब पापों से शुद्ध करता हूँ।",
+      "gbm": "पर जनु परमेश्वर खुद ही उज्याळा मां चलां त एक हैंका दगड़ी हमारी संगति च, अर वे का नौंना यीशु को ल्वे हम तैं सब पापों से शुद्ध करदु।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-12b955578ce7-hi-gbm",
+      "split": "train.jsonl",
+      "line": 22333,
+      "hi": "जब कै आदमी कि अजमैस हो, तो तब वह ऐसे नहीं बहरा कि परमेश्वर मैं को अजमौणु है; किलैकी न ता बुरी बात से परमेश्वर की अजमैस हो सकिदी और न खुद वह कै को अजमौन्ता है।",
+      "gbm": "जब कै आदिम कि अजमैस हो, त तब उ इन नि बोलु कि परमेश्वर मी तैं अजमौणु च; किलैकी न ता बुरी बात से परमेश्वर की अजमैस ह्वे सकिदी अर न खुद उ कै तैं अजमौन्दु।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-12b955578ce7-gbm-hi",
+      "split": "train.jsonl",
+      "line": 22334,
+      "hi": "जब कै आदमी कि अजमैस हो, तो तब वह ऐसे नहीं बहरा कि परमेश्वर मैं को अजमौणु है; किलैकी न ता बुरी बात से परमेश्वर की अजमैस हो सकिदी और न खुद वह कै को अजमौन्ता है।",
+      "gbm": "जब कै आदिम कि अजमैस हो, त तब उ इन नि बोलु कि परमेश्वर मी तैं अजमौणु च; किलैकी न ता बुरी बात से परमेश्वर की अजमैस ह्वे सकिदी अर न खुद उ कै तैं अजमौन्दु।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-742be6a67477-hi-gbm",
+      "split": "train.jsonl",
+      "line": 22929,
+      "hi": "वै को घरवाळी और बच्चों कि खुद लगीं थी।",
+      "gbm": "वै तै घरवाळी अर बच्चों कि खुद लगीं छै।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-742be6a67477-gbm-hi",
+      "split": "train.jsonl",
+      "line": 22930,
+      "hi": "वै को घरवाळी और बच्चों कि खुद लगीं थी।",
+      "gbm": "वै तै घरवाळी अर बच्चों कि खुद लगीं छै।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-6a8d40733106-hi-gbm",
+      "split": "train.jsonl",
+      "line": 22971,
+      "hi": "पर पौलुस ने ऊंकु बोला, हमतै जो रोमि मनुष्य हैं दोषी नहीं होण पर भी लोगुं के मरे पिटे ग्यां और जेळ में डळे ग्यां, और क्या अब वह हमतै सुरक कै निकळण चांणा हैं इनकै ना पर वह खुद ऐ कै हमें बाहर लिजौनु।",
+      "gbm": "पर पौलुस न ऊंकु बोलि, हमतै जु रोमि मनिखि छां दोषी नि होण पर भि लोगुं का मरे पिटे ग्यां अर जेळ मा डळे ग्यां, अर क्या अब उ हमतै सुरक कै निकळण चांणा छिंन इनकै ना पर उ खुद ऐ कै हमतैं भैर लिजौनु।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-6a8d40733106-gbm-hi",
+      "split": "train.jsonl",
+      "line": 22972,
+      "hi": "पर पौलुस ने ऊंकु बोला, हमतै जो रोमि मनुष्य हैं दोषी नहीं होण पर भी लोगुं के मरे पिटे ग्यां और जेळ में डळे ग्यां, और क्या अब वह हमतै सुरक कै निकळण चांणा हैं इनकै ना पर वह खुद ऐ कै हमें बाहर लिजौनु।",
+      "gbm": "पर पौलुस न ऊंकु बोलि, हमतै जु रोमि मनिखि छां दोषी नि होण पर भि लोगुं का मरे पिटे ग्यां अर जेळ मा डळे ग्यां, अर क्या अब उ हमतै सुरक कै निकळण चांणा छिंन इनकै ना पर उ खुद ऐ कै हमतैं भैर लिजौनु।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-077cbe551ad5-hi-gbm",
+      "split": "train.jsonl",
+      "line": 23013,
+      "hi": "ना बांस घुघूती चैत्र की, खुद लगीं है में मैत की, अमे की डाई में घुघूती न बांसा, ना बांस घुघूती घूर घूर, घुघूती घुरौण लैगे मेरा मैत की, वगैरा लोक गीत घुघूती की पहाडे लोकजीव ने में रमणा के गवाह हैं।",
+      "gbm": "ना बांस घुघूती चैत की, खुद लगीं च मा मैत की, अमे की डाई मा घुघूती न बांसा, ना बांस घुघूती घूर घूर, घुघूती घुरौण लैगे मेरा मैत की, वगैरा लोक गीत घुघूती की पहाडे लोकजीवन मा रमणा का गवाह छन।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-077cbe551ad5-gbm-hi",
+      "split": "train.jsonl",
+      "line": 23014,
+      "hi": "ना बांस घुघूती चैत्र की, खुद लगीं है में मैत की, अमे की डाई में घुघूती न बांसा, ना बांस घुघूती घूर घूर, घुघूती घुरौण लैगे मेरा मैत की, वगैरा लोक गीत घुघूती की पहाडे लोकजीव ने में रमणा के गवाह हैं।",
+      "gbm": "ना बांस घुघूती चैत की, खुद लगीं च मा मैत की, अमे की डाई मा घुघूती न बांसा, ना बांस घुघूती घूर घूर, घुघूती घुरौण लैगे मेरा मैत की, वगैरा लोक गीत घुघूती की पहाडे लोकजीवन मा रमणा का गवाह छन।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-209827daaf33-hi-gbm",
+      "split": "train.jsonl",
+      "line": 24053,
+      "hi": "और फिर परमेश्वर जो हर तरौं से कृपा करता हूँ और जैं न तुम मसीह में अपनी अमर महि में का बुलैयां, तुम थोड़ी देर के लिए मुसीबत सहन कैरा उस के बाद वह खुद तुम को परिपूर्ण, दृढ़, बलवा ने, और अटल करूँगा।",
+      "gbm": "अर फिर परमेश्वर जु हर तरौं से कृपा करदु अर जैं न तुम मसीह मां अपणी अमर महिमा कु बुलैयां, तुम थोड़ी देर कु मुसीबत सहन कैरा वे का बाद उ खुद तुम तैं परिपूर्ण, दृढ़, बलवान, अर अटल करलु।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-209827daaf33-gbm-hi",
+      "split": "train.jsonl",
+      "line": 24054,
+      "hi": "और फिर परमेश्वर जो हर तरौं से कृपा करता हूँ और जैं न तुम मसीह में अपनी अमर महि में का बुलैयां, तुम थोड़ी देर के लिए मुसीबत सहन कैरा उस के बाद वह खुद तुम को परिपूर्ण, दृढ़, बलवा ने, और अटल करूँगा।",
+      "gbm": "अर फिर परमेश्वर जु हर तरौं से कृपा करदु अर जैं न तुम मसीह मां अपणी अमर महिमा कु बुलैयां, तुम थोड़ी देर कु मुसीबत सहन कैरा वे का बाद उ खुद तुम तैं परिपूर्ण, दृढ़, बलवान, अर अटल करलु।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-6547e57c5c2a-hi-gbm",
+      "split": "validation.jsonl",
+      "line": 1619,
+      "hi": "जो बोलता है कि परमेश्वर के साथ मेरू सम्बन्ध है वह खुद भी उस बाटा पर चलु जै पर यीशु चलता है था।",
+      "gbm": "जु बोल्दु कि परमेश्वर दगड़ी मेरू सम्बन्ध च उ खुद भी वे बाटा पर चलु जै पर यीशु चल्दु छयो।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-6547e57c5c2a-gbm-hi",
+      "split": "validation.jsonl",
+      "line": 1620,
+      "hi": "जो बोलता है कि परमेश्वर के साथ मेरू सम्बन्ध है वह खुद भी उस बाटा पर चलु जै पर यीशु चलता है था।",
+      "gbm": "जु बोल्दु कि परमेश्वर दगड़ी मेरू सम्बन्ध च उ खुद भी वे बाटा पर चलु जै पर यीशु चल्दु छयो।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-eef03e726bfd-hi-gbm",
+      "split": "test.jsonl",
+      "line": 1829,
+      "hi": "अपंणि उंठण्यूं दबौंद बूंन बोला, तुमरू यह प्रश्न कू उत्तर तुम्हें तब खुद ही मिल जौलू, जब तुम हमरि उमर में ऐ जैल्या।",
+      "gbm": "अपंणि उंठण्यूं दबौंद बूंन बोलि, तुमरू ये प्रश्न कू उत्तर तुमतैं तब खुद ही मिल जौलू, जब तुम हमरि उमर म ऐ जैल्या।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    },
+    {
+      "pair_id": "v4-eef03e726bfd-gbm-hi",
+      "split": "test.jsonl",
+      "line": 1830,
+      "hi": "अपंणि उंठण्यूं दबौंद बूंन बोला, तुमरू यह प्रश्न कू उत्तर तुम्हें तब खुद ही मिल जौलू, जब तुम हमरि उमर में ऐ जैल्या।",
+      "gbm": "अपंणि उंठण्यूं दबौंद बूंन बोलि, तुमरू ये प्रश्न कू उत्तर तुमतैं तब खुद ही मिल जौलू, जब तुम हमरि उमर म ऐ जैल्या।",
+      "flags": [
+        "UNIYAL_FLAG: Fatal Polysemy Error! Hindi reflexive 'खुद' translated as Garhwali 'खुद' (which means homesick longing). Must be 'अफी/आपु'!"
+      ]
+    }
+  ]
+}

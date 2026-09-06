@@ -1,0 +1,5 @@
+dataset_version: v4-production
+data_tier: production
+train_file: data/v4/train.jsonl
+validation_file: data/v4/validation.jsonl
+test_file: data/v4/test.jsonl

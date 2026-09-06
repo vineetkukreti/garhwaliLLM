@@ -1,245 +1,193 @@
-# garhwaliLLM
+# Garhwali MT
 
-A research and demo package for Garhwali <-> Hindi machine translation.
+Garhwali MT is a research toolkit and local application for Garhwali (`gbm`)
+↔ Hindi (`hi`) translation in Devanagari. It fine-tunes multilingual
+sequence-to-sequence models; it is not a general chatbot or a foundation model.
 
-This repository contains the data pipeline, training notebook, evaluation tools, FastAPI service, and a local browser UI for translating between Hindi (`hi`) and Garhwali (`gbm`) in Devanagari. It is not a general chatbot or a foundation model trained from scratch; it fine-tunes multilingual sequence-to-sequence models for a focused low-resource translation task.
+The code supports data normalization and validation, deterministic splitting,
+configuration-driven mT5/ByT5/NLLB experiments, reproducible evaluation,
+single-text inference, a FastAPI service, speech input/output, and native-speaker
+annotation. Data quality labels are deliberately separate from technical schema
+validation: candidate or SILVER corpora do not become Gold because a validator
+passes.
 
-## Current Status
+## Current status
 
-The project currently has a working mT5-small translator demo and a cleaned experimental corpus.
+- The API/UI and annotation application are operational when their optional
+  model/API dependencies are configured.
+- V1 is an experimental synthetic reproduction corpus.
+- V2 contains 9,991 accepted base pairs / 19,982 directional SILVER rows. It is
+  suitable for experiments, not trustworthy evaluation claims.
+- V3 files are candidate/SILVER material pending native-speaker review.
+- V4/V4.1 artifacts contain mixed provenance. Their generated audit metadata is
+  not independent evidence of human review; retain research/candidate status
+  until reviewer identities and source rights are verified.
+- Benchmark data is evaluation-only and must never enter training splits.
 
-| Item | Status |
-|---|---|
-| Direction support | Hindi -> Garhwali and Garhwali -> Hindi |
-| Training model | `google/mt5-small` fine-tuned in Colab |
-| Model artifact | GitHub Release `v0.1.0-model` |
-| Clean training zip | `garhwali_mt_colab_train_data_2026-08-31.zip` |
-| Training rows | 7,240 experimental rows |
-| Splits | train 6,462 / validation 405 / test 373 |
-| Duplicate audit | exact duplicates 0, identical source-target 0, conflicting targets 0 |
-| Leakage audit | cross-split pair overlap 0 |
-| App | FastAPI + browser translator UI |
-| Speech | Sarvam STT for dictation, Sarvam TTS for listening to output |
-| Tests | `60 passed` in the latest local run |
+See [data versioning](docs/data_versioning.md) and [current historical status](docs/12_CURRENT_STATUS.md)
+before selecting a corpus.
 
-Important limitation: most of the current training corpus is synthetic/experimental, not a native-speaker-adjudicated gold corpus. Treat the demo as a prototype and research baseline, not a production-quality translator.
-
-## What You Can Share
-
-Share this GitHub repo for the code, docs, and reproducible workflow.
-
-The current raw/staging dataset snapshots and cleaned training zip are included in this repository snapshot for sharing. Review data rights before redistribution or public release.
-
-Do not commit these large/local/private artifacts directly to GitHub:
-
-- `mt5_garhwali_fine_tuned/` - trained model weights, about 1.2 GB
-- `.env` - contains private keys such as `SARVAM_API_KEY`
-
-The trained model is distributed as a GitHub Release asset, not as normal Git files, because the weight file is larger than GitHub's ordinary file-size limits.
-
-Model release:
+## Architecture
 
 ```text
-https://github.com/vineetkukreti/garhwaliLLM/releases/tag/v0.1.0-model
+configs/experiment -> data load/validate -> shared preprocessing -> model factory
+                  -> training pipeline -> manifest/checkpoints/best model
+                  -> evaluation pipeline -> predictions/metrics
+                  -> shared inference runtime -> CLI/FastAPI/UI
 ```
-
-Download and extract:
-
-```bash
-tar -xf mt5_garhwali_fine_tuned.tar
-sha256sum -c mt5_garhwali_fine_tuned.tar.sha256
-```
-
-## Quick Start
-
-```bash
-git clone git@github.com:vineetkukreti/garhwaliLLM.git
-cd garhwaliLLM
-
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pip install -e .
-```
-
-Run tests:
-
-```bash
-PYTHONPATH=src:. pytest -q
-```
-
-Run the translator UI/API with a local model:
-
-```bash
-export GARHWALI_MODEL_PATH=mt5_garhwali_fine_tuned
-PYTHONPATH=src:. .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-Open:
-
-```text
-http://127.0.0.1:8000/
-```
-
-API docs:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-## VS Code Launcher
-
-Press `Ctrl+Shift+B` in VS Code to start the local dev stack.
-
-The launcher:
-
-- starts the translator UI/API
-- starts the annotation server
-- auto-detects `mt5_garhwali_fine_tuned/`
-- moves to the next free ports if `8000` or `8001` are already occupied
-- opens the frontend and API docs in the browser
-
-Manual equivalent:
-
-```bash
-.venv/bin/python scripts/dev_up.py
-```
-
-If ports are busy, it moves automatically, for example:
-
-```text
-translator: http://127.0.0.1:8002/
-backend docs: http://127.0.0.1:8002/docs
-annotate: http://127.0.0.1:8003/
-```
-
-## Speech Setup
-
-The UI supports:
-
-- microphone dictation through Sarvam speech-to-text
-- speaker playback through Sarvam text-to-speech
-
-Create a local `.env` file:
-
-```bash
-SARVAM_API_KEY=your_sarvam_key_here
-```
-
-Garhwali speech support is proxied through Hindi (`hi-IN`) because Sarvam does not currently expose a Garhwali language code. The UI shows this honestly when needed.
-
-Browser note: Chrome/Firefox record microphone audio as WebM/Opus. The backend converts it to WAV with `ffmpeg` before sending it to Sarvam.
-
-Install `ffmpeg` if dictation fails:
-
-```bash
-sudo apt install ffmpeg
-```
-
-## API Examples
-
-Translate:
-
-```bash
-curl -X POST http://127.0.0.1:8000/v1/translate \
-  -H "Content-Type: application/json" \
-  -d '{"text":"मैं ठीक हूँ।","source_lang":"hi","target_lang":"gbm","num_beams":4}'
-```
-
-Text to speech:
-
-```bash
-curl -X POST http://127.0.0.1:8000/v1/tts \
-  -H "Content-Type: application/json" \
-  -d '{"text":"मैं ठीक छौं।","language":"gbm","speaker":"shubh"}'
-```
-
-Same-language requests are rejected:
-
-```text
-source_lang and target_lang must differ
-```
-
-## Training
-
-Use the standalone notebook:
-
-```text
-garhwali_llm.ipynb
-```
-
-Use the cleaned training zip if you have it locally:
-
-```text
-garhwali_mt_colab_train_data_2026-08-31.zip
-```
-
-The notebook includes all important training logic inline:
-
-- data loading and audit
-- duplicate/conflict cleaning
-- cross-split leakage detection
-- in-memory re-splitting if needed
-- per-row direction prefixes
-- normalized text fields
-- dynamic label padding with `-100`
-- mT5-small training
-- Drive checkpoint saving
-- validation decoding
-- final model packaging
-
-The most important previous training bugs fixed in the notebook are:
-
-- no hardcoded one-way prefix
-- no label padding scored as real target tokens
-- no train/validation leakage through direction-specific `pair_id`
-- no duplicate/conflicting training rows
-
-## Repository Layout
 
 ```text
 .
-├── app/                      # FastAPI app, browser UI, Sarvam speech helpers
-├── configs/                  # Model and corpus schemas/configs
-├── data/                     # Raw/staging/gold/benchmark structure
-├── docs/                     # Project docs and runbooks
-├── notebooks/                # Older notebook/runbook material
-├── scripts/                  # Data, training, eval, launcher, translation CLIs
-├── src/garhwali_mt/          # Reusable Python package
-├── tests/                    # Unit and integration tests
-├── garhwali_llm.ipynb        # Standalone Colab training notebook
-└── README.md
+├── app/                         # FastAPI routes, browser UI, speech/annotation adapters
+├── artifacts/                   # Generated experiment/model/report convention
+├── configs/                     # Base, model, dataset, and composed experiment YAMLs
+│   ├── base.yaml
+│   ├── data/                    # v1_synthetic, v2_silver, v3_gold, v4_production, v4_1_golden
+│   ├── model/                   # mt5_small, byt5_small, nllb_600m
+│   └── experiments/             # exp_v1_mt5, exp_v2_mt5, exp_v3_mt5, exp_v4_mt5
+├── data/                        # Raw, staging, versioned (v1-v4), Gold (v4.1), benchmark
+├── docs/                        # Complete technical roadmap (00–26), handbook, specs
+│   └── technical_handbook/      # 50+ page engineering manual (PDF, TeX, HTML)
+├── evaluation/                  # Diagnostics and stress tests
+├── experiments/                 # Experiment policy and run tracking
+├── grammar_and_lexicon/         # Linguistic ground truth, matrices, paradigms, lexicons
+├── notebooks/                   # Versioned fine-tuning notebooks (v1 to v4)
+├── pipelines/                   # Dedicated v3 generation and v4 extraction pipelines
+├── prompts/                     # Orchestrator and worker prompt definitions
+├── releases/                    # Release zip archives and verification manifests
+├── reports/                     # Audit ledgers, benchmark summaries, quarantine logs
+├── scripts/                     # Thin CLI entry points (train, eval, predict, audit)
+├── src/garhwali_mt/             # Production Python package
+└── tests/                       # CPU-safe unit and integration test suite
 ```
 
-## Documentation Map
+The detailed map and ownership rules are in [architecture.md](docs/architecture.md).
 
-- [Current project status](docs/12_CURRENT_STATUS.md)
-- [V2 improvement plan](docs/13_V2_PLAN.md)
-- [Master roadmap](docs/00_MASTER_ROADMAP.md)
-- [Data sources and rights](docs/01_DATA_SOURCES_AND_RIGHTS.md)
-- [Corpus specification](docs/02_CORPUS_SPECIFICATION.md)
-- [Annotation handbook](docs/03_ANNOTATION_HANDBOOK.md)
-- [Benchmark and evaluation](docs/04_BENCHMARK_AND_EVALUATION.md)
+## Installation
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -e '.[dev]'
+```
+
+`requirements.txt` remains available for hosted notebooks and legacy setup.
+`ffmpeg` is an external runtime dependency for browser WebM/Opus speech input.
+
+Copy `.env.example` to `.env` only for local secrets. Never commit `.env`.
+
+## Data preparation
+
+The generic preparation command expects schema-shaped JSONL with raw text and a
+stable `split_group`; it normalizes text, keeps groups together, writes three
+splits, and records `metadata.json`:
+
+```bash
+python scripts/prepare_data.py \
+  --input data/staging/my_candidates.jsonl \
+  --output-dir data/staging/my_version_splits \
+  --dataset-version my-version \
+  --data-tier candidate
+```
+
+Use specialized import/build/review scripts for their corresponding sources;
+do not use this generic command to bypass corpus review or Gold promotion.
+
+## Training
+
+Run the composable example from any working directory after installation:
+
+```bash
+python scripts/train.py --config configs/experiments/exp_v2_mt5.yaml
+```
+
+Legacy notebooks can continue to call:
+
+```bash
+python scripts/train_seq2seq.py --config configs/mt5_v2_defensible.yaml
+```
+
+Every new run should have a unique `experiment_id` and `output_dir`. The output
+contains `run_manifest.json`, checkpoints, `best/`, and `final_metrics.json`.
+The manifest records config and dataset hashes, model revision, seed, Git commit,
+timestamp, and relevant package versions.
+
+## Evaluation
+
+```bash
+python scripts/evaluate.py \
+  --model-dir artifacts/experiments/exp-v2-mt5-defensible/best \
+  --test-file data/staging/v2_splits/test.jsonl \
+  --output-dir artifacts/reports/exp-v2-mt5-defensible-test \
+  --model-type mt5 --num-beams 4
+```
+
+This writes `predictions.jsonl` and `metrics.json` with SacreBLEU, chrF++, exact
+match, per-direction/per-rule slices, latency, warning counts, and grammar flags.
+Scores on synthetic/SILVER references must be labeled accordingly.
+
+## Inference and application
+
+```bash
+python scripts/predict.py \
+  --model-dir artifacts/experiments/exp-v2-mt5-defensible/best \
+  --source-lang hi --target-lang gbm --text 'मैं ठीक हूँ।'
+```
+
+Start the complete local stack with `Ctrl+Shift+B` in VS Code or:
+
+```bash
+python scripts/dev_up.py --model-path artifacts/experiments/exp-v2-mt5-defensible/best
+```
+
+The launcher selects free ports without stopping unrelated processes. For the
+API alone:
+
+```bash
+export GARHWALI_MODEL_PATH=artifacts/experiments/exp-v2-mt5-defensible/best
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+## Experiments and model versions
+
+Code history belongs in Git. Dataset, model, and experiment identity belongs in
+configuration and manifests—not copied `train_v2.py`/`final_model.py` files.
+Follow [experiments.md](docs/experiments.md) to create a run and
+[artifacts/README.md](artifacts/README.md) to publish one.
+
+## Development
+
+```bash
+PYTHONPATH=.:src pytest -q
+python -m compileall -q src scripts app tests
+ruff check src scripts app tests
+```
+
+Tests are CPU-safe and do not require a full model download. A model-download
+smoke test remains available through `scripts/smoke_test_training.py`.
+
+## Project rules
+
+- Never train on benchmark rows.
+- Never call candidate/SILVER or synthetic agreement “Gold”.
+- Keep raw and normalized text, provenance, license, and split-group fields.
+- Keep both directions for one base pair in the same split.
+- Pin remote model revisions for reportable runs.
+- Do not overwrite an existing experiment directory.
+- Keep reusable logic in `src/`; notebooks and scripts call that logic.
+- Keep model weights, checkpoints, logs, local secrets, and generated reports out of Git.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Data versioning](docs/data_versioning.md)
+- [Experiment workflow](docs/experiments.md)
 - [Training guide](docs/05_MODEL_TRAINING_GUIDE.md)
-- [Colab/Kaggle runbook](docs/06_COLAB_KAGGLE_RUNBOOK.md)
-- [Inference API and product guide](docs/07_INFERENCE_API_AND_PRODUCT.md)
-- [Audio phase 2 notes](docs/08_AUDIO_YOUTUBE_PHASE2.md)
-- [Release and research plan](docs/09_RELEASE_AND_RESEARCH_PLAN.md)
+- [Benchmark and evaluation](docs/04_BENCHMARK_AND_EVALUATION.md)
+- [API and product guide](docs/07_INFERENCE_API_AND_PRODUCT.md)
 - [Command reference](docs/10_COMMAND_REFERENCE.md)
-- [Code walkthrough](docs/11_CODE_WALKTHROUGH.md)
-- [Source register](docs/SOURCES.md)
+- [Source and rights register](docs/01_DATA_SOURCES_AND_RIGHTS.md)
 
-## Project Rules
-
-- Never train on benchmark data.
-- Never commit private keys or `.env`.
-- Never commit large model weights directly to Git.
-- Keep raw and normalized text fields.
-- Keep both translation directions in the same split group.
-- Prefer native-speaker-reviewed data over synthetic data for serious releases.
-- Report chrF++, BLEU, examples, and human review results together.
-
-## License and Data Rights
-
-Code licensing and data/model release rights still need final review before public release. Online availability is not permission. Each data source should have an explicit source registry entry, license/consent status, and training eligibility decision.
+Code licensing and dataset/model redistribution rights still require a final
+release review. Public availability alone is not permission to train or publish.

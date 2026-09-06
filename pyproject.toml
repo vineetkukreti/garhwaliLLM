@@ -4,10 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "garhwali-mt"
-version = "0.1.0"
+version = "0.2.0"
 description = "Data, training, evaluation, and inference toolkit for Garhwali-Hindi translation"
 requires-python = ">=3.10"
 dependencies = [
+  "numpy>=1.26,<3",
   "torch>=2.2",
   "transformers>=4.48,<6",
   "datasets>=3,<5",
@@ -18,7 +19,8 @@ dependencies = [
   "jsonschema>=4,<5",
   "fastapi>=0.115,<1",
   "uvicorn[standard]>=0.34,<1",
-  "pydantic>=2.10,<3"
+  "pydantic>=2.10,<3",
+  "httpx>=0.27,<1"
 ]
 
 [project.optional-dependencies]
@@ -35,4 +37,3 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-

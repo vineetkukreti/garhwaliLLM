@@ -29,7 +29,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
-import sys
 import textwrap
 from pathlib import Path
 
@@ -67,7 +66,8 @@ def _render(record: dict, index, print_fn) -> None:
     notes = load_notes(record)
     warnings = notes.get("pair_warnings") or []
     leaked = benchmark_leak_fields(record, index)
-    wrap = lambda s: textwrap.fill(str(s or ""), width=68, subsequent_indent="        ")
+    def wrap(value: object) -> str:
+        return textwrap.fill(str(value or ""), width=68, subsequent_indent="        ")
 
     print_fn(RULE)
     print_fn(f"pair_id   : {record.get('pair_id')}")

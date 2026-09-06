@@ -1,0 +1,43 @@
+# V3 Gold/Silver Expansion corpus (5,000 pairs / 10,000 candidate rows).
+# Zero Hindi grammatical leakage, 14 domains, 7,580 unique Garhwali word types.
+run_name: garhwali-mt5-small-v3-gold-expansion
+model_name_or_path: google/mt5-small
+model_revision: 73fb5dbe4756edadc8fbe8c769b0a109493acf7a
+train_file: data/staging/v3_splits/train.jsonl
+validation_file: data/staging/v3_splits/validation.jsonl
+output_dir: outputs/mt5-small-v3-gold-expansion
+seed: 42
+
+# Increased to 128 to accommodate long sentences and multi-sentence discourse pairs with task prefix
+max_source_length: 128
+max_target_length: 128
+
+learning_rate: 0.0003
+weight_decay: 0.01
+warmup_ratio: 0.05
+num_train_epochs: 10
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 4
+
+gradient_checkpointing: false
+fp16: false
+bf16: true
+optim: adafactor
+label_smoothing_factor: 0.1
+evaluation_strategy: epoch
+save_strategy: epoch
+logging_steps: 25
+save_total_limit: 2
+
+# Greedy during training to maximize throughput; beam-4 used for final test evaluation
+generation_num_beams: 1
+predict_with_generate: true
+load_best_model_at_end: true
+metric_for_best_model: chrf
+greater_is_better: true
+early_stopping_patience: 3
+
+max_train_samples: null
+max_eval_samples: null
+resume_from_checkpoint: null

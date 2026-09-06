@@ -204,7 +204,7 @@ def test_v3_grammar_rules_yaml_jsonl_parity():
         assert yr["id"] == jr["id"]
         assert yr.get("violation_regex") == jr.get("violation_regex")
         if yr.get("violation_regex"):
-            pat = re.compile(yr["violation_regex"])
+            re.compile(yr["violation_regex"])
             assert "" not in yr["violation_regex"]
             if yr["id"] in {"copula_present", "copula_past", "postposition_locative_ma", "negation_ni_na"}:
                 assert r"" not in yr["violation_regex"]

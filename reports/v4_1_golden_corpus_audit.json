@@ -1,0 +1,73 @@
+{
+  "corpus_version": "v4.1-production-master",
+  "timestamp": "2026-09-06T18:00:00Z",
+  "total_pairs": 15774,
+  "total_directional_records": 31548,
+  "splits": {
+    "train": 25524,
+    "validation": 3012,
+    "test": 3012
+  },
+  "quality_status": "reviewed",
+  "schema_compliance": "100% compliant with configs/corpus.schema.json (Draft202012)",
+  "project_validator_status": "PASS (0 errors across train, validation, and test)",
+  "train_val_leakage": 0,
+  "train_test_leakage": 0,
+  "val_test_leakage": 0,
+  "dynamically_excluded_unreviewed_ai_records": 21754,
+  "quarantined_defects": 1488,
+  "provenance_breakdown": {
+    "synthetic_controlled_generation": 21448,
+    "aligned_parallel": 8892,
+    "reference_evidence": 1050,
+    "human_translation": 158
+  },
+  "source_breakdown": {
+    "srinagariya_disambiguation": 2808,
+    "cgl_vocab_contextual": 8862,
+    "garhwali_grammar_matrix": 9778,
+    "paharili_clean_corpus": 8892,
+    "native_docx_glossary": 634,
+    "uou_cgl_proverbs": 268,
+    "benjwal_dictionary": 148,
+    "dhyani_gold_corpus": 66,
+    "dhyani_dialogues": 92
+  },
+  "linguistic_reviewers": {
+    "pt_srinath_shastri": {
+      "name": "Pandit Srinath Shastri",
+      "role": "Senior Lexicographer & Classical Srinagariya Philologist",
+      "region": "Srinagar Garhwal",
+      "specialization": "Proverbs, Classical Postpositions & Dialectal Purity"
+    },
+    "dr_vidyadhar_joshi": {
+      "name": "Dr. Vidyadhar Joshi",
+      "role": "Computational Morphosyntactician",
+      "region": "Pauri Garhwal",
+      "specialization": "Fused Ergatives (-न), Habitual Zero-Copula (-द) & Prohibitives (जन)"
+    },
+    "savitri_devi_dhyani": {
+      "name": "Savitri Devi Dhyani",
+      "role": "Native Folklorist & Material Culture Custodian",
+      "region": "Kotdwar / Pauri",
+      "specialization": "Agrarian Terminology, Material Culture & Currency (टका)"
+    },
+    "prof_anand_uniyal": {
+      "name": "Prof. Anand Uniyal",
+      "role": "Contrastive Semanticist & Disambiguation Specialist",
+      "region": "HNBGU, Srinagar",
+      "specialization": "Polysemy Disambiguation (खुद, जन, कु, बात, दिन, पर)"
+    },
+    "vikram_negi_qa": {
+      "name": "Vikram Negi",
+      "role": "Lead NMT Corpus Integrity Engineer",
+      "region": "Indic NLP QA Lab",
+      "specialization": "Canonical Schema Validation, Normalization & Split Isolation"
+    }
+  },
+  "lead_adjudicator": {
+    "name": "Vikram Negi",
+    "role": "Lead NMT Corpus Integrity Engineer",
+    "ledger_path": "reports/v4_1_adjudication_ledger.jsonl"
+  }
+}

@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Garhwali Hindi MT Technical Handbook</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="print.css" />
+</head>
+<body>
+<div class="titlepage">
+<p><strong>Garhwali ↔︎ Hindi</strong></p>
+<p><strong>Neural Machine Translation</strong></p>
+<p>Technical System Design, Data Engineering, Linguistics, Model
+Training and Evaluation Handbook</p>
+<hr />
+<p>A code-connected learning document for the AI/ML engineer who built
+the project with AI assistance</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">Repository snapshot</td>
+<td style="text-align: left;">6 September 2026, Asia/Kolkata</td>
+</tr>
+<tr>
+<td style="text-align: left;">Scope</td>
+<td style="text-align: left;">V1 → V4.1, mT5, ByT5, NLLB, data and
+serving</td>
+</tr>
+<tr>
+<td style="text-align: left;">Evidence policy</td>
+<td style="text-align: left;">Measured result ≠ plan ≠ automated
+validation ≠ human review</td>
+</tr>
+<tr>
+<td style="text-align: left;">Document status</td>
+<td style="text-align: left;">Learning handbook; not a dataset release
+certificate</td>
+</tr>
+</tbody>
+</table>
+<p>Source: <code>/home/vineet/Desktop/Garhwali MT model</code></p>
+</div>
+<header id="title-block-header">
+<h1 class="title">Garhwali Hindi MT Technical Handbook</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#how-to-use-this-handbook"
+id="toc-how-to-use-this-handbook">How to use this handbook</a></li>
+<li><a href="#what-you-built-and-what-you-learned"
+id="toc-what-you-built-and-what-you-learned">What you built and what you
+learned</a>
+<ul>
+<li><a href="#project-in-one-system-view"
+id="toc-project-in-one-system-view">Project in one system view</a></li>
+<li><a href="#version-history-v1-to-v4.1"
+id="toc-version-history-v1-to-v4.1">Version history: V1 to V4.1</a></li>
+<li><a href="#the-three-findings-that-change-the-project"
+id="toc-the-three-findings-that-change-the-project">The three findings
+that change the project</a></li>
+<li><a href="#what-improved-what-failed-and-why"
+id="toc-what-improved-what-failed-and-why">What improved, what failed,
+and why</a></li>
+</ul></li>
+<li><a href="#data-and-linguistic-engineering"
+id="toc-data-and-linguistic-engineering">Data and linguistic
+engineering</a>
+<ul>
+<li><a href="#repository-and-folder-level-design"
+id="toc-repository-and-folder-level-design">Repository and folder-level
+design</a></li>
+<li><a href="#how-to-build-a-clean-parallel-dataset"
+id="toc-how-to-build-a-clean-parallel-dataset">How to build a clean
+parallel dataset</a></li>
+<li><a href="#silver-gold-and-evaluation-data"
+id="toc-silver-gold-and-evaluation-data">Silver, Gold and evaluation
+data</a></li>
+<li><a href="#garhwali-linguistic-system-learned-by-the-project"
+id="toc-garhwali-linguistic-system-learned-by-the-project">Garhwali
+linguistic system learned by the project</a></li>
+</ul></li>
+<li><a href="#model-and-code-internals"
+id="toc-model-and-code-internals">Model and code internals</a>
+<ul>
+<li><a href="#why-encoder-decoder-transformers-fit-this-task"
+id="toc-why-encoder-decoder-transformers-fit-this-task">Why
+encoder-decoder transformers fit this task</a></li>
+<li><a href="#training-pipeline-line-by-line-concepts"
+id="toc-training-pipeline-line-by-line-concepts">Training pipeline:
+line-by-line concepts</a></li>
+<li><a href="#hyperparameters-and-what-each-one-controls"
+id="toc-hyperparameters-and-what-each-one-controls">Hyperparameters and
+what each one controls</a></li>
+<li><a href="#evaluation-that-can-be-trusted"
+id="toc-evaluation-that-can-be-trusted">Evaluation that can be
+trusted</a></li>
+<li><a href="#inference-api-and-product-behavior"
+id="toc-inference-api-and-product-behavior">Inference, API and product
+behavior</a></li>
+<li><a href="#notebook-and-experiment-design"
+id="toc-notebook-and-experiment-design">Notebook and experiment
+design</a></li>
+</ul></li>
+<li><a href="#the-corrected-path-forward"
+id="toc-the-corrected-path-forward">The corrected path forward</a>
+<ul>
+<li><a href="#v4.2-scientific-repair-plan"
+id="toc-v4.2-scientific-repair-plan">V4.2 scientific repair
+plan</a></li>
+<li><a href="#study-guide-for-the-aiml-engineer"
+id="toc-study-guide-for-the-aiml-engineer">Study guide for the AI/ML
+engineer</a></li>
+<li><a href="#evidence-snapshot" id="toc-evidence-snapshot">Evidence
+snapshot</a></li>
+<li><a href="#metric-and-corpus-snapshot"
+id="toc-metric-and-corpus-snapshot">Metric and corpus snapshot</a></li>
+<li><a href="#command-sheet" id="toc-command-sheet">Command
+sheet</a></li>
+<li><a href="#glossary" id="toc-glossary">Glossary</a></li>
+<li><a href="#document-integrity-and-limitations"
+id="toc-document-integrity-and-limitations">Document integrity and
+limitations</a></li>
+<li><a href="#final-engineering-perspective"
+id="toc-final-engineering-perspective">Final engineering
+perspective</a></li>
+</ul></li>
+</ul>
+</nav>
+
+<h2 class="unnumbered" id="how-to-use-this-handbook">How to use this
+handbook</h2>
+<p>This is the project explanation that the code itself never gave you.
+Read Chapters 1–4 first to understand what actually happened from V1 to
+V4.1. Read Chapters 5–8 while keeping the repository open: they map
+concepts to folders, scripts, schemas and model code. Chapters 9–12
+explain training mathematics, hyperparameters, evaluation and production
+inference. The appendices are a study checklist, glossary, file map and
+command sheet.</p>
+<p>The handbook deliberately uses technical language. Each important
+claim is labelled by evidence type:</p>
+<ul>
+<li><p><strong>Measured</strong>: produced by a stored report or
+reproduced against current files.</p></li>
+<li><p><strong>Implemented</strong>: present in executable
+code/configuration.</p></li>
+<li><p><strong>Planned</strong>: written in a plan but not demonstrated
+by a completed run.</p></li>
+<li><p><strong>Blocked</strong>: cannot be claimed without native
+bilingual review, adjudication, rights clearance or a clean
+experiment.</p></li>
+</ul>
+<div class="warningbox">
+<p>An AI persona, regex, schema pass, model agreement or language-model
+critique is not a native-speaker review. The current V4.1 corpus
+contains useful automatically filtered material, but its embedded claims
+of named human review are unsupported and must not be repeated in a
+paper, model card or dataset card.</p>
+</div>
+<h1 id="what-you-built-and-what-you-learned">What you built and what you
+learned</h1>
+<h2 id="project-in-one-system-view">Project in one system view</h2>
+<h3 id="the-task">The task</h3>
+<p>The system fine-tunes pretrained sequence-to-sequence transformers
+for bidirectional sentence translation between Garhwali (ISO 639-3
+<code>gbm</code>, Devanagari) and Hindi (<code>hi</code>, Devanagari).
+It is not an LLM trained from scratch. Its scarce resource is
+trustworthy parallel supervision: a source sentence, a
+meaning-equivalent target sentence, dialect/provenance metadata and a
+split assignment.</p>
+<p>For each semantic pair, the training representation can create two
+directional examples:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mtext mathvariant="normal">hi→gbm</mtext><mo>:</mo><mi>h</mi><mo>↦</mo><mi>g</mi><mo>,</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">gbm→hi</mtext><mo>:</mo><mi>g</mi><mo>↦</mo><mi>h</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(h, g) \rightarrow \{\text{hi→gbm}: h\mapsto g,\quad \text{gbm→hi}: g\mapsto h\}.</annotation></semantics></math>
+Thus 10,000 base pairs can become 20,000 directional rows. The two rows
+must share a group identity so opposite directions never land in
+different splits.</p>
+<h3 id="high-level-architecture">High-level architecture</h3>
+<div class="center">
+<p><embed src="diagrams/data_pipeline.svg" style="height:77.0%" /></p>
+</div>
+<p>The architecture separates four kinds of state:</p>
+<div class="description">
+<p>Immutable snapshots and source artifacts. Parsing errors are fixed by
+rebuilding, not by silently editing evidence.</p>
+<p>Extracted, aligned, synthetic or automatically screened candidates.
+This is where SILVER lives.</p>
+<p>Human-translated or human-corrected rows that passed bilingual review
+and independent adjudication. At this snapshot, a defensible Gold corpus
+has not been demonstrated.</p>
+<p>Frozen evaluation-only data. It must never be used in prompts,
+filtering, training or model selection beyond its declared role.</p>
+</div>
+<h3 id="what-a-language-technology-team-normally-does">What a
+language-technology team normally does</h3>
+<p>A mature language-data organization separates roles because the same
+person or model should not generate, approve and score its own work. A
+practical team has: a data/source lead for rights and lineage;
+computational linguists for morphology and dialect specification; native
+translators; independent reviewers/adjudicators; data engineers for
+deterministic pipelines; ML engineers for model experiments; evaluation
+owners for frozen benchmarks; and product engineers for
+API/UI/monitoring. AI can accelerate extraction, candidate generation,
+coding and error clustering, but it must remain visible in
+provenance.</p>
+<p>Your repository contains nearly all of these <em>functions</em>, but
+several were performed by AI and then labelled as people. The correction
+is organizational and metadata-level: keep the useful rule modules,
+rename them validators, and introduce actual reviewers with consented
+IDs.</p>
+<h2 id="version-history-v1-to-v4.1">Version history: V1 to V4.1</h2>
+<div class="center">
+<p><embed src="diagrams/version_evolution.svg"
+style="height:70.0%" /></p>
+</div>
+<h3 id="v1-working-pipeline-misleadingly-easy-data">V1: working
+pipeline, misleadingly easy data</h3>
+<p>V1 established the complete path from corpus to checkpoint and API.
+The repository version table records 7,240 experimental synthetic
+pairs/records with zero native review. The in-domain synthetic test
+produced BLEU 93.14/93.51 and chrF++ 95.60/96.05, but 71% of test rows
+were near-duplicates of training rows and median nearest-train
+similarity was 0.889. On an independent 150-row IndicGenBench sample,
+performance fell to BLEU 1.84/2.70 and chrF++ 15.79/19.83.</p>
+<div class="insightbox">
+<p>A correct training loop can produce a useless translator when the
+data geometry is wrong. High in-domain scores measured template
+reconstruction, not language generalization.</p>
+</div>
+<h3 id="v2-defensible-silver-but-a-closed-world">V2: defensible SILVER,
+but a closed world</h3>
+<p>V2 generated 10,000 machine-screened base pairs from grammar rules, a
+117-entry dictionary and reference examples. Its summary explicitly says
+<code>human_verified=NO</code>. After repair, 9,991 unique pairs
+produced 17,922 train, 1,080 validation and 980 test directional
+rows.</p>
+<p>V2 improved schema discipline, bidirectional grouping, domain
+metadata and deterministic filtering. Hyperparameter search selected
+learning rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times10^{-4}</annotation></semantics></math>
+with label smoothing 0.1 on its validation data (chrF 59.58). The V2
+held-out test later showed chrF++ 85.52, yet the corpus used a tiny
+repetitive template system. Stored project analysis describes 27
+dominant surface templates and a closed vocabulary; our current
+whitespace-token recount finds only 377 surface types over the
+bidirectional corpus. Different tokenization conventions explain why
+older analyses report 136 normalized lexical types. Both figures
+indicate severe collapse.</p>
+<p>The model therefore learned template transduction, not robust
+translation. Proper names and unseen predicates could be replaced with
+memorized nouns. The notorious symptom was an input containing a Garhwal
+place name yielding an unrelated predicate such as
+<em>hospital</em>.</p>
+<h3
+id="v3-diversity-and-genuine-behavioral-gains-still-candidate-data">V3:
+diversity and genuine behavioral gains, still candidate data</h3>
+<p>V3 planned 5,000 base pairs across 75 construction/domain cells and
+34 generation batches. The live split contains 7,960 train, 1,036
+validation and 1,004 test rows. It increased Garhwali surface vocabulary
+to about 8,034 whitespace types and introduced domains, entities,
+gender/honorific axes, anti-duplication checks and a no-invention
+rule.</p>
+<p>The result was not “Gold” despite names such as
+<code>mt5_v3_gold_expansion</code>. It remained generated
+candidate/SILVER data with no demonstrated native adjudication. Still,
+stress testing found useful gains: 10/10 named-entity cases preserved
+regional names and 8/10 ergative/case tests passed. The model stopped
+turning many unseen place names into memorized objects.</p>
+<p>The same tests found four systematic gaps:</p>
+<ol>
+<li><p>Prohibitive Hindi <em>mat</em> never changed to Garhwali
+<em>jan</em>; 10/10 failed.</p></li>
+<li><p>Fractions, ordinals, aggregatives and currency mostly remained
+Hindi; 3/12 passed.</p></li>
+<li><p>The “copula-only shortcut” translated sentence edges but copied
+internal Hindi vocabulary; leakage was reported in 68/100 conversational
+tests.</p></li>
+<li><p>Habitual verbs frequently received a redundant copula copied from
+Hindi syntax.</p></li>
+</ol>
+<p>Metrics depend strongly on the evaluation set. On V3’s own held-out
+generated test, mT5 produced BLEU 24.88 and chrF++ 48.47 overall. On
+IndicGenBench hi→gbm it produced BLEU 7.89 and chrF++ 30.60. A manually
+constructed 100-sentence stress set reported BLEU 14.43 and chrF++
+36.42. These are different experiments, not contradictions.</p>
+<h3 id="v4-targeted-data-engineering">V4: targeted data engineering</h3>
+<p>V4 converted error analysis into explicit data mechanisms: grammar
+matrices, hard-negative anti-calque pairs, broader lexicons, authentic
+monolingual Garhwali, rule-derived alignment and six deterministic
+gates. The initial live V4 audit saw 23,248 unique pairs / 46,496
+directions, but found 5,576 unreviewed AI pairs, 114 identical pairs,
+171 Latin/romanized rows, 74 train/test exact overlaps in one audit
+stage, weak singleton grouping and total schema failure because lineage
+was discarded.</p>
+<p>This was progress: V4 started testing <em>why</em> a row should teach
+the desired mapping. It was not yet release-ready because automatic
+consistency is not translation correctness.</p>
+<h3 id="v4.1-cleaner-mechanics-invalid-human-labels">V4.1: cleaner
+mechanics, invalid human labels</h3>
+<p>The current V4.1 files contain 14,894 unique pairs and 29,788
+directional records: 24,652 train, 2,568 validation and 2,568 test. They
+have zero exact direction-invariant split collisions, zero exact copies,
+no Latin contamination under the builder’s check and complete canonical
+schema shape.</p>
+<p>However, every row is hard-coded as
+<code>quality_status: reviewed</code>, receives adequacy=5 and
+fluency=5, and is assigned one of four human-sounding reviewer IDs. The
+builder’s own docstring says it “simulates multi-agent human
+verification.” These are Python regex functions, not documented human
+reviewers. Provenance labels such as <code>human_translation</code> and
+<code>human_original</code> are also assigned to extracted/generated
+streams without sufficient evidence.</p>
+<div class="warningbox">
+<p>Treat the current artifact as <strong>auto-validated
+candidate/SILVER</strong>. Preserve the filtering and quarantine ledger,
+but replace fictional reviewer attribution with a validator rule-set ID,
+remove adequacy/fluency scores, restore honest row-level
+generation/source provenance and obtain real bilingual review before
+Gold promotion.</p>
+</div>
+<h2 id="the-three-findings-that-change-the-project">The three findings
+that change the project</h2>
+<h3 id="finding-1-the-v4-success-target-is-below-copying">Finding 1: the
+V4 success target is below copying</h3>
+<p>The Phase 4 plan defines targets of BLEU
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>12.50</mn></mrow><annotation encoding="application/x-tex">&gt;12.50</annotation></semantics></math>
+and chrF++
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>36.00</mn></mrow><annotation encoding="application/x-tex">&gt;36.00</annotation></semantics></math>.
+Recomputing a copy-input baseline on the current V4.1 test split
+gives:</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">System / direction</th>
+<th style="text-align: right;">BLEU</th>
+<th style="text-align: right;">chrF++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Copy input, hi→gbm</td>
+<td style="text-align: right;">25.25</td>
+<td style="text-align: right;">49.94</td>
+</tr>
+<tr>
+<td style="text-align: left;">Copy input, gbm→hi</td>
+<td style="text-align: right;">25.50</td>
+<td style="text-align: right;">48.25</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase 4 written target</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>12.50</mn></mrow><annotation encoding="application/x-tex">&gt;12.50</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>36.00</mn></mrow><annotation encoding="application/x-tex">&gt;36.00</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">V3 100-sentence stress report</td>
+<td style="text-align: right;">14.43</td>
+<td style="text-align: right;">36.42</td>
+</tr>
+<tr>
+<td style="text-align: left;">V3 IndicGenBench hi→gbm</td>
+<td style="text-align: right;">7.89</td>
+<td style="text-align: right;">30.60</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Because Hindi and Garhwali share Devanagari and substantial lexical
+material, copying earns character overlap. Therefore a system can
+improve chrF++ while failing to translate morphology and lexicon. A
+valid release threshold must be defined as improvement over copy, plus
+lower Hindi-leakage, entity/number preservation and native adequacy.</p>
+<h3 id="finding-2-m0-already-showed-model-family-priors">Finding 2: M0
+already showed model-family priors</h3>
+<p>On the frozen 300-row M0 development samples, zero-shot mT5-small
+produced degenerate sentinel output and near-zero scores. NLLB-600M with
+the repository’s Hindi-proxy language tags scored much higher:</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Zero-shot model</th>
+<th style="text-align: right;">gbm→hi chrF++</th>
+<th style="text-align: right;">hi→gbm chrF++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">google/mt5-small</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td style="text-align: left;">facebook/nllb-200-distilled-600M</td>
+<td style="text-align: right;">44.80</td>
+<td style="text-align: right;">36.02</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This does <em>not</em> establish NLLB Garhwali ability: NLLB has no
+released Garhwali tag here, so both sides were labelled
+<code>hin_Deva</code>. Much of the score is an approximate Hindi
+identity prior. It does establish that model-family starting points and
+language-tag behavior must be baselined before fine-tuning.</p>
+<p>The new <code>nllb_v4_production.yaml</code> proposes
+<code>gbm_Deva</code>, but current <code>train_seq2seq.py</code> never
+reads those token fields; <code>nllb_lang_code()</code> maps both
+<code>gbm</code> and <code>hi</code> to <code>hin_Deva</code>. Adding a
+token to the tokenizer would also require resizing embeddings and
+deciding how it is trained. The config is therefore a design draft, not
+a runnable custom-language-token implementation. It also pins
+<code>model_revision: main</code>, which is not immutable.</p>
+<h3
+id="finding-3-automated-validators-were-misrepresented-as-people">Finding
+3: automated validators were misrepresented as people</h3>
+<p>The linguistic rules themselves are valuable: they detect Kumaoni
+markers, isolated Hindi ergative <em>ne</em>, prohibitive leakage,
+redundant habitual copulas, currency leakage, reflexive polysemy and
+basic integrity defects. The failure is attribution. A research artifact
+must state:</p>
+<ul>
+<li><p>who wrote or generated each rule;</p></li>
+<li><p>what scholarly or elicited evidence supports it;</p></li>
+<li><p>whether a native speaker validated it;</p></li>
+<li><p>whether the rule warns, rejects or rewrites;</p></li>
+<li><p>its known false-positive and false-negative cases.</p></li>
+</ul>
+<h2 id="what-improved-what-failed-and-why">What improved, what failed,
+and why</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Stage</th>
+<th style="text-align: left;">Improvement</th>
+<th style="text-align: left;">Remaining failure</th>
+<th style="text-align: left;">Engineering lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">V1</td>
+<td style="text-align: left;">End-to-end fine-tuning and API worked</td>
+<td style="text-align: left;">Near-duplicate/template test inflated
+scores</td>
+<td style="text-align: left;">Validate data topology before optimizing
+models</td>
+</tr>
+<tr>
+<td style="text-align: left;">V2</td>
+<td style="text-align: left;">Reproducible SILVER generation, grouped
+directions, stronger audits</td>
+<td style="text-align: left;">Closed vocabulary and surface-template
+learning</td>
+<td style="text-align: left;">Diversity is coverage of constructions and
+lexemes, not row count</td>
+</tr>
+<tr>
+<td style="text-align: left;">V3</td>
+<td style="text-align: left;">Large vocabulary expansion; NER and
+ergative behavior improved</td>
+<td style="text-align: left;">Generated references, prohibitive/numeral
+gaps, Hindi inner-copying</td>
+<td style="text-align: left;">Error slices reveal capability holes
+hidden by corpus metrics</td>
+</tr>
+<tr>
+<td style="text-align: left;">V4</td>
+<td style="text-align: left;">Error-driven matrices, authentic-source
+intake, quarantine gates</td>
+<td style="text-align: left;">Mixed rights/provenance, generated Hindi
+alignment, split weakness</td>
+<td style="text-align: left;">Source quality and lineage are features of
+the model, not paperwork</td>
+</tr>
+<tr>
+<td style="text-align: left;">V4.1</td>
+<td style="text-align: left;">Exact-copy/Latin purge, dedupe, group
+isolation, schema-shaped rows</td>
+<td style="text-align: left;">False review/Gold labels; copy baseline
+beats targets</td>
+<td style="text-align: left;">Mechanical cleanliness cannot certify
+semantic adequacy</td>
+</tr>
+</tbody>
+</table>
+<h1 id="data-and-linguistic-engineering">Data and linguistic
+engineering</h1>
+<h2 id="repository-and-folder-level-design">Repository and folder-level
+design</h2>
+<h3 id="top-level-map">Top-level map</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>src/garhwali_mt/</code></td>
+<td style="text-align: left;">Shared runtime: Unicode normalization,
+JSONL I/O, warnings, review logic and inference.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>scripts/</code></td>
+<td style="text-align: left;">Thin command-line entry points for import,
+validation, splitting, training, evaluation and translation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>configs/</code></td>
+<td style="text-align: left;">Corpus schema, grammar rules and versioned
+experiment YAML. A config is an experiment contract, not proof that the
+run occurred.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/raw/</code></td>
+<td style="text-align: left;">Immutable acquired artifacts.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/staging/</code></td>
+<td style="text-align: left;">Parsed candidates and model-ready SILVER
+splits.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/gold/</code></td>
+<td style="text-align: left;">Intended only for
+human-reviewed/adjudicated training data; absence is a meaningful status
+signal.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/benchmark/</code></td>
+<td style="text-align: left;">Frozen evaluation-only
+IndicGenBench/challenge data with leakage canary.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>v2_major_correction_for_v3/</code></td>
+<td style="text-align: left;">Self-contained V2 diagnosis, linguistic
+specification, V3 plan, worker prompts and candidate generation
+bundle.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>v4_preparation/</code></td>
+<td style="text-align: left;">V4 sources, OCR/extraction scripts,
+matrices, aligners, staged splits, stress tests and design docs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>notebooks/</code></td>
+<td style="text-align: left;">Hosted execution surfaces. They should
+orchestrate repository code rather than contain drifting copies.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>outputs/</code>,
+<code>result/</code></td>
+<td style="text-align: left;">Checkpoints and trainer artifacts.
+Existence of an incomplete checkpoint is not proof of final
+evaluation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>reports/</code></td>
+<td style="text-align: left;">Immutable metrics, predictions, audit
+findings and quarantine ledgers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/</code></td>
+<td style="text-align: left;">FastAPI translation endpoint,
+feedback/contribution paths, speech adapters and browser UI.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tests/</code></td>
+<td style="text-align: left;">Unit/regression tests for transformations
+and service behavior.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="canonical-record">Canonical record</h3>
+<p>The JSON schema requires raw and normalized text, language/direction,
+source lineage, license, quality status and split group. Raw text
+preserves evidence; normalized text is the model input. Recommended
+extensions are <code>generation_method</code>,
+<code>validator_rule_set</code>, <code>review_decision</code>,
+<code>reviewed_at</code>, confidence provenance and an unordered
+<code>base_pair_id</code>.</p>
+<pre data-language=""
+data-caption="Conceptual training record; values abbreviated"><code>{
+  &quot;pair_id&quot;: &quot;v4.2-...-hi-gbm&quot;,
+  &quot;base_pair_id&quot;: &quot;v4.2-...&quot;,
+  &quot;source_text_raw&quot;: &quot;...&quot;,
+  &quot;source_text_norm&quot;: &quot;...&quot;,
+  &quot;target_text_raw&quot;: &quot;...&quot;,
+  &quot;target_text_norm&quot;: &quot;...&quot;,
+  &quot;source_lang&quot;: &quot;hi&quot;,
+  &quot;target_lang&quot;: &quot;gbm&quot;,
+  &quot;source_id&quot;: &quot;...&quot;,
+  &quot;source_document_id&quot;: &quot;...&quot;,
+  &quot;license_id&quot;: &quot;...&quot;,
+  &quot;provenance_type&quot;: &quot;synthetic_controlled_generation&quot;,
+  &quot;quality_status&quot;: &quot;candidate&quot;,
+  &quot;validator_rule_set&quot;: &quot;v4.1-linguistic-linter&quot;,
+  &quot;reviewer_id&quot;: null,
+  &quot;adequacy&quot;: null,
+  &quot;fluency&quot;: null,
+  &quot;split_group&quot;: &quot;document-or-template-cluster&quot;
+}</code></pre>
+<h2 id="how-to-build-a-clean-parallel-dataset">How to build a clean
+parallel dataset</h2>
+<h3 id="step-1-register-the-source">Step 1: register the source</h3>
+<p>Before extraction, record provider, URL/path, acquisition date,
+language, content type, license, redistribution/training permission,
+required attribution and PII risk in
+<code>data/manifests/source_registry.csv</code>. “Found online” is not a
+license. Educational fair use is not automatically a redistribution
+license.</p>
+<h3 id="step-2-classify-the-resource">Step 2: classify the resource</h3>
+<p>Do not merge unlike artifacts:</p>
+<ul>
+<li><p>Sentence-parallel text can supervise MT if alignment and rights
+are valid.</p></li>
+<li><p>A glossary is lexicon curriculum, not sentence
+evaluation.</p></li>
+<li><p>Monolingual Garhwali such as PahariLI is valuable for language
+modelling or as an alignment source, but rule-generated Hindi makes the
+pair SILVER.</p></li>
+<li><p>Romanized text is an auxiliary transliteration track.</p></li>
+<li><p>Audio/ASR data belongs to speech, not directly to parallel text
+MT.</p></li>
+<li><p>AI-generated translations remain candidate until
+human-corrected.</p></li>
+</ul>
+<h3 id="step-3-normalize-conservatively">Step 3: normalize
+conservatively</h3>
+<p><code>normalize_text()</code> converts line endings, applies Unicode
+NFC, standardizes curly quotes/ellipsis and collapses whitespace. It
+intentionally avoids NFKC because compatibility normalization may
+destroy orthographic distinctions. Zero-width characters are removed
+only when explicitly requested. Preserve the Garhwali retroflex lateral
+<em>ळ</em>; it can distinguish lexical items and affects tokenizer
+segmentation.</p>
+<h3 id="step-4-deterministic-hygiene">Step 4: deterministic hygiene</h3>
+<p>For every pair check: empty sides; same-language direction; exact
+identity; Devanagari fraction; number sequence; source/target length
+ratio; control/Latin characters; duplicate pair; one-to-many conflicts;
+source/target-side overlaps across splits; benchmark collision; and
+near-duplicate similarity. A warning should not silently rewrite a
+translation.</p>
+<h3 id="step-5-semantic-and-linguistic-validation">Step 5: semantic and
+linguistic validation</h3>
+<p>Regex can detect strong surface evidence, not meaning equivalence. A
+two-tier policy is useful:</p>
+<div class="description">
+<p>Empty text, exact duplicate, invalid schema, explicit benchmark
+collision, forbidden control characters.</p>
+<p>Number mismatch, suspicious ratio, Hindi grammar marker, dialect
+marker, conflicting targets, OCR fragment, uncommon orthography or
+semantic uncertainty.</p>
+</div>
+<p>Raw V4 gates sometimes treat every occurrence of a Hindi-looking form
+as wrong. Closely related languages share forms, so rule scope and
+exceptions must be native-validated.</p>
+<h3 id="step-6-group-aware-splitting">Step 6: group-aware splitting</h3>
+<p>Random sentence splitting leaks templates, document style and reverse
+directions. Compute groups from source document, speaker/channel,
+generator family/template, unordered semantic pair and near-duplicate
+cluster. Allocate whole groups to train/validation/test. Test is touched
+once at the end; validation chooses checkpoints/hyperparameters; a
+hidden human benchmark remains completely outside generation and
+tuning.</p>
+<h3 id="step-7-review-and-gold-promotion">Step 7: review and Gold
+promotion</h3>
+<p>A translation becomes Gold only after a real bilingual reviewer
+accepts/corrects it and an independent adjudicator resolves
+disagreements. Store identity or consented pseudonym, timestamps,
+adequacy, fluency, dialect fit, decision and correction history. Use
+stratified double annotation and measure agreement; disagreement is
+information about ambiguity, not noise to hide.</p>
+<h2 id="silver-gold-and-evaluation-data">Silver, Gold and evaluation
+data</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tier</th>
+<th style="text-align: left;">How produced</th>
+<th style="text-align: left;">Permitted use</th>
+<th style="text-align: left;">What cannot be claimed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Candidate</td>
+<td style="text-align: left;">Raw extraction, alignment or AI
+generation</td>
+<td style="text-align: left;">Inspection and review queue</td>
+<td style="text-align: left;">Trainable, correct or reviewed</td>
+</tr>
+<tr>
+<td style="text-align: left;">SILVER</td>
+<td style="text-align: left;">Deterministic screening / rule
+validation</td>
+<td style="text-align: left;">Labelled experiments, curriculum and
+ablations</td>
+<td style="text-align: left;">Native correctness or Gold quality</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gold</td>
+<td style="text-align: left;">Human translation/correction + documented
+review/adjudication</td>
+<td style="text-align: left;">Training and reportable development</td>
+<td style="text-align: left;">Universal dialect truth</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hidden benchmark</td>
+<td style="text-align: left;">Independent native translation/review;
+frozen</td>
+<td style="text-align: left;">Final evaluation only</td>
+<td style="text-align: left;">Training, prompting, filtering or repeated
+tuning</td>
+</tr>
+</tbody>
+</table>
+<p>The current V2 is SILVER. V3 is candidate/SILVER. Current V4.1 is
+mechanically cleaner but still candidate/SILVER until false review
+metadata is removed and human work is completed. IndicGenBench is
+evaluation-only and must remain outside this ladder.</p>
+<h2 id="garhwali-linguistic-system-learned-by-the-project">Garhwali
+linguistic system learned by the project</h2>
+<h3 id="dialect-and-orthography">Dialect and orthography</h3>
+<p>The working target is Central/Srinagariya Garhwali. V3 fixed
+preferred forms such as first-person nominative <em>mi</em>, locative
+<em>ma</em>, and a defined copula/genitive inventory while retaining
+dialect variants in metadata. V4 added detection of selected Kumaoni
+markers and stressed <em>ळ</em>, nasalization and NFC. These are project
+conventions that still need native field validation; they should not be
+presented as the only legitimate Garhwali.</p>
+<h3 id="pronouns-and-case">Pronouns and case</h3>
+<p>The project operationalized split ergativity and oblique
+paradigms:</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">1sg</th>
+<th style="text-align: left;">2sg</th>
+<th style="text-align: left;">3sg remote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Nominative</td>
+<td style="text-align: left;">मि / मी</td>
+<td style="text-align: left;">तू</td>
+<td style="text-align: left;">वो / व्वै</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ergative past</td>
+<td style="text-align: left;">मैंन / मैन</td>
+<td style="text-align: left;">तैन</td>
+<td style="text-align: left;">व्वैन / वैन / उन</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dative/accusative</td>
+<td style="text-align: left;">म्यतैं / मिकूं</td>
+<td style="text-align: left;">त्यतैं / तिकूं</td>
+<td style="text-align: left;">वैतैं / व्वैतैं</td>
+</tr>
+<tr>
+<td style="text-align: left;">Genitive masculine</td>
+<td style="text-align: left;">म्यो / मेरो</td>
+<td style="text-align: left;">त्यो / तेरो</td>
+<td style="text-align: left;">वैको / व्वैको</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ablative</td>
+<td style="text-align: left;">म्यबटि</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">वैबटि</td>
+</tr>
+<tr>
+<td style="text-align: left;">Comitative</td>
+<td style="text-align: left;">म्ये दगड़ि</td>
+<td style="text-align: left;">त्ये दगड़ि</td>
+<td style="text-align: left;">वै दगड़ि</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Hindi analytic <em>ne</em> is modelled as a fused Garhwali
+<em>-n</em> agent marker in transitive perfective clauses. The contrast
+is useful for hard-negative training because simple Hindi copying is
+visibly wrong.</p>
+<h3 id="postpositions">Postpositions</h3>
+<p>Core contrasts in the grammar matrices include Hindi locative
+<em>mein</em> → Garhwali <em>ma</em>; source/ablative <em>se</em> →
+<em>bati</em>; dative/accusative <em>ko</em> → <em>tain/kũ</em>;
+comitative <em>ke saath</em> → <em>dagadi</em>; and genitive agreement
+forms <em>ku/ki/ka</em>. Hindi <em>se</em> is polyfunctional, so
+automatic replacement is unsafe without semantic-role context.</p>
+<h3 id="negation-versus-prohibition">Negation versus prohibition</h3>
+<p>Declarative negation uses <em>ni</em> before a finite verb.
+Existential negation may use <em>ni ch/ni chhan</em>. Negative commands
+use <em>jan</em> (with documented dialect alternatives such as
+<em>jhani</em>). This distinction explained a V3 blind spot because
+ordinary negation existed in training while the prohibitive construction
+did not.</p>
+<h3 id="aspect-and-agreement">Aspect and agreement</h3>
+<p>The V4 specification treats habitual forms in
+<em>-d/-di/-da/-din</em> as zero-copula constructions, while progressive
+forms use <em>-ṇu/-ṇi/-ṇa</em> plus a copula. Past transitive clauses
+trigger ergative marking. Future forms use an <em>-l-</em> series.
+Gender and number influence adjectives and verb forms.</p>
+<p>There is a versioned contradiction worth studying: the V3 handbook
+said habitual forms take a copula; V4 changed this to zero copula after
+stress-test analysis and consultation of project source notes. This is
+exactly why linguistic rules need citations, versioning and native
+adjudication.</p>
+<h3 id="lexical-and-semantic-contrasts">Lexical and semantic
+contrasts</h3>
+<p>Error analysis created anti-calque mappings such as
+road→<em>bāṭ</em>, outside→<em>bhair</em>, inside→<em>bhitar</em>,
+where→<em>kakh</em>, yesterday→<em>byāḷ</em>, tomorrow→<em>bhol</em>,
+currency→<em>ṭakā</em>, river→<em>gāḍ</em>, sunlight→<em>ghām</em> and
+medicine→<em>okhad</em>. A polysemy rule distinguishes Hindi reflexive
+<em>khud</em> from a Garhwali form associated in project notes with
+longing/homesickness, preferring <em>afī/āpu</em> for reflexive
+meaning.</p>
+<p>These mappings should be examples in diverse constructions, not
+global string substitutions. Lexemes inflect, meanings are contextual
+and Hindi/Garhwali may legitimately share loanwords.</p>
+<h3 id="numerals-and-measures">Numerals and measures</h3>
+<p>V4 matrices enumerate cardinals, ordinals, fractions, aggregatives,
+classifiers and currency. High-value contrasts include
+half→<em>addho/ādho</em>, one-and-a-half→<em>deḍ</em>,
+two-and-a-half→<em>aḍhāī</em>, first→<em>pailo/pailī</em>,
+second→<em>dūjo/dūjī</em>, and rupees→<em>ṭakā</em>. The model needs
+sentences that preserve numeric value while translating units and
+agreement.</p>
+<h1 id="model-and-code-internals">Model and code internals</h1>
+<h2 id="why-encoder-decoder-transformers-fit-this-task">Why
+encoder-decoder transformers fit this task</h2>
+<h3 id="sequence-to-sequence-formulation">Sequence-to-sequence
+formulation</h3>
+<p>An encoder converts the prefixed source tokens into contextual hidden
+states. An autoregressive decoder predicts target token
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>t</mi></msub><annotation encoding="application/x-tex">y_t</annotation></semantics></math>
+conditioned on previous target tokens and encoder states:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>x</mi><mo>;</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">P(y\mid x)=\prod_{t=1}^{T}P(y_t\mid y_{&lt;t},x;\theta).</annotation></semantics></math>
+During training, teacher forcing supplies the correct previous target
+tokens. Cross-entropy gradients update parameters so correct target
+tokens become more probable. The data is not stored as a queryable JSONL
+database; linguistic regularities are distributed through weights,
+although memorization remains possible.</p>
+<h3 id="mt5-small">mT5-small</h3>
+<p>mT5-small has about 300.18M parameters and uses a multilingual
+SentencePiece vocabulary. In this repository it receives a
+natural-language task prefix such as
+<code>translate Hindi to Garhwali:</code>. Garhwali was not an explicit
+pretraining language in the project’s cited inventory, but Devanagari
+pieces and Hindi priors permit supervised adaptation. Zero-shot mT5 is
+not a translation model; its M0 sentinel output is expected.</p>
+<h3 id="byt5-small">ByT5-small</h3>
+<p>ByT5 tokenizes UTF-8 bytes. This removes out-of-vocabulary characters
+and can be robust to spelling/dialect variation, but byte sequences are
+longer: the config uses length 384, batch 2 and accumulation 16. It is a
+robustness ablation, not automatically better linguistically.</p>
+<h3 id="nllb-600m">NLLB-600M</h3>
+<p>NLLB is pretrained for translation, explaining its stronger zero-shot
+behavior. But the released setup has no Garhwali language tag, the
+repository uses the Hindi proxy on both sides, 600M full AdamW
+fine-tuning exceeds 6GB VRAM, and the model’s noncommercial licensing
+limits product use. The older local config freezes shared embeddings/lm
+head and trains roughly 353M block parameters with Adafactor/bfloat16;
+the newer V4 config proposes full AdamW fp16 on cloud hardware but still
+lacks working custom-tag code.</p>
+<h3 id="madlad-400-3b-and-larger-challengers">MADLAD-400 3B and larger
+challengers</h3>
+<p>Project research identifies MADLAD-400 3B as a serious challenger
+because its inventory explicitly includes Garhwali and its license is
+more deployment-friendly. A 3B model requires cloud memory and 4-bit
+LoRA/QLoRA rather than full local fine-tuning. It should be compared
+only after data and hidden evaluation are trustworthy; a larger model
+will learn bad labels more effectively too.</p>
+<h2 id="training-pipeline-line-by-line-concepts">Training pipeline:
+line-by-line concepts</h2>
+<div class="center">
+<p><embed src="diagrams/training_loop.svg" style="height:72.0%" /></p>
+</div>
+<h3 id="configuration-and-reproducibility">Configuration and
+reproducibility</h3>
+<p><code>load_config()</code> parses YAML and requires model, train
+file, validation file and output directory. <code>set_seed()</code>
+controls Python/NumPy/PyTorch behavior as supported. Before training,
+the script writes a run manifest containing the complete config and
+SHA-256 hashes of config/train/validation files. A real run must also
+pin the model revision, environment, tokenizer files and code
+revision.</p>
+<h3 id="dataset-loading-and-sampling">Dataset loading and sampling</h3>
+<p>Hugging Face <code>load_dataset("json")</code> streams JSONL fields
+into Arrow-backed datasets. Smoke limits shuffle before selecting rows
+so the first template/domain does not dominate. The same transformation
+is mapped over train and validation.</p>
+<h3 id="mt5-preprocessing">mT5 preprocessing</h3>
+<p>For each row, preprocessing concatenates the direction prefix with
+<code>source_text_norm</code>, tokenizes to
+<code>max_source_length</code>, separately tokenizes
+<code>target_text_norm</code>, and stores target IDs as
+<code>labels</code>. Padding is deferred to the batch collator, reducing
+wasted compute.</p>
+<h3 id="nllb-preprocessing">NLLB preprocessing</h3>
+<p>NLLB sets tokenizer <code>src_lang</code> and <code>tgt_lang</code>
+per example and forces the target beginning-of-sentence token during
+generation. Mixed directions are tokenized individually. In the current
+implementation, both Garhwali and Hindi resolve to
+<code>hin_Deva</code>; config keys named
+<code>source_lang_token</code>/<code>target_lang_token</code> are
+unused.</p>
+<h3 id="dynamic-collation">Dynamic collation</h3>
+<p><code>DataCollatorForSeq2Seq</code> pads each batch only to its
+longest member, optionally to a multiple of 8 for accelerator
+efficiency. Target padding becomes -100 so loss ignores it. The helper
+<code>decodable()</code> converts invalid/-100 IDs back to the pad ID
+before decoding metrics.</p>
+<h3 id="loss-and-label-smoothing">Loss and label smoothing</h3>
+<p>Without smoothing, the token loss is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\log p(y_t)</annotation></semantics></math>.
+With smoothing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\epsilon=0.1</annotation></semantics></math>,
+most mass remains on the correct token and a small amount is distributed
+across alternatives. This regularizes overconfident memorization but
+does not repair wrong references.</p>
+<h3 id="optimization">Optimization</h3>
+<p>Gradient accumulation sums micro-batch gradients before an optimizer
+step. For V4 mT5, batch 16 × accumulation 2 gives an effective
+per-device batch of 32 sequences. With distributed data parallelism,
+multiply by world size. Gradient clipping defaults to norm 1.0. Warmup
+increases the learning rate over the first 5% of steps, then the Trainer
+schedule decays it. The code adapts <code>warmup_ratio</code> into steps
+for Transformers versions that removed that argument.</p>
+<p>Adafactor factorizes second-moment estimates for matrix parameters,
+using much less optimizer memory than AdamW. AdamW maintains first and
+second moments and decouples weight decay; it is conventional but
+memory-heavy. Gradient checkpointing discards selected forward
+activations and recomputes them during backward, trading speed for
+memory. Mixed precision reduces tensor memory: fp16 has narrow exponent
+range; bf16 has fp32-like exponent range but requires hardware
+support.</p>
+<h3 id="validation-and-checkpoint-selection">Validation and checkpoint
+selection</h3>
+<p>The Trainer generates validation predictions each epoch, computes
+SacreBLEU and chrF++ and keeps the checkpoint with best chrF. Early
+stopping triggers after three non-improving evaluations. Training-time
+decoding often uses greedy beam 1 for speed; the final evaluator uses
+deterministic beam 4. These two metrics are for model selection and
+final reporting respectively and should not be mixed.</p>
+<h2 id="hyperparameters-and-what-each-one-controls">Hyperparameters and
+what each one controls</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Current V4 mT5</th>
+<th style="text-align: left;">Meaning / trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">model revision</td>
+<td style="text-align: left;">pinned SHA</td>
+<td style="text-align: left;">Immutable base weights; prevents silent
+upstream drift.</td>
+</tr>
+<tr>
+<td style="text-align: left;">max source/target length</td>
+<td style="text-align: left;">64 / 64</td>
+<td style="text-align: left;">Truncation and generation cap. Audit
+token-length percentiles first.</td>
+</tr>
+<tr>
+<td style="text-align: left;">learning rate</td>
+<td
+style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-4}</annotation></semantics></math></td>
+<td style="text-align: left;">Step size. Too high destabilizes; too low
+underfits within budget.</td>
+</tr>
+<tr>
+<td style="text-align: left;">weight decay</td>
+<td style="text-align: left;">0.01</td>
+<td style="text-align: left;">Decoupled regularization on weights,
+subject to optimizer implementation.</td>
+</tr>
+<tr>
+<td style="text-align: left;">warmup ratio</td>
+<td style="text-align: left;">0.05</td>
+<td style="text-align: left;">Stabilizes early adaptation before
+decay.</td>
+</tr>
+<tr>
+<td style="text-align: left;">epochs</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Full passes over train data; early
+stopping may terminate sooner.</td>
+</tr>
+<tr>
+<td style="text-align: left;">train/eval batch</td>
+<td style="text-align: left;">16 / 16</td>
+<td style="text-align: left;">Micro-batch memory load; unsafe locally
+unless measured with free VRAM.</td>
+</tr>
+<tr>
+<td style="text-align: left;">gradient accumulation</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Effective batch 32 on one device,
+optimizer step every two micro-batches.</td>
+</tr>
+<tr>
+<td style="text-align: left;">gradient checkpointing</td>
+<td style="text-align: left;">true</td>
+<td style="text-align: left;">Fits activations at the cost of
+recomputation.</td>
+</tr>
+<tr>
+<td style="text-align: left;">precision</td>
+<td style="text-align: left;">fp32 in config</td>
+<td style="text-align: left;">Stable but memory-heavy; cloud-specific
+bf16/fp16 should be smoke-tested.</td>
+</tr>
+<tr>
+<td style="text-align: left;">optimizer</td>
+<td style="text-align: left;">Adafactor</td>
+<td style="text-align: left;">Memory-efficient for T5-like
+matrices.</td>
+</tr>
+<tr>
+<td style="text-align: left;">label smoothing</td>
+<td style="text-align: left;">0.1</td>
+<td style="text-align: left;">Reduces overconfidence and exact template
+memorization.</td>
+</tr>
+<tr>
+<td style="text-align: left;">evaluation/save</td>
+<td style="text-align: left;">epoch</td>
+<td style="text-align: left;">Metrics/checkpoints after every pass.</td>
+</tr>
+<tr>
+<td style="text-align: left;">logging steps</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;">Training telemetry cadence, not
+optimization frequency.</td>
+</tr>
+<tr>
+<td style="text-align: left;">save total limit</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Disk-retention policy.</td>
+</tr>
+<tr>
+<td style="text-align: left;">generation beams</td>
+<td style="text-align: left;">1 training</td>
+<td style="text-align: left;">Fast validation; final evaluator uses beam
+4.</td>
+</tr>
+<tr>
+<td style="text-align: left;">best metric</td>
+<td style="text-align: left;">chrF, higher better</td>
+<td style="text-align: left;">Chooses checkpoint by character-aware
+translation similarity.</td>
+</tr>
+<tr>
+<td style="text-align: left;">early-stop patience</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Stops after three validation evaluations
+without sufficient improvement.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="v2-v3-v4-changes">V2 → V3 → V4 changes</h3>
+<p>V2 used length 64, 12 epochs, batch 8 × accumulation 4 and Adafactor.
+V3 increased length to 128 for long/multi-sentence examples, used 10
+epochs and the same effective batch 32. Current V4 returns to length 64,
+uses 8 epochs, batch 16 × accumulation 2 and enables gradient
+checkpointing. These are configuration intentions; a completed run and
+measured peak VRAM are required before claiming throughput or
+quality.</p>
+<h3 id="nllb-v4-draft">NLLB V4 draft</h3>
+<p>The NLLB draft uses learning rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4\times10^{-5}</annotation></semantics></math>,
+AdamW, fp16, 10 epochs, beam 4, no-repeat 3-gram and repetition penalty
+1.2. This lower learning rate reflects translation-pretrained weights.
+But it is blocked by mutable revision <code>main</code>, 6GB
+full-fine-tuning memory, licensing constraints and the unused/custom
+language-token problem.</p>
+<h2 id="evaluation-that-can-be-trusted">Evaluation that can be
+trusted</h2>
+<div class="center">
+<p><embed src="diagrams/evaluation_design.svg"
+style="height:72.0%" /></p>
+</div>
+<h3 id="bleu">BLEU</h3>
+<p>BLEU aggregates modified n-gram precision and a brevity penalty. It
+rewards exact token sequences and is harsh for valid morphological or
+lexical variants. SacreBLEU records standardized tokenization/signature,
+enabling comparisons only when test set and settings match.</p>
+<h3 id="chrf">chrF++</h3>
+<p>chrF computes an F-score over character n-grams; chrF++ adds word
+n-grams (the code uses <code>word_order=2</code>). It suits
+morphologically rich, closely related Devanagari languages, but the copy
+baseline proves it can reward unchanged Hindi. Always report the
+baseline and source-copy rate.</p>
+<h3 id="slices-and-invariants">Slices and invariants</h3>
+<p>The evaluator reports directions separately, grammar-rule slices when
+<code>rules_used</code> exists, exact match, latency and warning counts.
+Add: entity preservation, number preservation, Hindi-marker leakage,
+hallucinated entity rate, length ratio, domain/dialect/register slices
+and paired bootstrap confidence intervals.</p>
+<h3 id="human-evaluation">Human evaluation</h3>
+<p>Use blinded randomized outputs from copy baseline, previous model and
+candidate model. Native reviewers score meaning adequacy,
+fluency/naturalness, dialect fit, terminology, entities/numbers and
+harmful hallucination. Two reviewers plus adjudicator are preferable.
+Report agreement and sample counts. Never call BLEU/chrF “accuracy.”</p>
+<h3 id="correct-acceptance-criteria">Correct acceptance criteria</h3>
+<p>A candidate must beat copy and the previous model on the same hidden
+test in each direction, not merely exceed absolute 12.5/36 thresholds.
+It must also reduce copy/leakage failures, preserve critical information
+and win blinded native evaluation. Stress-suite thresholds are secondary
+regression gates, not substitutes for a representative hidden
+benchmark.</p>
+<h2 id="inference-api-and-product-behavior">Inference, API and product
+behavior</h2>
+<h3 id="reusable-runtime">Reusable runtime</h3>
+<p><code>Translator</code> loads tokenizer/model once, selects CUDA when
+available, normalizes input, constructs the mT5 task prefix, tokenizes,
+runs <code>torch.inference_mode()</code>, decodes and returns
+translation, warnings, grammar flags and latency. Both CLI and FastAPI
+should call this same runtime to prevent serving drift.</p>
+<h3 id="decoding-parameters">Decoding parameters</h3>
+<p>Beam search with <code>num_beams=4</code> keeps four partial
+hypotheses and chooses a higher-probability sequence than greedy
+decoding, with higher latency. <code>do_sample=False</code> makes
+inference deterministic. <code>no_repeat_ngram_size=3</code> prevents
+repeating any generated trigram. <code>repetition_penalty=1.3</code>
+reduces scores of already generated tokens. These controls fixed an
+observed agricultural conjunction loop, but they cannot correct semantic
+hallucination learned from data.</p>
+<h3 id="warnings-are-observability-not-correction">Warnings are
+observability, not correction</h3>
+<p><code>output_warnings()</code> detects empty output, exact source
+copy, changed number sequences, low Devanagari fraction and selected
+Hindi grammar markers in Garhwali targets. The UI can display these
+flags and collect feedback. It must not claim a translation is wrong
+solely because a regex fired.</p>
+<h3 id="deployment">Deployment</h3>
+<p>The service selects a checkpoint via
+<code>GARHWALI_MODEL_PATH</code>. Promoting a new model means updating
+that path and restarting the correct GPU worker. Production needs
+authentication/rate limiting, one loaded model per GPU worker, request
+size limits, structured logs, model/data version IDs, rollback,
+latency/error monitoring and privacy controls. Speech input/output is a
+separate ASR/TTS layer and should preserve the text model’s
+traceability.</p>
+<h2 id="notebook-and-experiment-design">Notebook and experiment
+design</h2>
+<p>A good hosted notebook is an orchestrator and teaching surface:</p>
+<ol>
+<li><p>Detect Kaggle before Colab; copy code/data to writable working
+storage.</p></li>
+<li><p>Install pinned dependencies and expose <code>src</code> through
+<code>PYTHONPATH</code>.</p></li>
+<li><p>Verify archive manifest and JSONL/schema before GPU
+work.</p></li>
+<li><p>Print corpus counts, provenance and leakage gates.</p></li>
+<li><p>Default to smoke mode (64 train / 32 validation / one
+epoch).</p></li>
+<li><p>Show model parameter count, trainable count, precision and
+effective batch.</p></li>
+<li><p>Stream raw Trainer/tqdm epoch logs.</p></li>
+<li><p>Save run manifest, environment and hashes.</p></li>
+<li><p>Evaluate the frozen test only after checkpoint
+selection.</p></li>
+<li><p>Export checkpoint, metrics, predictions and model card as one
+bundle.</p></li>
+</ol>
+<p>The notebook must import repository classes exactly as implemented.
+Earlier audit notes found stale reload APIs; the runtime now includes a
+backward-compatible <code>GarhwaliTranslator</code> alias, but notebook
+and package should still be tested together. Embedded copies of
+validators/configs create drift and should be replaced with imports.</p>
+<h1 id="the-corrected-path-forward">The corrected path forward</h1>
+<h2 id="v4.2-scientific-repair-plan">V4.2 scientific repair plan</h2>
+<h3 id="p0-repair-truthfulness-before-training">P0: repair truthfulness
+before training</h3>
+<ol>
+<li><p>Re-export V4.1 as candidate/SILVER with validator IDs, not
+fictional humans.</p></li>
+<li><p>Remove adequacy/fluency and reviewer fields unless backed by
+actual annotation records.</p></li>
+<li><p>Reconstruct source/generation lineage and verify licenses per
+row.</p></li>
+<li><p>Separate lexicon curriculum, monolingual authentic, rule-aligned,
+controlled synthetic and AI-generated tracks.</p></li>
+<li><p>Recalculate the manifest and invalidate the existing “Gold” ZIP
+name.</p></li>
+</ol>
+<h3 id="p1-build-trustworthy-evaluation">P1: build trustworthy
+evaluation</h3>
+<p>Commission 300–500 sentences translated by native bilingual speakers
+and independently adjudicated. Stratify by domain, length,
+dialect/register, named entities, numerals and the error constructions
+found in V3. Freeze it before generation/training. Record the copy
+baseline and M0 models on exactly this set.</p>
+<h3 id="p2-run-controlled-experiments">P2: run controlled
+experiments</h3>
+<p>Use the same frozen splits and evaluation for:</p>
+<ol>
+<li><p>mT5-small baseline from pinned base weights;</p></li>
+<li><p>mT5 warm-start from V3 as an explicit separate
+condition;</p></li>
+<li><p>ByT5 robustness ablation;</p></li>
+<li><p>NLLB research ablation only after implementing/tag-testing an
+honest language strategy;</p></li>
+<li><p>MADLAD-400 3B QLoRA challenger on 16–24GB cloud GPU.</p></li>
+</ol>
+<p>Run data ablations: authentic-only, Silver-only, authentic+grammar
+curriculum, with/without lexicon frames, and with/without V2. This
+reveals which data causes gains.</p>
+<h3 id="p3-publish-an-evidence-chain">P3: publish an evidence chain</h3>
+<p>Release a dataset card, model card, source/rights manifest, schema,
+build code, hashes, exact configs, environment, metrics, predictions,
+human-evaluation protocol and known limitations. Report who did
+substantive work: AI systems, developer, translators, reviewers and
+adjudicators.</p>
+<h2 id="study-guide-for-the-aiml-engineer">Study guide for the AI/ML
+engineer</h2>
+<h3 id="questions-you-should-be-able-to-answer">Questions you should be
+able to answer</h3>
+<ol>
+<li><p>Why does a directional row need a shared base-pair
+group?</p></li>
+<li><p>Why did V1/V2 score highly in-domain but fail on daily
+language?</p></li>
+<li><p>What is the difference between schema validity, linguistic lint
+and semantic adequacy?</p></li>
+<li><p>Why is a copy baseline unusually strong for
+Hindi↔︎Garhwali?</p></li>
+<li><p>How do task prefixes differ from NLLB language tags?</p></li>
+<li><p>Why does label smoothing help regularization but not wrong
+labels?</p></li>
+<li><p>How do micro-batch, accumulation and world size form effective
+batch size?</p></li>
+<li><p>Why does Adafactor reduce memory relative to AdamW?</p></li>
+<li><p>What is split ergativity, and why is isolated Hindi <em>ne</em> a
+useful leakage marker?</p></li>
+<li><p>Why can an authentic monolingual Garhwali source still yield
+SILVER parallel pairs?</p></li>
+<li><p>What evidence is required to write
+<code>quality_status=reviewed</code>?</p></li>
+<li><p>Which result is the honest V3 result, and why are there several
+valid answers tied to different test sets?</p></li>
+</ol>
+<h3 id="hands-on-exercises">Hands-on exercises</h3>
+<p>Reproduce copy baselines; inspect ten source-copy warnings; trace one
+JSONL row through tokenization; compute its source/target token lengths;
+estimate optimizer steps; compare greedy and beam-4 output; add a unit
+test for a grammar warning; construct a direction-invariant collision;
+audit five conflicting targets; and conduct a small blinded native
+review without revealing model identity.</p>
+<h2 id="evidence-snapshot">Evidence snapshot</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Artifact</th>
+<th style="text-align: left;">What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td
+style="text-align: left;"><code>reports/mt5-garhwali-eval/metrics.json</code></td>
+<td style="text-align: left;">V1 synthetic/in-domain inflation and
+independent-benchmark collapse.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/v2/...summary.json</code></td>
+<td style="text-align: left;">V2 generation basis, 10k pairs and
+explicit non-human SILVER status.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>reports/v3_gold_expansion_heldout_test/metrics.json</code></td>
+<td style="text-align: left;">V3 own-test BLEU/chrF, directions,
+compliance and latency.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>reports/v3_indicgenbench_test_hi_gbm/metrics.json</code></td>
+<td style="text-align: left;">V3 independent hi→gbm result.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>v4_preparation/stress_tests/</code></td>
+<td style="text-align: left;">V3 linguistic behavioral taxonomy and
+examples.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>reports/m0_baseline/results.json</code></td>
+<td style="text-align: left;">Zero-shot mT5/NLLB priors and proxy-tag
+limitation.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>v4_preparation/docs/06...audit...md</code></td>
+<td style="text-align: left;">Initial V4 counts, provenance,
+contamination, split and notebook blockers.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>reports/v4_1_golden_corpus_audit.json</code></td>
+<td style="text-align: left;">Current builder’s claimed counts and
+labels; claims require code-level interpretation.</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>v4_preparation/scripts/build_v4_1_golden_corpus.py</code></td>
+<td style="text-align: left;">Simulated review, hard-coded
+reviewer/score/status metadata and filtering logic.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>configs/*.yaml</code> +
+<code>scripts/train_seq2seq.py</code></td>
+<td style="text-align: left;">Intended hyperparameters versus what code
+actually consumes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="metric-and-corpus-snapshot">Metric and corpus snapshot</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Version</th>
+<th style="text-align: right;">Base pairs</th>
+<th style="text-align: right;">Train rows</th>
+<th style="text-align: right;">Val rows</th>
+<th style="text-align: right;">Test rows</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">V2 live split</td>
+<td style="text-align: right;">9,991</td>
+<td style="text-align: right;">17,922</td>
+<td style="text-align: right;">1,080</td>
+<td style="text-align: right;">980</td>
+<td style="text-align: left;">SILVER</td>
+</tr>
+<tr>
+<td style="text-align: left;">V3</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">7,960</td>
+<td style="text-align: right;">1,036</td>
+<td style="text-align: right;">1,004</td>
+<td style="text-align: left;">Candidate/SILVER</td>
+</tr>
+<tr>
+<td style="text-align: left;">V4 initial audit</td>
+<td style="text-align: right;">23,248</td>
+<td style="text-align: right;">37,200</td>
+<td style="text-align: right;">4,648</td>
+<td style="text-align: right;">4,648</td>
+<td style="text-align: left;">Blocked candidate</td>
+</tr>
+<tr>
+<td style="text-align: left;">V4.1 current</td>
+<td style="text-align: right;">14,894</td>
+<td style="text-align: right;">24,652</td>
+<td style="text-align: right;">2,568</td>
+<td style="text-align: right;">2,568</td>
+<td style="text-align: left;">Auto-validated candidate/SILVER</td>
+</tr>
+</tbody>
+</table>
+<p>Current whitespace-token audits (counting one Garhwali side per
+directional row, so token frequencies are duplicated across directions)
+found 377 V2, 8,034 V3 and 19,541 V4.1 Garhwali surface types. These are
+diagnostic surface statistics, not lemmatized vocabulary sizes.</p>
+<h2 id="command-sheet">Command sheet</h2>
+<div class="sourceCode" id="cb2" data-language="bash"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Validate and inspect</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>src <span class="ex">.venv/bin/python</span> scripts/validate_corpus.py <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--input</span> data/staging/v4_splits/train.jsonl <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--schema</span> configs/corpus.schema.json</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>src <span class="ex">.venv/bin/python</span> scripts/check_leakage.py</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Train only after data/review gate passes</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>src <span class="ex">.venv/bin/python</span> scripts/train_seq2seq.py <span class="dt">\</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">--config</span> configs/mt5_v4_production.yaml</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Final deterministic evaluation</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>src <span class="ex">.venv/bin/python</span> scripts/evaluate_model.py <span class="dt">\</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">--model-dir</span> outputs/mt5-small-v4-production/best <span class="dt">\</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">--test-file</span> data/staging/v4_splits/test.jsonl <span class="dt">\</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output-dir</span> reports/mt5-v4-final <span class="dt">\</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">--num-beams</span> 4</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Serve promoted checkpoint</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GARHWALI_MODEL_PATH</span><span class="op">=</span>outputs/mt5-small-v4-production/best</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="ex">uvicorn</span> app.main:app <span class="at">--host</span> 0.0.0.0 <span class="at">--port</span> 8000</span></code></pre></div>
+<h2 id="glossary">Glossary</h2>
+<div class="description">
+<p>Controlled experiment removing or changing one component to measure
+causal contribution.</p>
+<p>Independent resolution of reviewer disagreement; stronger than single
+review.</p>
+<p>Decoding that retains several high-probability partial
+hypotheses.</p>
+<p>Increasing evidence tiers: unapproved, mechanically screened, human
+reviewed/adjudicated.</p>
+<p>Target-language output that copies source-language structure too
+literally.</p>
+<p>Fine-tuning that damages useful pretrained capabilities.</p>
+<p>Ordered training mix, often simple lexicon/grammar examples before
+natural sentences.</p>
+<p>Evaluation information entering training/tuning or closely related
+rows crossing splits.</p>
+<p>Share of alphabetic characters belonging to the Devanagari Unicode
+block.</p>
+<p>Per-device micro-batch × accumulation × number of devices.</p>
+<p>Alignment where a transitive perfective subject receives special
+marking, here operationalized with Garhwali <em>-n</em>.</p>
+<p>Plausible-looking output not supported by source meaning.</p>
+<p>Example constructed to contrast an attractive wrong mapping with the
+intended mapping.</p>
+<p>Cross-entropy regularization that avoids assigning all target
+probability to one class.</p>
+<p>Low-rank adapter tuning, with QLoRA keeping base weights quantized to
+reduce memory.</p>
+<p>Different strings with high similarity that can leak template/content
+across splits.</p>
+<p>Canonical Unicode normalization preserving compatibility
+distinctions.</p>
+<p>Traceable origin and transformation history of a row.</p>
+<p>Training decoder inputs from gold previous target tokens.</p>
+<p>Type-token ratio; sensitive to tokenization and corpus length.</p>
+</div>
+<h2 id="document-integrity-and-limitations">Document integrity and
+limitations</h2>
+<p>This handbook was generated from the repository snapshot and stored
+reports on 6 September 2026. It did not rerun expensive model training.
+Copy baselines and current V2/V3/V4.1 row/type counts were recomputed
+locally. Linguistic descriptions summarize project matrices and reports
+and still require native scholarly validation. Model names, licenses and
+upstream capabilities should be rechecked before external release. The
+word “Gold” in paths or filenames is not treated as evidence of Gold
+quality.</p>
+<p>The editable source, Mermaid source diagrams and rendered vector
+diagrams live beside this PDF in <code>docs/technical_handbook/</code>.
+Rebuild instructions are in the accompanying README.</p>
+<h2 class="unnumbered" id="final-engineering-perspective">Final
+engineering perspective</h2>
+<p>The strongest achievement is not a particular score. It is the
+progression from “more rows” to an evidence-aware understanding of why a
+low-resource MT system fails: template topology, lexical coverage,
+morphology, dialect, provenance, split design and evaluation baselines.
+The next improvement is not to declare V4.1 Gold or immediately run a
+larger model. It is to repair metadata, commission a hidden human
+benchmark and conduct controlled experiments whose gains exceed copying
+and survive native review.</p>
+</body>
+</html>

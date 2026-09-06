@@ -1,0 +1,22 @@
+flowchart TB
+  R["JSONL rows"] --> P{"Model family"}
+  P -->|"mT5 / ByT5"| T1["Task prefix + source text\nSentencePiece or byte tokens"]
+  P -->|"NLLB"| T2["src_lang / tgt_lang tags\nGarhwali code still unresolved"]
+  T1 --> C["Dynamic padding\nDataCollatorForSeq2Seq"]
+  T2 --> C
+  C --> M["Encoder-decoder · teacher forcing"]
+  M --> L["Cross-entropy + label smoothing 0.1"]
+  L --> O["Adafactor or AdamW · warmup · accumulation · clipping"]
+  O --> E["Epoch validation · greedy generation"]
+  E --> S{"chrF++ improves?"}
+  S -->|"yes"| B["Save best checkpoint"]
+  S -->|"no × patience"| X["Early stop"]
+  B --> E
+  B --> F["Final beam-4 evaluation\nBLEU · chrF++ · slices · warnings"]
+
+  classDef data fill:#eef3ff,stroke:#5473b8,color:#17264b;
+  classDef compute fill:#f3edff,stroke:#7d59b5,color:#2e2045;
+  classDef metric fill:#eaf7f1,stroke:#26846b,color:#173f35;
+  class R,P,T1,T2,C data;
+  class M,L,O compute;
+  class E,S,B,X,F metric;

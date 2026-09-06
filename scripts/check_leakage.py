@@ -6,10 +6,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
-from garhwali_mt.io import read_jsonl
-from garhwali_mt.normalization import normalize_text
+# Robust source discovery regardless of working directory
+_SRC = str(Path(__file__).resolve().parent.parent / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
+
+from garhwali_mt.io import read_jsonl  # noqa: E402
+from garhwali_mt.normalization import normalize_text  # noqa: E402
 
 
 def text_key(text: str) -> str:
@@ -58,4 +64,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

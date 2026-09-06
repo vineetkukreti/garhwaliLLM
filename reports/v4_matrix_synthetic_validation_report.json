@@ -1,0 +1,10 @@
+{
+  "file": "v4_preparation/grammar_matrices/matrix_synthetic_pairs.jsonl",
+  "total_records": 831,
+  "valid_records": 809,
+  "quarantined_records": 22,
+  "pass_rate_pct": 97.35,
+  "gate_violations": {
+    "GATE6_FAIL": 22
+  }
+}

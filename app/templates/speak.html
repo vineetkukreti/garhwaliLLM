@@ -244,7 +244,11 @@ let activeAudio = null, activeAudioUrl = null;
 
 const setStatus = (el, msg, isErr) => { el.textContent = msg || ''; el.classList.toggle('err', !!isErr); };
 const syncGo = () => { go.disabled = !srcText.value.trim() || srcLang.value === tgtLang.value; };
-const syncSpeak = () => { speakOut.disabled = tgtText.classList.contains('empty') || !tgtText.textContent.trim(); };
+const syncSpeak = () => {
+  const hasTarget = !tgtText.classList.contains('empty') && !!tgtText.textContent.trim();
+  const hasSource = !!srcText.value.trim();
+  speakOut.disabled = !hasTarget && !hasSource;
+};
 const flagBtn = $('flagBtn'), flagBox = $('flagBox'), flagCorrection = $('flagCorrection'), flagStatus = $('flagStatus');
 let lastTranslation = null;
 const syncFlag = () => { flagBtn.disabled = tgtText.classList.contains('empty') || !tgtText.textContent.trim(); };
@@ -310,7 +314,7 @@ function clearOutput(){
   syncFlag();
 }
 
-srcText.addEventListener('input', syncGo);
+srcText.addEventListener('input', () => { syncGo(); syncSpeak(); });
 
 // Enter translates; Shift+Enter inserts a newline.
 srcText.addEventListener('keydown', e => {
@@ -472,7 +476,19 @@ $('flagSubmit').addEventListener('click', async () => {
 });
 
 async function listenTranslation(){
-  const text = tgtText.classList.contains('empty') ? '' : tgtText.textContent.trim();
+  const currentSrc = srcText.value.trim();
+  let text = tgtText.classList.contains('empty') ? '' : tgtText.textContent.trim();
+
+  // If translation is empty or source text changed, automatically translate first!
+  if (!text || (lastTranslation && lastTranslation.source_text !== currentSrc) || !lastTranslation) {
+    if (currentSrc) {
+      await translate();
+      text = tgtText.classList.contains('empty') ? '' : tgtText.textContent.trim();
+      // 1-second delay so converted text is visible and audio device primes smoothly
+      setStatus($('mtStatus'), 'अनुवाद पूरा हुआ · Converting to voice in 1s…');
+      await new Promise(res => setTimeout(res, 1000));
+    }
+  }
   if (!text) return;
   stopPlayback();
   speakOut.disabled = true;

@@ -1,0 +1,648 @@
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=23mm,right=20mm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans Devanagari}
+\setsansfont{Noto Sans Devanagari}
+\setmonofont[Scale=0.82]{DejaVu Sans Mono}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{amsmath}
+\usepackage{pifont}
+
+\definecolor{navy}{HTML}{173F5F}
+\definecolor{teal}{HTML}{16817A}
+\definecolor{blue}{HTML}{3B6CA8}
+\definecolor{ink}{HTML}{25313C}
+\definecolor{muted}{HTML}{667784}
+\definecolor{paper}{HTML}{F7F9FB}
+\definecolor{amber}{HTML}{C98916}
+\definecolor{red}{HTML}{B8453D}
+\definecolor{green}{HTML}{22745E}
+\definecolor{codebg}{HTML}{F2F5F7}
+
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=blue,citecolor=teal,pdfauthor={Vineet -- Garhwali MT Project},pdftitle={Garhwali-Hindi Neural Machine Translation: Technical System Handbook}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlist{nosep,leftmargin=6mm}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{navy}}{\filleft\fontsize{36}{38}\selectfont\thechapter}{1ex}{\titlerule\vspace{1ex}\Huge}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Garhwali ↔ Hindi MT · Technical Handbook}
+\fancyhead[R]{\small\color{muted}\leftmark}
+\fancyfoot[C]{\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\lstdefinestyle{code}{backgroundcolor=\color{codebg},basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,rulecolor=\color{paper},showstringspaces=false,tabsize=2,columns=fullflexible,keepspaces=true}
+\lstset{style=code}
+\newtcolorbox{truthbox}[1][]{enhanced,breakable,colback=paper,colframe=navy,boxrule=0.7pt,arc=2mm,title=#1,fonttitle=\bfseries,coltitle=white,colbacktitle=navy}
+\newtcolorbox{warningbox}[1][]{enhanced,breakable,colback=red!4,colframe=red,boxrule=0.7pt,arc=2mm,title=#1,fonttitle=\bfseries,coltitle=white,colbacktitle=red}
+\newtcolorbox{insightbox}[1][]{enhanced,breakable,colback=teal!5,colframe=teal,boxrule=0.7pt,arc=2mm,title=#1,fonttitle=\bfseries,coltitle=white,colbacktitle=teal}
+\newcommand{\yes}{\textcolor{green}{\ding{51}}}
+\newcommand{\no}{\textcolor{red}{\ding{55}}}
+\newcommand{\pathcode}[1]{\texttt{\small #1}}
+\newcommand{\metric}[1]{\textcolor{teal}{\bfseries #1}}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+  \pagecolor{navy}\color{white}
+  \vspace*{18mm}
+  {\Huge\bfseries Garhwali ↔ Hindi\par}
+  \vspace{3mm}
+  {\fontsize{31}{36}\selectfont\bfseries Neural Machine Translation\par}
+  \vspace{8mm}
+  {\Large Technical System Design, Data Engineering, Linguistics, Model Training and Evaluation Handbook\par}
+  \vspace{14mm}
+  \rule{\textwidth}{1.2pt}
+  \vspace{10mm}
+  {\large A code-connected learning document for the AI/ML engineer who built the project with AI assistance\par}
+  \vfill
+  \begin{tabular}{@{}ll}
+  Repository snapshot & 6 September 2026, Asia/Kolkata \\
+  Scope & V1 → V4.1, mT5, ByT5, NLLB, data and serving \\
+  Evidence policy & Measured result ≠ plan ≠ automated validation ≠ human review \\
+  Document status & Learning handbook; not a dataset release certificate
+  \end{tabular}
+  \vspace{16mm}
+  {\small Source: \pathcode{/home/vineet/Desktop/Garhwali MT model}\par}
+\end{titlepage}
+\nopagecolor\color{ink}
+
+\chapter*{How to use this handbook}
+This is the project explanation that the code itself never gave you. Read Chapters 1--4 first to understand what actually happened from V1 to V4.1. Read Chapters 5--8 while keeping the repository open: they map concepts to folders, scripts, schemas and model code. Chapters 9--12 explain training mathematics, hyperparameters, evaluation and production inference. The appendices are a study checklist, glossary, file map and command sheet.
+
+The handbook deliberately uses technical language. Each important claim is labelled by evidence type:
+\begin{itemize}
+  \item \textbf{Measured}: produced by a stored report or reproduced against current files.
+  \item \textbf{Implemented}: present in executable code/configuration.
+  \item \textbf{Planned}: written in a plan but not demonstrated by a completed run.
+  \item \textbf{Blocked}: cannot be claimed without native bilingual review, adjudication, rights clearance or a clean experiment.
+\end{itemize}
+
+\begin{warningbox}[The central scientific rule]
+An AI persona, regex, schema pass, model agreement or language-model critique is not a native-speaker review. The current V4.1 corpus contains useful automatically filtered material, but its embedded claims of named human review are unsupported and must not be repeated in a paper, model card or dataset card.
+\end{warningbox}
+
+\tableofcontents
+
+\mainmatter
+\part{What you built and what you learned}
+
+\chapter{Project in one system view}
+\section{The task}
+The system fine-tunes pretrained sequence-to-sequence transformers for bidirectional sentence translation between Garhwali (ISO 639-3 \pathcode{gbm}, Devanagari) and Hindi (\pathcode{hi}, Devanagari). It is not an LLM trained from scratch. Its scarce resource is trustworthy parallel supervision: a source sentence, a meaning-equivalent target sentence, dialect/provenance metadata and a split assignment.
+
+For each semantic pair, the training representation can create two directional examples:
+\[
+(h, g) \rightarrow \{\text{hi→gbm}: h\mapsto g,\quad \text{gbm→hi}: g\mapsto h\}.
+\]
+Thus 10,000 base pairs can become 20,000 directional rows. The two rows must share a group identity so opposite directions never land in different splits.
+
+\section{High-level architecture}
+\begin{center}\includegraphics[width=\textwidth,height=0.77\textheight,keepaspectratio]{diagrams/data_pipeline.pdf}\end{center}
+
+The architecture separates four kinds of state:
+\begin{description}[style=nextline]
+  \item[Raw] Immutable snapshots and source artifacts. Parsing errors are fixed by rebuilding, not by silently editing evidence.
+  \item[Staging] Extracted, aligned, synthetic or automatically screened candidates. This is where SILVER lives.
+  \item[Gold] Human-translated or human-corrected rows that passed bilingual review and independent adjudication. At this snapshot, a defensible Gold corpus has not been demonstrated.
+  \item[Benchmark] Frozen evaluation-only data. It must never be used in prompts, filtering, training or model selection beyond its declared role.
+\end{description}
+
+\section{What a language-technology team normally does}
+A mature language-data organization separates roles because the same person or model should not generate, approve and score its own work. A practical team has: a data/source lead for rights and lineage; computational linguists for morphology and dialect specification; native translators; independent reviewers/adjudicators; data engineers for deterministic pipelines; ML engineers for model experiments; evaluation owners for frozen benchmarks; and product engineers for API/UI/monitoring. AI can accelerate extraction, candidate generation, coding and error clustering, but it must remain visible in provenance.
+
+Your repository contains nearly all of these \emph{functions}, but several were performed by AI and then labelled as people. The correction is organizational and metadata-level: keep the useful rule modules, rename them validators, and introduce actual reviewers with consented IDs.
+
+\chapter{Version history: V1 to V4.1}
+\begin{center}\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{diagrams/version_evolution.pdf}\end{center}
+
+\section{V1: working pipeline, misleadingly easy data}
+V1 established the complete path from corpus to checkpoint and API. The repository version table records 7,240 experimental synthetic pairs/records with zero native review. The in-domain synthetic test produced BLEU 93.14/93.51 and chrF++ 95.60/96.05, but 71\% of test rows were near-duplicates of training rows and median nearest-train similarity was 0.889. On an independent 150-row IndicGenBench sample, performance fell to BLEU 1.84/2.70 and chrF++ 15.79/19.83.
+
+\begin{insightbox}[V1 learning]
+A correct training loop can produce a useless translator when the data geometry is wrong. High in-domain scores measured template reconstruction, not language generalization.
+\end{insightbox}
+
+\section{V2: defensible SILVER, but a closed world}
+V2 generated 10,000 machine-screened base pairs from grammar rules, a 117-entry dictionary and reference examples. Its summary explicitly says \pathcode{human\_verified=NO}. After repair, 9,991 unique pairs produced 17,922 train, 1,080 validation and 980 test directional rows.
+
+V2 improved schema discipline, bidirectional grouping, domain metadata and deterministic filtering. Hyperparameter search selected learning rate $5\times10^{-4}$ with label smoothing 0.1 on its validation data (chrF 59.58). The V2 held-out test later showed chrF++ 85.52, yet the corpus used a tiny repetitive template system. Stored project analysis describes 27 dominant surface templates and a closed vocabulary; our current whitespace-token recount finds only 377 surface types over the bidirectional corpus. Different tokenization conventions explain why older analyses report 136 normalized lexical types. Both figures indicate severe collapse.
+
+The model therefore learned template transduction, not robust translation. Proper names and unseen predicates could be replaced with memorized nouns. The notorious symptom was an input containing a Garhwal place name yielding an unrelated predicate such as \textit{hospital}.
+
+\section{V3: diversity and genuine behavioral gains, still candidate data}
+V3 planned 5,000 base pairs across 75 construction/domain cells and 34 generation batches. The live split contains 7,960 train, 1,036 validation and 1,004 test rows. It increased Garhwali surface vocabulary to about 8,034 whitespace types and introduced domains, entities, gender/honorific axes, anti-duplication checks and a no-invention rule.
+
+The result was not ``Gold'' despite names such as \pathcode{mt5\_v3\_gold\_expansion}. It remained generated candidate/SILVER data with no demonstrated native adjudication. Still, stress testing found useful gains: 10/10 named-entity cases preserved regional names and 8/10 ergative/case tests passed. The model stopped turning many unseen place names into memorized objects.
+
+The same tests found four systematic gaps:
+\begin{enumerate}
+  \item Prohibitive Hindi \textit{mat} never changed to Garhwali \textit{jan}; 10/10 failed.
+  \item Fractions, ordinals, aggregatives and currency mostly remained Hindi; 3/12 passed.
+  \item The ``copula-only shortcut'' translated sentence edges but copied internal Hindi vocabulary; leakage was reported in 68/100 conversational tests.
+  \item Habitual verbs frequently received a redundant copula copied from Hindi syntax.
+\end{enumerate}
+
+Metrics depend strongly on the evaluation set. On V3's own held-out generated test, mT5 produced BLEU 24.88 and chrF++ 48.47 overall. On IndicGenBench hi→gbm it produced BLEU 7.89 and chrF++ 30.60. A manually constructed 100-sentence stress set reported BLEU 14.43 and chrF++ 36.42. These are different experiments, not contradictions.
+
+\section{V4: targeted data engineering}
+V4 converted error analysis into explicit data mechanisms: grammar matrices, hard-negative anti-calque pairs, broader lexicons, authentic monolingual Garhwali, rule-derived alignment and six deterministic gates. The initial live V4 audit saw 23,248 unique pairs / 46,496 directions, but found 5,576 unreviewed AI pairs, 114 identical pairs, 171 Latin/romanized rows, 74 train/test exact overlaps in one audit stage, weak singleton grouping and total schema failure because lineage was discarded.
+
+This was progress: V4 started testing \emph{why} a row should teach the desired mapping. It was not yet release-ready because automatic consistency is not translation correctness.
+
+\section{V4.1: cleaner mechanics, invalid human labels}
+The current V4.1 files contain 14,894 unique pairs and 29,788 directional records: 24,652 train, 2,568 validation and 2,568 test. They have zero exact direction-invariant split collisions, zero exact copies, no Latin contamination under the builder's check and complete canonical schema shape.
+
+However, every row is hard-coded as \pathcode{quality\_status: reviewed}, receives adequacy=5 and fluency=5, and is assigned one of four human-sounding reviewer IDs. The builder's own docstring says it ``simulates multi-agent human verification.'' These are Python regex functions, not documented human reviewers. Provenance labels such as \pathcode{human\_translation} and \pathcode{human\_original} are also assigned to extracted/generated streams without sufficient evidence.
+
+\begin{warningbox}[Correct V4.1 designation]
+Treat the current artifact as \textbf{auto-validated candidate/SILVER}. Preserve the filtering and quarantine ledger, but replace fictional reviewer attribution with a validator rule-set ID, remove adequacy/fluency scores, restore honest row-level generation/source provenance and obtain real bilingual review before Gold promotion.
+\end{warningbox}
+
+\chapter{The three findings that change the project}
+\section{Finding 1: the V4 success target is below copying}
+The Phase 4 plan defines targets of BLEU $>12.50$ and chrF++ $>36.00$. Recomputing a copy-input baseline on the current V4.1 test split gives:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+System / direction & BLEU & chrF++ \\
+\midrule
+Copy input, hi→gbm & 25.25 & 49.94 \\
+Copy input, gbm→hi & 25.50 & 48.25 \\
+Phase 4 written target & $>12.50$ & $>36.00$ \\
+V3 100-sentence stress report & 14.43 & 36.42 \\
+V3 IndicGenBench hi→gbm & 7.89 & 30.60 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Because Hindi and Garhwali share Devanagari and substantial lexical material, copying earns character overlap. Therefore a system can improve chrF++ while failing to translate morphology and lexicon. A valid release threshold must be defined as improvement over copy, plus lower Hindi-leakage, entity/number preservation and native adequacy.
+
+\section{Finding 2: M0 already showed model-family priors}
+On the frozen 300-row M0 development samples, zero-shot mT5-small produced degenerate sentinel output and near-zero scores. NLLB-600M with the repository's Hindi-proxy language tags scored much higher:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Zero-shot model & gbm→hi chrF++ & hi→gbm chrF++ \\
+\midrule
+google/mt5-small & 0.36 & 0.25 \\
+facebook/nllb-200-distilled-600M & 44.80 & 36.02 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This does \emph{not} establish NLLB Garhwali ability: NLLB has no released Garhwali tag here, so both sides were labelled \pathcode{hin\_Deva}. Much of the score is an approximate Hindi identity prior. It does establish that model-family starting points and language-tag behavior must be baselined before fine-tuning.
+
+The new \pathcode{nllb\_v4\_production.yaml} proposes \pathcode{gbm\_Deva}, but current \pathcode{train\_seq2seq.py} never reads those token fields; \pathcode{nllb\_lang\_code()} maps both \pathcode{gbm} and \pathcode{hi} to \pathcode{hin\_Deva}. Adding a token to the tokenizer would also require resizing embeddings and deciding how it is trained. The config is therefore a design draft, not a runnable custom-language-token implementation. It also pins \pathcode{model\_revision: main}, which is not immutable.
+
+\section{Finding 3: automated validators were misrepresented as people}
+The linguistic rules themselves are valuable: they detect Kumaoni markers, isolated Hindi ergative \textit{ne}, prohibitive leakage, redundant habitual copulas, currency leakage, reflexive polysemy and basic integrity defects. The failure is attribution. A research artifact must state:
+\begin{itemize}
+  \item who wrote or generated each rule;
+  \item what scholarly or elicited evidence supports it;
+  \item whether a native speaker validated it;
+  \item whether the rule warns, rejects or rewrites;
+  \item its known false-positive and false-negative cases.
+\end{itemize}
+
+\chapter{What improved, what failed, and why}
+\begin{longtable}{llll}
+\toprule
+Stage & Improvement & Remaining failure & Engineering lesson \\
+\midrule
+V1 & End-to-end fine-tuning and API worked & Near-duplicate/template test inflated scores & Validate data topology before optimizing models \\
+V2 & Reproducible SILVER generation, grouped directions, stronger audits & Closed vocabulary and surface-template learning & Diversity is coverage of constructions and lexemes, not row count \\
+V3 & Large vocabulary expansion; NER and ergative behavior improved & Generated references, prohibitive/numeral gaps, Hindi inner-copying & Error slices reveal capability holes hidden by corpus metrics \\
+V4 & Error-driven matrices, authentic-source intake, quarantine gates & Mixed rights/provenance, generated Hindi alignment, split weakness & Source quality and lineage are features of the model, not paperwork \\
+V4.1 & Exact-copy/Latin purge, dedupe, group isolation, schema-shaped rows & False review/Gold labels; copy baseline beats targets & Mechanical cleanliness cannot certify semantic adequacy \\
+\bottomrule
+\end{longtable}
+
+\part{Data and linguistic engineering}
+\chapter{Repository and folder-level design}
+\section{Top-level map}
+\begin{longtable}{ll}
+\toprule
+Path & Responsibility \\
+\midrule
+\pathcode{src/garhwali\_mt/} & Shared runtime: Unicode normalization, JSONL I/O, warnings, review logic and inference. \\
+\pathcode{scripts/} & Thin command-line entry points for import, validation, splitting, training, evaluation and translation. \\
+\pathcode{configs/} & Corpus schema, grammar rules and versioned experiment YAML. A config is an experiment contract, not proof that the run occurred. \\
+\pathcode{data/raw/} & Immutable acquired artifacts. \\
+\pathcode{data/staging/} & Parsed candidates and model-ready SILVER splits. \\
+\pathcode{data/gold/} & Intended only for human-reviewed/adjudicated training data; absence is a meaningful status signal. \\
+\pathcode{data/benchmark/} & Frozen evaluation-only IndicGenBench/challenge data with leakage canary. \\
+\pathcode{v2\_major\_correction\_for\_v3/} & Self-contained V2 diagnosis, linguistic specification, V3 plan, worker prompts and candidate generation bundle. \\
+\pathcode{v4\_preparation/} & V4 sources, OCR/extraction scripts, matrices, aligners, staged splits, stress tests and design docs. \\
+\pathcode{notebooks/} & Hosted execution surfaces. They should orchestrate repository code rather than contain drifting copies. \\
+\pathcode{outputs/}, \pathcode{result/} & Checkpoints and trainer artifacts. Existence of an incomplete checkpoint is not proof of final evaluation. \\
+\pathcode{reports/} & Immutable metrics, predictions, audit findings and quarantine ledgers. \\
+\pathcode{app/} & FastAPI translation endpoint, feedback/contribution paths, speech adapters and browser UI. \\
+\pathcode{tests/} & Unit/regression tests for transformations and service behavior. \\
+\bottomrule
+\end{longtable}
+
+\section{Canonical record}
+The JSON schema requires raw and normalized text, language/direction, source lineage, license, quality status and split group. Raw text preserves evidence; normalized text is the model input. Recommended extensions are \pathcode{generation\_method}, \pathcode{validator\_rule\_set}, \pathcode{review\_decision}, \pathcode{reviewed\_at}, confidence provenance and an unordered \pathcode{base\_pair\_id}.
+
+\begin{lstlisting}[language={},caption={Conceptual training record; values abbreviated}]
+{
+  "pair_id": "v4.2-...-hi-gbm",
+  "base_pair_id": "v4.2-...",
+  "source_text_raw": "...",
+  "source_text_norm": "...",
+  "target_text_raw": "...",
+  "target_text_norm": "...",
+  "source_lang": "hi",
+  "target_lang": "gbm",
+  "source_id": "...",
+  "source_document_id": "...",
+  "license_id": "...",
+  "provenance_type": "synthetic_controlled_generation",
+  "quality_status": "candidate",
+  "validator_rule_set": "v4.1-linguistic-linter",
+  "reviewer_id": null,
+  "adequacy": null,
+  "fluency": null,
+  "split_group": "document-or-template-cluster"
+}
+\end{lstlisting}
+
+\chapter{How to build a clean parallel dataset}
+\section{Step 1: register the source}
+Before extraction, record provider, URL/path, acquisition date, language, content type, license, redistribution/training permission, required attribution and PII risk in \pathcode{data/manifests/source\_registry.csv}. ``Found online'' is not a license. Educational fair use is not automatically a redistribution license.
+
+\section{Step 2: classify the resource}
+Do not merge unlike artifacts:
+\begin{itemize}
+  \item Sentence-parallel text can supervise MT if alignment and rights are valid.
+  \item A glossary is lexicon curriculum, not sentence evaluation.
+  \item Monolingual Garhwali such as PahariLI is valuable for language modelling or as an alignment source, but rule-generated Hindi makes the pair SILVER.
+  \item Romanized text is an auxiliary transliteration track.
+  \item Audio/ASR data belongs to speech, not directly to parallel text MT.
+  \item AI-generated translations remain candidate until human-corrected.
+\end{itemize}
+
+\section{Step 3: normalize conservatively}
+\pathcode{normalize\_text()} converts line endings, applies Unicode NFC, standardizes curly quotes/ellipsis and collapses whitespace. It intentionally avoids NFKC because compatibility normalization may destroy orthographic distinctions. Zero-width characters are removed only when explicitly requested. Preserve the Garhwali retroflex lateral \textit{ळ}; it can distinguish lexical items and affects tokenizer segmentation.
+
+\section{Step 4: deterministic hygiene}
+For every pair check: empty sides; same-language direction; exact identity; Devanagari fraction; number sequence; source/target length ratio; control/Latin characters; duplicate pair; one-to-many conflicts; source/target-side overlaps across splits; benchmark collision; and near-duplicate similarity. A warning should not silently rewrite a translation.
+
+\section{Step 5: semantic and linguistic validation}
+Regex can detect strong surface evidence, not meaning equivalence. A two-tier policy is useful:
+\begin{description}[style=nextline]
+  \item[Hard mechanical reject] Empty text, exact duplicate, invalid schema, explicit benchmark collision, forbidden control characters.
+  \item[Review queue] Number mismatch, suspicious ratio, Hindi grammar marker, dialect marker, conflicting targets, OCR fragment, uncommon orthography or semantic uncertainty.
+\end{description}
+Raw V4 gates sometimes treat every occurrence of a Hindi-looking form as wrong. Closely related languages share forms, so rule scope and exceptions must be native-validated.
+
+\section{Step 6: group-aware splitting}
+Random sentence splitting leaks templates, document style and reverse directions. Compute groups from source document, speaker/channel, generator family/template, unordered semantic pair and near-duplicate cluster. Allocate whole groups to train/validation/test. Test is touched once at the end; validation chooses checkpoints/hyperparameters; a hidden human benchmark remains completely outside generation and tuning.
+
+\section{Step 7: review and Gold promotion}
+A translation becomes Gold only after a real bilingual reviewer accepts/corrects it and an independent adjudicator resolves disagreements. Store identity or consented pseudonym, timestamps, adequacy, fluency, dialect fit, decision and correction history. Use stratified double annotation and measure agreement; disagreement is information about ambiguity, not noise to hide.
+
+\chapter{Silver, Gold and evaluation data}
+\begin{tabular}{llll}
+\toprule
+Tier & How produced & Permitted use & What cannot be claimed \\
+\midrule
+Candidate & Raw extraction, alignment or AI generation & Inspection and review queue & Trainable, correct or reviewed \\
+SILVER & Deterministic screening / rule validation & Labelled experiments, curriculum and ablations & Native correctness or Gold quality \\
+Gold & Human translation/correction + documented review/adjudication & Training and reportable development & Universal dialect truth \\
+Hidden benchmark & Independent native translation/review; frozen & Final evaluation only & Training, prompting, filtering or repeated tuning \\
+\bottomrule
+\end{tabular}
+
+The current V2 is SILVER. V3 is candidate/SILVER. Current V4.1 is mechanically cleaner but still candidate/SILVER until false review metadata is removed and human work is completed. IndicGenBench is evaluation-only and must remain outside this ladder.
+
+\chapter{Garhwali linguistic system learned by the project}
+\section{Dialect and orthography}
+The working target is Central/Srinagariya Garhwali. V3 fixed preferred forms such as first-person nominative \textit{mi}, locative \textit{ma}, and a defined copula/genitive inventory while retaining dialect variants in metadata. V4 added detection of selected Kumaoni markers and stressed \textit{ळ}, nasalization and NFC. These are project conventions that still need native field validation; they should not be presented as the only legitimate Garhwali.
+
+\section{Pronouns and case}
+The project operationalized split ergativity and oblique paradigms:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Function & 1sg & 2sg & 3sg remote \\
+\midrule
+Nominative & मि / मी & तू & वो / व्वै \\
+Ergative past & मैंन / मैन & तैन & व्वैन / वैन / उन \\
+Dative/accusative & म्यतैं / मिकूं & त्यतैं / तिकूं & वैतैं / व्वैतैं \\
+Genitive masculine & म्यो / मेरो & त्यो / तेरो & वैको / व्वैको \\
+Ablative & म्यबटि & --- & वैबटि \\
+Comitative & म्ये दगड़ि & त्ये दगड़ि & वै दगड़ि \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hindi analytic \textit{ne} is modelled as a fused Garhwali \textit{-n} agent marker in transitive perfective clauses. The contrast is useful for hard-negative training because simple Hindi copying is visibly wrong.
+
+\section{Postpositions}
+Core contrasts in the grammar matrices include Hindi locative \textit{mein} → Garhwali \textit{ma}; source/ablative \textit{se} → \textit{bati}; dative/accusative \textit{ko} → \textit{tain/kũ}; comitative \textit{ke saath} → \textit{dagadi}; and genitive agreement forms \textit{ku/ki/ka}. Hindi \textit{se} is polyfunctional, so automatic replacement is unsafe without semantic-role context.
+
+\section{Negation versus prohibition}
+Declarative negation uses \textit{ni} before a finite verb. Existential negation may use \textit{ni ch/ni chhan}. Negative commands use \textit{jan} (with documented dialect alternatives such as \textit{jhani}). This distinction explained a V3 blind spot because ordinary negation existed in training while the prohibitive construction did not.
+
+\section{Aspect and agreement}
+The V4 specification treats habitual forms in \textit{-d/-di/-da/-din} as zero-copula constructions, while progressive forms use \textit{-ṇu/-ṇi/-ṇa} plus a copula. Past transitive clauses trigger ergative marking. Future forms use an \textit{-l-} series. Gender and number influence adjectives and verb forms.
+
+There is a versioned contradiction worth studying: the V3 handbook said habitual forms take a copula; V4 changed this to zero copula after stress-test analysis and consultation of project source notes. This is exactly why linguistic rules need citations, versioning and native adjudication.
+
+\section{Lexical and semantic contrasts}
+Error analysis created anti-calque mappings such as road→\textit{bāṭ}, outside→\textit{bhair}, inside→\textit{bhitar}, where→\textit{kakh}, yesterday→\textit{byāḷ}, tomorrow→\textit{bhol}, currency→\textit{ṭakā}, river→\textit{gāḍ}, sunlight→\textit{ghām} and medicine→\textit{okhad}. A polysemy rule distinguishes Hindi reflexive \textit{khud} from a Garhwali form associated in project notes with longing/homesickness, preferring \textit{afī/āpu} for reflexive meaning.
+
+These mappings should be examples in diverse constructions, not global string substitutions. Lexemes inflect, meanings are contextual and Hindi/Garhwali may legitimately share loanwords.
+
+\section{Numerals and measures}
+V4 matrices enumerate cardinals, ordinals, fractions, aggregatives, classifiers and currency. High-value contrasts include half→\textit{addho/ādho}, one-and-a-half→\textit{deḍ}, two-and-a-half→\textit{aḍhāī}, first→\textit{pailo/pailī}, second→\textit{dūjo/dūjī}, and rupees→\textit{ṭakā}. The model needs sentences that preserve numeric value while translating units and agreement.
+
+\part{Model and code internals}
+\chapter{Why encoder-decoder transformers fit this task}
+\section{Sequence-to-sequence formulation}
+An encoder converts the prefixed source tokens into contextual hidden states. An autoregressive decoder predicts target token $y_t$ conditioned on previous target tokens and encoder states:
+\[
+P(y\mid x)=\prod_{t=1}^{T}P(y_t\mid y_{<t},x;\theta).
+\]
+During training, teacher forcing supplies the correct previous target tokens. Cross-entropy gradients update parameters so correct target tokens become more probable. The data is not stored as a queryable JSONL database; linguistic regularities are distributed through weights, although memorization remains possible.
+
+\section{mT5-small}
+mT5-small has about 300.18M parameters and uses a multilingual SentencePiece vocabulary. In this repository it receives a natural-language task prefix such as \pathcode{translate Hindi to Garhwali:}. Garhwali was not an explicit pretraining language in the project's cited inventory, but Devanagari pieces and Hindi priors permit supervised adaptation. Zero-shot mT5 is not a translation model; its M0 sentinel output is expected.
+
+\section{ByT5-small}
+ByT5 tokenizes UTF-8 bytes. This removes out-of-vocabulary characters and can be robust to spelling/dialect variation, but byte sequences are longer: the config uses length 384, batch 2 and accumulation 16. It is a robustness ablation, not automatically better linguistically.
+
+\section{NLLB-600M}
+NLLB is pretrained for translation, explaining its stronger zero-shot behavior. But the released setup has no Garhwali language tag, the repository uses the Hindi proxy on both sides, 600M full AdamW fine-tuning exceeds 6GB VRAM, and the model's noncommercial licensing limits product use. The older local config freezes shared embeddings/lm head and trains roughly 353M block parameters with Adafactor/bfloat16; the newer V4 config proposes full AdamW fp16 on cloud hardware but still lacks working custom-tag code.
+
+\section{MADLAD-400 3B and larger challengers}
+Project research identifies MADLAD-400 3B as a serious challenger because its inventory explicitly includes Garhwali and its license is more deployment-friendly. A 3B model requires cloud memory and 4-bit LoRA/QLoRA rather than full local fine-tuning. It should be compared only after data and hidden evaluation are trustworthy; a larger model will learn bad labels more effectively too.
+
+\chapter{Training pipeline: line-by-line concepts}
+\begin{center}\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{diagrams/training_loop.pdf}\end{center}
+
+\section{Configuration and reproducibility}
+\pathcode{load\_config()} parses YAML and requires model, train file, validation file and output directory. \pathcode{set\_seed()} controls Python/NumPy/PyTorch behavior as supported. Before training, the script writes a run manifest containing the complete config and SHA-256 hashes of config/train/validation files. A real run must also pin the model revision, environment, tokenizer files and code revision.
+
+\section{Dataset loading and sampling}
+Hugging Face \pathcode{load\_dataset("json")} streams JSONL fields into Arrow-backed datasets. Smoke limits shuffle before selecting rows so the first template/domain does not dominate. The same transformation is mapped over train and validation.
+
+\section{mT5 preprocessing}
+For each row, preprocessing concatenates the direction prefix with \pathcode{source\_text\_norm}, tokenizes to \pathcode{max\_source\_length}, separately tokenizes \pathcode{target\_text\_norm}, and stores target IDs as \pathcode{labels}. Padding is deferred to the batch collator, reducing wasted compute.
+
+\section{NLLB preprocessing}
+NLLB sets tokenizer \pathcode{src\_lang} and \pathcode{tgt\_lang} per example and forces the target beginning-of-sentence token during generation. Mixed directions are tokenized individually. In the current implementation, both Garhwali and Hindi resolve to \pathcode{hin\_Deva}; config keys named \pathcode{source\_lang\_token}/\pathcode{target\_lang\_token} are unused.
+
+\section{Dynamic collation}
+\pathcode{DataCollatorForSeq2Seq} pads each batch only to its longest member, optionally to a multiple of 8 for accelerator efficiency. Target padding becomes -100 so loss ignores it. The helper \pathcode{decodable()} converts invalid/-100 IDs back to the pad ID before decoding metrics.
+
+\section{Loss and label smoothing}
+Without smoothing, the token loss is $-\log p(y_t)$. With smoothing $\epsilon=0.1$, most mass remains on the correct token and a small amount is distributed across alternatives. This regularizes overconfident memorization but does not repair wrong references.
+
+\section{Optimization}
+Gradient accumulation sums micro-batch gradients before an optimizer step. For V4 mT5, batch 16 × accumulation 2 gives an effective per-device batch of 32 sequences. With distributed data parallelism, multiply by world size. Gradient clipping defaults to norm 1.0. Warmup increases the learning rate over the first 5\% of steps, then the Trainer schedule decays it. The code adapts \pathcode{warmup\_ratio} into steps for Transformers versions that removed that argument.
+
+Adafactor factorizes second-moment estimates for matrix parameters, using much less optimizer memory than AdamW. AdamW maintains first and second moments and decouples weight decay; it is conventional but memory-heavy. Gradient checkpointing discards selected forward activations and recomputes them during backward, trading speed for memory. Mixed precision reduces tensor memory: fp16 has narrow exponent range; bf16 has fp32-like exponent range but requires hardware support.
+
+\section{Validation and checkpoint selection}
+The Trainer generates validation predictions each epoch, computes SacreBLEU and chrF++ and keeps the checkpoint with best chrF. Early stopping triggers after three non-improving evaluations. Training-time decoding often uses greedy beam 1 for speed; the final evaluator uses deterministic beam 4. These two metrics are for model selection and final reporting respectively and should not be mixed.
+
+\chapter{Hyperparameters and what each one controls}
+\begin{longtable}{lll}
+\toprule
+Parameter & Current V4 mT5 & Meaning / trade-off \\
+\midrule
+model revision & pinned SHA & Immutable base weights; prevents silent upstream drift. \\
+max source/target length & 64 / 64 & Truncation and generation cap. Audit token-length percentiles first. \\
+learning rate & $3\times10^{-4}$ & Step size. Too high destabilizes; too low underfits within budget. \\
+weight decay & 0.01 & Decoupled regularization on weights, subject to optimizer implementation. \\
+warmup ratio & 0.05 & Stabilizes early adaptation before decay. \\
+epochs & 8 & Full passes over train data; early stopping may terminate sooner. \\
+train/eval batch & 16 / 16 & Micro-batch memory load; unsafe locally unless measured with free VRAM. \\
+gradient accumulation & 2 & Effective batch 32 on one device, optimizer step every two micro-batches. \\
+gradient checkpointing & true & Fits activations at the cost of recomputation. \\
+precision & fp32 in config & Stable but memory-heavy; cloud-specific bf16/fp16 should be smoke-tested. \\
+optimizer & Adafactor & Memory-efficient for T5-like matrices. \\
+label smoothing & 0.1 & Reduces overconfidence and exact template memorization. \\
+evaluation/save & epoch & Metrics/checkpoints after every pass. \\
+logging steps & 25 & Training telemetry cadence, not optimization frequency. \\
+save total limit & 2 & Disk-retention policy. \\
+generation beams & 1 training & Fast validation; final evaluator uses beam 4. \\
+best metric & chrF, higher better & Chooses checkpoint by character-aware translation similarity. \\
+early-stop patience & 3 & Stops after three validation evaluations without sufficient improvement. \\
+\bottomrule
+\end{longtable}
+
+\section{V2 → V3 → V4 changes}
+V2 used length 64, 12 epochs, batch 8 × accumulation 4 and Adafactor. V3 increased length to 128 for long/multi-sentence examples, used 10 epochs and the same effective batch 32. Current V4 returns to length 64, uses 8 epochs, batch 16 × accumulation 2 and enables gradient checkpointing. These are configuration intentions; a completed run and measured peak VRAM are required before claiming throughput or quality.
+
+\section{NLLB V4 draft}
+The NLLB draft uses learning rate $4\times10^{-5}$, AdamW, fp16, 10 epochs, beam 4, no-repeat 3-gram and repetition penalty 1.2. This lower learning rate reflects translation-pretrained weights. But it is blocked by mutable revision \pathcode{main}, 6GB full-fine-tuning memory, licensing constraints and the unused/custom language-token problem.
+
+\chapter{Evaluation that can be trusted}
+\begin{center}\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{diagrams/evaluation_design.pdf}\end{center}
+
+\section{BLEU}
+BLEU aggregates modified n-gram precision and a brevity penalty. It rewards exact token sequences and is harsh for valid morphological or lexical variants. SacreBLEU records standardized tokenization/signature, enabling comparisons only when test set and settings match.
+
+\section{chrF++}
+chrF computes an F-score over character n-grams; chrF++ adds word n-grams (the code uses \pathcode{word\_order=2}). It suits morphologically rich, closely related Devanagari languages, but the copy baseline proves it can reward unchanged Hindi. Always report the baseline and source-copy rate.
+
+\section{Slices and invariants}
+The evaluator reports directions separately, grammar-rule slices when \pathcode{rules\_used} exists, exact match, latency and warning counts. Add: entity preservation, number preservation, Hindi-marker leakage, hallucinated entity rate, length ratio, domain/dialect/register slices and paired bootstrap confidence intervals.
+
+\section{Human evaluation}
+Use blinded randomized outputs from copy baseline, previous model and candidate model. Native reviewers score meaning adequacy, fluency/naturalness, dialect fit, terminology, entities/numbers and harmful hallucination. Two reviewers plus adjudicator are preferable. Report agreement and sample counts. Never call BLEU/chrF ``accuracy.''
+
+\section{Correct acceptance criteria}
+A candidate must beat copy and the previous model on the same hidden test in each direction, not merely exceed absolute 12.5/36 thresholds. It must also reduce copy/leakage failures, preserve critical information and win blinded native evaluation. Stress-suite thresholds are secondary regression gates, not substitutes for a representative hidden benchmark.
+
+\chapter{Inference, API and product behavior}
+\section{Reusable runtime}
+\pathcode{Translator} loads tokenizer/model once, selects CUDA when available, normalizes input, constructs the mT5 task prefix, tokenizes, runs \pathcode{torch.inference\_mode()}, decodes and returns translation, warnings, grammar flags and latency. Both CLI and FastAPI should call this same runtime to prevent serving drift.
+
+\section{Decoding parameters}
+Beam search with \pathcode{num\_beams=4} keeps four partial hypotheses and chooses a higher-probability sequence than greedy decoding, with higher latency. \pathcode{do\_sample=False} makes inference deterministic. \pathcode{no\_repeat\_ngram\_size=3} prevents repeating any generated trigram. \pathcode{repetition\_penalty=1.3} reduces scores of already generated tokens. These controls fixed an observed agricultural conjunction loop, but they cannot correct semantic hallucination learned from data.
+
+\section{Warnings are observability, not correction}
+\pathcode{output\_warnings()} detects empty output, exact source copy, changed number sequences, low Devanagari fraction and selected Hindi grammar markers in Garhwali targets. The UI can display these flags and collect feedback. It must not claim a translation is wrong solely because a regex fired.
+
+\section{Deployment}
+The service selects a checkpoint via \pathcode{GARHWALI\_MODEL\_PATH}. Promoting a new model means updating that path and restarting the correct GPU worker. Production needs authentication/rate limiting, one loaded model per GPU worker, request size limits, structured logs, model/data version IDs, rollback, latency/error monitoring and privacy controls. Speech input/output is a separate ASR/TTS layer and should preserve the text model's traceability.
+
+\chapter{Notebook and experiment design}
+A good hosted notebook is an orchestrator and teaching surface:
+\begin{enumerate}
+  \item Detect Kaggle before Colab; copy code/data to writable working storage.
+  \item Install pinned dependencies and expose \pathcode{src} through \pathcode{PYTHONPATH}.
+  \item Verify archive manifest and JSONL/schema before GPU work.
+  \item Print corpus counts, provenance and leakage gates.
+  \item Default to smoke mode (64 train / 32 validation / one epoch).
+  \item Show model parameter count, trainable count, precision and effective batch.
+  \item Stream raw Trainer/tqdm epoch logs.
+  \item Save run manifest, environment and hashes.
+  \item Evaluate the frozen test only after checkpoint selection.
+  \item Export checkpoint, metrics, predictions and model card as one bundle.
+\end{enumerate}
+
+The notebook must import repository classes exactly as implemented. Earlier audit notes found stale reload APIs; the runtime now includes a backward-compatible \pathcode{GarhwaliTranslator} alias, but notebook and package should still be tested together. Embedded copies of validators/configs create drift and should be replaced with imports.
+
+\part{The corrected path forward}
+\chapter{V4.2 scientific repair plan}
+\section{P0: repair truthfulness before training}
+\begin{enumerate}
+  \item Re-export V4.1 as candidate/SILVER with validator IDs, not fictional humans.
+  \item Remove adequacy/fluency and reviewer fields unless backed by actual annotation records.
+  \item Reconstruct source/generation lineage and verify licenses per row.
+  \item Separate lexicon curriculum, monolingual authentic, rule-aligned, controlled synthetic and AI-generated tracks.
+  \item Recalculate the manifest and invalidate the existing ``Gold'' ZIP name.
+\end{enumerate}
+
+\section{P1: build trustworthy evaluation}
+Commission 300--500 sentences translated by native bilingual speakers and independently adjudicated. Stratify by domain, length, dialect/register, named entities, numerals and the error constructions found in V3. Freeze it before generation/training. Record the copy baseline and M0 models on exactly this set.
+
+\section{P2: run controlled experiments}
+Use the same frozen splits and evaluation for:
+\begin{enumerate}
+  \item mT5-small baseline from pinned base weights;
+  \item mT5 warm-start from V3 as an explicit separate condition;
+  \item ByT5 robustness ablation;
+  \item NLLB research ablation only after implementing/tag-testing an honest language strategy;
+  \item MADLAD-400 3B QLoRA challenger on 16--24GB cloud GPU.
+\end{enumerate}
+Run data ablations: authentic-only, Silver-only, authentic+grammar curriculum, with/without lexicon frames, and with/without V2. This reveals which data causes gains.
+
+\section{P3: publish an evidence chain}
+Release a dataset card, model card, source/rights manifest, schema, build code, hashes, exact configs, environment, metrics, predictions, human-evaluation protocol and known limitations. Report who did substantive work: AI systems, developer, translators, reviewers and adjudicators.
+
+\chapter{Study guide for the AI/ML engineer}
+\section{Questions you should be able to answer}
+\begin{enumerate}
+  \item Why does a directional row need a shared base-pair group?
+  \item Why did V1/V2 score highly in-domain but fail on daily language?
+  \item What is the difference between schema validity, linguistic lint and semantic adequacy?
+  \item Why is a copy baseline unusually strong for Hindi↔Garhwali?
+  \item How do task prefixes differ from NLLB language tags?
+  \item Why does label smoothing help regularization but not wrong labels?
+  \item How do micro-batch, accumulation and world size form effective batch size?
+  \item Why does Adafactor reduce memory relative to AdamW?
+  \item What is split ergativity, and why is isolated Hindi \textit{ne} a useful leakage marker?
+  \item Why can an authentic monolingual Garhwali source still yield SILVER parallel pairs?
+  \item What evidence is required to write \pathcode{quality\_status=reviewed}?
+  \item Which result is the honest V3 result, and why are there several valid answers tied to different test sets?
+\end{enumerate}
+
+\section{Hands-on exercises}
+Reproduce copy baselines; inspect ten source-copy warnings; trace one JSONL row through tokenization; compute its source/target token lengths; estimate optimizer steps; compare greedy and beam-4 output; add a unit test for a grammar warning; construct a direction-invariant collision; audit five conflicting targets; and conduct a small blinded native review without revealing model identity.
+
+\appendix
+\chapter{Evidence snapshot}
+\begin{longtable}{ll}
+\toprule
+Artifact & What it establishes \\
+\midrule
+\pathcode{reports/mt5-garhwali-eval/metrics.json} & V1 synthetic/in-domain inflation and independent-benchmark collapse. \\
+\pathcode{data/v2/...summary.json} & V2 generation basis, 10k pairs and explicit non-human SILVER status. \\
+\pathcode{reports/v3\_gold\_expansion\_heldout\_test/metrics.json} & V3 own-test BLEU/chrF, directions, compliance and latency. \\
+\pathcode{reports/v3\_indicgenbench\_test\_hi\_gbm/metrics.json} & V3 independent hi→gbm result. \\
+\pathcode{v4\_preparation/stress\_tests/} & V3 linguistic behavioral taxonomy and examples. \\
+\pathcode{reports/m0\_baseline/results.json} & Zero-shot mT5/NLLB priors and proxy-tag limitation. \\
+\pathcode{v4\_preparation/docs/06...audit...md} & Initial V4 counts, provenance, contamination, split and notebook blockers. \\
+\pathcode{reports/v4\_1\_golden\_corpus\_audit.json} & Current builder's claimed counts and labels; claims require code-level interpretation. \\
+\pathcode{v4\_preparation/scripts/build\_v4\_1\_golden\_corpus.py} & Simulated review, hard-coded reviewer/score/status metadata and filtering logic. \\
+\pathcode{configs/*.yaml} + \pathcode{scripts/train\_seq2seq.py} & Intended hyperparameters versus what code actually consumes. \\
+\bottomrule
+\end{longtable}
+
+\chapter{Metric and corpus snapshot}
+\begin{tabular}{lrrrrl}
+\toprule
+Version & Base pairs & Train rows & Val rows & Test rows & Status \\
+\midrule
+V2 live split & 9,991 & 17,922 & 1,080 & 980 & SILVER \\
+V3 & 5,000 & 7,960 & 1,036 & 1,004 & Candidate/SILVER \\
+V4 initial audit & 23,248 & 37,200 & 4,648 & 4,648 & Blocked candidate \\
+V4.1 current & 14,894 & 24,652 & 2,568 & 2,568 & Auto-validated candidate/SILVER \\
+\bottomrule
+\end{tabular}
+
+Current whitespace-token audits (counting one Garhwali side per directional row, so token frequencies are duplicated across directions) found 377 V2, 8,034 V3 and 19,541 V4.1 Garhwali surface types. These are diagnostic surface statistics, not lemmatized vocabulary sizes.
+
+\chapter{Command sheet}
+\begin{lstlisting}[language=bash]
+# Validate and inspect
+PYTHONPATH=src .venv/bin/python scripts/validate_corpus.py \
+  --input data/staging/v4_splits/train.jsonl \
+  --schema configs/corpus.schema.json
+PYTHONPATH=src .venv/bin/python scripts/check_leakage.py
+
+# Train only after data/review gate passes
+PYTHONPATH=src .venv/bin/python scripts/train_seq2seq.py \
+  --config configs/mt5_v4_production.yaml
+
+# Final deterministic evaluation
+PYTHONPATH=src .venv/bin/python scripts/evaluate_model.py \
+  --model-dir outputs/mt5-small-v4-production/best \
+  --test-file data/staging/v4_splits/test.jsonl \
+  --output-dir reports/mt5-v4-final \
+  --num-beams 4
+
+# Serve promoted checkpoint
+export GARHWALI_MODEL_PATH=outputs/mt5-small-v4-production/best
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+\end{lstlisting}
+
+\chapter{Glossary}
+\begin{description}[style=nextline]
+\item[Ablation] Controlled experiment removing or changing one component to measure causal contribution.
+\item[Adjudication] Independent resolution of reviewer disagreement; stronger than single review.
+\item[Beam search] Decoding that retains several high-probability partial hypotheses.
+\item[Candidate / SILVER / Gold] Increasing evidence tiers: unapproved, mechanically screened, human reviewed/adjudicated.
+\item[Calque] Target-language output that copies source-language structure too literally.
+\item[Catastrophic forgetting] Fine-tuning that damages useful pretrained capabilities.
+\item[Curriculum] Ordered training mix, often simple lexicon/grammar examples before natural sentences.
+\item[Data leakage] Evaluation information entering training/tuning or closely related rows crossing splits.
+\item[Devanagari fraction] Share of alphabetic characters belonging to the Devanagari Unicode block.
+\item[Effective batch] Per-device micro-batch × accumulation × number of devices.
+\item[Ergativity] Alignment where a transitive perfective subject receives special marking, here operationalized with Garhwali \textit{-n}.
+\item[Hallucination] Plausible-looking output not supported by source meaning.
+\item[Hard negative] Example constructed to contrast an attractive wrong mapping with the intended mapping.
+\item[Label smoothing] Cross-entropy regularization that avoids assigning all target probability to one class.
+\item[LoRA / QLoRA] Low-rank adapter tuning, with QLoRA keeping base weights quantized to reduce memory.
+\item[Near duplicate] Different strings with high similarity that can leak template/content across splits.
+\item[NFC] Canonical Unicode normalization preserving compatibility distinctions.
+\item[Provenance] Traceable origin and transformation history of a row.
+\item[Teacher forcing] Training decoder inputs from gold previous target tokens.
+\item[TTR] Type-token ratio; sensitive to tokenization and corpus length.
+\end{description}
+
+\chapter{Document integrity and limitations}
+This handbook was generated from the repository snapshot and stored reports on 6 September 2026. It did not rerun expensive model training. Copy baselines and current V2/V3/V4.1 row/type counts were recomputed locally. Linguistic descriptions summarize project matrices and reports and still require native scholarly validation. Model names, licenses and upstream capabilities should be rechecked before external release. The word ``Gold'' in paths or filenames is not treated as evidence of Gold quality.
+
+The editable source, Mermaid source diagrams and rendered vector diagrams live beside this PDF in \pathcode{docs/technical\_handbook/}. Rebuild instructions are in the accompanying README.
+
+\backmatter
+\chapter*{Final engineering perspective}
+The strongest achievement is not a particular score. It is the progression from ``more rows'' to an evidence-aware understanding of why a low-resource MT system fails: template topology, lexical coverage, morphology, dialect, provenance, split design and evaluation baselines. The next improvement is not to declare V4.1 Gold or immediately run a larger model. It is to repair metadata, commission a hidden human benchmark and conduct controlled experiments whose gains exceed copying and survive native review.
+
+\end{document}

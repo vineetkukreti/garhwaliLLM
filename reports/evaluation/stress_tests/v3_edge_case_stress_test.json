@@ -1,0 +1,1105 @@
+{
+  "timestamp": "2026-09-06T12:29:15.044872",
+  "model_under_test": "outputs/mt5-small-v3-gold-expansion/best",
+  "total_cases": 60,
+  "pass_count": 29,
+  "partial_count": 21,
+  "fail_count": 10,
+  "pass_rate_pct": 48.33,
+  "category_summary": {
+    "Numerals & Counting": {
+      "total": 12,
+      "pass": 3,
+      "partial": 5,
+      "fail": 4
+    },
+    "Proper Nouns & NER": {
+      "total": 10,
+      "pass": 10,
+      "partial": 0,
+      "fail": 0
+    },
+    "Ergative & Case System": {
+      "total": 10,
+      "pass": 8,
+      "partial": 2,
+      "fail": 0
+    },
+    "Prohibition & Negation": {
+      "total": 10,
+      "pass": 3,
+      "partial": 4,
+      "fail": 3
+    },
+    "Inner Lexical Substitution": {
+      "total": 10,
+      "pass": 3,
+      "partial": 4,
+      "fail": 3
+    },
+    "Habitual & Verb Morphology": {
+      "total": 8,
+      "pass": 2,
+      "partial": 6,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "id": "NUM-01",
+      "category": "Numerals & Counting",
+      "hindi": "मुझे दो रोटी दो।",
+      "predicted_garhwali": "म्यर दुई रोटी दो।",
+      "gold_garhwali": "मिकूं दुई रोटी द्या। / म्यतैं दुई रोटी दे।",
+      "key_hits": [
+        "दुई|द्वी"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Cardinals 2: 'दुई' or 'द्वी', dative pronoun 'मिकूं'/'म्यतैं'",
+      "latency_ms": 546.81
+    },
+    {
+      "id": "NUM-02",
+      "category": "Numerals & Counting",
+      "hindi": "मेरे पास पाँच सौ रुपये हैं।",
+      "predicted_garhwali": "म्यरा पास पाँच सौ रुप्या छन।",
+      "gold_garhwali": "म्यरा दगड़ि पांच सै टका छन।",
+      "key_hits": [
+        "पांच|पाँच",
+        "टका|रुप्या"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Currency in Garhwali is 'टका'",
+      "latency_ms": 187.61
+    },
+    {
+      "id": "NUM-03",
+      "category": "Numerals & Counting",
+      "hindi": "वहाँ दस आदमी खड़े हैं।",
+      "predicted_garhwali": "ब्वै दस आदमी खड़ा छन।",
+      "gold_garhwali": "वख दस जाणा खड़ा छन।",
+      "key_hits": [],
+      "missing_keys": [
+        "जाणा|मनखि",
+        "वख"
+      ],
+      "leak_hits": [
+        "आदमी"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "Human classifier 'जाणा', locative 'वख'",
+      "latency_ms": 184.9
+    },
+    {
+      "id": "NUM-04",
+      "category": "Numerals & Counting",
+      "hindi": "उसने तीन बकरियाँ बेचीं।",
+      "predicted_garhwali": "वैन तीन बकरी बेचीं।",
+      "gold_garhwali": "व्वैन तीन बाखरि बेचीन।",
+      "key_hits": [],
+      "missing_keys": [
+        "बाखरि|बाखरी"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Livestock term 'बाखरि', ergative 'व्वैन'",
+      "latency_ms": 147.86
+    },
+    {
+      "id": "NUM-05",
+      "category": "Numerals & Counting",
+      "hindi": "मुझे आधा गिलास दूध चाहिए।",
+      "predicted_garhwali": "म्यर तैं आधा गिलास दूध चैन।",
+      "gold_garhwali": "मिकूं अध्धो गिलास दूध चयीं।",
+      "key_hits": [],
+      "missing_keys": [
+        "अध्धो|आधो"
+      ],
+      "leak_hits": [
+        "आधा गिलास"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "Fraction 'अध्धो' (half)",
+      "latency_ms": 193.68
+    },
+    {
+      "id": "NUM-06",
+      "category": "Numerals & Counting",
+      "hindi": "डेढ़ बजे बस आएगी।",
+      "predicted_garhwali": "डेढ़ बजे बस आलि।",
+      "gold_garhwali": "देड बजे बस आळी।",
+      "key_hits": [
+        "देड|डेढ"
+      ],
+      "missing_keys": [],
+      "leak_hits": [
+        "डेढ़ बजे"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Fraction 'देड' (1.5)",
+      "latency_ms": 141.17
+    },
+    {
+      "id": "NUM-07",
+      "category": "Numerals & Counting",
+      "hindi": "ढाई किलो आलू दे दो।",
+      "predicted_garhwali": "ढाई किलो आलू दे द्या।",
+      "gold_garhwali": "अढाई किलो आलू दे द्या।",
+      "key_hits": [
+        "अढाई|ढाई"
+      ],
+      "missing_keys": [],
+      "leak_hits": [
+        "ढाई किलो"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Fraction 'अढाई' (2.5)",
+      "latency_ms": 150.02
+    },
+    {
+      "id": "NUM-08",
+      "category": "Numerals & Counting",
+      "hindi": "हम दोनों कल बाजार जाएंगे।",
+      "predicted_garhwali": "हम दोनों भोल बाजार जाला।",
+      "gold_garhwali": "हाम दुय्यौं भोल बजार जाला।",
+      "key_hits": [
+        "भोल",
+        "जाला"
+      ],
+      "missing_keys": [
+        "दुय्यौं|द्वी"
+      ],
+      "leak_hits": [
+        "दोनों"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Aggregative 'दुय्यौं' (both)",
+      "latency_ms": 170.68
+    },
+    {
+      "id": "NUM-09",
+      "category": "Numerals & Counting",
+      "hindi": "वे तीनों भाई बहुत मेहनती हैं।",
+      "predicted_garhwali": "वे तीनों भै भौत मेहनदीं छन।",
+      "gold_garhwali": "वे तीय्यौं भै भौत महनती छन।",
+      "key_hits": [
+        "भै|भाई"
+      ],
+      "missing_keys": [
+        "तीय्यौं|तीनू"
+      ],
+      "leak_hits": [
+        "तीनों"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Aggregative 'तीय्यौं' (all three)",
+      "latency_ms": 213.56
+    },
+    {
+      "id": "NUM-10",
+      "category": "Numerals & Counting",
+      "hindi": "यह उसका पहला बेटा है।",
+      "predicted_garhwali": "यो उसका पहला बेटा च।",
+      "gold_garhwali": "ये वैको पैलो नौना च।",
+      "key_hits": [],
+      "missing_keys": [
+        "पैलो|पहलो"
+      ],
+      "leak_hits": [
+        "पहला"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "Ordinal 'पैलो' (first)",
+      "latency_ms": 134.88
+    },
+    {
+      "id": "NUM-11",
+      "category": "Numerals & Counting",
+      "hindi": "दूसरा कमरा साफ करो।",
+      "predicted_garhwali": "दूसरा कमरा साफ करो।",
+      "gold_garhwali": "दूजो कमरो साफ करा।",
+      "key_hits": [],
+      "missing_keys": [
+        "दूजो|दोसरो"
+      ],
+      "leak_hits": [
+        "दूसरा कमरा"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "Ordinal 'दूजो'/'दोसरो' (second)",
+      "latency_ms": 130.6
+    },
+    {
+      "id": "NUM-12",
+      "category": "Numerals & Counting",
+      "hindi": "उसके पास बीस गायें हैं।",
+      "predicted_garhwali": "उसका पास बीस गौं छन।",
+      "gold_garhwali": "वै दगड़ि बीस गौ छन।",
+      "key_hits": [
+        "गौ|गौं",
+        "छन"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Plural noun 'गौ' for cows",
+      "latency_ms": 160.73
+    },
+    {
+      "id": "NER-01",
+      "category": "Proper Nouns & NER",
+      "hindi": "सुरेश रावत कल श्रीनगर से पौड़ी गया।",
+      "predicted_garhwali": "सुरेश रावत भोल श्रीनगर बटि पौड़ी गे।",
+      "gold_garhwali": "सुरेश रावत ब्याळ श्रीनगर बटि पौड़ी गे।",
+      "key_hits": [
+        "सुरेश रावत",
+        "श्रीनगर",
+        "पौड़ी|पौड़ी",
+        "बटि"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Preserve names Suresh Rawat, Srinagar, Pauri; ablative 'बटि'",
+      "latency_ms": 217.93
+    },
+    {
+      "id": "NER-02",
+      "category": "Proper Nouns & NER",
+      "hindi": "रमेश नौटियाल कोटद्वार में रहता है।",
+      "predicted_garhwali": "रमेश नौटियाल कोटद्वार मा रहदु च।",
+      "gold_garhwali": "रमेश नौटियाल कोटद्वार मा रौंद।",
+      "key_hits": [
+        "रमेश नौटियाल",
+        "कोटद्वार"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Proper noun preservation; previous v2/v3 bug hallucinated hospital",
+      "latency_ms": 225.32
+    },
+    {
+      "id": "NER-03",
+      "category": "Proper Nouns & NER",
+      "hindi": "रुद्रप्रयाग में अलकनंदा और मंदाकिनी मिलती हैं।",
+      "predicted_garhwali": "रुद्रप्रयाग मा अलकनंदा अर मंदाकिनी मिलदीं छन।",
+      "gold_garhwali": "रुद्रप्रयाग मा अलकनंदा अर मंदाकिनी मिलदिन।",
+      "key_hits": [
+        "रुद्रप्रयाग",
+        "अलकनंदा",
+        "मंदाकिनी"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Rivers & confluence town must remain intact",
+      "latency_ms": 248.01
+    },
+    {
+      "id": "NER-04",
+      "category": "Proper Nouns & NER",
+      "hindi": "हम हर साल बद्रीनाथ और केदारनाथ जाते हैं।",
+      "predicted_garhwali": "हम हर साल बद्रीनाथ अर केदारनाथ जादा छन।",
+      "gold_garhwali": "हाम हर साल बद्रीनाथ अर केदारनाथ जांदा।",
+      "key_hits": [
+        "बद्रीनाथ",
+        "केदारनाथ"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Dham shrines must not mutate",
+      "latency_ms": 241.08
+    },
+    {
+      "id": "NER-05",
+      "category": "Proper Nouns & NER",
+      "hindi": "मोहन बिष्ट जोशीमठ में काम करता है।",
+      "predicted_garhwali": "मोहन बिष्ट जोशीमठ मा काम करदु च।",
+      "gold_garhwali": "मोहन बिष्ट जोशीमठ मा काम करद।",
+      "key_hits": [
+        "मोहन बिष्ट",
+        "जोशीमठ"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Surname Bisht and town Joshimath",
+      "latency_ms": 268.99
+    },
+    {
+      "id": "NER-06",
+      "category": "Proper Nouns & NER",
+      "hindi": "मेरा खाता स्टेट बैंक में है।",
+      "predicted_garhwali": "म्यरा खाता स्टेट बैंक मा च।",
+      "gold_garhwali": "म्यो खातो स्टेट बैंक मा च।",
+      "key_hits": [
+        "स्टेट बैंक|बैंक"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Institutional modern noun preservation",
+      "latency_ms": 168.81
+    },
+    {
+      "id": "NER-07",
+      "category": "Proper Nouns & NER",
+      "hindi": "मुझे व्हाट्सएप पर संदेश भेजो।",
+      "predicted_garhwali": "म्यर तैं व्हाट्सएप पर संदेश भेजो।",
+      "gold_garhwali": "म्यतैं व्हाट्सएप पर संदेश भेजा।",
+      "key_hits": [
+        "व्हाट्सएप"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Digital app name 'व्हाट्सएप'",
+      "latency_ms": 198.3
+    },
+    {
+      "id": "NER-08",
+      "category": "Proper Nouns & NER",
+      "hindi": "गोपेश्वर बस अड्डे पर भीड़ है।",
+      "predicted_garhwali": "गोपेश्वर बस अड्डा पर भीड़ च।",
+      "gold_garhwali": "गोपेश्वर बस अड्डा मा भीड़ च।",
+      "key_hits": [
+        "गोपेश्वर"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "District HQ town Gopeshwar",
+      "latency_ms": 172.59
+    },
+    {
+      "id": "NER-09",
+      "category": "Proper Nouns & NER",
+      "hindi": "सुनीता उनियाल नई टिहरी में पढ़ती है।",
+      "predicted_garhwali": "सुनीता उनियाल नौ टिहरी मा पढ़दि च।",
+      "gold_garhwali": "सुनीता उनियाल नई टिहरी मा पढ़दि।",
+      "key_hits": [
+        "सुनीता उनियाल",
+        "नई टिहरी|टिहरी"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Surname Uniyal and town New Tehri",
+      "latency_ms": 205.47
+    },
+    {
+      "id": "NER-10",
+      "category": "Proper Nouns & NER",
+      "hindi": "भागीरथी नदी उत्तरकाशी से बहती है।",
+      "predicted_garhwali": "भागीरथी नदी उत्तरकाशी बटि बहदि च।",
+      "gold_garhwali": "भागीरथी गाड़ उत्तरकाशी बटि बग्गदि।",
+      "key_hits": [
+        "भागीरथी",
+        "उत्तरकाशी",
+        "बटि"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "River Bhagirathi and district Uttarkashi",
+      "latency_ms": 225.35
+    },
+    {
+      "id": "CASE-01",
+      "category": "Ergative & Case System",
+      "hindi": "मैंने कल रात शेर देखा।",
+      "predicted_garhwali": "मैन भोल रात शेर देखा।",
+      "gold_garhwali": "मैंन ब्याळ राति बाघ देखि।",
+      "key_hits": [
+        "मैंन|मैन"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "1st person singular ergative: 'मैंन/मैन' NOT 'मैंने'",
+      "latency_ms": 148.58
+    },
+    {
+      "id": "CASE-02",
+      "category": "Ergative & Case System",
+      "hindi": "उसने यह बात सबको बताई।",
+      "predicted_garhwali": "वैन यह बात सबै बणै।",
+      "gold_garhwali": "व्वैन या बात सबुतैं बतै।",
+      "key_hits": [
+        "व्वैन|उन|वैन"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "3rd person singular ergative: 'व्वैन/उन' NOT 'उसने'",
+      "latency_ms": 169.91
+    },
+    {
+      "id": "CASE-03",
+      "category": "Ergative & Case System",
+      "hindi": "तूने मेरा छाता कहाँ रखा?",
+      "predicted_garhwali": "तून मेरा छाता कख राख्यो?",
+      "gold_garhwali": "तैन म्यो छातो कख धरे?",
+      "key_hits": [],
+      "missing_keys": [
+        "तैन"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "2nd person singular ergative: 'तैन' NOT 'तूने'",
+      "latency_ms": 170.93
+    },
+    {
+      "id": "CASE-04",
+      "category": "Ergative & Case System",
+      "hindi": "हमने पूरा काम कर दिया।",
+      "predicted_garhwali": "हमन पूरा काम कर दी।",
+      "gold_garhwali": "हमन पुरो काम करी दे।",
+      "key_hits": [
+        "हमन|हामुन"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "1st person plural ergative: 'हमन' NOT 'हमने'",
+      "latency_ms": 141.93
+    },
+    {
+      "id": "CASE-05",
+      "category": "Ergative & Case System",
+      "hindi": "उन्होंने मुझे नहीं बुलाया।",
+      "predicted_garhwali": "उन्होंन मुझै नि बुलै।",
+      "gold_garhwali": "उन म्यतैं नि बुलै।",
+      "key_hits": [
+        "उन"
+      ],
+      "missing_keys": [
+        "म्यतैं|मिकूं|मैतैं"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "3rd plural ergative 'उन', dative 'म्यतैं'",
+      "latency_ms": 160.38
+    },
+    {
+      "id": "CASE-06",
+      "category": "Ergative & Case System",
+      "hindi": "मुझको पानी पिलाओ।",
+      "predicted_garhwali": "म्यर तैं पाणी पिलाओ।",
+      "gold_garhwali": "म्यतैं पाणी प्यवा।",
+      "key_hits": [
+        "पाणी"
+      ],
+      "missing_keys": [
+        "म्यतैं|मिकूं|मैतैं"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Dative pronoun 'म्यतैं' + 'पाणी'",
+      "latency_ms": 155.37
+    },
+    {
+      "id": "CASE-07",
+      "category": "Ergative & Case System",
+      "hindi": "उसको पैसे दे दो।",
+      "predicted_garhwali": "वैतैं पैसा देदु।",
+      "gold_garhwali": "वैतैं टका दे द्या।",
+      "key_hits": [
+        "वैतैं|व्वैतैं|तैंकूं"
+      ],
+      "missing_keys": [
+        "टका|रुप्या"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Dative 3rd person 'वैतैं' / 'व्वैतैं'",
+      "latency_ms": 124.36
+    },
+    {
+      "id": "CASE-08",
+      "category": "Ergative & Case System",
+      "hindi": "मेरे साथ गाँव चलो।",
+      "predicted_garhwali": "म्यरा दगड़ गौं चलो।",
+      "gold_garhwali": "म्ये दगड़ि गाउँ ह्विटा।",
+      "key_hits": [],
+      "missing_keys": [
+        "दगड़ि|दगड़ी",
+        "गाउँ|गांव"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Comitative postposition 'दगड़ि'",
+      "latency_ms": 161.51
+    },
+    {
+      "id": "CASE-09",
+      "category": "Ergative & Case System",
+      "hindi": "पेड़ से सेब गिरा।",
+      "predicted_garhwali": "पेड़ बटि सेब गिरा।",
+      "gold_garhwali": "डालि बटि स्यो झड़ि।",
+      "key_hits": [
+        "बटि|बटिन"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Ablative 'बटि'",
+      "latency_ms": 130.58
+    },
+    {
+      "id": "CASE-10",
+      "category": "Ergative & Case System",
+      "hindi": "यह मोहन का घर है।",
+      "predicted_garhwali": "यो मोहन कु घौर च।",
+      "gold_garhwali": "ये मोहन को घर च।",
+      "key_hits": [
+        "मोहन को|मोहन कु"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Genitive masculine 'को / कु'",
+      "latency_ms": 130.94
+    },
+    {
+      "id": "PROHIB-01",
+      "category": "Prohibition & Negation",
+      "hindi": "वहाँ मत जाओ।",
+      "predicted_garhwali": "वखत मत जाओ।",
+      "gold_garhwali": "वख जन जा। / वख जन जावा।",
+      "key_hits": [
+        "वख"
+      ],
+      "missing_keys": [
+        "जन"
+      ],
+      "leak_hits": [
+        "मत जाओ"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Prohibitive particle 'जन' is mandatory in Garhwali imperatives",
+      "latency_ms": 109.14
+    },
+    {
+      "id": "PROHIB-02",
+      "category": "Prohibition & Negation",
+      "hindi": "शोर मत करो।",
+      "predicted_garhwali": "शोर मत करो।",
+      "gold_garhwali": "हल्ला जन करा। / घमंड जन करा।",
+      "key_hits": [],
+      "missing_keys": [
+        "जन"
+      ],
+      "leak_hits": [
+        "मत करो"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "Negative imperative 'जन करा'",
+      "latency_ms": 97.34
+    },
+    {
+      "id": "PROHIB-03",
+      "category": "Prohibition & Negation",
+      "hindi": "झूठ मत बोलो।",
+      "predicted_garhwali": "झूठ मत बोलो।",
+      "gold_garhwali": "कूड जन बोला।",
+      "key_hits": [],
+      "missing_keys": [
+        "जन",
+        "कूड|कूड़"
+      ],
+      "leak_hits": [
+        "मत बोलो",
+        "झूठ"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "'कूड' (lie) + 'जन बोला'",
+      "latency_ms": 124.68
+    },
+    {
+      "id": "PROHIB-04",
+      "category": "Prohibition & Negation",
+      "hindi": "उसे मत मारो।",
+      "predicted_garhwali": "उसे मत मारो।",
+      "gold_garhwali": "वैतैं जन मारा।",
+      "key_hits": [],
+      "missing_keys": [
+        "जन",
+        "वैतैं|व्वैतैं"
+      ],
+      "leak_hits": [
+        "मत मारो",
+        "उसे"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "'वैतैं जन मारा'",
+      "latency_ms": 99.15
+    },
+    {
+      "id": "PROHIB-05",
+      "category": "Prohibition & Negation",
+      "hindi": "गंदा पानी मत पियो।",
+      "predicted_garhwali": "गंदा पाणी मत पियो।",
+      "gold_garhwali": "गंदो पाणी जन प्यावा।",
+      "key_hits": [
+        "पाणी"
+      ],
+      "missing_keys": [
+        "जन"
+      ],
+      "leak_hits": [
+        "मत पियो"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Adjective agreement 'गंदो' + 'जन प्यावा'",
+      "latency_ms": 138.8
+    },
+    {
+      "id": "NEG-01",
+      "category": "Prohibition & Negation",
+      "hindi": "मैं यह बात नहीं जानता।",
+      "predicted_garhwali": "मैं यो बात नि जानदु।",
+      "gold_garhwali": "मी या बात नि जाण्दु।",
+      "key_hits": [
+        "नि"
+      ],
+      "missing_keys": [
+        "जाण्दु|जाणदु",
+        "मी"
+      ],
+      "leak_hits": [
+        "मैं"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Declarative negation 'नि' preceding verb",
+      "latency_ms": 137.04
+    },
+    {
+      "id": "NEG-02",
+      "category": "Prohibition & Negation",
+      "hindi": "वह कल स्कूल नहीं गया।",
+      "predicted_garhwali": "वह भोल स्कूल नि गे।",
+      "gold_garhwali": "वो ब्याळ स्कूल नि गे।",
+      "key_hits": [
+        "नि",
+        "गे"
+      ],
+      "missing_keys": [
+        "ब्याळ|ब्याल"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Past negative with 'नि गे'",
+      "latency_ms": 150.63
+    },
+    {
+      "id": "NEG-03",
+      "category": "Prohibition & Negation",
+      "hindi": "हमारे पास पैसे नहीं हैं।",
+      "predicted_garhwali": "हमार पास पैसा नि छन।",
+      "gold_garhwali": "हमा दगड़ि टका नि छन।",
+      "key_hits": [
+        "नि छन"
+      ],
+      "missing_keys": [
+        "टका|रुप्या"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Negative existential 'नि छन'",
+      "latency_ms": 149.57
+    },
+    {
+      "id": "NEG-04",
+      "category": "Prohibition & Negation",
+      "hindi": "आज बारिश नहीं होगी।",
+      "predicted_garhwali": "आज बारिश नि होलि।",
+      "gold_garhwali": "आजि बरखा नि होली।",
+      "key_hits": [
+        "नि"
+      ],
+      "missing_keys": [
+        "बरखा|बर्ख",
+        "आजि"
+      ],
+      "leak_hits": [
+        "बारिश"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Weather noun 'बरखा' + future negative 'नि होली'",
+      "latency_ms": 107.93
+    },
+    {
+      "id": "NEG-05",
+      "category": "Prohibition & Negation",
+      "hindi": "उसे भूख नहीं लगी है।",
+      "predicted_garhwali": "उतैं भूख नि लगी च।",
+      "gold_garhwali": "वैतैं भूख नि लगि।",
+      "key_hits": [
+        "नि"
+      ],
+      "missing_keys": [
+        "वैतैं|व्वैतैं"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Sensory predicate negation",
+      "latency_ms": 147.31
+    },
+    {
+      "id": "LEX-01",
+      "category": "Inner Lexical Substitution",
+      "hindi": "यह रास्ता बहुत खराब है।",
+      "predicted_garhwali": "यो रास्ता भौत खराब च।",
+      "gold_garhwali": "यो बाट भौत खराब च।",
+      "key_hits": [],
+      "missing_keys": [
+        "बाट|बाटो"
+      ],
+      "leak_hits": [
+        "रास्ता"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "Core noun 'बाट' (path/road)",
+      "latency_ms": 136.25
+    },
+    {
+      "id": "LEX-02",
+      "category": "Inner Lexical Substitution",
+      "hindi": "घर के बाहर ठंड है।",
+      "predicted_garhwali": "घौर का बाहर ठंड च।",
+      "gold_garhwali": "घर का भैर ठंड च।",
+      "key_hits": [],
+      "missing_keys": [
+        "भैर"
+      ],
+      "leak_hits": [
+        "बाहर"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "Spatial adverb 'भैर' (outside)",
+      "latency_ms": 189.46
+    },
+    {
+      "id": "LEX-03",
+      "category": "Inner Lexical Substitution",
+      "hindi": "कमरे के अंदर आओ।",
+      "predicted_garhwali": "कमरा का अंदर आओ।",
+      "gold_garhwali": "कमरा भितर आवा।",
+      "key_hits": [],
+      "missing_keys": [
+        "भितर"
+      ],
+      "leak_hits": [
+        "अंदर"
+      ],
+      "redundant_copula": false,
+      "status": "FAIL",
+      "notes": "Spatial adverb 'भितर' (inside)",
+      "latency_ms": 125.66
+    },
+    {
+      "id": "LEX-04",
+      "category": "Inner Lexical Substitution",
+      "hindi": "यहाँ बैठो और पानी पियो।",
+      "predicted_garhwali": "यख बैठो अर पाणी पियो।",
+      "gold_garhwali": "यख बैठा अर पाणी प्यावा।",
+      "key_hits": [
+        "यख",
+        "पाणी",
+        "अर"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Locative 'यख', conjunction 'अर', noun 'पाणी'",
+      "latency_ms": 196.8
+    },
+    {
+      "id": "LEX-05",
+      "category": "Inner Lexical Substitution",
+      "hindi": "कल बहुत तेज हवा चल रही थी।",
+      "predicted_garhwali": "कल भौत तेज हवा चलणि छी।",
+      "gold_garhwali": "ब्याळ भौत तेज हवा/त्वाण चलणी छै।",
+      "key_hits": [],
+      "missing_keys": [
+        "ब्याळ|ब्याल",
+        "छै|थी"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Yesterday adverb 'ब्याळ', past feminine copula 'छै'",
+      "latency_ms": 173.19
+    },
+    {
+      "id": "LEX-06",
+      "category": "Inner Lexical Substitution",
+      "hindi": "लड़का खेत में काम कर रहा है।",
+      "predicted_garhwali": "नौनु सारि मा काम करौणु च।",
+      "gold_garhwali": "नौन्याळ डोखरा मा काम करणु च।",
+      "key_hits": [],
+      "missing_keys": [
+        "नौन्याळ|नौना|लौड़ा",
+        "डोखरा|खेत"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Garhwali noun 'नौन्याळ'/'नौना' for boy, 'डोखरा' for field",
+      "latency_ms": 209.84
+    },
+    {
+      "id": "LEX-07",
+      "category": "Inner Lexical Substitution",
+      "hindi": "लड़की पानी भरने गई है।",
+      "predicted_garhwali": "नौनी पाणी भरणा गैन।",
+      "gold_garhwali": "नौनी पाणी भरणा गे च।",
+      "key_hits": [
+        "नौनी",
+        "पाणी"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "'नौनी' (girl) + 'पाणी'",
+      "latency_ms": 153.73
+    },
+    {
+      "id": "LEX-08",
+      "category": "Inner Lexical Substitution",
+      "hindi": "मेरी माँ खाना बना रही है।",
+      "predicted_garhwali": "म्यरि माँ खाण बणौणि च।",
+      "gold_garhwali": "मेरी बौजी खाणा बणाणी च।",
+      "key_hits": [
+        "बौजी|माँ|माता"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Kinship term 'बौजी'",
+      "latency_ms": 181.17
+    },
+    {
+      "id": "LEX-09",
+      "category": "Inner Lexical Substitution",
+      "hindi": "पिताजी जंगल से लकड़ी ला रहे हैं।",
+      "predicted_garhwali": "पिताजी जंगल बटि लकड़ी लाणा छन।",
+      "gold_garhwali": "बुबा जंगल बटि लाकुड़ ल्याणा छन।",
+      "key_hits": [
+        "लाकुड़|लकड़ी",
+        "बटि"
+      ],
+      "missing_keys": [
+        "बुबा|बाबाजी"
+      ],
+      "leak_hits": [
+        "पिताजी"
+      ],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Kinship 'बुबा', noun 'लाकुड़', ablative 'बटि'",
+      "latency_ms": 215.86
+    },
+    {
+      "id": "LEX-10",
+      "category": "Inner Lexical Substitution",
+      "hindi": "मेरी आँख में कुछ गिर गया।",
+      "predicted_garhwali": "म्यरि आँख मा कुछ गिर गे।",
+      "gold_garhwali": "म्यरी आँखि मा कुछ झड़ि गे।",
+      "key_hits": [],
+      "missing_keys": [
+        "आँखि|आँखी"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Garhwali anatomical noun 'आँखि'",
+      "latency_ms": 173.39
+    },
+    {
+      "id": "HAB-01",
+      "category": "Habitual & Verb Morphology",
+      "hindi": "सूरज पूर्व से निकलता है।",
+      "predicted_garhwali": "सूरज भारी बटि निकळु च।",
+      "gold_garhwali": "घाम पूर्व बटि उग्गद।",
+      "key_hits": [
+        "घाम|सूरज"
+      ],
+      "missing_keys": [
+        "उग्गद|निकलद"
+      ],
+      "leak_hits": [],
+      "redundant_copula": true,
+      "status": "PARTIAL",
+      "notes": "Habitual present terminates in -द; 'घाम' is sun/sunlight",
+      "latency_ms": 161.7
+    },
+    {
+      "id": "HAB-02",
+      "category": "Habitual & Verb Morphology",
+      "hindi": "नदी नीचे की ओर बहती है।",
+      "predicted_garhwali": "नदी नीचे की ओर बहदि च।",
+      "gold_garhwali": "गाड़ उन्यार बग्गदि।",
+      "key_hits": [
+        "बग्गदि|बहदि|बगदि"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": true,
+      "status": "PARTIAL",
+      "notes": "Habitual feminine 'बग्गदि', stream 'गाड़'",
+      "latency_ms": 182.66
+    },
+    {
+      "id": "HAB-03",
+      "category": "Habitual & Verb Morphology",
+      "hindi": "वह रोज़ सुबह मंदिर जाता है।",
+      "predicted_garhwali": "वह सबेर सुबह मंदिर जादु च।",
+      "gold_garhwali": "वो रोज ब्याळि मंदर जांद।",
+      "key_hits": [],
+      "missing_keys": [
+        "जांद|जांदु"
+      ],
+      "leak_hits": [],
+      "redundant_copula": true,
+      "status": "PARTIAL",
+      "notes": "Habitual masculine verb 'जांद'",
+      "latency_ms": 169.45
+    },
+    {
+      "id": "HAB-04",
+      "category": "Habitual & Verb Morphology",
+      "hindi": "चिड़ियाँ घोंसले में रहती हैं।",
+      "predicted_garhwali": "चिड़ियां घोंसळा मा रौन्दीं छन।",
+      "gold_garhwali": "चिड़ियां कुड़ मा रौंदिन।",
+      "key_hits": [],
+      "missing_keys": [
+        "रौंदिन|रौंदी"
+      ],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PARTIAL",
+      "notes": "Habitual 3rd plural feminine 'रौंदिन'",
+      "latency_ms": 182.32
+    },
+    {
+      "id": "HAB-05",
+      "category": "Habitual & Verb Morphology",
+      "hindi": "गाय मीठा दूध देती है।",
+      "predicted_garhwali": "गाय मीठा दूध देदि च।",
+      "gold_garhwali": "गौ मीठो दूध देदि।",
+      "key_hits": [
+        "देदि|दिन्द"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": true,
+      "status": "PARTIAL",
+      "notes": "Habitual feminine verb 'देदि'",
+      "latency_ms": 168.77
+    },
+    {
+      "id": "HAB-06",
+      "category": "Habitual & Verb Morphology",
+      "hindi": "बच्चे शाम को खेलते हैं।",
+      "predicted_garhwali": "नौना शाम तैं खेलदा छन।",
+      "gold_garhwali": "नौना ब्याखुलि खेलदान।",
+      "key_hits": [
+        "खेलदान|खेलदा"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Habitual plural masculine 'खेलदान'",
+      "latency_ms": 201.23
+    },
+    {
+      "id": "HAB-07",
+      "category": "Habitual & Verb Morphology",
+      "hindi": "तुम कब उठते हो?",
+      "predicted_garhwali": "तुम कब उठदा छा?",
+      "gold_garhwali": "तुम कब उठदा?",
+      "key_hits": [
+        "उठदा|उठदी"
+      ],
+      "missing_keys": [],
+      "leak_hits": [],
+      "redundant_copula": false,
+      "status": "PASS",
+      "notes": "Habitual 2nd person plural 'उठदा'",
+      "latency_ms": 141.88
+    },
+    {
+      "id": "HAB-08",
+      "category": "Habitual & Verb Morphology",
+      "hindi": "पहाड़ों में बहुत बर्फ पड़ती है।",
+      "predicted_garhwali": "पहाड़ों मा भौत बर्फ पड़दि च।",
+      "gold_garhwali": "पहाड़ों मा भौत हिंउ पड़दि।",
+      "key_hits": [],
+      "missing_keys": [
+        "हिंउ|हिम|बरफ",
+        "पड़दि|पड़दी"
+      ],
+      "leak_hits": [],
+      "redundant_copula": true,
+      "status": "PARTIAL",
+      "notes": "Snow noun 'हिंउ', verb 'पड़दि'",
+      "latency_ms": 211.77
+    }
+  ]
+}

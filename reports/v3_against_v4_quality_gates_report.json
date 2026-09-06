@@ -1,0 +1,15 @@
+{
+  "file": "v2_major_correction_for_v3/data/staging/ai_pool_v3_master_candidates.jsonl",
+  "total_records": 10000,
+  "valid_records": 6018,
+  "quarantined_records": 3982,
+  "pass_rate_pct": 60.18,
+  "gate_violations": {
+    "GATE6_FAIL": 2298,
+    "GATE5_FAIL": 122,
+    "GATE3_FAIL": 958,
+    "GATE2_FAIL": 1230,
+    "GATE1_FAIL": 348,
+    "GATE4_FAIL": 10
+  }
+}

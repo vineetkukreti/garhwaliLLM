@@ -1,0 +1,892 @@
+[
+  {
+    "line": 2,
+    "pair_id": "annot-5f2e81b28a729596baaa",
+    "warnings": [
+      "number_mismatch"
+    ]
+  },
+  {
+    "line": 45,
+    "pair_id": "ai-seed-gh-00001-hi-gbm",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 214,
+    "pair_id": "ai-seed-gh-00086-hi-gbm",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5288,
+    "pair_id": "docx-glossary-gbm-hi-0002",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5291,
+    "pair_id": "docx-glossary-gbm-hi-0005",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5293,
+    "pair_id": "docx-glossary-gbm-hi-0007",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5300,
+    "pair_id": "docx-glossary-gbm-hi-0014",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5307,
+    "pair_id": "docx-glossary-gbm-hi-0021",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5308,
+    "pair_id": "docx-glossary-gbm-hi-0022",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5309,
+    "pair_id": "docx-glossary-gbm-hi-0023",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5310,
+    "pair_id": "docx-glossary-gbm-hi-0024",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5311,
+    "pair_id": "docx-glossary-gbm-hi-0025",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5312,
+    "pair_id": "docx-glossary-gbm-hi-0026",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5313,
+    "pair_id": "docx-glossary-gbm-hi-0027",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5316,
+    "pair_id": "docx-glossary-gbm-hi-0030",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5317,
+    "pair_id": "docx-glossary-gbm-hi-0031",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5320,
+    "pair_id": "docx-glossary-gbm-hi-0034",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5321,
+    "pair_id": "docx-glossary-gbm-hi-0035",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5323,
+    "pair_id": "docx-glossary-gbm-hi-0037",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5324,
+    "pair_id": "docx-glossary-gbm-hi-0038",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5327,
+    "pair_id": "docx-glossary-gbm-hi-0041",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5328,
+    "pair_id": "docx-glossary-gbm-hi-0042",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5329,
+    "pair_id": "docx-glossary-gbm-hi-0043",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5330,
+    "pair_id": "docx-glossary-gbm-hi-0044",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5331,
+    "pair_id": "docx-glossary-gbm-hi-0045",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5332,
+    "pair_id": "docx-glossary-gbm-hi-0046",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5334,
+    "pair_id": "docx-glossary-gbm-hi-0048",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5335,
+    "pair_id": "docx-glossary-gbm-hi-0049",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5363,
+    "pair_id": "docx-glossary-gbm-hi-0077",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5364,
+    "pair_id": "docx-glossary-gbm-hi-0078",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5365,
+    "pair_id": "docx-glossary-gbm-hi-0079",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5378,
+    "pair_id": "docx-glossary-gbm-hi-0092",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5381,
+    "pair_id": "docx-glossary-gbm-hi-0095",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5386,
+    "pair_id": "docx-glossary-gbm-hi-0100",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5387,
+    "pair_id": "docx-glossary-gbm-hi-0101",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5389,
+    "pair_id": "docx-glossary-gbm-hi-0103",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5390,
+    "pair_id": "docx-glossary-gbm-hi-0104",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5391,
+    "pair_id": "docx-glossary-gbm-hi-0105",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5393,
+    "pair_id": "docx-glossary-gbm-hi-0107",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5396,
+    "pair_id": "docx-glossary-gbm-hi-0110",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5398,
+    "pair_id": "docx-glossary-gbm-hi-0112",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5399,
+    "pair_id": "docx-glossary-gbm-hi-0113",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5400,
+    "pair_id": "docx-glossary-gbm-hi-0114",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5401,
+    "pair_id": "docx-glossary-gbm-hi-0115",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5403,
+    "pair_id": "docx-glossary-gbm-hi-0117",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5405,
+    "pair_id": "docx-glossary-gbm-hi-0119",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5408,
+    "pair_id": "docx-glossary-gbm-hi-0122",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5411,
+    "pair_id": "docx-glossary-gbm-hi-0125",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5412,
+    "pair_id": "docx-glossary-gbm-hi-0126",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5413,
+    "pair_id": "docx-glossary-gbm-hi-0127",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5414,
+    "pair_id": "docx-glossary-gbm-hi-0128",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5415,
+    "pair_id": "docx-glossary-gbm-hi-0129",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5418,
+    "pair_id": "docx-glossary-gbm-hi-0132",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5419,
+    "pair_id": "docx-glossary-gbm-hi-0133",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5420,
+    "pair_id": "docx-glossary-gbm-hi-0134",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5427,
+    "pair_id": "docx-glossary-gbm-hi-0141",
+    "warnings": [
+      "number_mismatch"
+    ]
+  },
+  {
+    "line": 5432,
+    "pair_id": "docx-glossary-gbm-hi-0146",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5433,
+    "pair_id": "docx-glossary-gbm-hi-0147",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5437,
+    "pair_id": "docx-glossary-gbm-hi-0151",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5448,
+    "pair_id": "docx-glossary-gbm-hi-0162",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5450,
+    "pair_id": "docx-glossary-gbm-hi-0164",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5453,
+    "pair_id": "docx-glossary-gbm-hi-0167",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5454,
+    "pair_id": "docx-glossary-gbm-hi-0168",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5455,
+    "pair_id": "docx-glossary-gbm-hi-0169",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5456,
+    "pair_id": "docx-glossary-gbm-hi-0170",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5457,
+    "pair_id": "docx-glossary-gbm-hi-0171",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5458,
+    "pair_id": "docx-glossary-gbm-hi-0172",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5459,
+    "pair_id": "docx-glossary-gbm-hi-0173",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5460,
+    "pair_id": "docx-glossary-gbm-hi-0174",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5461,
+    "pair_id": "docx-glossary-gbm-hi-0175",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5463,
+    "pair_id": "docx-glossary-gbm-hi-0177",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5464,
+    "pair_id": "docx-glossary-gbm-hi-0178",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5466,
+    "pair_id": "docx-glossary-gbm-hi-0180",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5469,
+    "pair_id": "docx-glossary-gbm-hi-0183",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5470,
+    "pair_id": "docx-glossary-gbm-hi-0184",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5476,
+    "pair_id": "docx-glossary-gbm-hi-0190",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5477,
+    "pair_id": "docx-glossary-gbm-hi-0191",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5478,
+    "pair_id": "docx-glossary-gbm-hi-0192",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5479,
+    "pair_id": "docx-glossary-gbm-hi-0193",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5481,
+    "pair_id": "docx-glossary-gbm-hi-0195",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5483,
+    "pair_id": "docx-glossary-gbm-hi-0197",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5484,
+    "pair_id": "docx-glossary-gbm-hi-0198",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5485,
+    "pair_id": "docx-glossary-gbm-hi-0199",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5486,
+    "pair_id": "docx-glossary-gbm-hi-0200",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5487,
+    "pair_id": "docx-glossary-gbm-hi-0201",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5488,
+    "pair_id": "docx-glossary-gbm-hi-0202",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5491,
+    "pair_id": "docx-glossary-gbm-hi-0205",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5493,
+    "pair_id": "docx-glossary-gbm-hi-0207",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5494,
+    "pair_id": "docx-glossary-gbm-hi-0208",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5496,
+    "pair_id": "docx-glossary-gbm-hi-0210",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5498,
+    "pair_id": "docx-glossary-gbm-hi-0212",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5499,
+    "pair_id": "docx-glossary-gbm-hi-0213",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5500,
+    "pair_id": "docx-glossary-gbm-hi-0214",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5501,
+    "pair_id": "docx-glossary-gbm-hi-0215",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5502,
+    "pair_id": "docx-glossary-gbm-hi-0216",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5503,
+    "pair_id": "docx-glossary-gbm-hi-0217",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5504,
+    "pair_id": "docx-glossary-gbm-hi-0218",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5505,
+    "pair_id": "docx-glossary-gbm-hi-0219",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5506,
+    "pair_id": "docx-glossary-gbm-hi-0220",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5507,
+    "pair_id": "docx-glossary-gbm-hi-0221",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5508,
+    "pair_id": "docx-glossary-gbm-hi-0222",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5509,
+    "pair_id": "docx-glossary-gbm-hi-0223",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5513,
+    "pair_id": "docx-glossary-gbm-hi-0227",
+    "warnings": [
+      "identical_source_target"
+    ]
+  },
+  {
+    "line": 5518,
+    "pair_id": "docx-glossary-gbm-hi-0232",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5536,
+    "pair_id": "docx-glossary-gbm-hi-0250",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5555,
+    "pair_id": "docx-glossary-gbm-hi-0269",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5556,
+    "pair_id": "docx-glossary-gbm-hi-0270",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5558,
+    "pair_id": "docx-glossary-gbm-hi-0272",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5559,
+    "pair_id": "docx-glossary-gbm-hi-0273",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5560,
+    "pair_id": "docx-glossary-gbm-hi-0274",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5591,
+    "pair_id": "docx-glossary-gbm-hi-0305",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5599,
+    "pair_id": "docx-glossary-gbm-hi-0313",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5609,
+    "pair_id": "docx-glossary-gbm-hi-0323",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5610,
+    "pair_id": "docx-glossary-gbm-hi-0324",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5618,
+    "pair_id": "docx-glossary-gbm-hi-0332",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5633,
+    "pair_id": "docx-glossary-gbm-hi-0347",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5647,
+    "pair_id": "docx-glossary-gbm-hi-0361",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5650,
+    "pair_id": "docx-glossary-gbm-hi-0364",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5652,
+    "pair_id": "docx-glossary-gbm-hi-0366",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5655,
+    "pair_id": "docx-glossary-gbm-hi-0369",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5675,
+    "pair_id": "docx-glossary-gbm-hi-0389",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5734,
+    "pair_id": "docx-glossary-gbm-hi-0448",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5780,
+    "pair_id": "docx-glossary-gbm-hi-0494",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5784,
+    "pair_id": "docx-glossary-gbm-hi-0498",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5785,
+    "pair_id": "docx-glossary-gbm-hi-0499",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5788,
+    "pair_id": "docx-glossary-gbm-hi-0502",
+    "warnings": [
+      "length_ratio"
+    ]
+  },
+  {
+    "line": 5789,
+    "pair_id": "docx-glossary-gbm-hi-0503",
+    "warnings": [
+      "length_ratio",
+      "number_mismatch"
+    ]
+  }
+]

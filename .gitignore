@@ -1,23 +1,58 @@
+# Python & Environment
 .venv/
 __pycache__/
 *.pyc
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
-outputs/
-reports/
-checkpoints/
-mt5_garhwali_fine_tuned/
+.mypy_cache/
+.ipynb_checkpoints/
+*.ipynb.bak
+logs/
+
+# Secrets & Environment Variables
+*.env
+.env
+!.env.example
+
+# Large Model Weights & Checkpoints
 *.safetensors
 *.pt
 *.pth
 *.ckpt
-garhwali_mt_colab_train_data_*.zip
-*.ipynb.bak
+checkpoints/
+mt5_garhwali_fine_tuned/
+
+# Compressed Archives & Releases
+*.zip
+*.tar.gz
+releases/**/*.zip
+!releases/**/README.md
+
+# Artifacts & Outputs (Ignore all generated runs, weights, checkpoints)
+outputs
+outputs/
+artifacts/*
+!artifacts/README.md
+
+# Heavy Reports (Ignore multi-MB jsonl ledgers, keep audit JSONs & READMEs)
+reports/**/*.jsonl
+!reports/**/README.md
+!reports/**/*.json
+
+# Datasets (Ignore heavy data files, keep small samples, schemas, and split reports)
 data/raw/*
+!data/raw/**/README.md
+!data/raw/linguistic_sources/web_source_links.txt
 data/staging/*
-data/gold/*.jsonl
-data/benchmark/*.jsonl
+!data/staging/**/.gitkeep
+data/**/*.jsonl
+data/**/*.csv
+data/**/*.xlsx
 !data/**/.gitkeep
 !data/samples/*.jsonl
-*.env
-.env
+!data/samples/*.csv
+!data/**/split_report.json
+!data/**/leakage_report.json
+!data/manifests/*
+!data/DATASET_VERSIONS.md

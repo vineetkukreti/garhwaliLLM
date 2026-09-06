@@ -1,0 +1,5 @@
+dataset_version: v1-synthetic-baseline
+data_tier: synthetic
+train_file: data/v1/splits/train.jsonl
+validation_file: data/v1/splits/val.jsonl
+test_file: data/v1/splits/test.jsonl

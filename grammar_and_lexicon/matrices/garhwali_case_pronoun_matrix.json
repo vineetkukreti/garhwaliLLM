@@ -1,0 +1,214 @@
+{
+  "metadata": {
+    "title": "Garhwali Case and Pronominal Declension Matrix",
+    "source": "Govind Chatak (Garhwali Bhasha §96-105) and Grierson LSI Central Pahari",
+    "version": "v4.0"
+  },
+  "postpositions_karak": {
+    "karta_ergative": {
+      "marker": "-न / न",
+      "function": "Marks agent of transitive verbs in past/perfective tense",
+      "contrast_hi": "Hindi uses separate \"ने\" (मैंने, उसने), Garhwali inflects base or attaches \"-न\" (मैंन, व्वैन, हमन, रामन)"
+    },
+    "karm_sampradan_dative": {
+      "marker": "तैं / कूं / सणी / खुणि",
+      "function": "Accusative/dative (to / for)",
+      "contrast_hi": "Hindi \"को / के लिए\" -> Garhwali \"तैं / कूं\" (to), \"खुणि\" (for)"
+    },
+    "karan_instrumental": {
+      "marker": "न / से / बटि",
+      "function": "Instrument / means (with / by)",
+      "contrast_hi": "Hindi \"से\" -> Garhwali \"न / बटि / से\""
+    },
+    "apadana_ablative": {
+      "marker": "बटि / से",
+      "function": "Source / separation / origin (from)",
+      "contrast_hi": "Hindi \"से\" (घर से) -> Garhwali \"बटि\" (घर बटि)"
+    },
+    "sambandh_genitive": {
+      "marker": "को / का / की (or कु / का / कि)",
+      "function": "Possession",
+      "contrast_hi": "Hindi \"का/के/की\" -> Garhwali masculine singular ends in \"ओ/उ\" (को / कु)"
+    },
+    "adhikaran_locative": {
+      "marker": "मा / भितर",
+      "function": "In / inside",
+      "contrast_hi": "Hindi \"में\" -> Garhwali \"मा\""
+    },
+    "comitative_associative": {
+      "marker": "दगड़ि",
+      "function": "Along with / company",
+      "contrast_hi": "Hindi \"के साथ\" -> Garhwali \"दगड़ि\""
+    }
+  },
+  "pronouns": {
+    "1st_singular_me": {
+      "nom": {
+        "hi": "मैं",
+        "gbm": "मी"
+      },
+      "ergative_past": {
+        "hi": "मैंने",
+        "gbm": "मैंन / मैन"
+      },
+      "dative_acc": {
+        "hi": "मुझे / मुझको",
+        "gbm": "म्यतैं / मिकूं / मैतैं"
+      },
+      "genitive_m": {
+        "hi": "मेरा",
+        "gbm": "म्यो / मेरो / म्यारो"
+      },
+      "genitive_f": {
+        "hi": "मेरी",
+        "gbm": "म्यरी / मेरी"
+      },
+      "ablative": {
+        "hi": "मुझसे",
+        "gbm": "म्यबटि / मैबटि"
+      },
+      "comitative": {
+        "hi": "मेरे साथ",
+        "gbm": "म्ये दगड़ि / म्यरा दगड़ि"
+      }
+    },
+    "1st_plural_we": {
+      "nom": {
+        "hi": "हम",
+        "gbm": "हाम / हम"
+      },
+      "ergative_past": {
+        "hi": "हमने",
+        "gbm": "हमन / हामुन"
+      },
+      "dative_acc": {
+        "hi": "हमें / हमको",
+        "gbm": "हमुतैं / हामतैं"
+      },
+      "genitive_m": {
+        "hi": "हमारा",
+        "gbm": "हमा / हमारो / हामारो"
+      },
+      "genitive_f": {
+        "hi": "हमारी",
+        "gbm": "हमारि / हमारी"
+      },
+      "ablative": {
+        "hi": "हमसे",
+        "gbm": "हमबटि"
+      },
+      "comitative": {
+        "hi": "हमारे साथ",
+        "gbm": "हमा दगड़ि"
+      }
+    },
+    "2nd_singular_thou_intimate": {
+      "nom": {
+        "hi": "तू",
+        "gbm": "तू"
+      },
+      "ergative_past": {
+        "hi": "तूने",
+        "gbm": "तैन"
+      },
+      "dative_acc": {
+        "hi": "तुझे / तुझको",
+        "gbm": "त्यतैं / तिकूं"
+      },
+      "genitive_m": {
+        "hi": "तेरा",
+        "gbm": "त्यो / तेरो"
+      },
+      "genitive_f": {
+        "hi": "तेरी",
+        "gbm": "त्यरी / तेरी"
+      },
+      "comitative": {
+        "hi": "तेरे साथ",
+        "gbm": "त्ये दगड़ि"
+      }
+    },
+    "2nd_plural_you_familiar": {
+      "nom": {
+        "hi": "तुम",
+        "gbm": "तुम"
+      },
+      "ergative_past": {
+        "hi": "तुमने",
+        "gbm": "तुमन"
+      },
+      "dative_acc": {
+        "hi": "तुम्हें / तुमको",
+        "gbm": "तुमतैं"
+      },
+      "genitive_m": {
+        "hi": "तुम्हारा",
+        "gbm": "तुमारो / तुमरो"
+      },
+      "comitative": {
+        "hi": "तुम्हारे साथ",
+        "gbm": "तुमा दगड़ि"
+      }
+    },
+    "3rd_singular_remote_he_she_that": {
+      "nom": {
+        "hi": "वह",
+        "gbm": "वो / व्वै"
+      },
+      "ergative_past": {
+        "hi": "उसने",
+        "gbm": "व्वैन / वैन / उन"
+      },
+      "dative_acc": {
+        "hi": "उसे / उसको",
+        "gbm": "वैतैं / व्वैतैं / तैंकूं"
+      },
+      "genitive_m": {
+        "hi": "उसका",
+        "gbm": "वैको / व्वैको"
+      },
+      "genitive_f": {
+        "hi": "उसकी",
+        "gbm": "वैकि / व्वैकि"
+      },
+      "ablative": {
+        "hi": "उससे",
+        "gbm": "वैबटि / व्वैबटि"
+      },
+      "comitative": {
+        "hi": "उसके साथ",
+        "gbm": "वै दगड़ि / व्वै दगड़ि"
+      }
+    },
+    "3rd_plural_remote_they_those": {
+      "nom": {
+        "hi": "वे",
+        "gbm": "वे / ऊ"
+      },
+      "ergative_past": {
+        "hi": "उन्होंने",
+        "gbm": "उन / ऊन"
+      },
+      "dative_acc": {
+        "hi": "उन्हें / उनको",
+        "gbm": "उतैं / उंकूं / ऊंतैं"
+      },
+      "genitive_m": {
+        "hi": "उनका",
+        "gbm": "ऊंको / उनरो"
+      },
+      "genitive_f": {
+        "hi": "उनकी",
+        "gbm": "ऊंकि / उनरी"
+      },
+      "ablative": {
+        "hi": "उनसे",
+        "gbm": "ऊंबटि"
+      },
+      "comitative": {
+        "hi": "उनके साथ",
+        "gbm": "ऊं दगड़ि"
+      }
+    }
+  }
+}

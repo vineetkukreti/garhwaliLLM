@@ -1,0 +1,52 @@
+# V4 Production Master Corpus Configuration
+# Enforces the 6 Automated Quality Gates:
+# 1. Mandatory 'जन' for prohibitive 'मत' (Zero tolerance for leaked 'मत')
+# 2. Mandatory '-न' fused ergative (Zero isolated 'ने')
+# 3. Habitual zero-copula termination (Zero appended 'च/छ')
+# 4. Mandatory 'टका' for currency (Zero leaked 'रुपये')
+# 5. Native spatial nouns (Zero unmapped 'रास्ता', 'बाहर', 'अंदर')
+# 6. Length ratio bounds 0.85 <= len(GBM)/len(HIN) <= 1.25
+
+run_name: garhwali-mt5-small-v4-production
+model_name_or_path: google/mt5-small
+model_revision: 73fb5dbe4756edadc8fbe8c769b0a109493acf7a
+train_file: data/staging/v4_splits/train.jsonl
+validation_file: data/staging/v4_splits/validation.jsonl
+output_dir: outputs/mt5-small-v4-production
+seed: 42
+
+# Sequence length configuration
+max_source_length: 64
+max_target_length: 64
+
+# Optimization & Learning Rate Schedule
+learning_rate: 0.0003
+weight_decay: 0.01
+warmup_ratio: 0.05
+num_train_epochs: 8
+per_device_train_batch_size: 16
+per_device_eval_batch_size: 16
+gradient_accumulation_steps: 2
+
+# Hardware & Precision (Hardened for Kaggle T4 & Local RTX 4050)
+gradient_checkpointing: true
+fp16: false
+bf16: false
+optim: adafactor
+label_smoothing_factor: 0.1
+evaluation_strategy: epoch
+save_strategy: epoch
+logging_steps: 25
+save_total_limit: 2
+
+# Decoding & Checkpoint Selection
+generation_num_beams: 1
+predict_with_generate: true
+load_best_model_at_end: true
+metric_for_best_model: chrf
+greater_is_better: true
+early_stopping_patience: 3
+
+max_train_samples: null
+max_eval_samples: null
+resume_from_checkpoint: null

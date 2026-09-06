@@ -44,6 +44,17 @@ python scripts/build_splits.py \
   --seed 42
 ```
 
+For a schema-shaped candidate JSONL, the reusable normalize + split + metadata
+pipeline is:
+
+```bash
+python scripts/prepare_data.py \
+  --input data/staging/candidates.jsonl \
+  --output-dir data/staging/example_v1_splits \
+  --dataset-version example-v1 \
+  --data-tier candidate
+```
+
 ## 4. Run tests
 
 ```bash
@@ -52,23 +63,15 @@ PYTHONPATH=src:. pytest -q
 
 ## 5. Train mT5
 
-Current recommended path: open the standalone Colab notebook:
-
-```text
-garhwali_llm.ipynb
-```
-
-Upload the cleaned local package if available:
-
-```text
-garhwali_mt_colab_train_data_2026-08-31.zip
-```
-
-Legacy script path:
+Canonical configuration-driven path:
 
 ```bash
-python scripts/train_seq2seq.py --config configs/mt5_small.yaml
+python scripts/train.py --config configs/experiments/exp_v2_mt5.yaml
 ```
+
+`scripts/train_seq2seq.py` remains a compatibility entry point for historical
+notebooks. Hosted notebooks should call the same reusable package where the
+runtime bundle permits it.
 
 For a smoke test, edit/override:
 
@@ -83,17 +86,17 @@ eval_steps=10
 ## 6. Evaluate
 
 ```bash
-python scripts/evaluate_model.py \
-  --model-dir outputs/mt5-small/best \
-  --test-file data/benchmark/test.jsonl \
-  --output-dir reports/mt5-small \
+python scripts/evaluate.py \
+  --model-dir artifacts/experiments/exp-v2-mt5-defensible/best \
+  --test-file data/staging/v2_splits/test.jsonl \
+  --output-dir artifacts/reports/exp-v2-mt5-defensible-test \
   --batch-size 8
 ```
 
 ## 7. Translate
 
 ```bash
-python scripts/translate.py \
+python scripts/predict.py \
   --model-dir mt5_garhwali_fine_tuned \
   --source-lang hi \
   --target-lang gbm \
@@ -103,7 +106,7 @@ python scripts/translate.py \
 Reverse direction:
 
 ```bash
-python scripts/translate.py \
+python scripts/predict.py \
   --model-dir mt5_garhwali_fine_tuned \
   --source-lang gbm \
   --target-lang hi \

@@ -1,0 +1,23 @@
+flowchart TB
+  A["Raw immutable sources\nbooks · DOCX · PahariLI · AI candidates"] --> B["Source-specific parsers\nOCR / extraction / alignment"]
+  B --> C["Conservative NFC normalization\nraw and normalized text retained"]
+  C --> D["Canonical orientation\nHindi ↔ Garhwali pair hash"]
+  D --> E{"Deterministic gates"}
+  E -->|"fail"| Q["Quarantine ledger\nreason + source + pair hash"]
+  E -->|"pass"| F["Deduplicate and cluster\nby template / document / pair"]
+  F --> G["Group-aware split\ntrain · validation · test"]
+  G --> H["Schema + provenance validation"]
+  H --> I["Training staging corpus\nSILVER / auto-validated"]
+  I --> J["Native bilingual review"]
+  J --> K["Independent adjudication"]
+  K --> L["Gold train pool"]
+  J --> M["Frozen hidden benchmark\nnever used in training"]
+
+  classDef raw fill:#eef3ff,stroke:#5473b8,color:#17264b;
+  classDef gate fill:#fff8dc,stroke:#c59b22,color:#473b17;
+  classDef stop fill:#fff0ed,stroke:#d55c4b,color:#47221c;
+  classDef gold fill:#eaf7f1,stroke:#26846b,color:#173f35;
+  class A,B,C,D,F,G,H,I raw;
+  class E gate;
+  class Q stop;
+  class J,K,L,M gold;

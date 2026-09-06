@@ -1,10 +1,16 @@
 # Dataset versions
 
-| Version | Location | Rows | Tier | Status |
-|---|---|---|---|---|
-| v1 | `data/v1/` | 7,240 pairs | experimental synthetic, 0 reviewed | **Superseded** — reproduction only |
-| v2 | `data/v2/` | 10,000 pairs | defensible **silver**, `human_verified=NO` | **Current** training corpus |
-| v3 | `data/gold/` | target 1,000–2,000 | **gold**, native-reviewed | Not started |
+| Version | Primary Location | Staging / Fallback | Rows | Tier | Status |
+|---|---|---|---|---|---|
+| v1 | `data/v1/` | `data/staging/v1_candidates/` | 7,240 pairs | experimental synthetic, 0 reviewed | **Superseded** — baseline reproduction |
+| v2 | `data/v2/` | `data/staging/v2_splits/` | 10,000 pairs / 20k SFT | defensible **silver**, `human_verified=NO` | **Defensible Silver** — failure mode benchmark |
+| v3 | `data/v3/` | `data/staging/v3_splits/` | 5,000 pairs / 10,000 directional | Grammar-grounded candidate/SILVER | 75-cell vocabulary-expanded gold candidate |
+| v4 | `data/v4/` | `data/staging/v4_splits/` | 31,548 directional rows | Multi-source production research candidate | Grounded in PahariLI, Dhyani, CGL, Chatak, Benjwal |
+| v4.1 Gold | `data/gold/v4_1_golden/` | `releases/v4/garhwali_v4_1_gold_corpus.zip` | 31,548 directional rows | 7-point automated audit + adjudicated | **Current Production Gold Release** |
+
+`data/gold/` remains reserved for records with independently evidenced native
+review and adjudication. A folder name, schema pass, automated gate, or
+model-generated reviewer identity cannot promote a corpus to Gold.
 
 Tiers, strictly:
 

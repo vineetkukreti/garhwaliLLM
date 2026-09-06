@@ -1,0 +1,27 @@
+{
+  "count": 300,
+  "sample_size": 300,
+  "seed": 13,
+  "model_dir": "google/mt5-small",
+  "model_type": "mt5",
+  "revision": "main",
+  "device": "cuda",
+  "fp16": false,
+  "num_beams": 4,
+  "overall": {
+    "sacrebleu": 0.0032660012022947375,
+    "chrf++": 0.2492512498174087
+  },
+  "by_direction": {
+    "hi-gbm": {
+      "sacrebleu": 0.0032660012022947375,
+      "chrf++": 0.2492512498174087
+    }
+  },
+  "mean_latency_ms": 17.72724984333763,
+  "warning_counts": {
+    "numbers_changed": 300,
+    "unexpected_script": 297
+  },
+  "sacrebleu_version": "2.6.0"
+}

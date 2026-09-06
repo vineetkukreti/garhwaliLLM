@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "title": "Garhwali Prohibition and Negation System",
+    "source": "Govind Chatak (Garhwali Bhasha §156) and field linguistics",
+    "version": "v4.0"
+  },
+  "prohibitive_imperatives": {
+    "rule": "In Garhwali, negative commands/prohibitions NEVER use Hindi \"मत\" or \"ना\". They exclusively use the prohibitive particle \"जन\" (or \"झनि\" in western dialects) placed immediately before the imperative verb.",
+    "particle": "जन / झनि",
+    "verb_forms": {
+      "intimate_2sg": {
+        "suffix": "-इ / bare root",
+        "example_hi": "मत जा",
+        "example_gbm": "जन जा"
+      },
+      "familiar_2pl": {
+        "suffix": "-आ / -या",
+        "example_hi": "मत जाओ",
+        "example_gbm": "जन जावा / जन जा"
+      },
+      "honorific_polite": {
+        "suffix": "-ईं / -या",
+        "example_hi": "मत जाइए",
+        "example_gbm": "जन जायां / जन औं"
+      }
+    },
+    "paradigms": [
+      {
+        "hi": "वहाँ मत जाओ",
+        "gbm": "वख जन जावा / वख जन जा",
+        "bad_translation": "वखत मत जाओ (FAIL: Hindi leak)"
+      },
+      {
+        "hi": "शोर मत करो",
+        "gbm": "हल्ला जन करा",
+        "bad_translation": "शोर मत करो (FAIL: 100% Hindi leak)"
+      },
+      {
+        "hi": "झूठ मत बोलो",
+        "gbm": "कूड जन बोला",
+        "bad_translation": "झूठ मत बोलो (FAIL: 100% Hindi leak)"
+      },
+      {
+        "hi": "उसे मत मारो",
+        "gbm": "वैतैं जन मारा",
+        "bad_translation": "उसे मत मारो (FAIL: 100% Hindi leak)"
+      },
+      {
+        "hi": "पानी मत गिराओ",
+        "gbm": "पाणी जन ढाळा / पाणी जन ढोळा",
+        "bad_translation": "पानी मत गिराओ (FAIL)"
+      },
+      {
+        "hi": "यहाँ मत बैठो",
+        "gbm": "यख जन बैठा",
+        "bad_translation": "यहाँ मत बैठो (FAIL)"
+      },
+      {
+        "hi": "रोना मत",
+        "gbm": "जन रोया / जन रूणा",
+        "bad_translation": "रोना मत (FAIL)"
+      },
+      {
+        "hi": "भूलना मत",
+        "gbm": "जन बिसर्या / जन बिसरा",
+        "bad_translation": "भूलना मत (FAIL)"
+      }
+    ]
+  },
+  "declarative_negation": {
+    "rule": "Standard indicative negation uses \"नि\" placed immediately before the finite verb (unlike Hindi \"नहीं\").",
+    "particle": "नि",
+    "paradigms": [
+      {
+        "hi": "मैं नहीं जानता",
+        "gbm": "मी नि जाण्दु / मी नि जाणदु",
+        "bad_translation": "मैं नहीं जानता"
+      },
+      {
+        "hi": "वह नहीं आया",
+        "gbm": "वो नि ऐ",
+        "bad_translation": "वो नहीं आया"
+      },
+      {
+        "hi": "हम कल नहीं जाएंगे",
+        "gbm": "हाम भोल नि जाला",
+        "bad_translation": "हम कल नहीं जाएंगे"
+      },
+      {
+        "hi": "वह नहीं खाती",
+        "gbm": "वो नि खांदि",
+        "bad_translation": "वह नहीं खाती"
+      }
+    ]
+  },
+  "existential_negation": {
+    "rule": "Negative existence \"नहीं है / नहीं हैं\" uses \"नि च\" (singular) or \"नि छन\" (plural) or \"नित्थी / नाथी\" in rapid speech.",
+    "paradigms": [
+      {
+        "hi": "घर में कोई नहीं है",
+        "gbm": "घर मा कोइ नि च",
+        "bad_translation": "घर में कोई नहीं है"
+      },
+      {
+        "hi": "पैसे नहीं हैं",
+        "gbm": "टका नि छन",
+        "bad_translation": "पैसा नहीं है"
+      }
+    ]
+  }
+}

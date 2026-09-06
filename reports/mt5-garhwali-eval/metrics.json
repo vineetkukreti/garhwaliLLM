@@ -1,0 +1,55 @@
+{
+  "model": "mt5_garhwali_fine_tuned (mT5-small, 10 epochs)",
+  "evaluated": "2026-09-01",
+  "weights": {
+    "nan_inf_tensors": 0,
+    "params": 300176768,
+    "mean_abs_delta_vs_base_mt5_small": 0.008822
+  },
+  "in_domain_test_split": {
+    "note": "data/staging/experimental_splits/test.jsonl - SYNTHETIC, heavily templated. NOT a valid generalization measure.",
+    "gbm-hi": {
+      "n": 186,
+      "bleu": 93.14,
+      "chrf++": 95.6
+    },
+    "hi-gbm": {
+      "n": 187,
+      "bleu": 93.51,
+      "chrf++": 96.05
+    },
+    "exact_string_match_rate": 0.912,
+    "nearest_train_source_similarity": {
+      "median": 0.889,
+      "ge_0.95": 22,
+      "0.85_0.95": 244,
+      "0.70_0.85": 88,
+      "lt_0.70": 19
+    },
+    "chrf_by_novelty": {
+      "near_dup_ge_0.85": {
+        "n": 266,
+        "mean_chrf++": 98.7
+      },
+      "novel_lt_0.70": {
+        "n": 19,
+        "mean_chrf++": 58.7
+      }
+    }
+  },
+  "independent_benchmark": {
+    "note": "IndicGenBench / FLORES, human translations, eval-only. 150-row sample, greedy. THIS is the honest number.",
+    "gbm-hi": {
+      "n": 150,
+      "bleu": 1.84,
+      "chrf++": 15.79
+    },
+    "hi-gbm": {
+      "n": 150,
+      "bleu": 2.7,
+      "chrf++": 19.83
+    }
+  },
+  "verdict": "Training pipeline is correct; all three data-path bugs are fixed. The corpus cannot support a generalization claim: it is templated synthetic text with ~71% of test rows near-duplicating a train row.",
+  "caveat": "BLEU/chrF++ are development numbers on unreviewed synthetic data. Per project rules, human evaluation must be reported alongside these and none of it may be called 'accuracy'."
+}

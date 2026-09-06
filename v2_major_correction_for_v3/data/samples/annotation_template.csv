@@ -1,3 +1,0 @@
-pair_id,source_text,target_text,direction,dialect,region,domain,register,translator_id,reviewer_id,adequacy,fluency,decision,error_categories,notes
-TEMPLATE-000001,<SOURCE>,<TARGET>,gbm-hi,unknown,,daily_conversation,informal,,,,,pending,,Template only
-

@@ -1,0 +1,14 @@
+extends:
+  - ../base.yaml
+  - ../data/v2_silver.yaml
+  - ../model/mt5_small.yaml
+
+experiment_id: exp-v2-mt5-defensible
+model_version: mt5-small-v2-defensible
+run_name: garhwali-mt5-small-v2-defensible
+output_dir: artifacts/experiments/exp-v2-mt5-defensible
+learning_rate: 0.0003
+num_train_epochs: 12
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+save_total_limit: 3

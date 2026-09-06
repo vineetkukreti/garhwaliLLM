@@ -1,0 +1,831 @@
+{"source_hi": "मेरे पास एक रुपये हैं।", "target_gbm": "म्यरा दगड़ि एक टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे एक रुपये दे दो।", "target_gbm": "म्यतैं एक टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास एक रुपये हैं।", "target_gbm": "वै दगड़ि एक टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास एक रुपये हैं।", "target_gbm": "तुमा दगड़ि एक टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास एक रुपये हैं।", "target_gbm": "हमा दगड़ि एक टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास एक रुपये हैं।", "target_gbm": "मोहन दगड़ि एक टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास एक रुपये हैं।", "target_gbm": "दुकानदार दगड़ि एक टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास दो रुपये हैं।", "target_gbm": "म्यरा दगड़ि दुई टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे दो रुपये दे दो।", "target_gbm": "म्यतैं दुई टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास दो रुपये हैं।", "target_gbm": "वै दगड़ि दुई टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास दो रुपये हैं।", "target_gbm": "तुमा दगड़ि दुई टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास दो रुपये हैं।", "target_gbm": "हमा दगड़ि दुई टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास दो रुपये हैं।", "target_gbm": "मोहन दगड़ि दुई टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास दो रुपये हैं।", "target_gbm": "दुकानदार दगड़ि दुई टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास पाँच रुपये हैं।", "target_gbm": "म्यरा दगड़ि पांच टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे पाँच रुपये दे दो।", "target_gbm": "म्यतैं पांच टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास पाँच रुपये हैं।", "target_gbm": "वै दगड़ि पांच टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास पाँच रुपये हैं।", "target_gbm": "तुमा दगड़ि पांच टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास पाँच रुपये हैं।", "target_gbm": "हमा दगड़ि पांच टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास पाँच रुपये हैं।", "target_gbm": "मोहन दगड़ि पांच टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास पाँच रुपये हैं।", "target_gbm": "दुकानदार दगड़ि पांच टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास दस रुपये हैं।", "target_gbm": "म्यरा दगड़ि दस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे दस रुपये दे दो।", "target_gbm": "म्यतैं दस टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास दस रुपये हैं।", "target_gbm": "वै दगड़ि दस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास दस रुपये हैं।", "target_gbm": "तुमा दगड़ि दस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास दस रुपये हैं।", "target_gbm": "हमा दगड़ि दस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास दस रुपये हैं।", "target_gbm": "मोहन दगड़ि दस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास दस रुपये हैं।", "target_gbm": "दुकानदार दगड़ि दस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास बीस रुपये हैं।", "target_gbm": "म्यरा दगड़ि बीस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे बीस रुपये दे दो।", "target_gbm": "म्यतैं बीस टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास बीस रुपये हैं।", "target_gbm": "वै दगड़ि बीस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास बीस रुपये हैं।", "target_gbm": "तुमा दगड़ि बीस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास बीस रुपये हैं।", "target_gbm": "हमा दगड़ि बीस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास बीस रुपये हैं।", "target_gbm": "मोहन दगड़ि बीस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास बीस रुपये हैं।", "target_gbm": "दुकानदार दगड़ि बीस टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास पचास रुपये हैं।", "target_gbm": "म्यरा दगड़ि पचास टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे पचास रुपये दे दो।", "target_gbm": "म्यतैं पचास टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास पचास रुपये हैं।", "target_gbm": "वै दगड़ि पचास टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास पचास रुपये हैं।", "target_gbm": "तुमा दगड़ि पचास टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास पचास रुपये हैं।", "target_gbm": "हमा दगड़ि पचास टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास पचास रुपये हैं।", "target_gbm": "मोहन दगड़ि पचास टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास पचास रुपये हैं।", "target_gbm": "दुकानदार दगड़ि पचास टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास सौ रुपये हैं।", "target_gbm": "म्यरा दगड़ि सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे सौ रुपये दे दो।", "target_gbm": "म्यतैं सै टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास सौ रुपये हैं।", "target_gbm": "वै दगड़ि सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास सौ रुपये हैं।", "target_gbm": "तुमा दगड़ि सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास सौ रुपये हैं।", "target_gbm": "हमा दगड़ि सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास सौ रुपये हैं।", "target_gbm": "मोहन दगड़ि सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास सौ रुपये हैं।", "target_gbm": "दुकानदार दगड़ि सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास पाँच सौ रुपये हैं।", "target_gbm": "म्यरा दगड़ि पांच सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे पाँच सौ रुपये दे दो।", "target_gbm": "म्यतैं पांच सै टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास पाँच सौ रुपये हैं।", "target_gbm": "वै दगड़ि पांच सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास पाँच सौ रुपये हैं।", "target_gbm": "तुमा दगड़ि पांच सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास पाँच सौ रुपये हैं।", "target_gbm": "हमा दगड़ि पांच सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास पाँच सौ रुपये हैं।", "target_gbm": "मोहन दगड़ि पांच सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास पाँच सौ रुपये हैं।", "target_gbm": "दुकानदार दगड़ि पांच सै टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास हज़ार रुपये हैं।", "target_gbm": "म्यरा दगड़ि हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे हज़ार रुपये दे दो।", "target_gbm": "म्यतैं हजार टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास हज़ार रुपये हैं।", "target_gbm": "वै दगड़ि हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास हज़ार रुपये हैं।", "target_gbm": "तुमा दगड़ि हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास हज़ार रुपये हैं।", "target_gbm": "हमा दगड़ि हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास हज़ार रुपये हैं।", "target_gbm": "मोहन दगड़ि हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास हज़ार रुपये हैं।", "target_gbm": "दुकानदार दगड़ि हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मेरे पास दस हज़ार रुपये हैं।", "target_gbm": "म्यरा दगड़ि दस हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे दस हज़ार रुपये दे दो।", "target_gbm": "म्यतैं दस हजार टका दे द्या।", "category": "numerals_currency", "rule": "dative_and_taka"}
+{"source_hi": "उसके पास दस हज़ार रुपये हैं।", "target_gbm": "वै दगड़ि दस हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "तुम्हारे पास दस हज़ार रुपये हैं।", "target_gbm": "तुमा दगड़ि दस हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "हमारे पास दस हज़ार रुपये हैं।", "target_gbm": "हमा दगड़ि दस हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मोहन के पास दस हज़ार रुपये हैं।", "target_gbm": "मोहन दगड़ि दस हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "दुकानदार के पास दस हज़ार रुपये हैं।", "target_gbm": "दुकानदार दगड़ि दस हजार टका छन।", "category": "numerals_currency", "rule": "rupee_to_taka"}
+{"source_hi": "मुझे चौथाई ग्लास दूध चाहिए।", "target_gbm": "म्यतैं पाव ग्लास दूध चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे चौथाई लोटा पानी चाहिए।", "target_gbm": "म्यतैं पाव लोटा पाणी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे चौथाई किलो चावल चाहिए।", "target_gbm": "म्यतैं पाव किलो चवळ चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे चौथाई किलो आलू चाहिए।", "target_gbm": "म्यतैं पाव किलो आलू चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे चौथाई बोतल तेल चाहिए।", "target_gbm": "म्यतैं पाव बोतल तेल चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे चौथाई टुकड़ा रोटी चाहिए।", "target_gbm": "म्यतैं पाव टुकड़ा रोटी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे आधा ग्लास दूध चाहिए।", "target_gbm": "म्यतैं अध्धो ग्लास दूध चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे आधा लोटा पानी चाहिए।", "target_gbm": "म्यतैं अध्धो लोटा पाणी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे आधा किलो चावल चाहिए।", "target_gbm": "म्यतैं अध्धो किलो चवळ चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे आधा किलो आलू चाहिए।", "target_gbm": "म्यतैं अध्धो किलो आलू चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे आधा बोतल तेल चाहिए।", "target_gbm": "म्यतैं अध्धो बोतल तेल चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे आधा टुकड़ा रोटी चाहिए।", "target_gbm": "म्यतैं अध्धो टुकड़ा रोटी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे पौन ग्लास दूध चाहिए।", "target_gbm": "म्यतैं पौण ग्लास दूध चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे पौन लोटा पानी चाहिए।", "target_gbm": "म्यतैं पौण लोटा पाणी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे पौन किलो चावल चाहिए।", "target_gbm": "म्यतैं पौण किलो चवळ चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे पौन किलो आलू चाहिए।", "target_gbm": "म्यतैं पौण किलो आलू चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे पौन बोतल तेल चाहिए।", "target_gbm": "म्यतैं पौण बोतल तेल चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे पौन टुकड़ा रोटी चाहिए।", "target_gbm": "म्यतैं पौण टुकड़ा रोटी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे सवा ग्लास दूध चाहिए।", "target_gbm": "म्यतैं सवा ग्लास दूध चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे सवा लोटा पानी चाहिए।", "target_gbm": "म्यतैं सवा लोटा पाणी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे सवा किलो चावल चाहिए।", "target_gbm": "म्यतैं सवा किलो चवळ चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे सवा किलो आलू चाहिए।", "target_gbm": "म्यतैं सवा किलो आलू चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे सवा बोतल तेल चाहिए।", "target_gbm": "म्यतैं सवा बोतल तेल चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे सवा टुकड़ा रोटी चाहिए।", "target_gbm": "म्यतैं सवा टुकड़ा रोटी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे डेढ़ ग्लास दूध चाहिए।", "target_gbm": "म्यतैं देड ग्लास दूध चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे डेढ़ लोटा पानी चाहिए।", "target_gbm": "म्यतैं देड लोटा पाणी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे डेढ़ किलो चावल चाहिए।", "target_gbm": "म्यतैं देड किलो चवळ चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे डेढ़ किलो आलू चाहिए।", "target_gbm": "म्यतैं देड किलो आलू चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे डेढ़ बोतल तेल चाहिए।", "target_gbm": "म्यतैं देड बोतल तेल चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे डेढ़ टुकड़ा रोटी चाहिए।", "target_gbm": "म्यतैं देड टुकड़ा रोटी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे ढाई ग्लास दूध चाहिए।", "target_gbm": "म्यतैं अढाई ग्लास दूध चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे ढाई लोटा पानी चाहिए।", "target_gbm": "म्यतैं अढाई लोटा पाणी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे ढाई किलो चावल चाहिए।", "target_gbm": "म्यतैं अढाई किलो चवळ चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे ढाई किलो आलू चाहिए।", "target_gbm": "म्यतैं अढाई किलो आलू चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे ढाई बोतल तेल चाहिए।", "target_gbm": "म्यतैं अढाई बोतल तेल चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "मुझे ढाई टुकड़ा रोटी चाहिए।", "target_gbm": "म्यतैं अढाई टुकड़ा रोटी चयीं।", "category": "numerals_fractions", "rule": "fractions_precision"}
+{"source_hi": "वहाँ एक आदमी खड़े हैं।", "target_gbm": "वख एक जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ एक आदमी खड़े हैं।", "target_gbm": "यख एक जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में एक आदमी खड़े हैं।", "target_gbm": "डोखरा मा एक जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में एक आदमी खड़े हैं।", "target_gbm": "बाटा मा एक जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में एक आदमी खड़े हैं।", "target_gbm": "बजार मा एक जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में एक आदमी खड़े हैं।", "target_gbm": "घर मा एक जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ दो आदमी खड़े हैं।", "target_gbm": "वख दुई जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ दो आदमी खड़े हैं।", "target_gbm": "यख दुई जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में दो आदमी खड़े हैं।", "target_gbm": "डोखरा मा दुई जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में दो आदमी खड़े हैं।", "target_gbm": "बाटा मा दुई जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में दो आदमी खड़े हैं।", "target_gbm": "बजार मा दुई जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में दो आदमी खड़े हैं।", "target_gbm": "घर मा दुई जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ तीन आदमी खड़े हैं।", "target_gbm": "वख तीन जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ तीन आदमी खड़े हैं।", "target_gbm": "यख तीन जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में तीन आदमी खड़े हैं।", "target_gbm": "डोखरा मा तीन जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में तीन आदमी खड़े हैं।", "target_gbm": "बाटा मा तीन जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में तीन आदमी खड़े हैं।", "target_gbm": "बजार मा तीन जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में तीन आदमी खड़े हैं।", "target_gbm": "घर मा तीन जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ चार आदमी खड़े हैं।", "target_gbm": "वख चार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ चार आदमी खड़े हैं।", "target_gbm": "यख चार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में चार आदमी खड़े हैं।", "target_gbm": "डोखरा मा चार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में चार आदमी खड़े हैं।", "target_gbm": "बाटा मा चार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में चार आदमी खड़े हैं।", "target_gbm": "बजार मा चार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में चार आदमी खड़े हैं।", "target_gbm": "घर मा चार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ पाँच आदमी खड़े हैं।", "target_gbm": "वख पांच जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ पाँच आदमी खड़े हैं।", "target_gbm": "यख पांच जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में पाँच आदमी खड़े हैं।", "target_gbm": "डोखरा मा पांच जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में पाँच आदमी खड़े हैं।", "target_gbm": "बाटा मा पांच जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में पाँच आदमी खड़े हैं।", "target_gbm": "बजार मा पांच जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में पाँच आदमी खड़े हैं।", "target_gbm": "घर मा पांच जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ छह आदमी खड़े हैं।", "target_gbm": "वख छव जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ छह आदमी खड़े हैं।", "target_gbm": "यख छव जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में छह आदमी खड़े हैं।", "target_gbm": "डोखरा मा छव जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में छह आदमी खड़े हैं।", "target_gbm": "बाटा मा छव जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में छह आदमी खड़े हैं।", "target_gbm": "बजार मा छव जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में छह आदमी खड़े हैं।", "target_gbm": "घर मा छव जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ सात आदमी खड़े हैं।", "target_gbm": "वख सात जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ सात आदमी खड़े हैं।", "target_gbm": "यख सात जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में सात आदमी खड़े हैं।", "target_gbm": "डोखरा मा सात जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में सात आदमी खड़े हैं।", "target_gbm": "बाटा मा सात जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में सात आदमी खड़े हैं।", "target_gbm": "बजार मा सात जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में सात आदमी खड़े हैं।", "target_gbm": "घर मा सात जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ आठ आदमी खड़े हैं।", "target_gbm": "वख आठ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ आठ आदमी खड़े हैं।", "target_gbm": "यख आठ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में आठ आदमी खड़े हैं।", "target_gbm": "डोखरा मा आठ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में आठ आदमी खड़े हैं।", "target_gbm": "बाटा मा आठ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में आठ आदमी खड़े हैं।", "target_gbm": "बजार मा आठ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में आठ आदमी खड़े हैं।", "target_gbm": "घर मा आठ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ नौ आदमी खड़े हैं।", "target_gbm": "वख नौ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ नौ आदमी खड़े हैं।", "target_gbm": "यख नौ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में नौ आदमी खड़े हैं।", "target_gbm": "डोखरा मा नौ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में नौ आदमी खड़े हैं।", "target_gbm": "बाटा मा नौ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में नौ आदमी खड़े हैं।", "target_gbm": "बजार मा नौ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में नौ आदमी खड़े हैं।", "target_gbm": "घर मा नौ जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ दस आदमी खड़े हैं।", "target_gbm": "वख दस जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ दस आदमी खड़े हैं।", "target_gbm": "यख दस जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में दस आदमी खड़े हैं।", "target_gbm": "डोखरा मा दस जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में दस आदमी खड़े हैं।", "target_gbm": "बाटा मा दस जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में दस आदमी खड़े हैं।", "target_gbm": "बजार मा दस जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में दस आदमी खड़े हैं।", "target_gbm": "घर मा दस जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ ग्यारह आदमी खड़े हैं।", "target_gbm": "वख ग्यार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ ग्यारह आदमी खड़े हैं।", "target_gbm": "यख ग्यार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में ग्यारह आदमी खड़े हैं।", "target_gbm": "डोखरा मा ग्यार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में ग्यारह आदमी खड़े हैं।", "target_gbm": "बाटा मा ग्यार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में ग्यारह आदमी खड़े हैं।", "target_gbm": "बजार मा ग्यार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में ग्यारह आदमी खड़े हैं।", "target_gbm": "घर मा ग्यार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "वहाँ बारह आदमी खड़े हैं।", "target_gbm": "वख बार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "यहाँ बारह आदमी खड़े हैं।", "target_gbm": "यख बार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "खेत में बारह आदमी खड़े हैं।", "target_gbm": "डोखरा मा बार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "रास्ते में बारह आदमी खड़े हैं।", "target_gbm": "बाटा मा बार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "बाजार में बारह आदमी खड़े हैं।", "target_gbm": "बजार मा बार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "घर में बारह आदमी खड़े हैं।", "target_gbm": "घर मा बार जाणा खड़ा छन।", "category": "numerals_classifiers", "rule": "human_classifier_jaana"}
+{"source_hi": "शोर मत करो।", "target_gbm": "हल्ला जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "झूठ मत बोलो।", "target_gbm": "कूड जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "उसे मत मारो।", "target_gbm": "वैतैं जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "गंदा पानी मत पियो।", "target_gbm": "गंदो पाणी जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रोटी मत गिराओ।", "target_gbm": "रोटी जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "पेड़ मत काटो।", "target_gbm": "डालू जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "चिंता मत करो।", "target_gbm": "चिंता जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "गुस्सा मत करो।", "target_gbm": "गुस्सो जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "गाली मत दो।", "target_gbm": "गाळि जन द्या।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कचरा मत फेंको।", "target_gbm": "कूड़ो जन फैंका।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "हमारा रास्ता मत रोको।", "target_gbm": "हमारो बाट जन रोका।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत जाओ।", "target_gbm": "वख जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत जाओ।", "target_gbm": "यख जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत जाओ।", "target_gbm": "कमरा भितर जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत जाओ।", "target_gbm": "घर का भैर जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत जाओ।", "target_gbm": "राति जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत जाओ।", "target_gbm": "घाम मा जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत जाओ।", "target_gbm": "एकाली जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत जाओ।", "target_gbm": "बिन बतै जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत जाओ।", "target_gbm": "तेज जन जावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत आओ।", "target_gbm": "वख जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत आओ।", "target_gbm": "यख जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत आओ।", "target_gbm": "कमरा भितर जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत आओ।", "target_gbm": "घर का भैर जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत आओ।", "target_gbm": "राति जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत आओ।", "target_gbm": "घाम मा जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत आओ।", "target_gbm": "एकाली जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत आओ।", "target_gbm": "बिन बतै जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत आओ।", "target_gbm": "तेज जन आवा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत करो।", "target_gbm": "वख जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत करो।", "target_gbm": "यख जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत करो।", "target_gbm": "कमरा भितर जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत करो।", "target_gbm": "घर का भैर जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत करो।", "target_gbm": "राति जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत करो।", "target_gbm": "घाम मा जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत करो।", "target_gbm": "एकाली जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत करो।", "target_gbm": "बिन बतै जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत करो।", "target_gbm": "तेज जन करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत बोलो।", "target_gbm": "वख जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत बोलो।", "target_gbm": "यख जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत बोलो।", "target_gbm": "कमरा भितर जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत बोलो।", "target_gbm": "घर का भैर जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत बोलो।", "target_gbm": "राति जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत बोलो।", "target_gbm": "घाम मा जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत बोलो।", "target_gbm": "एकाली जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत बोलो।", "target_gbm": "बिन बतै जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत बोलो।", "target_gbm": "तेज जन बोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत हँसो।", "target_gbm": "वख जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत हँसो।", "target_gbm": "यख जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत हँसो।", "target_gbm": "कमरा भितर जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत हँसो।", "target_gbm": "घर का भैर जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत हँसो।", "target_gbm": "राति जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत हँसो।", "target_gbm": "घाम मा जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत हँसो।", "target_gbm": "एकाली जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत हँसो।", "target_gbm": "बिन बतै जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत हँसो।", "target_gbm": "तेज जन हंसा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत रोओ।", "target_gbm": "वख जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत रोओ।", "target_gbm": "यख जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत रोओ।", "target_gbm": "कमरा भितर जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत रोओ।", "target_gbm": "घर का भैर जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत रोओ।", "target_gbm": "राति जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत रोओ।", "target_gbm": "घाम मा जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत रोओ।", "target_gbm": "एकाली जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत रोओ।", "target_gbm": "बिन बतै जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत रोओ।", "target_gbm": "तेज जन रोया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत सोओ।", "target_gbm": "वख जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत सोओ।", "target_gbm": "यख जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत सोओ।", "target_gbm": "कमरा भितर जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत सोओ।", "target_gbm": "घर का भैर जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत सोओ।", "target_gbm": "राति जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत सोओ।", "target_gbm": "घाम मा जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत सोओ।", "target_gbm": "एकाली जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत सोओ।", "target_gbm": "बिन बतै जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत सोओ।", "target_gbm": "तेज जन स्वया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत खाओ।", "target_gbm": "वख जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत खाओ।", "target_gbm": "यख जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत खाओ।", "target_gbm": "कमरा भितर जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत खाओ।", "target_gbm": "घर का भैर जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत खाओ।", "target_gbm": "राति जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत खाओ।", "target_gbm": "घाम मा जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत खाओ।", "target_gbm": "एकाली जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत खाओ।", "target_gbm": "बिन बतै जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत खाओ।", "target_gbm": "तेज जन खाया।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत पियो।", "target_gbm": "वख जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत पियो।", "target_gbm": "यख जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत पियो।", "target_gbm": "कमरा भितर जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत पियो।", "target_gbm": "घर का भैर जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत पियो।", "target_gbm": "राति जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत पियो।", "target_gbm": "घाम मा जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत पियो।", "target_gbm": "एकाली जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत पियो।", "target_gbm": "बिन बतै जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत पियो।", "target_gbm": "तेज जन प्यावा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत मारो।", "target_gbm": "वख जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत मारो।", "target_gbm": "यख जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत मारो।", "target_gbm": "कमरा भितर जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत मारो।", "target_gbm": "घर का भैर जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत मारो।", "target_gbm": "राति जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत मारो।", "target_gbm": "घाम मा जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत मारो।", "target_gbm": "एकाली जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत मारो।", "target_gbm": "बिन बतै जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत मारो।", "target_gbm": "तेज जन मारा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत गिराओ।", "target_gbm": "वख जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत गिराओ।", "target_gbm": "यख जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत गिराओ।", "target_gbm": "कमरा भितर जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत गिराओ।", "target_gbm": "घर का भैर जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत गिराओ।", "target_gbm": "राति जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत गिराओ।", "target_gbm": "घाम मा जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत गिराओ।", "target_gbm": "एकाली जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत गिराओ।", "target_gbm": "बिन बतै जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत गिराओ।", "target_gbm": "तेज जन ढाळा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत काटो।", "target_gbm": "वख जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत काटो।", "target_gbm": "यख जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत काटो।", "target_gbm": "कमरा भितर जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत काटो।", "target_gbm": "घर का भैर जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत काटो।", "target_gbm": "राति जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत काटो।", "target_gbm": "घाम मा जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत काटो।", "target_gbm": "एकाली जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत काटो।", "target_gbm": "बिन बतै जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत काटो।", "target_gbm": "तेज जन काटा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत बैठो।", "target_gbm": "वख जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत बैठो।", "target_gbm": "यख जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत बैठो।", "target_gbm": "कमरा भितर जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत बैठो।", "target_gbm": "घर का भैर जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत बैठो।", "target_gbm": "राति जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत बैठो।", "target_gbm": "घाम मा जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत बैठो।", "target_gbm": "एकाली जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत बैठो।", "target_gbm": "बिन बतै जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत बैठो।", "target_gbm": "तेज जन बैठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत उठो।", "target_gbm": "वख जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत उठो।", "target_gbm": "यख जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत उठो।", "target_gbm": "कमरा भितर जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत उठो।", "target_gbm": "घर का भैर जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत उठो।", "target_gbm": "राति जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत उठो।", "target_gbm": "घाम मा जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत उठो।", "target_gbm": "एकाली जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत उठो।", "target_gbm": "बिन बतै जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत उठो।", "target_gbm": "तेज जन उठा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत दौड़ो।", "target_gbm": "वख जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत दौड़ो।", "target_gbm": "यख जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत दौड़ो।", "target_gbm": "कमरा भितर जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत दौड़ो।", "target_gbm": "घर का भैर जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत दौड़ो।", "target_gbm": "राति जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत दौड़ो।", "target_gbm": "घाम मा जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत दौड़ो।", "target_gbm": "एकाली जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत दौड़ो।", "target_gbm": "बिन बतै जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत दौड़ो।", "target_gbm": "तेज जन दौड़ा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत खोलो।", "target_gbm": "वख जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत खोलो।", "target_gbm": "यख जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत खोलो।", "target_gbm": "कमरा भितर जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत खोलो।", "target_gbm": "घर का भैर जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत खोलो।", "target_gbm": "राति जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत खोलो।", "target_gbm": "घाम मा जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत खोलो।", "target_gbm": "एकाली जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत खोलो।", "target_gbm": "बिन बतै जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत खोलो।", "target_gbm": "तेज जन खोला।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत बंद करो।", "target_gbm": "वख जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत बंद करो।", "target_gbm": "यख जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत बंद करो।", "target_gbm": "कमरा भितर जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत बंद करो।", "target_gbm": "घर का भैर जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत बंद करो।", "target_gbm": "राति जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत बंद करो।", "target_gbm": "घाम मा जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत बंद करो।", "target_gbm": "एकाली जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत बंद करो।", "target_gbm": "बिन बतै जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत बंद करो।", "target_gbm": "तेज जन बंद करा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "वहाँ मत भूलो।", "target_gbm": "वख जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "यहाँ मत भूलो।", "target_gbm": "यख जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "कमरे के अंदर मत भूलो।", "target_gbm": "कमरा भितर जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "घर के बाहर मत भूलो।", "target_gbm": "घर का भैर जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "रात को मत भूलो।", "target_gbm": "राति जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "धूप में मत भूलो।", "target_gbm": "घाम मा जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "अकेले मत भूलो।", "target_gbm": "एकाली जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "बिना बताए मत भूलो।", "target_gbm": "बिन बतै जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "तेज आवाज में मत भूलो।", "target_gbm": "तेज जन बिसरा।", "category": "prohibitive_imperative", "rule": "anti_calque_mat_to_jan"}
+{"source_hi": "मैंने खाना देखा।", "target_gbm": "मैन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी देखा।", "target_gbm": "मैन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय देखा।", "target_gbm": "मैन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब देखा।", "target_gbm": "मैन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना सुना।", "target_gbm": "मैन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी सुना।", "target_gbm": "मैन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय सुना।", "target_gbm": "मैन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब सुना।", "target_gbm": "मैन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना कहा।", "target_gbm": "मैन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी कहा।", "target_gbm": "मैन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय कहा।", "target_gbm": "मैन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब कहा।", "target_gbm": "मैन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना खाया।", "target_gbm": "मैन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी खाया।", "target_gbm": "मैन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय खाया।", "target_gbm": "मैन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब खाया।", "target_gbm": "मैन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना पिया।", "target_gbm": "मैन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी पिया।", "target_gbm": "मैन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय पिया।", "target_gbm": "मैन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब पिया।", "target_gbm": "मैन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना पढ़ा।", "target_gbm": "मैन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी पढ़ा।", "target_gbm": "मैन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय पढ़ा।", "target_gbm": "मैन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब पढ़ा।", "target_gbm": "मैन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना लिखा।", "target_gbm": "मैन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी लिखा।", "target_gbm": "मैन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय लिखा।", "target_gbm": "मैन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब लिखा।", "target_gbm": "मैन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना खरीदा।", "target_gbm": "मैन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी खरीदा।", "target_gbm": "मैन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय खरीदा।", "target_gbm": "मैन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब खरीदा।", "target_gbm": "मैन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना बेचा।", "target_gbm": "मैन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी बेचा।", "target_gbm": "मैन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय बेचा।", "target_gbm": "मैन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब बेचा।", "target_gbm": "मैन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना बनाया।", "target_gbm": "मैन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी बनाया।", "target_gbm": "मैन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय बनाया।", "target_gbm": "मैन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब बनाया।", "target_gbm": "मैन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने खाना बुलाया।", "target_gbm": "मैन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने रोटी बुलाया।", "target_gbm": "मैन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने चाय बुलाया।", "target_gbm": "मैन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "मैंने किताब बुलाया।", "target_gbm": "मैन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना देखा।", "target_gbm": "तैन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी देखा।", "target_gbm": "तैन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय देखा।", "target_gbm": "तैन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब देखा।", "target_gbm": "तैन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना सुना।", "target_gbm": "तैन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी सुना।", "target_gbm": "तैन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय सुना।", "target_gbm": "तैन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब सुना।", "target_gbm": "तैन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना कहा।", "target_gbm": "तैन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी कहा।", "target_gbm": "तैन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय कहा।", "target_gbm": "तैन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब कहा।", "target_gbm": "तैन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना खाया।", "target_gbm": "तैन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी खाया।", "target_gbm": "तैन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय खाया।", "target_gbm": "तैन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब खाया।", "target_gbm": "तैन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना पिया।", "target_gbm": "तैन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी पिया।", "target_gbm": "तैन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय पिया।", "target_gbm": "तैन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब पिया।", "target_gbm": "तैन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना पढ़ा।", "target_gbm": "तैन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी पढ़ा।", "target_gbm": "तैन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय पढ़ा।", "target_gbm": "तैन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब पढ़ा।", "target_gbm": "तैन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना लिखा।", "target_gbm": "तैन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी लिखा।", "target_gbm": "तैन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय लिखा।", "target_gbm": "तैन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब लिखा।", "target_gbm": "तैन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना खरीदा।", "target_gbm": "तैन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी खरीदा।", "target_gbm": "तैन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय खरीदा।", "target_gbm": "तैन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब खरीदा।", "target_gbm": "तैन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना बेचा।", "target_gbm": "तैन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी बेचा।", "target_gbm": "तैन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय बेचा।", "target_gbm": "तैन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब बेचा।", "target_gbm": "तैन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना बनाया।", "target_gbm": "तैन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी बनाया।", "target_gbm": "तैन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय बनाया।", "target_gbm": "तैन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब बनाया।", "target_gbm": "तैन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने खाना बुलाया।", "target_gbm": "तैन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने रोटी बुलाया।", "target_gbm": "तैन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने चाय बुलाया।", "target_gbm": "तैन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तूने किताब बुलाया।", "target_gbm": "तैन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना देखा।", "target_gbm": "व्वैन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी देखा।", "target_gbm": "व्वैन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय देखा।", "target_gbm": "व्वैन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब देखा।", "target_gbm": "व्वैन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना सुना।", "target_gbm": "व्वैन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी सुना।", "target_gbm": "व्वैन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय सुना।", "target_gbm": "व्वैन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब सुना।", "target_gbm": "व्वैन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना कहा।", "target_gbm": "व्वैन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी कहा।", "target_gbm": "व्वैन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय कहा।", "target_gbm": "व्वैन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब कहा।", "target_gbm": "व्वैन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना खाया।", "target_gbm": "व्वैन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी खाया।", "target_gbm": "व्वैन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय खाया।", "target_gbm": "व्वैन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब खाया।", "target_gbm": "व्वैन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना पिया।", "target_gbm": "व्वैन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी पिया।", "target_gbm": "व्वैन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय पिया।", "target_gbm": "व्वैन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब पिया।", "target_gbm": "व्वैन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना पढ़ा।", "target_gbm": "व्वैन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी पढ़ा।", "target_gbm": "व्वैन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय पढ़ा।", "target_gbm": "व्वैन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब पढ़ा।", "target_gbm": "व्वैन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना लिखा।", "target_gbm": "व्वैन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी लिखा।", "target_gbm": "व्वैन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय लिखा।", "target_gbm": "व्वैन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब लिखा।", "target_gbm": "व्वैन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना खरीदा।", "target_gbm": "व्वैन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी खरीदा।", "target_gbm": "व्वैन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय खरीदा।", "target_gbm": "व्वैन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब खरीदा।", "target_gbm": "व्वैन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना बेचा।", "target_gbm": "व्वैन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी बेचा।", "target_gbm": "व्वैन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय बेचा।", "target_gbm": "व्वैन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब बेचा।", "target_gbm": "व्वैन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना बनाया।", "target_gbm": "व्वैन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी बनाया।", "target_gbm": "व्वैन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय बनाया।", "target_gbm": "व्वैन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब बनाया।", "target_gbm": "व्वैन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने खाना बुलाया।", "target_gbm": "व्वैन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने रोटी बुलाया।", "target_gbm": "व्वैन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने चाय बुलाया।", "target_gbm": "व्वैन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उसने किताब बुलाया।", "target_gbm": "व्वैन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना देखा।", "target_gbm": "हमन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी देखा।", "target_gbm": "हमन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय देखा।", "target_gbm": "हमन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब देखा।", "target_gbm": "हमन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना सुना।", "target_gbm": "हमन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी सुना।", "target_gbm": "हमन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय सुना।", "target_gbm": "हमन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब सुना।", "target_gbm": "हमन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना कहा।", "target_gbm": "हमन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी कहा।", "target_gbm": "हमन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय कहा।", "target_gbm": "हमन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब कहा।", "target_gbm": "हमन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना खाया।", "target_gbm": "हमन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी खाया।", "target_gbm": "हमन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय खाया।", "target_gbm": "हमन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब खाया।", "target_gbm": "हमन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना पिया।", "target_gbm": "हमन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी पिया।", "target_gbm": "हमन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय पिया।", "target_gbm": "हमन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब पिया।", "target_gbm": "हमन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना पढ़ा।", "target_gbm": "हमन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी पढ़ा।", "target_gbm": "हमन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय पढ़ा।", "target_gbm": "हमन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब पढ़ा।", "target_gbm": "हमन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना लिखा।", "target_gbm": "हमन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी लिखा।", "target_gbm": "हमन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय लिखा।", "target_gbm": "हमन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब लिखा।", "target_gbm": "हमन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना खरीदा।", "target_gbm": "हमन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी खरीदा।", "target_gbm": "हमन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय खरीदा।", "target_gbm": "हमन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब खरीदा।", "target_gbm": "हमन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना बेचा।", "target_gbm": "हमन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी बेचा।", "target_gbm": "हमन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय बेचा।", "target_gbm": "हमन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब बेचा।", "target_gbm": "हमन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना बनाया।", "target_gbm": "हमन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी बनाया।", "target_gbm": "हमन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय बनाया।", "target_gbm": "हमन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब बनाया।", "target_gbm": "हमन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने खाना बुलाया।", "target_gbm": "हमन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने रोटी बुलाया।", "target_gbm": "हमन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने चाय बुलाया।", "target_gbm": "हमन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "हमने किताब बुलाया।", "target_gbm": "हमन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना देखा।", "target_gbm": "तुमन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी देखा।", "target_gbm": "तुमन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय देखा।", "target_gbm": "तुमन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब देखा।", "target_gbm": "तुमन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना सुना।", "target_gbm": "तुमन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी सुना।", "target_gbm": "तुमन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय सुना।", "target_gbm": "तुमन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब सुना।", "target_gbm": "तुमन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना कहा।", "target_gbm": "तुमन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी कहा।", "target_gbm": "तुमन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय कहा।", "target_gbm": "तुमन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब कहा।", "target_gbm": "तुमन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना खाया।", "target_gbm": "तुमन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी खाया।", "target_gbm": "तुमन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय खाया।", "target_gbm": "तुमन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब खाया।", "target_gbm": "तुमन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना पिया।", "target_gbm": "तुमन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी पिया।", "target_gbm": "तुमन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय पिया।", "target_gbm": "तुमन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब पिया।", "target_gbm": "तुमन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना पढ़ा।", "target_gbm": "तुमन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी पढ़ा।", "target_gbm": "तुमन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय पढ़ा।", "target_gbm": "तुमन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब पढ़ा।", "target_gbm": "तुमन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना लिखा।", "target_gbm": "तुमन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी लिखा।", "target_gbm": "तुमन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय लिखा।", "target_gbm": "तुमन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब लिखा।", "target_gbm": "तुमन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना खरीदा।", "target_gbm": "तुमन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी खरीदा।", "target_gbm": "तुमन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय खरीदा।", "target_gbm": "तुमन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब खरीदा।", "target_gbm": "तुमन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना बेचा।", "target_gbm": "तुमन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी बेचा।", "target_gbm": "तुमन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय बेचा।", "target_gbm": "तुमन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब बेचा।", "target_gbm": "तुमन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना बनाया।", "target_gbm": "तुमन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी बनाया।", "target_gbm": "तुमन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय बनाया।", "target_gbm": "तुमन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब बनाया।", "target_gbm": "तुमन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने खाना बुलाया।", "target_gbm": "तुमन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने रोटी बुलाया।", "target_gbm": "तुमन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने चाय बुलाया।", "target_gbm": "तुमन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "तुमने किताब बुलाया।", "target_gbm": "तुमन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना देखा।", "target_gbm": "उन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी देखा।", "target_gbm": "उन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय देखा।", "target_gbm": "उन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब देखा।", "target_gbm": "उन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना सुना।", "target_gbm": "उन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी सुना।", "target_gbm": "उन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय सुना।", "target_gbm": "उन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब सुना।", "target_gbm": "उन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना कहा।", "target_gbm": "उन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी कहा।", "target_gbm": "उन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय कहा।", "target_gbm": "उन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब कहा।", "target_gbm": "उन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना खाया।", "target_gbm": "उन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी खाया।", "target_gbm": "उन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय खाया।", "target_gbm": "उन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब खाया।", "target_gbm": "उन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना पिया।", "target_gbm": "उन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी पिया।", "target_gbm": "उन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय पिया।", "target_gbm": "उन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब पिया।", "target_gbm": "उन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना पढ़ा।", "target_gbm": "उन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी पढ़ा।", "target_gbm": "उन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय पढ़ा।", "target_gbm": "उन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब पढ़ा।", "target_gbm": "उन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना लिखा।", "target_gbm": "उन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी लिखा।", "target_gbm": "उन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय लिखा।", "target_gbm": "उन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब लिखा।", "target_gbm": "उन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना खरीदा।", "target_gbm": "उन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी खरीदा।", "target_gbm": "उन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय खरीदा।", "target_gbm": "उन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब खरीदा।", "target_gbm": "उन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना बेचा।", "target_gbm": "उन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी बेचा।", "target_gbm": "उन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय बेचा।", "target_gbm": "उन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब बेचा।", "target_gbm": "उन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना बनाया।", "target_gbm": "उन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी बनाया।", "target_gbm": "उन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय बनाया।", "target_gbm": "उन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब बनाया।", "target_gbm": "उन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने खाना बुलाया।", "target_gbm": "उन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने रोटी बुलाया।", "target_gbm": "उन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने चाय बुलाया।", "target_gbm": "उन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "उन्होंने किताब बुलाया।", "target_gbm": "उन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना देखा।", "target_gbm": "रामन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी देखा।", "target_gbm": "रामन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय देखा।", "target_gbm": "रामन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब देखा।", "target_gbm": "रामन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना सुना।", "target_gbm": "रामन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी सुना।", "target_gbm": "रामन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय सुना।", "target_gbm": "रामन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब सुना।", "target_gbm": "रामन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना कहा।", "target_gbm": "रामन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी कहा।", "target_gbm": "रामन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय कहा।", "target_gbm": "रामन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब कहा।", "target_gbm": "रामन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना खाया।", "target_gbm": "रामन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी खाया।", "target_gbm": "रामन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय खाया।", "target_gbm": "रामन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब खाया।", "target_gbm": "रामन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना पिया।", "target_gbm": "रामन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी पिया।", "target_gbm": "रामन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय पिया।", "target_gbm": "रामन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब पिया।", "target_gbm": "रामन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना पढ़ा।", "target_gbm": "रामन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी पढ़ा।", "target_gbm": "रामन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय पढ़ा।", "target_gbm": "रामन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब पढ़ा।", "target_gbm": "रामन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना लिखा।", "target_gbm": "रामन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी लिखा।", "target_gbm": "रामन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय लिखा।", "target_gbm": "रामन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब लिखा।", "target_gbm": "रामन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना खरीदा।", "target_gbm": "रामन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी खरीदा।", "target_gbm": "रामन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय खरीदा।", "target_gbm": "रामन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब खरीदा।", "target_gbm": "रामन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना बेचा।", "target_gbm": "रामन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी बेचा।", "target_gbm": "रामन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय बेचा।", "target_gbm": "रामन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब बेचा।", "target_gbm": "रामन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना बनाया।", "target_gbm": "रामन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी बनाया।", "target_gbm": "रामन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय बनाया।", "target_gbm": "रामन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब बनाया।", "target_gbm": "रामन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने खाना बुलाया।", "target_gbm": "रामन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने रोटी बुलाया।", "target_gbm": "रामन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने चाय बुलाया।", "target_gbm": "रामन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "राम ने किताब बुलाया।", "target_gbm": "रामन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना देखा।", "target_gbm": "सुरेशन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी देखा।", "target_gbm": "सुरेशन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय देखा।", "target_gbm": "सुरेशन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब देखा।", "target_gbm": "सुरेशन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना सुना।", "target_gbm": "सुरेशन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी सुना।", "target_gbm": "सुरेशन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय सुना।", "target_gbm": "सुरेशन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब सुना।", "target_gbm": "सुरेशन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना कहा।", "target_gbm": "सुरेशन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी कहा।", "target_gbm": "सुरेशन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय कहा।", "target_gbm": "सुरेशन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब कहा।", "target_gbm": "सुरेशन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना खाया।", "target_gbm": "सुरेशन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी खाया।", "target_gbm": "सुरेशन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय खाया।", "target_gbm": "सुरेशन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब खाया।", "target_gbm": "सुरेशन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना पिया।", "target_gbm": "सुरेशन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी पिया।", "target_gbm": "सुरेशन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय पिया।", "target_gbm": "सुरेशन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब पिया।", "target_gbm": "सुरेशन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना पढ़ा।", "target_gbm": "सुरेशन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी पढ़ा।", "target_gbm": "सुरेशन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय पढ़ा।", "target_gbm": "सुरेशन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब पढ़ा।", "target_gbm": "सुरेशन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना लिखा।", "target_gbm": "सुरेशन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी लिखा।", "target_gbm": "सुरेशन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय लिखा।", "target_gbm": "सुरेशन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब लिखा।", "target_gbm": "सुरेशन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना खरीदा।", "target_gbm": "सुरेशन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी खरीदा।", "target_gbm": "सुरेशन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय खरीदा।", "target_gbm": "सुरेशन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब खरीदा।", "target_gbm": "सुरेशन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना बेचा।", "target_gbm": "सुरेशन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी बेचा।", "target_gbm": "सुरेशन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय बेचा।", "target_gbm": "सुरेशन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब बेचा।", "target_gbm": "सुरेशन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना बनाया।", "target_gbm": "सुरेशन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी बनाया।", "target_gbm": "सुरेशन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय बनाया।", "target_gbm": "सुरेशन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब बनाया।", "target_gbm": "सुरेशन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने खाना बुलाया।", "target_gbm": "सुरेशन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने रोटी बुलाया।", "target_gbm": "सुरेशन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने चाय बुलाया।", "target_gbm": "सुरेशन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सुरेश ने किताब बुलाया।", "target_gbm": "सुरेशन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना देखा।", "target_gbm": "बुबान खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी देखा।", "target_gbm": "बुबान रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय देखा।", "target_gbm": "बुबान चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब देखा।", "target_gbm": "बुबान किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना सुना।", "target_gbm": "बुबान खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी सुना।", "target_gbm": "बुबान रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय सुना।", "target_gbm": "बुबान चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब सुना।", "target_gbm": "बुबान किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना कहा।", "target_gbm": "बुबान खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी कहा।", "target_gbm": "बुबान रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय कहा।", "target_gbm": "बुबान चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब कहा।", "target_gbm": "बुबान किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना खाया।", "target_gbm": "बुबान खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी खाया।", "target_gbm": "बुबान रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय खाया।", "target_gbm": "बुबान चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब खाया।", "target_gbm": "बुबान किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना पिया।", "target_gbm": "बुबान खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी पिया।", "target_gbm": "बुबान रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय पिया।", "target_gbm": "बुबान चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब पिया।", "target_gbm": "बुबान किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना पढ़ा।", "target_gbm": "बुबान खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी पढ़ा।", "target_gbm": "बुबान रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय पढ़ा।", "target_gbm": "बुबान चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब पढ़ा।", "target_gbm": "बुबान किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना लिखा।", "target_gbm": "बुबान खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी लिखा।", "target_gbm": "बुबान रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय लिखा।", "target_gbm": "बुबान चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब लिखा।", "target_gbm": "बुबान किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना खरीदा।", "target_gbm": "बुबान खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी खरीदा।", "target_gbm": "बुबान रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय खरीदा।", "target_gbm": "बुबान चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब खरीदा।", "target_gbm": "बुबान किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना बेचा।", "target_gbm": "बुबान खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी बेचा।", "target_gbm": "बुबान रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय बेचा।", "target_gbm": "बुबान चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब बेचा।", "target_gbm": "बुबान किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना बनाया।", "target_gbm": "बुबान खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी बनाया।", "target_gbm": "बुबान रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय बनाया।", "target_gbm": "बुबान चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब बनाया।", "target_gbm": "बुबान किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने खाना बुलाया।", "target_gbm": "बुबान खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने रोटी बुलाया।", "target_gbm": "बुबान रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने चाय बुलाया।", "target_gbm": "बुबान चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "पिताजी ने किताब बुलाया।", "target_gbm": "बुबान किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना देखा।", "target_gbm": "बौजीन खाणा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी देखा।", "target_gbm": "बौजीन रोटी देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय देखा।", "target_gbm": "बौजीन चा देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब देखा।", "target_gbm": "बौजीन किताब देखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना सुना।", "target_gbm": "बौजीन खाणा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी सुना।", "target_gbm": "बौजीन रोटी सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय सुना।", "target_gbm": "बौजीन चा सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब सुना।", "target_gbm": "बौजीन किताब सुणि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना कहा।", "target_gbm": "बौजीन खाणा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी कहा।", "target_gbm": "बौजीन रोटी बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय कहा।", "target_gbm": "बौजीन चा बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब कहा।", "target_gbm": "बौजीन किताब बोलि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना खाया।", "target_gbm": "बौजीन खाणा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी खाया।", "target_gbm": "बौजीन रोटी खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय खाया।", "target_gbm": "बौजीन चा खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब खाया।", "target_gbm": "बौजीन किताब खै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना पिया।", "target_gbm": "बौजीन खाणा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी पिया।", "target_gbm": "बौजीन रोटी पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय पिया।", "target_gbm": "बौजीन चा पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब पिया।", "target_gbm": "बौजीन किताब पि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना पढ़ा।", "target_gbm": "बौजीन खाणा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी पढ़ा।", "target_gbm": "बौजीन रोटी पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय पढ़ा।", "target_gbm": "बौजीन चा पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब पढ़ा।", "target_gbm": "बौजीन किताब पढ़ी।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना लिखा।", "target_gbm": "बौजीन खाणा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी लिखा।", "target_gbm": "बौजीन रोटी लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय लिखा।", "target_gbm": "बौजीन चा लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब लिखा।", "target_gbm": "बौजीन किताब लिखि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना खरीदा।", "target_gbm": "बौजीन खाणा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी खरीदा।", "target_gbm": "बौजीन रोटी मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय खरीदा।", "target_gbm": "बौजीन चा मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब खरीदा।", "target_gbm": "बौजीन किताब मोळ लि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना बेचा।", "target_gbm": "बौजीन खाणा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी बेचा।", "target_gbm": "बौजीन रोटी बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय बेचा।", "target_gbm": "बौजीन चा बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब बेचा।", "target_gbm": "बौजीन किताब बेचि।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना बनाया।", "target_gbm": "बौजीन खाणा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी बनाया।", "target_gbm": "बौजीन रोटी बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय बनाया।", "target_gbm": "बौजीन चा बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब बनाया।", "target_gbm": "बौजीन किताब बणै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने खाना बुलाया।", "target_gbm": "बौजीन खाणा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने रोटी बुलाया।", "target_gbm": "बौजीन रोटी बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने चाय बुलाया।", "target_gbm": "बौजीन चा बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "माँ ने किताब बुलाया।", "target_gbm": "बौजीन किताब बुलै।", "category": "case_ergative", "rule": "fused_ergative_na"}
+{"source_hi": "सूरज रोज पूर्व से निकलता है।", "target_gbm": "घाम रोज पूर्व बटि उग्गद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "सूरज हमेशा पूर्व से निकलता है।", "target_gbm": "घाम सदानि पूर्व बटि उग्गद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "सूरज कभी-कभी पूर्व से निकलता है।", "target_gbm": "घाम कभि-कभि पूर्व बटि उग्गद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "सूरज सुबह-सुबह पूर्व से निकलता है।", "target_gbm": "घाम ब्याळि-ब्याळि पूर्व बटि उग्गद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "सूरज शाम को पूर्व से निकलता है।", "target_gbm": "घाम ब्याखुलि पूर्व बटि उग्गद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "नदी रोज पहाड़ से बहती है।", "target_gbm": "गाड़ रोज डांडा बटि बग्गदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "नदी हमेशा पहाड़ से बहती है।", "target_gbm": "गाड़ सदानि डांडा बटि बग्गदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "नदी कभी-कभी पहाड़ से बहती है।", "target_gbm": "गाड़ कभि-कभि डांडा बटि बग्गदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "नदी सुबह-सुबह पहाड़ से बहती है।", "target_gbm": "गाड़ ब्याळि-ब्याळि डांडा बटि बग्गदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "नदी शाम को पहाड़ से बहती है।", "target_gbm": "गाड़ ब्याखुलि डांडा बटि बग्गदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "गाय रोज खेत में चरती है।", "target_gbm": "गौ रोज डोखरा मा चर्दि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "गाय हमेशा खेत में चरती है।", "target_gbm": "गौ सदानि डोखरा मा चर्दि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "गाय कभी-कभी खेत में चरती है।", "target_gbm": "गौ कभि-कभि डोखरा मा चर्दि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "गाय सुबह-सुबह खेत में चरती है।", "target_gbm": "गौ ब्याळि-ब्याळि डोखरा मा चर्दि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "गाय शाम को खेत में चरती है।", "target_gbm": "गौ ब्याखुलि डोखरा मा चर्दि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "बच्चे रोज शाम को खेलते हैं।", "target_gbm": "नौना रोज ब्याखुलि खेलदान।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "बच्चे हमेशा शाम को खेलते हैं।", "target_gbm": "नौना सदानि ब्याखुलि खेलदान।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "बच्चे कभी-कभी शाम को खेलते हैं।", "target_gbm": "नौना कभि-कभि ब्याखुलि खेलदान।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "बच्चे सुबह-सुबह शाम को खेलते हैं।", "target_gbm": "नौना ब्याळि-ब्याळि ब्याखुलि खेलदान।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "बच्चे शाम को शाम को खेलते हैं।", "target_gbm": "नौना ब्याखुलि ब्याखुलि खेलदान।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़की रोज सुबह गाती है।", "target_gbm": "नौनी रोज ब्याळि गांदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़की हमेशा सुबह गाती है।", "target_gbm": "नौनी सदानि ब्याळि गांदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़की कभी-कभी सुबह गाती है।", "target_gbm": "नौनी कभि-कभि ब्याळि गांदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़की सुबह-सुबह सुबह गाती है।", "target_gbm": "नौनी ब्याळि-ब्याळि ब्याळि गांदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़की शाम को सुबह गाती है।", "target_gbm": "नौनी ब्याखुलि ब्याळि गांदि।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़का रोज स्कूल जाता है।", "target_gbm": "नौन्याळ रोज स्कूल जांद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़का हमेशा स्कूल जाता है।", "target_gbm": "नौन्याळ सदानि स्कूल जांद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़का कभी-कभी स्कूल जाता है।", "target_gbm": "नौन्याळ कभि-कभि स्कूल जांद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़का सुबह-सुबह स्कूल जाता है।", "target_gbm": "नौन्याळ ब्याळि-ब्याळि स्कूल जांद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "लड़का शाम को स्कूल जाता है।", "target_gbm": "नौन्याळ ब्याखुलि स्कूल जांद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "किसान रोज खेत में काम करता है।", "target_gbm": "किसान रोज डोखरा मा काम करद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "किसान हमेशा खेत में काम करता है।", "target_gbm": "किसान सदानि डोखरा मा काम करद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "किसान कभी-कभी खेत में काम करता है।", "target_gbm": "किसान कभि-कभि डोखरा मा काम करद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "किसान सुबह-सुबह खेत में काम करता है।", "target_gbm": "किसान ब्याळि-ब्याळि डोखरा मा काम करद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "किसान शाम को खेत में काम करता है।", "target_gbm": "किसान ब्याखुलि डोखरा मा काम करद।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "चिड़ियाँ रोज घोंसले में रहती हैं।", "target_gbm": "चिड़ियां रोज कुड़ मा रौंदिन।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "चिड़ियाँ हमेशा घोंसले में रहती हैं।", "target_gbm": "चिड़ियां सदानि कुड़ मा रौंदिन।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "चिड़ियाँ कभी-कभी घोंसले में रहती हैं।", "target_gbm": "चिड़ियां कभि-कभि कुड़ मा रौंदिन।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "चिड़ियाँ सुबह-सुबह घोंसले में रहती हैं।", "target_gbm": "चिड़ियां ब्याळि-ब्याळि कुड़ मा रौंदिन।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}
+{"source_hi": "चिड़ियाँ शाम को घोंसले में रहती हैं।", "target_gbm": "चिड़ियां ब्याखुलि कुड़ मा रौंदिन।", "category": "habitual_zero_copula", "rule": "habitual_zero_copula_ban_cha"}

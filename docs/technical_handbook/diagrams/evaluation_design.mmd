@@ -1,0 +1,23 @@
+flowchart TB
+  MODEL["Candidate checkpoint"] --> IN["In-domain held-out split"]
+  MODEL --> OOD["Independent IndicGenBench / native hidden test"]
+  MODEL --> STRESS["Targeted linguistic stress suites"]
+  COPY["Copy-input baseline"] --> SCORE["Comparable scorecard"]
+  IN --> SCORE
+  OOD --> SCORE
+  STRESS --> SCORE
+  SCORE --> AUTO["BLEU · chrF++ · exact match\ncopy · number · script · grammar flags"]
+  SCORE --> HUMAN["Blinded native review\nadequacy · fluency · dialect · entities"]
+  AUTO --> DECIDE{"Release gate"}
+  HUMAN --> DECIDE
+  DECIDE -->|"all thresholds + provenance valid"| RELEASE["Versioned research release"]
+  DECIDE -->|"otherwise"| ITERATE["Error taxonomy → data fix → retrain"]
+
+  classDef data fill:#eef3ff,stroke:#5473b8,color:#17264b;
+  classDef metric fill:#fff8dc,stroke:#c59b22,color:#473b17;
+  classDef good fill:#eaf7f1,stroke:#26846b,color:#173f35;
+  classDef bad fill:#fff0ed,stroke:#d55c4b,color:#47221c;
+  class MODEL,IN,OOD,STRESS,COPY data;
+  class SCORE,AUTO,HUMAN,DECIDE metric;
+  class RELEASE good;
+  class ITERATE bad;

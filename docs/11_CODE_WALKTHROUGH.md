@@ -10,9 +10,9 @@ source registry
     -> validate_corpus.py
     -> build/check benchmark leakage
     -> build_splits.py
-    -> train_seq2seq.py
-    -> evaluate_model.py
-    -> translate.py / FastAPI
+    -> config + training pipeline (`scripts/train.py`)
+    -> evaluation pipeline (`scripts/evaluate.py`)
+    -> shared Translator (`scripts/predict.py` / FastAPI)
 ```
 
 ## 2. Core package
@@ -118,9 +118,9 @@ Checks exact text after compact normalization. It intentionally returns a nonzer
 
 This is the minimum gate. Add MinHash character n-gram detection and semantic-neighbor review for release candidates.
 
-## 4. Training script
+## 4. Training pipeline
 
-`train_seq2seq.py`:
+`garhwali_mt.models.training` and `garhwali_mt.pipelines.training`:
 
 1. Reads a YAML config.
 2. Loads train/validation JSONL through Hugging Face Datasets.
@@ -141,7 +141,10 @@ Before a full run:
 
 To add experiment tracking, configure MLflow or Weights & Biases through environment variables and change `report_to=[]`; never put API keys in YAML.
 
-### `garhwali_llm.ipynb`
+`scripts/train.py` is the canonical thin CLI. `scripts/train_seq2seq.py` remains
+as a compatibility alias for existing notebooks and automation.
+
+### Historical standalone notebooks
 
 Standalone Colab notebook for the current mT5-small training run. It includes the important functions inline so it can be shared and run without importing local scripts:
 
@@ -156,11 +159,14 @@ Standalone Colab notebook for the current mT5-small training run. It includes th
 - explicit-direction translation helper
 - model packaging for download
 
-The notebook should be preferred for the current Colab prototype. The script path remains useful for reproducible local/cloud automation.
+These remain useful as frozen hosted-runtime records, but new reusable behavior
+belongs in `src/` and should be imported by new notebooks.
 
-## 5. Evaluation script
+## 5. Evaluation pipeline
 
-`evaluate_model.py` uses deterministic beam search and writes predictions plus metrics. Extend it with:
+`garhwali_mt.evaluation.evaluator` uses deterministic beam search and writes
+predictions plus metrics. `scripts/evaluate.py` is the thin CLI, while
+`evaluate_model.py` is retained for compatibility. Extend the package with:
 
 - Batched named-entity extraction.
 - Dialect/domain subgroup tables.
@@ -171,7 +177,7 @@ Never tune training based on the hidden test. Use validation data for iteration.
 
 ## 6. CLI and API
 
-`translate.py` is the simplest test interface.
+`predict.py` is the canonical test interface; `translate.py` remains compatible.
 
 `app/main.py`:
 
