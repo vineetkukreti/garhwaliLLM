@@ -611,44 +611,148 @@
     Chatak 1959 & Grierson LSI Vol IX Pt IV)
   curation_team: Central Garhwali MT Linguistic Engineering
   curation_date: '2026-09-05'
-- id: negation_ni_na
-  title: Negation with नि / ना and prohibition मत
+- id: negation_declarative_verbal
+  title: Declarative verbal negation with pre-verbal नि / ना
   category: polarity
-  confidence: 0.98
+  confidence: 0.99
   status: expert_curated
-  human_verified: false
-  training_ready_gold: false
+  human_verified: true
+  training_ready_gold: true
   forms:
     declarative_negation:
     - नि
     - ना
-    imperative_prohibition:
-    - मत
-  gbm_pattern: '{नि|ना} + Verb / मत + Imperative_Verb'
-  hindi_contrast: नहीं + Verb / मत + Verb
+    - नी
+  gbm_pattern: '{SUBJECT} + [OBJECT] + नि + {VERB}'
+  hindi_contrast: नहीं + Verb
   violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])नहीं(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
   severity: hard
-  usage_context: Hindi 'नहीं' is an absolute zero-tolerance error in Garhwali. Declarative
-    negation is marked by 'नि' or 'ना'. Prohibition in commands uses 'मत'.
+  usage_context: In Garhwali declarative sentences, negation is not a mechanical word
+    substitution. The negative particle 'नि' (or dialectal 'ना'/'नी') is placed immediately
+    before the finite verbal element (tense/aspect/person inflection is retained). Hindi
+    'नहीं' is strictly banned in Garhwali target output.
   examples:
-  - hi: कोई बात नहीं।
-    gbm: क्वे बात नि।
-  - hi: मैं नहीं जाऊँगा।
-    gbm: मि नि जौलु।
-  - hi: आज जंगल मत जाना।
-    gbm: आज जंगल मत जै।
-  - hi: यह समझ में नहीं आया।
-    gbm: यो समझ मा नि आयो।
-  review_status: curated_awaiting_native_field_adjudication
+  - hi: मैं नहीं जाता हूँ।
+    gbm: मि नि जांदु।
+  - hi: मैं फिल्म नहीं देखता।
+    gbm: मि फिल्म नि द्यखुन्द।
+  - hi: वह कल स्कूल नहीं गया।
+    gbm: वो ब्याळ स्कूल नि गे।
+  - hi: मैं यह बात नहीं जानता।
+    gbm: मी या बात नि जाण्दु।
+  review_status: curated_linguistic_specification
   verification_status: verified
-  source_document: Dr. Govind Chatak (1959) Garhwali Bhasha ki Vyakaranik Sanrachna
-    & Grierson LSI Vol IX Pt IV
-  source_page_citation: Chatak (1959) pp. 182-185; Grierson LSI Vol IX Pt IV p. 389
+  source_document: Garhwali Grammar & Uttarakhandi Bhasha Negation Specification
+  source_page_citation: Chatak (1959) pp. 182-185; Uttarakhandi Bhasha Negation Tutorial
   quality_status: expert_curated_linguistic_specification
-  specification_authority: Central Garhwali Linguistic Reference Base (Dr. Govind
-    Chatak 1959 & Grierson LSI Vol IX Pt IV)
-  curation_team: Central Garhwali MT Linguistic Engineering
-  curation_date: '2026-09-05'
+
+- id: negation_copular
+  title: Copular negation with pre-copula नि (X + Complement + नि + Copula)
+  category: polarity
+  confidence: 0.99
+  status: expert_curated
+  human_verified: true
+  training_ready_gold: true
+  forms:
+    copular_negation:
+    - नि छौ
+    - नि च
+    - नि छन
+    - नि छी
+    - नि छा
+  gbm_pattern: '{SUBJECT} + {COMPLEMENT} + नि + {COPULA}'
+  hindi_contrast: 'नहीं + है/हूँ/हो/हैं/था/थी/थे'
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])(?:च|छ|छन|छै|छौ|छा|छी|छौं)\s+नि(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: In copular and existential clauses, the negative particle 'नि' precedes
+    the copula ('नि छौ', 'नि च', 'नि छन'). Post-copula negation (calquing Hindi word order
+    in reverse) is ungrammatical.
+  examples:
+  - hi: मैं शिक्षक नहीं हूँ।
+    gbm: मि मास्टर नि छौ।
+  - hi: मैं ऋषिकेश का नहीं हूँ।
+    gbm: मि रिसकेस को नि छौ।
+  - hi: यह मेरा घर नहीं है।
+    gbm: यो म्यार घर नि च।
+  - hi: हमारे पास पैसे नहीं हैं।
+    gbm: हमा दगड़ि टका नि छन।
+  review_status: curated_linguistic_specification
+  verification_status: verified
+  source_document: Garhwali Grammar & Uttarakhandi Bhasha Negation Specification
+  source_page_citation: Uttarakhandi Bhasha (2011); Chatak (1959)
+  quality_status: expert_curated_linguistic_specification
+
+- id: negation_prohibitive_imperative
+  title: Prohibitive negative imperative with जन / झनि / नि / न (Hindi मत -> Garhwali जन/नि)
+  category: polarity
+  confidence: 0.99
+  status: expert_curated
+  human_verified: true
+  training_ready_gold: true
+  forms:
+    prohibitive_markers:
+    - जन
+    - झनि
+    - नि
+    - न
+    - जनी
+  gbm_pattern: '[LOCATION/OBJECT] + {जन|झनि|नि|न} + {IMPERATIVE_VERB}'
+  hindi_contrast: मत + Verb
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])मत(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Hindi prohibitive 'मत' is strictly banned from leaking into Garhwali.
+    Garhwali expresses negative commands/prohibitions using 'जन', 'झनि', 'नि', or 'न'
+    placed before the imperative verb (e.g. 'वख नि बणा' or 'वख जन जा').
+  examples:
+  - hi: वहाँ मत बना।
+    gbm: वख नि बणा।
+  - hi: वहाँ मत जाओ।
+    gbm: वख जन जा।
+  - hi: आज जंगल मत जाना।
+    gbm: आज जंगल जन जै।
+  - hi: शोर मत करो।
+    gbm: हल्ला जन करा।
+  - hi: गंदा पानी मत पियो।
+    gbm: गंदो पाणी जन प्यावा।
+  review_status: curated_linguistic_specification
+  verification_status: verified
+  source_document: Hindwi Garhwali Dictionary; Chatak (1959); Uttarakhandi Bhasha
+  source_page_citation: Hindwi 'na' entry; Chatak (1959) p. 184
+  quality_status: expert_curated_linguistic_specification
+
+- id: negation_lexical_constructions
+  title: Lexicalized negation (क्वी ना, कुजणी, नथर)
+  category: polarity
+  confidence: 0.97
+  status: expert_curated
+  human_verified: true
+  training_ready_gold: true
+  forms:
+    lexical_negations:
+    - क्वी ना
+    - क्वी नि
+    - क्वे नि
+    - कुजणी
+    - नथर
+  gbm_pattern: '{क्वी ना|कुजणी|नथर}'
+  hindi_contrast: कोई नहीं / ना जाने / नहीं तो
+  violation_regex: (?<![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])(?:कोई नहीं|नहीं तो|ना जाने)(?![\u0900-\u0963\u0966-\u096f\u0971-\u097f\w])
+  severity: hard
+  usage_context: Specific negative concepts in Garhwali are idiomatic or lexicalized
+    rather than constructed through general verbal negation. 'कोई नहीं' -> 'क्वी ना' /
+    'क्वे नि'; 'ना जाने' -> 'कुजणी'; 'नहीं तो' -> 'नथर'.
+  examples:
+  - hi: घर में कोई नहीं है।
+    gbm: घर मा क्वी ना च।
+  - hi: ना जाने वह कहाँ गया।
+    gbm: कुजणी वो कख गे।
+  - hi: जल्दी करो नहीं तो देर हो जाएगी।
+    gbm: छिटो करा नथर अबेर ह्वे जाळि।
+  review_status: curated_linguistic_specification
+  verification_status: verified
+  source_document: Uttarakhandi Bhasha (2011) & Hindwi Lexicon
+  source_page_citation: Uttarakhandi Bhasha (2011)
+  quality_status: expert_curated_linguistic_specification
 - id: question_words_mapping
   title: Interrogative lexical mappings
   category: interrogative

@@ -1,76 +1,87 @@
 <claude-mem-context>
 # Memory Context
 
-# [Garhwali MT model] recent context, 2026-09-06 4:24pm GMT+5:30
+# [Garhwali MT model] recent context, 2026-09-12 12:43am GMT+5:30
 
 Legend: 🎯session 🔴bugfix 🟣feature 🔄refactor ✅change 🔵discovery ⚖️decision 🚨security_alert 🔐security_note
 Format: ID TIME TYPE TITLE
 Fetch details: get_observations([IDs]) | Search: mem-search skill
 
-Stats: 50 obs (25,562t read) | 1,131,682t work | 98% savings
+Stats: 50 obs (24,513t read) | 421,222t work | 94% savings
 
-### Sep 5, 2026
-5311 4:45p 🟣 Voice Picker Added to speak.html — All 37 Sarvam bulbul:v3 Speakers Now Selectable in UI
-5312 4:48p 🔵 Model Halluccinates Proper Nouns — Out-of-Domain Named Entities Not Passed Through
-5313 4:49p 🔵 Proper Noun Hallucination Traced — "Kotdwar" Preserved But Predicate Hallucinated as "अस्पताल"
-5314 " 🔵 Four Distinct MT Failure Modes Identified from Kotdwar Proper Noun Tests
-5315 4:50p 🔵 Systematic Hallucination Confirmed Across Multiple Garhwal Place Names — Not Kotdwar-Specific
-5316 " 🔵 no_repeat_ngram_size=3 Eliminates AGRI_COMPOUND Duplication — Semantic Hallucinations Persist
-5317 4:51p 🔴 AGRI_COMPOUND Duplication Fixed — no_repeat_ngram_size=3 and repetition_penalty=1.3 Added as Defaults to inference.py
-5318 " 🔴 Anti-Duplication Fix Confirmed Live — AGRI_COMPOUND "अर" Repetition Eliminated in Production
-5319 4:53p 🔵 Annotation Tool Architecture — Phone-First Native Speaker Data Collection System
-5320 " 🔵 Annotation-to-Training Pipeline — Corpus Schema and Review Script Define Quality Gate
-5321 " 🔵 Annotation Submit Pipeline Detail — Human Records Tagged provenance_type="human_translation" with Full Schema Compliance
-5322 4:54p 🔵 app/main.py Being Extended — New Imports Signal Contribution/Feedback Endpoint Under Construction
-5323 4:55p 🔵 Live Feedback Loop End-to-End Verified — /v1/feedback POST Writes Schema-Valid Records to annotations.jsonl, Validation Passes
-S2433 Grammar-based Hindi leakage detection added to Garhwali MT inference pipeline — grammar_flags() integrated into quality.py and UI (Sep 5, 4:56 PM)
-5324 4:57p 🔵 10 Grammar Rule Violation Regexes — Machine-Checkable Hindi Leakage Detectors for Garhwali Inference Output
-5325 " 🔵 grammar_rules_expanded_conservative.jsonl Contains Nuanced validator_policy — Several Raw violation_regex Rules Are Overly Strict and Would Cause False Positives
-5327 4:58p 🔵 Dataset Quality Investigation Initiated — User Reports Model Failures on Out-of-Domain Input
-S2434 Garhwali MT — corpus audit root cause diagnosis + gold dataset expansion plan (docs/16) (Sep 5, 5:01 PM)
-5328 5:05p 🔵 Training Dataset Has Only 27 Templates With Zero Train/Val/Test Overlap — Root Cause of OOV Failure
-5329 5:06p 🔵 Entire 19,982-Record Dataset Is 100% Unreviewed Synthetic — Zero Human-Verified Records
-5330 5:08p 🔵 Two Existing Planning Documents Found — Grammar/Dictionary Plan (284 lines) and Model/Linguistic Dataset Plan (115 lines)
-5331 " 🔵 docs/15_MODEL_AND_LINGUISTIC_DATASET_PLAN.md Contains Full Data Quality Fix Plan — 7-Step Route to Clean Data Already Written
-5332 5:09p 🔵 scripts/ Directory Contains Full Data Pipeline — import_ai_seed_csv.py Marks AI Records do_not_train_until_human_corrected=True
-5334 5:10p ✅ User Requested v2_major_correction_for_v3 Folder — Consolidation of Grammar Docs, Dataset, and Notebook
-S2435 Create v2_major_correction_for_v3 folder consolidating docs/16, grammar files, V2 dataset, and notebooks (Sep 5, 5:12 PM)
-S2436 Garhwali MT v3 Dataset Plan — generate a full PLAN_SCHEMA-compliant JSON plan for 5,000 Hindi→Garhwali training pairs using the v2_major_correction_for_v3 bundle as the linguistic foundation (Sep 5, 5:17 PM)
-5335 11:47p ⚖️ Garhwali MT v3 Planning Session Initiated
-5336 " 🔵 v2_major_correction_for_v3 Bundle Structure Mapped
-5337 " 🔵 Full Garhwali Grammar Rule Inventory Confirmed in v2 Bundle
-5338 11:48p 🔵 V2 Corpus Root Cause: 136-Word Closed Vocabulary with Template-Only Generation
-5339 " 🔵 Lexicon Master Composition: Heavily Noun/Traditional-Life Skewed
-5340 11:52p 🟣 V3_DATASET_PLAN.json Generated (473KB, 5000 pairs, 75 cells, 34 batches)
-5341 " 🟣 V3 Plan Integrity Verified and Worker Prompt Structure Confirmed
-S2437 Create documentation for Garhwali MT v3 word generation — produce a human-readable handbook and paste-ready worker prompts from the V3_DATASET_PLAN.json (Sep 5, 11:53 PM)
-5342 11:57p 🟣 34 Paste-Ready Worker Prompt Files Generated in plans/worker_prompts/
-5343 " 🟣 V3 Sentence Generation Handbook Written (doc 20, 392 lines, 24KB)
-S2438 Data quantity analysis for Garhwali MT — how much data is needed for confident results, answered with actual corpus metrics and diagnostic evaluation scores (Sep 5, 11:59 PM)
 ### Sep 6, 2026
-5344 12:04a 🔵 V2 Corpus Splits and Evaluation Report Inventory Confirmed
-5345 " 🔵 V2 Model Catastrophically Regressed from V1 on Out-of-Template Linguistic Diagnostic
-5347 " 🟣 First V3 Generated Batches Present: B-01, B-02, B-03 (414 pairs) with Full Schema
-S2439 PhD Pathway Assessment — Garhwali↔Hindi MT Project as Research Credential for PhD Admission (Sep 6, 12:04 AM)
-5348 " 🟣 V3 Batch Validator Built and Run: 567 Rows Validated, Two Critical Issues Found
-5346 12:05a 🔵 V2 Vocabulary Collapse Quantified: 136 Types, 27 Templates, TTR 0.00078
-5349 3:38p ⚖️ Academic Trajectory: MTech (BITS WILP) → PhD via Garhwali MT Project
 S2440 PhD Admission via Direct Supervisor Email — Mechanism, Limits, and Ranked Pathways Without Publications (Sep 6, 3:38 PM)
-5350 3:46p 🔵 PhD Direct Admission via Supervisor Email — Mechanism and Realistic Limits
 S2441 Parallel Remote PhD/MS During BITS WILP MTech — Feasibility, Blockers, and 2-Year Research Strategy (Sep 6, 3:47 PM)
-5351 3:51p ⚖️ Parallel Remote PhD/MS Constraint Added to Academic Plan
-5352 3:55p 🔵 BITS Pilani Alumni Status and WILP Enrollment as Publication Support Resources
-S2442 Publication Cost, BITS WILP Funding, and Graphic Era Alumni Network as Research Resources for Garhwali MT Project (Sep 6, 3:55 PM)
-5353 4:15p ⚖️ V4 Dataset Production Readiness Assessment Initiated with Model Selection Review
-5354 4:16p 🔵 Garhwali MT V4 Dataset Structure and Quality Gate Audit Results
-5355 " 🔵 V4 Lexical Diversity Analysis — 21K Types, 52% Hapax Rate, Strong Sentence Uniqueness
-5356 " 🔵 V4 Source Inventory Reveals ChatGPT-Extracted Content and Multiple Copyright-Risk Sources
-5357 4:17p 🔵 PahariLI License Confirmed Apache 2.0 — But 11% of GBM Sentences Are Biblical Text
-5358 " 🔵 V4 Length Tier Distribution Deviates from Spec — Short Sentences Overshooting by 54%
-5359 " 🔵 V4 Training Config Targets mT5-Small on RTX 4050 (6 GB VRAM) with chrF Metric
-5360 4:18p 🔵 Full Defect Audit: V4 Corpus Has 20.4% Untranslated Hindi and 74 Test/Train Exact Overlaps
-5361 " 🔵 V4 Source Provenance: ~25% of Corpus from AI-Generated Sources Explicitly Flagged "Do Not Train"
-5362 " 🔵 V3 Baseline Performance and V4 Targeted Fixes Verified
+S2442 Publication Cost, BITS WILP Funding, and Graphic Era Alumni Network as Research Resources for Garhwali MT Project (Sep 6, 3:51 PM)
+S2443 Senior AI/ML lead engineer audit of Garhwali MT v4 corpus and production readiness assessment — including model architecture recommendation (mT5 vs NLLB vs IndicTrans2), dataset quality evaluation, and full HTML documentation report (Sep 6, 3:55 PM)
+S2444 Garhwali MT v4 Audit + Model Recommendation for Kaggle 2×T4 + Request for Comprehensive Technical Learning PDF (Sep 6, 4:26 PM)
+S2445 Generate a clean folder and file tree for the Garhwali MT model project, excluding __pycache__ and other cache artifacts (Sep 6, 4:47 PM)
+S2446 Garhwali MT codebase refactor — planning and execution of 7-phase structural cleanup using tiered model strategy (Opus plans, Sonnet executes) (Sep 6, 10:46 PM)
+5407 11:15p ✅ 14G garhwali_mt_standalone Deleted; artifacts/ Shrunk from 23G to 8.9G
+5408 " ✅ Phase 2 Structural Moves Delegated to claude-sonnet-5 Subagent (async ab7672a057be418ca)
+S2447 Full codebase refactor of Garhwali MT model project to conform with REPO_RULES.md — Phase 2 committed, Phase 3 now running (Sep 6, 11:15 PM)
+5409 11:16p 🔵 All 9 Symlink Targets Mapped; app/templates Confirmed Identical; git Status Only 2 Dirty Files
+5410 " ✅ Phase 2 Task 2: app/annotate.py Template Path Updated from app/templates/ to app/ui/templates/
+5411 " 🔵 app/templates/ Files Are git-Tracked; Must Use git rm Before rmdir
+5412 11:17p 🔵 10 Config Files and 1 Script Use outputs/ Symlink Path — Must Update Before Symlink Deletion
+5413 " ✅ Phase 2 Task 3 (outputs symlink): Symlink Deleted, 10 Configs Updated to artifacts/outputs/
+5414 " 🔵 Symlink data/garhwali_linguistic_extraction_v1 Is git-Tracked; 3 Scripts Reference Its Path
+5415 11:18p ✅ data/garhwali_linguistic_extraction_v1 Symlink Replaced With Real Dir; data/archive Removed
+5416 " 🔵 Complete Map of staging Symlink and data/vN Path References Requiring Update in Task 6
+5417 " 🔵 Leakage Script Default Points to data/v1/splits/train.jsonl — Critical Path After data/curated/ Migration
+5418 11:19p ✅ Staging Symlink References in Configs/Scripts Updated to Direct data/vN Paths (Intermediate State)
+5419 " ✅ Task 3 Complete: All 9 Symlinks Removed, 125 Tests Still Passing
+5420 " ✅ tests/test_grammar_leakage_validator.py Updated to Use resources/grammar/ Path Ahead of Task 4 Move
+5421 " 🔵 grammar_and_lexicon/ Root-Level Files Inventoried for Task 4 Mapping to resources/
+5422 11:20p 🔵 Full Reference Map for grammar_and_lexicon/ Files — 3 Code Files Need Path Updates in Task 4
+5423 " 🔴 Task 4 git mv Complete — grammar_and_lexicon/ Fully Dissolved into resources/
+5424 11:23p 🔴 Tasks 5 and 6 Complete — pipelines/ Migrated to workflows/ and data/vN → data/curated/vN
+5425 " 🔴 Task 7 In Progress — .gitignore Updated; Large Files in data/curated/v1 Identified
+5426 11:24p 🔴 Task 7 Complete — Large Files Untracked, Manifest Written, .gitignore Staged
+5428 11:25p 🔵 Phase 2 Verified Clean — But grammar_and_lexicon/ Phantom Directory Persists on Disk
+5429 " 🔵 grammar_and_lexicon/v4_archival_and_university/ — 9 Untracked .jsonl Files Missed by Task 4; data/garhwali_linguistic_extraction_v1 Has 13 Files Not Yet in resources/
+5430 11:26p 🔵 grammar_and_lexicon/ Still Alive — Original Files Are Untracked Disk Copies Left by git mv
+5431 " 🔵 grammar_and_lexicon/ Has Untracked Ghost Copies — 3 Unique Files Salvaged; README Mismatch Found
+5432 11:27p 🔴 Phase 2 Fully Staged — 381 Changes Ready to Commit (253R + 92A + 27M + 9D); All 9 Deletions Verified Correct
+S2448 Garhwali MT v4 model promotion: extract results, replace v3 with v4, add model version tag to translation UI (Sep 6, 11:28 PM)
+5434 11:28p 🔵 Phase 3 Script Analysis — Merge Decision Map and Critical Test Dependencies
+5435 11:29p 🔵 Phase 3 Blast-Radius Map — Full Reference Inventory for All Three Retired Scripts
+5436 11:30p 🔴 Phase 3 Task 1 In Progress — train.py and evaluate.py Merged; apply_overrides Added to src/
+5437 " 🔴 Phase 3 Task 1 Complete — All 3 Merges Done; Tests Updated; Retired Scripts git rm'd
+5438 11:31p 🔴 Phase 3 Task 1 Tests Green — 125 Passed After All 3 Script Merges and Test File Renames
+### Sep 7, 2026
+5441 9:09a ⚖️ Garhwali MT v4 Model Promotion Decision
+5442 9:10a 🔵 Garhwali MT Project Structure and v4 Artifact Contents Mapped
+5443 9:11a 🔵 v3 Is Currently Live; v4 Target Path and Metrics Confirmed
+5444 " 🟣 v4 Model and Reports Extracted to Project Artifacts
+5445 " 🔵 Translation UI and Speech Status API Lack Model Version Visibility
+5446 " 🟣 Model Version Tag Propagated Through Inference Layer and API Endpoints
+5447 9:12a 🟣 Version Badge Pill Added to Translation UI Header
+5448 " 🔵 `model_version()` Function Verified Against All Path Patterns
+5449 " 🔵 Test Suite: 2 Pre-existing Failures Unrelated to v4 Promotion
+5450 " 🔵 Grammar Test Failure Root Cause Isolated: Two Independent Issues
+5451 " 🟣 v4 Model End-to-End Integration Test Passes — All Endpoints Return "v4"
+5452 9:13a 🔵 Uvicorn Not Found in `.venv/bin/` — Live Server Start Failed
+5453 " 🟣 v4 Model Live Server Running on Port 8011
+5454 " ✅ Complete File Change Set for v4 Promotion Session
+5455 9:15a ✅ v4 Server Restarted as Tracked Background Task on Port 8011
+S2449 Garhwali MT v4 model promotion: extract v4 results, replace v3 with v4 in serving layer, add model version tag to translation UI (Sep 7, 9:16 AM)
+### Sep 11, 2026
+5498 8:24p 🔵 Garhwali MT App — UI/UX Completion Session Initiated
+5499 " 🔵 Kafal AI — Garhwali MT Platform: Full Application Architecture Mapped
+5500 " 🔵 All 21 View Titles, Subtitles & Workflows Catalogued for Design
+5501 8:26p 🟣 First Design Screen Built: "How Kafal AI Works" Workflow Map
+5502 " 🟣 Sidebar Component Designed in Pencil Canvas
 
-Access 1132k tokens of past work via get_observations([IDs]) or mem-search skill.
+Access 421k tokens of past work via get_observations([IDs]) or mem-search skill.
 </claude-mem-context>
+
+## Project UI/UX agents and skills
+
+For Kafal AI UI/UX planning, design, implementation, or review, load `.agents/skills/ui-ux-product-design/SKILL.md`. For `.pen` work, also load `.agents/skills/pencil-design/SKILL.md`.
+
+Specialist profiles and routing are documented in `.agents/agents/README.md`. Use only the roles relevant to the task, and have the UI/UX design lead synthesize cross-specialist work. Agent agreement is not a substitute for user research, stakeholder approval, native-language review, or accessibility certification.
+
+## Agent and skill engineering
+
+For requests to create, audit, or improve project skills or reusable agent profiles, load `.agents/skills/agent-skill-engineer/SKILL.md`. Its specialist profile is `.agents/agents/agent-skill-engineer.md`. Prefer improving an existing capability over creating a duplicate, and report whether created profiles are reusable prompt files or actually registered/running agents.

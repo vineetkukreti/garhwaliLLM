@@ -3,73 +3,88 @@
   "tasks": [
     {
       "label": "start_all",
-      "detail": "Ctrl+Shift+B \u2014 translator UI + API and the annotation server, on auto-selected free ports",
-      "type": "shell",
-      "command": ".venv/bin/python scripts/dev_up.py",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "detail": "Ctrl+Shift+B — Launch Unified Frontend (Vite) and Backend (FastAPI) in separate split terminals and open UI",
+      "dependsOn": [
+        "start_backend",
+        "start_frontend"
+      ],
+      "dependsOrder": "parallel",
       "group": {
         "kind": "build",
         "isDefault": true
       },
-      "presentation": {
-        "echo": true,
-        "reveal": "always",
-        "focus": true,
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": [],
-      "runOptions": {
-        "instanceLimit": 1
-      }
+      "problemMatcher": []
     },
     {
-      "label": "start_translator",
-      "detail": "Translator UI + API only (no annotation server)",
+      "label": "start_backend",
+      "detail": "Unified FastAPI Backend Server (port 8000) with auto-reload and live logs",
       "type": "shell",
-      "command": ".venv/bin/python scripts/dev_up.py --only translator",
+      "command": ".venv/bin/python backend/run_server.py --host 0.0.0.0 --port 8000 --reload",
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONPATH": "src:backend"
+        }
       },
+      "isBackground": true,
       "presentation": {
         "echo": true,
         "reveal": "always",
-        "focus": true,
-        "panel": "dedicated",
+        "focus": false,
+        "panel": "new",
+        "group": "servers",
         "clear": true
       },
-      "problemMatcher": [],
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*Starting Garhwali MT.*|.*Uvicorn running.*",
+          "endsPattern": ".*Application startup complete.*|.*Uvicorn running.*"
+        }
+      },
       "runOptions": {
         "instanceLimit": 1
       }
     },
     {
-      "label": "start_annotate",
-      "detail": "Annotation server only",
+      "label": "start_frontend",
+      "detail": "Unified React UI (Vite dev server) with auto-open browser & live logs",
       "type": "shell",
-      "command": ".venv/bin/python scripts/dev_up.py --only annotate --no-browser",
+      "command": "npm run dev:open",
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/frontend"
       },
+      "isBackground": true,
       "presentation": {
         "echo": true,
         "reveal": "always",
         "focus": true,
-        "panel": "dedicated",
+        "panel": "new",
+        "group": "servers",
         "clear": true
       },
-      "problemMatcher": [],
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*VITE.*|.*ready in.*",
+          "endsPattern": ".*Local:.*|.*ready in.*"
+        }
+      },
       "runOptions": {
         "instanceLimit": 1
       }
     },
     {
-      "label": "start_all_lan",
-      "detail": "Expose on the LAN (0.0.0.0). Note: microphone needs localhost or https.",
+      "label": "start_unified_multiplexed",
+      "detail": "Single-terminal launcher: python scripts/dev_up.py",
       "type": "shell",
-      "command": ".venv/bin/python scripts/dev_up.py --host 0.0.0.0 --no-browser",
+      "command": ".venv/bin/python scripts/dev_up.py",
       "options": {
         "cwd": "${workspaceFolder}"
       },

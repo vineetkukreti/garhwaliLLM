@@ -1,30 +1,28 @@
 [
-  // Frontend: Annotation UI on port 8000
+  // Frontend: Unified React UI (Vite)
   {
     "label": "start_frontend",
-    "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.annotate:app --host 0.0.0.0 --port 8000 --reload",
+    "command": "cd frontend && npm run dev:open",
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": true,
     "allow_concurrent_runs": false,
     "reveal": "always"
   },
 
-  // Backend: Translation API on port 8001
+  // Backend: Unified FastAPI Server
   {
     "label": "start_backend",
-    "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload",
+    "command": "PYTHONPATH=src:backend .venv/bin/python backend/run_server.py --host 0.0.0.0 --port 8000 --reload",
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": true,
     "allow_concurrent_runs": false,
     "reveal": "always"
   },
 
-  // All-in-one: frontend + backend in parallel, then model warm-up check.
-  // Bound to Ctrl+Shift+B via ~/.config/zed/keymap.json
-  // Set GARHWALI_MODEL_PATH to your checkpoint before running.
+  // All-in-one: Unified dev servers launcher (bound to Ctrl+Shift+B via keymap.json)
   {
     "label": "start_all",
-    "command": "PYTHONPATH=src .venv/bin/python -m uvicorn app.annotate:app --host 0.0.0.0 --port 8000 --reload & PYTHONPATH=src .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload & echo '' && echo '>>> Frontend : http://localhost:8000' && echo '>>> API      : http://localhost:8001/docs' && echo '>>> Waiting 6s for model...' && sleep 6 && curl -sf http://localhost:8001/ready && echo ' Model ready!' || echo ' Model not loaded (is GARHWALI_MODEL_PATH set?)'; wait",
+    "command": ".venv/bin/python scripts/dev_up.py",
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": true,
     "allow_concurrent_runs": false,

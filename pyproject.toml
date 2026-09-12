@@ -31,7 +31,7 @@ dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "backend"]
 testpaths = ["tests"]
 
 [tool.ruff]

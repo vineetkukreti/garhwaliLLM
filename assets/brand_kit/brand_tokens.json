@@ -1,0 +1,40 @@
+{
+  "brand_name": "\u0915afal AI",
+  "tokens": {
+    "himalayan_pine": {
+      "hex": "#1B4332",
+      "rgb": "27, 67, 50",
+      "usage": "Primary brand, typography, emblem base"
+    },
+    "alpine_spruce": {
+      "hex": "#081C15",
+      "rgb": "8, 28, 21",
+      "usage": "Dark background stops, high contrast text"
+    },
+    "mountain_mint": {
+      "hex": "#52B788",
+      "rgb": "82, 183, 136",
+      "usage": "Active badges, borders, gradients"
+    },
+    "kafal_crimson": {
+      "hex": "#C84B31",
+      "rgb": "200, 75, 49",
+      "usage": "Berry accent, notifications, focus states"
+    },
+    "berry_ruby": {
+      "hex": "#E63946",
+      "rgb": "230, 57, 70",
+      "usage": "Vibrant berry highlight"
+    },
+    "snow_crest": {
+      "hex": "#FFFFFF",
+      "rgb": "255, 255, 255",
+      "usage": "Clean white, glyph foreground"
+    },
+    "slate_ink": {
+      "hex": "#17352B",
+      "rgb": "23, 53, 43",
+      "usage": "Body text, metadata"
+    }
+  }
+}

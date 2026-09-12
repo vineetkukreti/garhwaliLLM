@@ -1,0 +1,47 @@
+{
+  "count": 2852,
+  "sample_size": 2852,
+  "seed": 13,
+  "model_dir": "outputs/mt5-small-v4-production/best",
+  "model_type": "mt5",
+  "revision": "main",
+  "device": "cuda",
+  "fp16": false,
+  "num_beams": 4,
+  "overall": {
+    "sacrebleu": 84.38677419347182,
+    "chrf++": 91.6508843825144,
+    "exact_match_pct": 66.12903225806451
+  },
+  "by_direction": {
+    "hi-gbm": {
+      "sacrebleu": 82.13971495166253,
+      "chrf++": 90.69757936061215,
+      "exact_match_pct": 64.02524544179524
+    },
+    "gbm-hi": {
+      "sacrebleu": 86.44984471226786,
+      "chrf++": 92.55080005099836,
+      "exact_match_pct": 68.2328190743338
+    }
+  },
+  "by_rule": {},
+  "grammar_compliance_pct": 92.43,
+  "mean_latency_ms": 84.78890017706904,
+  "warning_counts": {
+    "grammar:conjunctive_participle": 2,
+    "grammar:copula_past": 1,
+    "grammar:copula_present": 17,
+    "grammar:future_hindi": 8,
+    "grammar:habitual_aspect": 6,
+    "grammar:past_perfective": 2,
+    "grammar:postposition_dative": 28,
+    "grammar:postposition_genitive": 26,
+    "grammar:postposition_locative": 13,
+    "grammar:pronouns_personal": 24,
+    "grammar:question_words": 1,
+    "numbers_changed": 4,
+    "source_copy": 49
+  },
+  "sacrebleu_version": "2.6.0"
+}

@@ -39,24 +39,41 @@ def _dev_word(*tokens: str) -> re.Pattern:
 
 
 # ==============================================================================
-# GATE 1: PROHIBITION GATE
+# GATE 1: NEGATION & PROHIBITION GATE
 # ==============================================================================
-# Rule: Source 'मत' MUST map to 'जन' or 'झनि' (or dialectal 'जनी').
-# Target 'मत' is strictly banned in Garhwali under all circumstances.
+# Rule 1: Leaked Hindi 'नहीं' and 'मत' are strictly banned in Garhwali target.
+# Rule 2: Hindi prohibitive 'मत' MUST map to Garhwali prohibitive/negative particles:
+#         'जन', 'झनि', 'जनी', 'नि', 'नी', 'न', or 'ना' before the imperative verb.
+# Rule 3: Hindi declarative 'नहीं' MUST map to Garhwali negative particles ('नि', 'नी', 'ना', 'न')
+#         or lexical negative expressions ('क्वी ना', 'क्वे नि', 'कुजणी', 'नथर').
+# Rule 4: 'नि' precedes the verbal or copular element ('नि + VERB', 'नि + COPULA').
 _RE_HIN_PROHIB = _dev_word("मत")
 _RE_GBM_PROHIB_LEAK = _dev_word("मत")
-_RE_GBM_PROHIB_REQUIRED = _dev_word("जन", "झनि", "जनी")
+_RE_GBM_PROHIB_REQUIRED = _dev_word("जन", "झनि", "जनी", "नि", "नी", "न", "ना")
 
-def check_gate1_prohibition(source_hi: str, target_gbm: str) -> List[str]:
+_RE_HIN_NAHI = _dev_word("नहीं", "नही")
+_RE_GBM_NAHI_LEAK = _dev_word("नहीं", "नही")
+_RE_GBM_NEG_REQUIRED = _dev_word("नि", "नी", "ना", "न", "जन", "झनि", "जनी", "नथर", "कुजणी")
+
+def check_gate1_prohibition(source_hi: str, target_gbm: str, is_proverb_or_idiom: bool = False) -> List[str]:
     violations = []
     # Check 1: Target contains banned Hindi 'मत'
     if _RE_GBM_PROHIB_LEAK.search(target_gbm):
         violations.append("GATE1_FAIL: Leaked Hindi 'मत' in Garhwali target")
+
+    # Check 2: Target contains banned Hindi 'नहीं'
+    if _RE_GBM_NAHI_LEAK.search(target_gbm):
+        violations.append("GATE1_FAIL: Leaked Hindi 'नहीं' in Garhwali target")
     
-    # Check 2: If Hindi has prohibitive 'मत', Garhwali MUST have 'जन' or 'झनि'
-    if _RE_HIN_PROHIB.search(source_hi):
+    # Check 3: If Hindi has prohibitive 'मत', Garhwali MUST have a valid prohibitive/negative marker
+    if _RE_HIN_PROHIB.search(source_hi) and not is_proverb_or_idiom:
         if not _RE_GBM_PROHIB_REQUIRED.search(target_gbm):
-            violations.append("GATE1_FAIL: Source contains prohibitive 'मत' but Garhwali target lacks 'जन/झनि'")
+            violations.append("GATE1_FAIL: Source contains prohibitive 'मत' but Garhwali target lacks 'जन/झनि/नि/न'")
+            
+    # Check 4: If Hindi has declarative 'नहीं', Garhwali MUST have a negative particle or lexical negation
+    if _RE_HIN_NAHI.search(source_hi) and not is_proverb_or_idiom:
+        if not _RE_GBM_NEG_REQUIRED.search(target_gbm):
+            violations.append("GATE1_FAIL: Source contains 'नहीं' but Garhwali target lacks Garhwali negation ('नि/ना/न/क्वी ना')")
     
     return violations
 
@@ -283,7 +300,8 @@ def validate_pair(
     target_lang: str = "gbm",
     min_ratio: float = 0.85,
     max_ratio: float = 1.25,
-    ratio_mode: str = "either"
+    ratio_mode: str = "either",
+    is_proverb_or_idiom: bool = False
 ) -> List[str]:
     """
     Validates a parallel text pair against the 6 Quality Gates.
@@ -308,7 +326,7 @@ def validate_pair(
         target_gbm = t_norm
 
     violations: List[str] = []
-    violations.extend(check_gate1_prohibition(source_hi, target_gbm))
+    violations.extend(check_gate1_prohibition(source_hi, target_gbm, is_proverb_or_idiom=is_proverb_or_idiom))
     violations.extend(check_gate2_ergative(source_hi, target_gbm))
     violations.extend(check_gate3_habitual_copula(source_hi, target_gbm))
     violations.extend(check_gate4_currency(source_hi, target_gbm))
@@ -377,7 +395,8 @@ def validate_record(
     except Exception as e:
         return [f"FAIL: Schema extraction error: {str(e)}"]
         
-    return validate_pair(s_text, t_text, s_lang, t_lang, min_ratio, max_ratio, ratio_mode=ratio_mode)
+    is_proverb_or_idiom = record.get("domain") in ("idioms_proverbs", "idiom", "proverb")
+    return validate_pair(s_text, t_text, s_lang, t_lang, min_ratio, max_ratio, ratio_mode=ratio_mode, is_proverb_or_idiom=is_proverb_or_idiom)
 
 
 # ==============================================================================

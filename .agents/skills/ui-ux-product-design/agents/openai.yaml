@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kafal AI UI/UX Product Design"
+  short_description: "Design and review accessible Kafal AI interfaces"
+  default_prompt: "Use $ui-ux-product-design to design or review this Kafal AI interface with clear rationale and verification."
+policy:
+  allow_implicit_invocation: true

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import re
 import time
 from pathlib import Path
 
@@ -14,9 +16,23 @@ from .normalization import normalize_text
 from .quality import grammar_flags, output_warnings
 
 
+def model_version(model_path: str | Path) -> str:
+    """Human-readable corpus/model version tag for the loaded checkpoint.
+
+    Explicit ``GARHWALI_MODEL_VERSION`` wins; otherwise the tag is read off the
+    checkpoint directory name (``.../mt5-small-v4-production/best`` -> ``v4``).
+    """
+    override = os.getenv("GARHWALI_MODEL_VERSION")
+    if override:
+        return override
+    match = re.search(r"[-/](v\d+(?:\.\d+)?)\b", str(model_path))
+    return match.group(1) if match else "unversioned"
+
+
 class Translator:
     def __init__(self, model_path: str | Path, *, device: str | None = None) -> None:
         self.model_path = str(model_path)
+        self.model_version = model_version(model_path)
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         self.tokenizer = load_tokenizer(self.model_path, model_type="mt5")
         self.model = load_model(self.model_path)
@@ -61,7 +77,7 @@ class Translator:
             "translation": prediction,
             "source_lang": source_lang,
             "target_lang": target_lang,
-            "model_version": Path(self.model_path).name,
+            "model_version": self.model_version,
             "warnings": output_warnings(normalized, prediction, target_lang),
             "grammar_flags": grammar_flags(prediction, target_lang),
             "latency_ms": round(latency_ms, 2),
