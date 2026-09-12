@@ -41,14 +41,41 @@ speech = speech_module
 translator = engine.translator or deps.translator
 generation_lock = deps.generation_lock
 
-@app.get("/")
-def root_index():
-    return {
-        "platform": settings.app_name,
-        "version": settings.version,
-        "docs": "/docs",
-        "health": "/health",
-        "status": "online"
-    }
+# Serve Frontend SPA if built dist exists
+from pathlib import Path
+from fastapi import HTTPException
+from starlette.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+dist_dir = PROJECT_ROOT / "frontend" / "dist"
+
+if dist_dir.is_dir() and (dist_dir / "index.html").is_file():
+    assets_dir = dist_dir / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+    @app.get("/")
+    async def serve_root():
+        return FileResponse(dist_dir / "index.html")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        if full_path.startswith(("v1", "docs", "redoc", "health", "openapi.json")):
+            raise HTTPException(status_code=404, detail="Not Found")
+        target = dist_dir / full_path
+        if target.is_file():
+            return FileResponse(target)
+        return FileResponse(dist_dir / "index.html")
+else:
+    @app.get("/")
+    def root_index():
+        return {
+            "platform": settings.app_name,
+            "version": settings.version,
+            "docs": "/docs",
+            "health": "/health",
+            "status": "online"
+        }
 
 __all__ = ["app", "speech", "translator", "generation_lock"]

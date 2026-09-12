@@ -1,7 +1,0 @@
-<script>
-var q=new URLSearchParams(location.search);
-localStorage.setItem('kafal-theme', q.get('t')||'system');
-sessionStorage.setItem('kafal-workspace-session','authenticated');
-sessionStorage.setItem('kafal-user-role','admin');
-location.replace('/'+(q.get('r')||''));
-</script>
