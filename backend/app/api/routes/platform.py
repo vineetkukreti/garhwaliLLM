@@ -1,6 +1,7 @@
 """Persistence endpoints shared by the Kafal AI application screens."""
 from datetime import datetime, timezone
-from fastapi import APIRouter
+from typing import Optional
+from fastapi import APIRouter, Query
 from ...models.schemas import UIStateUpsert
 from ...repository.review_repo import review_repo
 
@@ -32,5 +33,20 @@ def save_ui_state(screen: str, body: UIStateUpsert):
     return {"ok": True, "screen": screen, "updated_at": now}
 
 @router.get("/audit")
-def audit(limit: int = 100):
-    return list(review_repo.database.audit_events.find({}, {"_id": 0}).sort("occurred_at", -1).limit(min(max(limit, 1), 500)))
+def audit(
+    search: Optional[str] = Query(None, description="Search term in actor, action, or entity"),
+    action: Optional[str] = Query(None, description="Action filter"),
+    page: int = Query(1, ge=1, description="1-indexed page number"),
+    page_size: int = Query(25, ge=1, le=200, description="Events per page"),
+    limit: Optional[int] = Query(None, ge=1, le=500),
+    skip: Optional[int] = Query(None, ge=0),
+):
+    """Retrieve paginated immutable audit events from MongoDB."""
+    return review_repo.get_audit_events(
+        search=search,
+        action=action,
+        page=page,
+        page_size=page_size,
+        limit=limit,
+        skip=skip,
+    )

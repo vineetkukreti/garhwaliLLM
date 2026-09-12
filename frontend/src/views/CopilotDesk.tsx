@@ -3,7 +3,7 @@ import { PageTitle } from '../components/common/PageTitle';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { GRAMMAR_RULES_DATA } from '../data/grammarRules';
-import { runGrammarLeakageDetector } from '../services/api';
+import { runGrammarLeakageDetector, fetchGrammarRules } from '../services/api';
 
 type Message = {
   role: 'user' | 'agent';
@@ -103,10 +103,16 @@ export const CopilotDesk: React.FC = () => {
   const [input, setInput] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
 
-  const ruleCount = useMemo(() => GRAMMAR_RULES_DATA.length, []);
+  const [rules, setRules] = useState(GRAMMAR_RULES_DATA);
+  React.useEffect(() => {
+    fetchGrammarRules().then((dbRules) => {
+      if (dbRules && dbRules.length > 0) setRules(dbRules);
+    });
+  }, []);
+  const ruleCount = useMemo(() => rules.length, [rules]);
   const hardCount = useMemo(
-    () => GRAMMAR_RULES_DATA.filter((r) => r.severity === 'hard').length,
-    []
+    () => rules.filter((r) => r.severity === 'hard').length,
+    [rules]
   );
 
   const send = (text: string) => {

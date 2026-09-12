@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 
 from pymongo import ASCENDING, DESCENDING, MongoClient
 
-URI = os.getenv("MONGO_URI", "mongodb://127.0.0.1:27117")
+URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 DB_NAME = os.getenv("MONGO_DATABASE", "garhwali_mt_platform")
 
 INDEXES = {

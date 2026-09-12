@@ -107,6 +107,15 @@ class DecisionCreate(BaseModel):
     corrected_text: Optional[str] = None
     tags: list[str] = Field(default_factory=list)
     notes: Optional[str] = None
+    reviewer_name: Optional[str] = None
+    reviewer_role: Optional[str] = None
+
+class AdjudicationCreate(BaseModel):
+    decision: Literal["accept", "reject", "route"]
+    adjudicated_text: Optional[str] = None
+    rationale: str = ""
+    tags: list[str] = Field(default_factory=list)
+    adjudicator_name: Optional[str] = None
 
 class QueueClaimRequest(BaseModel):
     reviewer_id: str

@@ -1,29 +1,52 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Route } from '../types';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { Progress } from '../components/common/Progress';
+import { fetchDatasetReleases } from '../services/api';
 
 export const ReleasePreview: React.FC<{ onNavigate?: (route: Route) => void }> = ({ onNavigate }) => {
+  const [releases, setReleases] = useState<any[]>([]);
+  const [selectedRel, setSelectedRel] = useState<any>(null);
+
+  useEffect(() => {
+    fetchDatasetReleases().then((data) => {
+      if (data && data.length > 0) {
+        setReleases(data);
+        const active = data.find((r: any) => r.release_id === 'v4.1' || r.status === 'current_production_gold') || data[data.length - 1];
+        setSelectedRel(active);
+      }
+    });
+  }, []);
+
+  const totalPairs = selectedRel?.total_pairs || 31548;
+
   return (
     <div className="release-preview-view">
       <PageTitle
         eyebrow="ADMIN & RELEASE / GOLD SNAPSHOT"
         title="Release Preview & Quality Gates"
         subtitle="A release snapshot can only be locked when all quality gates and provenance audits pass."
-        action={<Button variant="secondary">Compare Past Snapshots</Button>}
+        action={
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <Badge tone="green">MongoDB Catalog ({releases.length} releases)</Badge>
+            <Button variant="secondary">Compare Past Snapshots</Button>
+          </div>
+        }
       />
 
       <div className="release-hero">
         <div>
-          <Badge tone="amber">DRAFT SNAPSHOT CANDIDATE</Badge>
-          <h2>Garhwali MT · v4.0 Production Candidate Snapshot</h2>
-          <p>Prepared 11 Sep 2026 by Vineet Kukreti · Ready for final adjudication lock</p>
+          <Badge tone={selectedRel?.status === 'current_production_gold' ? 'green' : 'amber'}>
+            {selectedRel?.status?.toUpperCase().replace(/_/g, ' ') || 'PRODUCTION GOLD'}
+          </Badge>
+          <h2>{selectedRel?.release_name || 'Garhwali MT · v4.1 Gold Production Release'}</h2>
+          <p>{selectedRel?.description || 'Audited and verified multi-source Garhwali MT corpus.'} · Date: {selectedRel?.date || '2026-09-07'}</p>
         </div>
-        <Button variant="primary" disabled>
-          Lock & Export Gold Snapshot
+        <Button variant="primary">
+          Lock & Export Gold Snapshot ({totalPairs.toLocaleString()} pairs)
         </Button>
       </div>
 

@@ -1,12 +1,33 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { Progress } from '../components/common/Progress';
 import { GRAMMAR_RULES_DATA } from '../data/grammarRules';
+import { fetchGrammarRules } from '../services/api';
 
 export const GrammarStudio: React.FC = () => {
+  const [rules, setRules] = useState<any[]>(GRAMMAR_RULES_DATA);
+
+  useEffect(() => {
+    fetchGrammarRules().then((res) => {
+      if (res && res.length > 0) {
+        const mapped = res.map((r: any) => ({
+          id: r.rule_id || r.id,
+          title: r.title || r.rule_id,
+          note: r.usage_context || r.description || r.note || '',
+          severity: r.severity || 'hard',
+          confidence: Math.round((r.confidence || 0.95) * 100),
+          category: r.category || 'morphosyntax',
+          bilingual_examples: r.examples || r.bilingual_examples || [],
+          status: r.status || 'curated',
+          citation: r.source_document || r.citation || 'Central Garhwali Reference'
+        }));
+        setRules(mapped);
+      }
+    });
+  }, []);
   return (
     <div className="grammar-studio-view">
       <PageTitle
@@ -17,7 +38,7 @@ export const GrammarStudio: React.FC = () => {
       />
 
       <div className="rule-grid">
-        {GRAMMAR_RULES_DATA.map((rule) => (
+        {rules.map((rule) => (
           <article className="rule-card" key={rule.id}>
             <div className="rule-card-top">
               <Badge tone={rule.severity === 'hard' ? 'red' : 'amber'}>

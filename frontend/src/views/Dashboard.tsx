@@ -1,5 +1,5 @@
-import React from 'react';
-import { Route } from '../types';
+import React, { useState, useEffect } from 'react';
+import { Route, SpeechStatus } from '../types';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { StatCard } from '../components/common/StatCard';
@@ -7,19 +7,36 @@ import { Progress } from '../components/common/Progress';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import kafalIcon from '../assets/kafal_ai_icon.png';
+import { fetchBootstrapData, getSpeechStatus } from '../services/api';
 
 export const Dashboard: React.FC<{ onNavigate: (route: Route) => void }> = ({ onNavigate }) => {
   const role = (window.sessionStorage.getItem('kafal-user-role') as string) || 'admin';
+  const [metrics, setMetrics] = useState({
+    queue_count: 54,
+    adjudication_count: 2,
+    verified_gold_count: 2,
+    total_items: 58
+  });
+  const [speech, setSpeech] = useState<SpeechStatus | null>(null);
+
+  useEffect(() => {
+    fetchBootstrapData().then((res) => {
+      if (res && res.dashboard) {
+        setMetrics(res.dashboard);
+      }
+    });
+    getSpeechStatus().then(setSpeech);
+  }, []);
 
   return (
     <div className="dashboard-view">
       {role === 'explorer' && (
-        <div style={{ background: '#f0f7f3', border: '1px solid #bfdfcc', borderRadius: '12px', padding: '12px 18px', marginBottom: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+        <div style={{ background: 'var(--c-f0f7f3, #f0f7f3)', border: '1px solid var(--c-bfdfcc, #bfdfcc)', borderRadius: '12px', padding: '12px 18px', marginBottom: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--forest)' }} />
             <div>
               <strong style={{ fontSize: '13px', color: 'var(--forest)' }}>You are exploring in Community Explorer Mode</strong>
-              <span style={{ display: 'block', fontSize: '12px', color: '#4a5e55' }}>Read-only overview of the corpus, benchmarks, and Himalayan linguistic preservation metrics.</span>
+              <span style={{ display: 'block', fontSize: '12px', color: 'var(--c-4a5e55, #4a5e55)' }}>Read-only overview of the corpus, benchmarks, and Himalayan linguistic preservation metrics.</span>
             </div>
           </div>
           <Button variant="secondary" onClick={() => onNavigate('settings')}>
@@ -78,30 +95,30 @@ export const Dashboard: React.FC<{ onNavigate: (route: Route) => void }> = ({ on
       {/* Main Stat Grid */}
       <div className="stat-grid">
         <StatCard
-          label="My Review Queue"
-          value="8"
-          hint="5 sentence pairs · 3 lexemes"
+          label="Review Candidate Queue"
+          value={String(metrics.queue_count)}
+          hint={`${metrics.total_items} total items in platform queue`}
           tone="amber"
         />
         <StatCard
-          label="Corpus Verification"
-          value="74%"
-          hint="847 linguistic records reviewed"
+          label="Verified Gold Records"
+          value={String(metrics.verified_gold_count)}
+          hint="Adjudicated & pass quality gates"
           tone="green"
         >
-          <Progress value={74} tone="green" />
+          <Progress value={Math.round((metrics.verified_gold_count / Math.max(1, metrics.total_items)) * 100)} tone="green" />
         </StatCard>
         <StatCard
           label="Needs Adjudication"
-          value="2"
+          value={String(metrics.adjudication_count)}
           hint="Conflicting reviewer decisions"
-          tone="red"
+          tone={metrics.adjudication_count > 0 ? "red" : "green"}
         />
         <StatCard
           label="Active Model Checkpoint"
-          value="v4.0"
-          hint="IndicTrans2 (chrF++ 78.4, production)"
-          tone="green"
+          value={speech?.model_version ? speech.model_version.toUpperCase() : "V4.0"}
+          hint={speech?.model_loaded ? `Neural checkpoint loaded (${speech.device || 'cuda'})` : 'Model offline'}
+          tone={speech?.model_loaded ? "green" : "red"}
         />
       </div>
 

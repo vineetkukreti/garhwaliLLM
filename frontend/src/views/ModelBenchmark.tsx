@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
@@ -6,15 +6,102 @@ import { Badge } from '../components/common/Badge';
 import { StatCard } from '../components/common/StatCard';
 import { Progress } from '../components/common/Progress';
 import { Tag } from '../components/common/Tag';
-import { INITIAL_TEST_SUITES, INITIAL_DIAGNOSTIC_SUMMARY } from '../data/diagnosticSuites';
+import { Pagination } from '../components/common/Pagination';
+import { INITIAL_TEST_SUITES } from '../data/diagnosticSuites';
 import { DiagnosticTestCase, DiagnosticLevel } from '../types';
-import { translateText, runGrammarLeakageDetector } from '../services/api';
+import { translateText, runGrammarLeakageDetector, fetchDiagnosticSlices } from '../services/api';
+
+const LEVEL_PHENOMENON_MAP: Record<DiagnosticLevel, string | undefined> = {
+  all: undefined,
+  level_1_copula: 'copula',
+  level_2_aspect: 'aspect',
+  level_3_ergative: 'ergative',
+  level_4_postpositions: 'postposition',
+  level_5_proper_nouns: 'proper',
+  level_6_agri_compounds: 'agri'
+};
 
 export const ModelBenchmark: React.FC = () => {
   const [tests, setTests] = useState<DiagnosticTestCase[]>(INITIAL_TEST_SUITES);
+  const [dbBenchmarkLoaded, setDbBenchmarkLoaded] = useState(false);
   const [activeLevel, setActiveLevel] = useState<DiagnosticLevel>('all');
   const [isRunningAll, setIsRunningAll] = useState(false);
   const [currentRunningIndex, setCurrentRunningIndex] = useState<number | null>(null);
+
+  // Pagination state
+  const [page, setPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(6);
+  const [totalPages, setTotalPages] = useState<number>(1);
+  const [totalCount, setTotalCount] = useState<number>(INITIAL_TEST_SUITES.length);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsLoading(true);
+    const phenomenon = LEVEL_PHENOMENON_MAP[activeLevel];
+    fetchDiagnosticSlices(phenomenon, page, pageSize).then((res) => {
+      setIsLoading(false);
+      if (res && res.records && res.records.length > 0) {
+        setTotalCount(res.total);
+        setTotalPages(res.total_pages || Math.max(1, Math.ceil(res.total / pageSize)));
+        const mapped: DiagnosticTestCase[] = res.records.map((s: any, idx: number) => {
+          let level: DiagnosticLevel = 'level_1_copula';
+          let levelName = 'Level 1: Copula Concord';
+          if (s.slice_name?.includes('aspect') || s.slice_name?.includes('tense')) {
+            level = 'level_2_aspect';
+            levelName = 'Level 2: Aspect & Mood';
+          } else if (s.slice_name?.includes('ergative') || s.slice_name?.includes('case')) {
+            level = 'level_3_ergative';
+            levelName = 'Level 3: Ergative Alignment';
+          } else if (s.slice_name?.includes('postposition') || s.slice_name?.includes('clause')) {
+            level = 'level_4_postpositions';
+            levelName = 'Level 4: Postpositions & Concord';
+          } else if (s.slice_name?.includes('proper') || s.slice_name?.includes('honorific')) {
+            level = 'level_5_proper_nouns';
+            levelName = 'Level 5: Proper Nouns & Entities';
+          } else if (s.slice_name?.includes('agri') || s.slice_name?.includes('compound') || s.slice_name?.includes('adversarial')) {
+            level = 'level_6_agri_compounds';
+            levelName = 'Level 6: Agrarian & Folk Compounds';
+          }
+
+          return {
+            id: s.pair_id || `DIAG-${(page - 1) * pageSize + idx + 1}`,
+            level,
+            levelName,
+            category: (s.slice_name || s.domain || 'grammar').replace(/_/g, ' '),
+            targetRule: s.notes || `Diagnostic rule for ${s.slice_name}`,
+            commonFailureMode: 'Hindi leakage or morphological discord',
+            hindi: s.source_text_raw || s.source || '',
+            expectedGarhwali: s.target_text_raw || s.target || '',
+            status: 'untested'
+          };
+        });
+        setTests(mapped);
+        setDbBenchmarkLoaded(true);
+      } else if (res && res.records && res.records.length === 0) {
+        setTotalCount(0);
+        setTotalPages(1);
+        setTests([]);
+      } else {
+        // Local fallback when backend DB benchmark unavailable
+        const filtered = activeLevel === 'all'
+          ? INITIAL_TEST_SUITES
+          : INITIAL_TEST_SUITES.filter((t) => t.level === activeLevel);
+        setTotalCount(filtered.length);
+        setTotalPages(Math.max(1, Math.ceil(filtered.length / pageSize)));
+        const start = (page - 1) * pageSize;
+        setTests(filtered.slice(start, start + pageSize));
+      }
+    }).catch(() => {
+      setIsLoading(false);
+      const filtered = activeLevel === 'all'
+        ? INITIAL_TEST_SUITES
+        : INITIAL_TEST_SUITES.filter((t) => t.level === activeLevel);
+      setTotalCount(filtered.length);
+      setTotalPages(Math.max(1, Math.ceil(filtered.length / pageSize)));
+      const start = (page - 1) * pageSize;
+      setTests(filtered.slice(start, start + pageSize));
+    });
+  }, [activeLevel, page, pageSize]);
 
   // Compute live metrics
   const testedCount = tests.filter((t) => t.status && t.status !== 'untested').length;
@@ -46,6 +133,7 @@ export const ModelBenchmark: React.FC = () => {
 
   const runSingleTest = async (index: number) => {
     const test = tests[index];
+    if (!test) return;
     const res = await translateText(test.hindi, 'hi', 'gbm', 4);
     const flags = runGrammarLeakageDetector(res.translation);
     const chrF = calculateChrF(res.translation, test.expectedGarhwali);
@@ -87,12 +175,12 @@ export const ModelBenchmark: React.FC = () => {
           <Button
             variant="primary"
             onClick={handleRunAll}
-            disabled={isRunningAll}
+            disabled={isRunningAll || tests.length === 0}
           >
             {isRunningAll ? (
               <>Running Test {currentRunningIndex !== null ? currentRunningIndex + 1 : ''} / {tests.length}…</>
             ) : (
-              <>▶ Run All 18 Diagnostic Tests</>
+              <>▶ Run Page Diagnostics ({tests.length} items)</>
             )}
           </Button>
         }
@@ -129,8 +217,8 @@ export const ModelBenchmark: React.FC = () => {
 
         <StatCard
           label="Tested Checkpoint"
-          value="v3.0"
-          hint="mT5-small (6GB VRAM, beam=4)"
+          value="v4.0"
+          hint="IndicTrans2 / mT5 (6GB VRAM, beam=4)"
           tone="violet"
         />
       </div>
@@ -138,7 +226,7 @@ export const ModelBenchmark: React.FC = () => {
       {/* Capability Level Navigation Bar */}
       <div className="level-filter-bar">
         {[
-          { id: 'all', label: 'All Levels (18)' },
+          { id: 'all', label: 'All Levels' },
           { id: 'level_1_copula', label: 'Level 1: Copula' },
           { id: 'level_2_aspect', label: 'Level 2: Aspect' },
           { id: 'level_3_ergative', label: 'Level 3: Ergative' },
@@ -149,7 +237,10 @@ export const ModelBenchmark: React.FC = () => {
           <button
             key={lvl.id}
             className={`level-tab-btn ${activeLevel === lvl.id ? 'active' : ''}`}
-            onClick={() => setActiveLevel(lvl.id as DiagnosticLevel)}
+            onClick={() => {
+              setActiveLevel(lvl.id as DiagnosticLevel);
+              setPage(1);
+            }}
           >
             {lvl.label}
           </button>
@@ -158,17 +249,16 @@ export const ModelBenchmark: React.FC = () => {
 
       {/* Test Cases Table */}
       <Section
-        title={`Linguistic Test Suite · ${filteredTests.length} diagnostic items`}
+        title={`Linguistic Test Suite · ${totalCount} diagnostic items`}
         action={
           <span className="tested-meta">
-            {testedCount} / {tests.length} tests executed
+            {testedCount} / {tests.length} on page executed
           </span>
         }
       >
         <div className="benchmark-cards-list">
-          {filteredTests.map((test) => {
-            const originalIndex = tests.findIndex((t) => t.id === test.id);
-            const isCurrentlyRunning = currentRunningIndex === originalIndex;
+          {tests.map((test, index) => {
+            const isCurrentlyRunning = currentRunningIndex === index;
 
             return (
               <div
@@ -190,7 +280,7 @@ export const ModelBenchmark: React.FC = () => {
                     )}
                     <button
                       className="run-single-btn"
-                      onClick={() => runSingleTest(originalIndex)}
+                      onClick={() => runSingleTest(index)}
                       disabled={isRunningAll}
                     >
                       {isCurrentlyRunning ? 'Running…' : '▶ Run'}
@@ -234,6 +324,21 @@ export const ModelBenchmark: React.FC = () => {
             );
           })}
         </div>
+
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          pageSize={pageSize}
+          totalItems={totalCount}
+          pageSizeOptions={[6, 12, 18, 30]}
+          onPageChange={(newPage) => setPage(newPage)}
+          onPageSizeChange={(newSize) => {
+            setPageSize(newSize);
+            setPage(1);
+          }}
+          loading={isLoading}
+          itemName="diagnostic test cases"
+        />
       </Section>
     </div>
   );

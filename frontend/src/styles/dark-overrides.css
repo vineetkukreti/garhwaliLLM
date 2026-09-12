@@ -1,0 +1,84 @@
+/* Hand-written dark-theme corrections.
+   Loaded AFTER dark.css, which is machine-generated from main.css. Anything
+   that a mechanical light -> dark inversion gets wrong belongs here: rings and
+   glows (which invert to invisible black), raw media, and the handful of
+   places where a colour carries meaning rather than just tone. */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surface ramp, named so components can opt into it directly. */
+  --surface-base: #0c100f;
+  --surface-raised: #151b19;
+  --surface-overlay: #1c2422;
+  --surface-hover: #202927;
+}
+
+/* Focus affordances must stay visible; a black ring on a black page is not. */
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+  border-color: #4fa87f !important;
+  box-shadow: 0 0 0 3px rgba(79, 168, 127, 0.28) !important;
+}
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] a:focus-visible {
+  outline: 2px solid #6fc79c;
+  outline-offset: 2px;
+}
+
+/* Form controls: the generator only rewrites declarations that already carried
+   a colour, so controls that inherited UA styling need stating outright. */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background: var(--surface-overlay);
+  color: var(--ink);
+  border-color: #2f3d37;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #74837e;
+}
+html[data-theme="dark"] option {
+  background: var(--surface-overlay);
+  color: var(--ink);
+}
+
+/* Native widgets and scrollbars. */
+html[data-theme="dark"] ::-webkit-scrollbar-track { background: var(--surface-base); }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #2f3d37;
+  border-radius: 99px;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #3d4f47; }
+html[data-theme="dark"] ::selection { background: rgba(79, 168, 127, 0.32); color: #ffffff; }
+html[data-theme="dark"] hr { border-color: #2b382c; }
+
+/* Photographic assets and the logo are authored against a light ground: take
+   the glare off rather than leaving them as bright rectangles. */
+html[data-theme="dark"] .brand-logo-img,
+html[data-theme="dark"] .topbar-logo-img {
+  background: var(--surface-overlay);
+}
+html[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(0.92) contrast(1.02); }
+
+/* Status semantics stay themselves — inverting a "live" green into a pale mint
+   loses the signal the dot exists to carry. */
+html[data-theme="dark"] .status-indicator.online,
+html[data-theme="dark"] .workspace-dot {
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.16);
+}
+html[data-theme="dark"] .status-indicator.offline {
+  background: #f87171;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.16);
+}
+
+/* The theme control itself. */
+html[data-theme="dark"] .theme-toggle.floating {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), 0 12px 28px -14px rgba(0, 0, 0, 0.8);
+}
+
+/* Keep the switch from strobing on every repaint while still animating. */
+html[data-theme="dark"] body { transition: background-color 0.18s ease, color 0.18s ease; }

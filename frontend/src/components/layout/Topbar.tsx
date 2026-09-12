@@ -1,6 +1,7 @@
 import React from 'react';
 import { Route, UserRole } from '../../types';
 import kafalIcon from '../../assets/kafal_ai_icon.png';
+import { ThemeToggle } from '../../theme/ThemeToggle';
 
 type TopbarProps = {
   currentRoute: Route;
@@ -81,9 +82,9 @@ export const Topbar: React.FC<TopbarProps> = ({
           className="model-brand-pill clickable"
           onClick={() => onNavigate('access')}
           title={`${roleMeta.title} · Click to inspect Role Access & Permissions Hub`}
-          style={{ cursor: 'pointer', border: '1px solid #b7dfc8', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+          style={{ cursor: 'pointer', border: '1px solid var(--c-b7dfc8, #b7dfc8)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
         >
-          <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#17443D' }} />
+          <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--c-17443d, #17443D)' }} />
           <span>{roleMeta.label}</span>
         </button>
 
@@ -101,6 +102,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         <button className="icon-button" onClick={() => onNavigate('settings')} title="Settings, Preferences & API Integrations">
           ⚙
         </button>
+        <ThemeToggle />
         <button className="logout-button" onClick={onLogout} title="Sign out of workspace">Sign out</button>
         <span
           className="top-avatar clickable"

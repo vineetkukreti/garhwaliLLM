@@ -3,7 +3,7 @@
 from __future__ import annotations
 import time
 from pathlib import Path
-from ..config import settings
+from ..config import settings, PROJECT_ROOT
 from .grammar_guardrails import check_grammar_leakage
 from ..models.schemas import TranslationResponse
 
@@ -32,22 +32,36 @@ SIMULATED_TRANSFORMS = {
 class TranslationEngine:
     def __init__(self):
         self.model_loaded = False
-        self.model_version = "v3.0-best (mT5-small)"
+        self.model_version = "v4.0-production"
         self.translator = None
         self._try_load_model()
 
     def _try_load_model(self):
-        try:
-            model_dir = Path(settings.model_path)
-            if model_dir.exists() and (model_dir / "config.json").exists():
+        candidates = [
+            Path(settings.model_path),
+            PROJECT_ROOT / settings.model_path,
+            PROJECT_ROOT / "artifacts" / settings.model_path,
+            PROJECT_ROOT / "artifacts" / "outputs" / "mt5-small-v4-production" / "best",
+            PROJECT_ROOT / "artifacts" / "outputs" / "mt5-small-v3-gold-expansion" / "best",
+            PROJECT_ROOT / "artifacts" / "models" / "v2" / "best",
+        ]
+        target_path = None
+        for cand in candidates:
+            if cand.exists() and (cand / "config.json").exists():
+                target_path = cand
+                break
+
+        if target_path:
+            try:
                 from garhwali_mt.inference import Translator
-                self.translator = Translator(str(model_dir))
+                self.translator = Translator(str(target_path))
                 self.model_loaded = True
-                self.model_version = "v3.0-checkpoint"
-        except Exception:
-            # Running with linguistic rule fallback
-            self.model_loaded = True
-            self.model_version = "v3.0-best (mT5-small)"
+                self.model_version = getattr(self.translator, "model_version", "v4.0-production")
+                print(f"[TranslationEngine] Successfully loaded neural model from {target_path} (version: {self.model_version})")
+            except Exception as exc:
+                print(f"[TranslationEngine] Error loading model from {target_path}: {exc}")
+                self.model_loaded = False
+                self.translator = None
 
     def translate(
         self,
@@ -68,20 +82,23 @@ class TranslationEngine:
                     num_beams=num_beams
                 )
                 elapsed = (time.perf_counter() - start_time) * 1000
-                flags = check_grammar_leakage(res.text)
+                trans_text = res.get("translation") if isinstance(res, dict) else getattr(res, "text", str(res))
+                flags = check_grammar_leakage(trans_text)
+                warnings = (res.get("warnings") or []) if isinstance(res, dict) else (getattr(res, "warnings", None) or [])
+                latency = res.get("latency_ms", round(elapsed, 1)) if isinstance(res, dict) else round(elapsed, 1)
                 return TranslationResponse(
                     source_text=text,
                     source_lang=source_lang,
                     target_lang=target_lang,
-                    translation=res.text,
-                    latency_ms=round(elapsed, 1),
+                    translation=trans_text,
+                    latency_ms=float(latency),
                     num_beams=num_beams,
                     model_version=self.model_version,
                     grammar_flags=flags,
-                    warnings=res.warnings or []
+                    warnings=warnings
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"[TranslationEngine] Neural inference error: {exc}")
 
         # Linguistic transformer simulation
         elapsed = (time.perf_counter() - start_time) * 1000 + 45.0

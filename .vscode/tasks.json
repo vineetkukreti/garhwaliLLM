@@ -3,88 +3,34 @@
   "tasks": [
     {
       "label": "start_all",
-      "detail": "Ctrl+Shift+B — Launch Unified Frontend (Vite) and Backend (FastAPI) in separate split terminals and open UI",
-      "dependsOn": [
-        "start_backend",
-        "start_frontend"
-      ],
-      "dependsOrder": "parallel",
+      "detail": "Ctrl+Shift+B — Launch Unified Frontend (Vite) and Backend (FastAPI) with auto port clearing and live logs",
+      "type": "shell",
+      "command": ".venv/bin/python scripts/dev_up.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "group": {
         "kind": "build",
         "isDefault": true
       },
-      "problemMatcher": []
-    },
-    {
-      "label": "start_backend",
-      "detail": "Unified FastAPI Backend Server (port 8000) with auto-reload and live logs",
-      "type": "shell",
-      "command": ".venv/bin/python backend/run_server.py --host 0.0.0.0 --port 8000 --reload",
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PYTHONPATH": "src:backend"
-        }
-      },
-      "isBackground": true,
-      "presentation": {
-        "echo": true,
-        "reveal": "always",
-        "focus": false,
-        "panel": "new",
-        "group": "servers",
-        "clear": true
-      },
-      "problemMatcher": {
-        "pattern": {
-          "regexp": "^$"
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": ".*Starting Garhwali MT.*|.*Uvicorn running.*",
-          "endsPattern": ".*Application startup complete.*|.*Uvicorn running.*"
-        }
-      },
-      "runOptions": {
-        "instanceLimit": 1
-      }
-    },
-    {
-      "label": "start_frontend",
-      "detail": "Unified React UI (Vite dev server) with auto-open browser & live logs",
-      "type": "shell",
-      "command": "npm run dev:open",
-      "options": {
-        "cwd": "${workspaceFolder}/frontend"
-      },
-      "isBackground": true,
+      "isBackground": false,
       "presentation": {
         "echo": true,
         "reveal": "always",
         "focus": true,
-        "panel": "new",
-        "group": "servers",
+        "panel": "dedicated",
         "clear": true
       },
-      "problemMatcher": {
-        "pattern": {
-          "regexp": "^$"
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": ".*VITE.*|.*ready in.*",
-          "endsPattern": ".*Local:.*|.*ready in.*"
-        }
-      },
+      "problemMatcher": [],
       "runOptions": {
         "instanceLimit": 1
       }
     },
     {
-      "label": "start_unified_multiplexed",
-      "detail": "Single-terminal launcher: python scripts/dev_up.py",
+      "label": "start_backend",
+      "detail": "Unified FastAPI Backend Server (port 8000) with auto port clearing and live logs",
       "type": "shell",
-      "command": ".venv/bin/python scripts/dev_up.py",
+      "command": ".venv/bin/python scripts/dev_up.py --only backend",
       "options": {
         "cwd": "${workspaceFolder}"
       },
@@ -99,6 +45,43 @@
       "runOptions": {
         "instanceLimit": 1
       }
+    },
+    {
+      "label": "start_frontend",
+      "detail": "Unified React UI (Vite dev server) with auto port clearing and live logs",
+      "type": "shell",
+      "command": ".venv/bin/python scripts/dev_up.py --only frontend",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "kill_ports",
+      "detail": "Kill any process occupying backend (8000/8011) or frontend (5173/5174) ports",
+      "type": "shell",
+      "command": ".venv/bin/python scripts/dev_up.py --kill-only",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
     },
     {
       "label": "test",

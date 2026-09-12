@@ -145,7 +145,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
           <img src={kafalIcon} alt="कafal AI" className="login-logo" style={{ margin: '0 auto 8px auto', display: 'block' }} />
           <span className="login-eyebrow">RESEARCH WORKSPACE AUTHENTICATION</span>
           <h1 id="login-title" style={{ margin: '4px 0 8px 0', fontSize: '24px' }}>Welcome back</h1>
-          <p style={{ margin: 0, color: 'var(--text-muted, #64748B)', fontSize: '13px' }}>
+          <p style={{ margin: 0, color: 'var(--text-muted, var(--c-64748b, #64748B))', fontSize: '13px' }}>
             Select your role persona to preview your authorized workspace access, or enter your credentials below.
           </p>
         </div>
@@ -160,11 +160,11 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
           {PERSONA_OPTIONS.map((p) => {
             const isSelected = selectedRole === p.role;
             const borderColor = isSelected
-              ? (p.role === 'admin' ? '#E17055' : p.role === 'reviewer' ? '#6C5CE7' : '#0984E3')
-              : '#E2E8F0';
+              ? (p.role === 'admin' ? 'var(--c-e17055, #E17055)' : p.role === 'reviewer' ? 'var(--c-6c5ce7, #6C5CE7)' : 'var(--c-0984e3, #0984E3)')
+              : 'var(--c-e2e8f0, #E2E8F0)';
             const bgColor = isSelected
-              ? (p.role === 'admin' ? '#FFF7F5' : p.role === 'reviewer' ? '#F7F6FF' : '#F0F8FF')
-              : '#FFFFFF';
+              ? (p.role === 'admin' ? 'var(--c-fff7f5, #FFF7F5)' : p.role === 'reviewer' ? 'var(--c-f7f6ff, #F7F6FF)' : 'var(--c-f0f8ff, #F0F8FF)')
+              : 'var(--c-ffffff, #FFFFFF)';
 
             return (
               <div
@@ -188,7 +188,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
                       fontSize: '10px',
                       fontWeight: 700,
                       textTransform: 'uppercase',
-                      color: p.role === 'admin' ? '#E17055' : p.role === 'reviewer' ? '#6C5CE7' : '#0984E3',
+                      color: p.role === 'admin' ? 'var(--c-e17055, #E17055)' : p.role === 'reviewer' ? 'var(--c-6c5ce7, #6C5CE7)' : 'var(--c-0984e3, #0984E3)',
                       background: 'rgba(255,255,255,0.8)',
                       padding: '2px 6px',
                       borderRadius: '4px'
@@ -197,9 +197,9 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
                     </span>
                   )}
                 </div>
-                <strong style={{ fontSize: '13px', display: 'block', color: '#1E293B' }}>{p.title}</strong>
-                <span style={{ fontSize: '11px', color: '#64748B', display: 'block' }}>{p.name}</span>
-                <span style={{ fontSize: '10px', color: '#94A3B8', display: 'block', marginTop: '2px', wordBreak: 'break-all' }}>
+                <strong style={{ fontSize: '13px', display: 'block', color: 'var(--c-1e293b, #1E293B)' }}>{p.title}</strong>
+                <span style={{ fontSize: '11px', color: 'var(--c-64748b, #64748B)', display: 'block' }}>{p.name}</span>
+                <span style={{ fontSize: '10px', color: 'var(--c-94a3b8, #94A3B8)', display: 'block', marginTop: '2px', wordBreak: 'break-all' }}>
                   {p.email}
                 </span>
               </div>
@@ -209,33 +209,33 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
 
         {/* Dynamic Access & Permissions Preview Box */}
         <div className="login-access-preview" style={{
-          background: 'var(--surface-sunken, #F8FAFC)',
-          border: '1px solid var(--border-light, #E2E8F0)',
+          background: 'var(--surface-sunken, var(--c-f8fafc, #F8FAFC))',
+          border: '1px solid var(--border-light, var(--c-e2e8f0, #E2E8F0))',
           borderRadius: '10px',
           padding: '14px 16px',
           marginBottom: '20px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '6px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--brand-forest, #17443D)' }}>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--brand-forest, var(--c-17443d, #17443D))' }}>
                 {activePersona.badge}
               </span>
-              <span style={{ fontSize: '11px', color: '#64748B' }}>
+              <span style={{ fontSize: '11px', color: 'var(--c-64748b, #64748B)' }}>
                 ({activePersona.role === 'admin' ? '27 modules' : activePersona.role === 'reviewer' ? '17 modules' : '5 modules'})
               </span>
             </div>
-            <span style={{ fontSize: '11px', color: '#64748B', fontStyle: 'italic' }}>
+            <span style={{ fontSize: '11px', color: 'var(--c-64748b, #64748B)', fontStyle: 'italic' }}>
               Access Scope Preview
             </span>
           </div>
 
-          <p style={{ margin: '0 0 10px 0', fontSize: '12px', color: '#475569', lineHeight: '1.4' }}>
+          <p style={{ margin: '0 0 10px 0', fontSize: '12px', color: 'var(--c-475569, #475569)', lineHeight: '1.4' }}>
             {activePersona.description}
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px' }}>
             <div>
-              <span style={{ fontSize: '11px', fontWeight: 600, color: '#15803D', display: 'block', marginBottom: '4px' }}>
+              <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--c-15803d, #15803D)', display: 'block', marginBottom: '4px' }}>
                 ✓ Unlocked Workspaces:
               </span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
@@ -244,15 +244,15 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
                     fontSize: '10.5px',
                     padding: '2px 6px',
                     borderRadius: '4px',
-                    background: '#DCFCE7',
-                    color: '#15803D',
+                    background: 'var(--c-dcfce7, #DCFCE7)',
+                    color: 'var(--c-15803d, #15803D)',
                     fontWeight: 500
                   }}>
                     {f}
                   </span>
                 ))}
                 {activePersona.unlockedFeatures.length > 4 && (
-                  <span style={{ fontSize: '10.5px', color: '#15803D', padding: '2px 4px' }}>
+                  <span style={{ fontSize: '10.5px', color: 'var(--c-15803d, #15803D)', padding: '2px 4px' }}>
                     +{activePersona.unlockedFeatures.length - 4} more
                   </span>
                 )}
@@ -261,7 +261,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
 
             {activePersona.restrictedFeatures.length > 0 && (
               <div>
-                <span style={{ fontSize: '11px', fontWeight: 600, color: '#94A3B8', display: 'block', marginBottom: '4px' }}>
+                <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--c-94a3b8, #94A3B8)', display: 'block', marginBottom: '4px' }}>
                   🔒 Restricted for this role:
                 </span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
@@ -270,8 +270,8 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
                       fontSize: '10.5px',
                       padding: '2px 6px',
                       borderRadius: '4px',
-                      background: '#F1F5F9',
-                      color: '#64748B'
+                      background: 'var(--c-f1f5f9, #F1F5F9)',
+                      color: 'var(--c-64748b, #64748B)'
                     }}>
                       {r}
                     </span>

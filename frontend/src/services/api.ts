@@ -275,3 +275,298 @@ export async function saveScreenState(screen: string, state: Record<string, unkn
     // Navigation must remain usable if the local backend is temporarily offline.
   }
 }
+
+export interface PaginatedResult<T = any> {
+  records: T[];
+  items?: T[];
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+  has_next: boolean;
+  has_prev: boolean;
+  release?: string;
+  skip?: number;
+  limit?: number;
+}
+
+export async function fetchCorpusRecords(params?: {
+  release?: string;
+  split?: string;
+  domain?: string;
+  dialect?: string;
+  status?: string;
+  search?: string;
+  page?: number;
+  pageSize?: number;
+  limit?: number;
+  skip?: number;
+}): Promise<PaginatedResult | null> {
+  try {
+    const q = new URLSearchParams();
+    if (params?.release) q.set('release', params.release);
+    if (params?.split && params.split !== 'all') q.set('split', params.split);
+    if (params?.domain && params.domain !== 'all') q.set('domain', params.domain);
+    if (params?.dialect && params.dialect !== 'all') q.set('dialect', params.dialect);
+    if (params?.status && params.status !== 'all') q.set('status', params.status);
+    if (params?.search) q.set('search', params.search);
+    if (params?.page) q.set('page', String(params.page));
+    if (params?.pageSize) q.set('page_size', String(params.pageSize));
+    if (params?.limit) q.set('limit', String(params.limit));
+    if (params?.skip) q.set('skip', String(params.skip));
+
+    const res = await fetch(`/v1/data/records?${q.toString()}`);
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchGrammarRules(): Promise<any[] | null> {
+  try {
+    const res = await fetch('/v1/linguistics/grammar');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchMorphologyParadigms(): Promise<any[] | null> {
+  try {
+    const res = await fetch('/v1/linguistics/morphology');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchLexicon(
+  search?: string,
+  page: number = 1,
+  pageSize: number = 25,
+  limit?: number,
+  skip?: number
+): Promise<PaginatedResult | null> {
+  try {
+    const q = new URLSearchParams();
+    if (search) q.set('search', search);
+    q.set('page', String(page));
+    q.set('page_size', String(pageSize));
+    if (limit) q.set('limit', String(limit));
+    if (skip) q.set('skip', String(skip));
+    const res = await fetch(`/v1/linguistics/lexicon?${q.toString()}`);
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchSourcesRegistry(): Promise<any[] | null> {
+  try {
+    const res = await fetch('/v1/catalog/sources');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchModelCheckpoints(): Promise<any[] | null> {
+  try {
+    const res = await fetch('/v1/models/checkpoints');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchDatasetReleases(): Promise<any[] | null> {
+  try {
+    const res = await fetch('/v1/catalog/releases');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchDiagnosticSlices(
+  phenomenon?: string,
+  page: number = 1,
+  pageSize: number = 25,
+  limit?: number,
+  skip?: number
+): Promise<PaginatedResult | null> {
+  try {
+    const q = new URLSearchParams();
+    if (phenomenon && phenomenon !== 'all') q.set('phenomenon', phenomenon);
+    q.set('page', String(page));
+    q.set('page_size', String(pageSize));
+    if (limit) q.set('limit', String(limit));
+    if (skip) q.set('skip', String(skip));
+    const res = await fetch(`/v1/benchmarks/diagnostic?${q.toString()}`);
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchBenchmarkReports(): Promise<any[] | null> {
+  try {
+    const res = await fetch('/v1/benchmarks/reports');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchPlatformUsers(): Promise<any[] | null> {
+  try {
+    const res = await fetch('/v1/platform/users');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchAdjudicationRecords(
+  page: number = 1,
+  pageSize: number = 25,
+  limit?: number,
+  skip?: number
+): Promise<PaginatedResult | null> {
+  try {
+    const q = new URLSearchParams();
+    q.set('page', String(page));
+    q.set('page_size', String(pageSize));
+    if (limit) q.set('limit', String(limit));
+    if (skip) q.set('skip', String(skip));
+    const res = await fetch(`/v1/adjudication/records?${q.toString()}`);
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchReviewItems(
+  queryOrParams?: string | {
+    query?: string;
+    status?: string;
+    recordType?: string;
+    domain?: string;
+    reviewerId?: string;
+    filterMode?: string;
+    page?: number;
+    pageSize?: number;
+  },
+  limitFallback?: number
+): Promise<PaginatedResult | null> {
+  try {
+    const q = new URLSearchParams();
+    if (typeof queryOrParams === 'string') {
+      if (queryOrParams) q.set('q', queryOrParams);
+      if (limitFallback) q.set('limit', String(limitFallback));
+    } else if (queryOrParams) {
+      if (queryOrParams.query) q.set('q', queryOrParams.query);
+      if (queryOrParams.status) q.set('status', queryOrParams.status);
+      if (queryOrParams.recordType && queryOrParams.recordType !== 'all') q.set('record_type', queryOrParams.recordType);
+      if (queryOrParams.domain && queryOrParams.domain !== 'all') q.set('domain', queryOrParams.domain);
+      if (queryOrParams.reviewerId) q.set('reviewer_id', queryOrParams.reviewerId);
+      if (queryOrParams.filterMode) q.set('filter_mode', queryOrParams.filterMode);
+      if (queryOrParams.page) q.set('page', String(queryOrParams.page));
+      if (queryOrParams.pageSize) q.set('page_size', String(queryOrParams.pageSize));
+    }
+    const res = await fetch(`/v1/search?${q.toString()}`);
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function submitReviewDecision(
+  itemId: string,
+  reviewerId: string,
+  payload: {
+    decision: 'correct' | 'needs_correction' | 'reject';
+    corrected_text?: string;
+    tags?: string[];
+    notes?: string;
+    reviewer_name?: string;
+    reviewer_role?: string;
+  }
+): Promise<{ ok: boolean; status?: string; consensus_status?: string; approvals_count?: number; item?: any } | null> {
+  try {
+    const res = await fetch(`/v1/items/${encodeURIComponent(itemId)}/decision?reviewer_id=${encodeURIComponent(reviewerId)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function submitAdjudication(
+  itemId: string,
+  adjudicatorId: string,
+  payload: {
+    decision: 'accept' | 'reject' | 'route';
+    adjudicated_text?: string;
+    rationale: string;
+    tags?: string[];
+    adjudicator_name?: string;
+  }
+): Promise<{ ok: boolean; status?: string; consensus_status?: string; item?: any } | null> {
+  try {
+    const res = await fetch(`/v1/items/${encodeURIComponent(itemId)}/adjudicate?adjudicator_id=${encodeURIComponent(adjudicatorId)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchConsensusStats(reviewerId?: string): Promise<any | null> {
+  try {
+    const q = reviewerId ? `?reviewer_id=${encodeURIComponent(reviewerId)}` : '';
+    const res = await fetch(`/v1/review/consensus-stats${q}`);
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function syncWorkspaceAssets(): Promise<any | null> {
+  try {
+    const res = await fetch('/v1/review/sync-assets', { method: 'POST' });
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchTags(): Promise<any[] | null> {
+  try {
+    const res = await fetch('/v1/tags');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchAuditEvents(
+  params?: { search?: string; action?: string; page?: number; pageSize?: number; limit?: number } | number
+): Promise<PaginatedResult | null> {
+  try {
+    const q = new URLSearchParams();
+    if (typeof params === 'number') {
+      q.set('limit', String(params));
+    } else if (params) {
+      if (params.search) q.set('search', params.search);
+      if (params.action) q.set('action', params.action);
+      if (params.page) q.set('page', String(params.page));
+      if (params.pageSize) q.set('page_size', String(params.pageSize));
+      if (params.limit) q.set('limit', String(params.limit));
+    }
+    const res = await fetch(`/v1/platform/audit?${q.toString()}`);
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchBootstrapData(): Promise<any | null> {
+  try {
+    const res = await fetch('/v1/platform/bootstrap');
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+

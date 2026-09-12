@@ -56,7 +56,7 @@ export async function signIn(page: Page) {
   await page.getByLabel('Email address').fill('vineet@kafal.ai');
   await page.getByLabel('Password').fill('himalayan-ai-2026');
   await page.getByRole('button', { name: /Sign in to workspace/i }).click();
-  await expect(page).toHaveURL(/#\/dashboard$/);
+  await expect(page).toHaveURL(/(#\/|\/)dashboard$/);
   await expect(page.locator('.sidebar')).toBeVisible();
 }
 

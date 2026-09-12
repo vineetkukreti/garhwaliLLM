@@ -15,11 +15,16 @@ router = APIRouter(prefix="/v1", tags=["Speech Services"])
 @router.get("/speech/status")
 def speech_status() -> dict:
     """Report whether external speech API and translation model are configured."""
+    from ...core.translator import engine
+    is_loaded = (engine.model_loaded and engine.translator is not None) or (deps.translator is not None)
+    active_trans = engine.translator or deps.translator
+    ver = getattr(active_trans, "model_version", engine.model_version) if is_loaded else None
+    dev = str(getattr(active_trans, "device", settings.device)) if is_loaded else settings.device
     return {
         "sarvam_configured": speech.api_key() is not None or bool(settings.sarvam_api_key),
-        "model_loaded": deps.translator is not None,
-        "model_version": deps.translator.model_version if deps.translator else None,
-        "device": settings.device,
+        "model_loaded": is_loaded,
+        "model_version": ver,
+        "device": dev,
     }
 
 

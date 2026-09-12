@@ -10,9 +10,10 @@ def health():
 @router.get("/ready")
 def ready():
     try:
-        from ...dependencies import get_translator
-        translator = get_translator()
-        ver = getattr(translator, "model_version", "v4.0-production")
+        from ...core.translator import engine
+        from ..dependencies import get_translator
+        trans = engine.translator or get_translator()
+        ver = getattr(trans, "model_version", "v4.0-production")
+        return {"status": "ready", "model_version": ver}
     except Exception:
-        ver = "v4.0-production"
-    return {"status": "ready", "model_version": ver}
+        return {"status": "degraded", "model_version": "simulated"}

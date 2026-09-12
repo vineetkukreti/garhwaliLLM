@@ -18,6 +18,13 @@ def main():
     parser.add_argument("--reload", action="store_true", help="Enable auto-reload for development")
     args = parser.parse_args()
 
+    # If port is occupied, automatically free it
+    try:
+        from scripts.dev_up import kill_port
+        kill_port(args.port, "Backend")
+    except Exception:
+        pass
+
     print(f"🚀 Starting Garhwali MT Unified Backend on http://{args.host}:{args.port}")
     uvicorn.run("app.main:app", host=args.host, port=args.port, reload=args.reload, app_dir=str(BACKEND_DIR))
 

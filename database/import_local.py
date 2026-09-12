@@ -17,7 +17,7 @@ from typing import Any, Iterable
 
 
 ROOT = Path(__file__).resolve().parents[1]
-URI = os.environ.get("GARHWALI_MONGODB_URI", "mongodb://127.0.0.1:27117")
+URI = os.environ.get("GARHWALI_MONGODB_URI") or os.environ.get("MONGO_URI") or "mongodb://localhost:27017"
 
 RELEASES = {
     "v1": {

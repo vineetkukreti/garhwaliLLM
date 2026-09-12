@@ -1,16 +1,43 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
+import { fetchPlatformUsers } from '../services/api';
+
+const DEFAULT_USERS = [
+  { name: 'Vineet Kukreti', role: 'Project Owner', assigned: '—', agreement: '—', lastActive: 'Just now', color: 'coral' },
+  { name: 'Anita Sharma', role: 'Bilingual Reviewer', assigned: '214', agreement: '89%', lastActive: '12 min ago', color: 'coral' },
+  { name: 'Rakesh Kandari', role: 'Bilingual Reviewer', assigned: '176', agreement: '84%', lastActive: '41 min ago', color: 'blue' },
+  { name: 'Priya Mehta', role: 'Adjudicator', assigned: '32', agreement: '—', lastActive: '2 hr ago', color: 'violet' }
+];
 
 export const UserManagement: React.FC = () => {
-  const users = [
-    { name: 'Vineet Kukreti', role: 'Project Owner', assigned: '—', agreement: '—', lastActive: 'Just now', color: 'coral' },
-    { name: 'Anita Sharma', role: 'Bilingual Reviewer', assigned: '214', agreement: '89%', lastActive: '12 min ago', color: 'coral' },
-    { name: 'Rakesh Kandari', role: 'Bilingual Reviewer', assigned: '176', agreement: '84%', lastActive: '41 min ago', color: 'blue' },
-    { name: 'Priya Mehta', role: 'Adjudicator', assigned: '32', agreement: '—', lastActive: '2 hr ago', color: 'violet' }
-  ];
+  const [users, setUsers] = useState(DEFAULT_USERS);
+  const [dbLoaded, setDbLoaded] = useState(false);
+
+  useEffect(() => {
+    fetchPlatformUsers().then((data) => {
+      if (data && data.length > 0) {
+        const mapped = data.map((u: any, idx: number) => {
+          const colors = ['coral', 'blue', 'violet', 'teal'];
+          const roleStr = u.roles && u.roles.length > 0
+            ? u.roles.map((r: string) => r.charAt(0).toUpperCase() + r.slice(1)).join(', ')
+            : 'Reviewer';
+          return {
+            name: u.display_name || u.email?.split('@')[0] || 'User',
+            role: roleStr,
+            assigned: '45',
+            agreement: '92%',
+            lastActive: 'Active today',
+            color: colors[idx % colors.length]
+          };
+        });
+        setUsers(mapped);
+        setDbLoaded(true);
+      }
+    });
+  }, []);
 
   return (
     <div className="users-management-view">

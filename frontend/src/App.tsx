@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Route, UserRole } from './types';
 import { Shell } from './components/layout/Shell';
+import { ThemeToggle } from './theme/ThemeToggle';
 
 // Views
 import { Dashboard } from './views/Dashboard';
@@ -43,22 +44,46 @@ const AUTH_KEY = 'kafal-workspace-session';
 const ROLE_KEY = 'kafal-user-role';
 const PUBLIC_ROUTES: Route[] = ['portal', 'about', 'contact', 'manifesto', 'research', 'login'];
 
-const routeFromHash = (): Route => {
-  const hash = window.location.hash.replace('#/', '') as Route;
-  const validRoutes: Route[] = [
-    'dashboard', 'queue', 'review', 'lexicon', 'morphology', 'grammar',
-    'playground', 'benchmark', 'comparison-model', 'annotate',
-    'explorer', 'sources', 'blind', 'comparison', 'adjudication',
-    'audit', 'analytics', 'import', 'users', 'taxonomy', 'release',
-    'voice', 'vision', 'copilot', 'settings', 'apikeys', 'preferences',
-    'access',
-    'portal', 'about', 'contact', 'manifesto', 'research', 'login'
-  ];
-  return validRoutes.includes(hash) ? hash : 'portal';
+const VALID_ROUTES: Route[] = [
+  'dashboard', 'queue', 'review', 'lexicon', 'morphology', 'grammar',
+  'playground', 'benchmark', 'comparison-model', 'annotate',
+  'explorer', 'sources', 'blind', 'comparison', 'adjudication',
+  'audit', 'analytics', 'import', 'users', 'taxonomy', 'release',
+  'voice', 'vision', 'copilot', 'settings', 'apikeys', 'preferences',
+  'access',
+  'portal', 'about', 'contact', 'manifesto', 'research', 'login'
+];
+
+/**
+ * Extracts the current Route from the browser URL.
+ * Checks both HTML5 pathname (/dashboard) and legacy hash (#/dashboard or #dashboard).
+ */
+const getRouteFromUrl = (): Route => {
+  // 1. Check legacy hash first to support existing links / bookmarks
+  if (window.location.hash) {
+    const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim();
+    if (VALID_ROUTES.includes(rawHash as Route)) {
+      return rawHash as Route;
+    }
+  }
+
+  // 2. Check HTML5 clean pathname (e.g. /dashboard or /benchmark)
+  const pathPart = window.location.pathname.replace(/^\/+/, '').split('/')[0].split('?')[0].trim();
+  if (VALID_ROUTES.includes(pathPart as Route)) {
+    return pathPart as Route;
+  }
+
+  return 'portal';
+};
+
+/**
+ * Converts a Route enum to a clean browser URL path.
+ */
+const getPathForRoute = (r: Route): string => {
+  return r === 'portal' ? '/' : `/${r}`;
 };
 
 export const App: React.FC = () => {
-  const [route, setRouteState] = useState<Route>(routeFromHash());
   const [isAuthenticated, setIsAuthenticated] = useState(
     () => window.sessionStorage.getItem(AUTH_KEY) === 'authenticated'
   );
@@ -66,29 +91,89 @@ export const App: React.FC = () => {
     () => (window.sessionStorage.getItem(ROLE_KEY) as UserRole) || 'admin'
   );
 
+  const [route, setRouteState] = useState<Route>(() => {
+    const initial = getRouteFromUrl();
+    const authed = window.sessionStorage.getItem(AUTH_KEY) === 'authenticated';
+    if (!authed && !PUBLIC_ROUTES.includes(initial)) {
+      return 'login';
+    }
+    if (authed && (initial === 'portal' && window.location.pathname === '/')) {
+      return 'dashboard';
+    }
+    return initial;
+  });
+
   const handleRoleChange = (nextRole: UserRole) => {
     window.sessionStorage.setItem(ROLE_KEY, nextRole);
     setUserRole(nextRole);
   };
 
-  const setRoute = (next: Route) => {
+  const setRoute = (next: Route, replace = false) => {
     const destination = !isAuthenticated && !PUBLIC_ROUTES.includes(next) ? 'login' : next;
-    window.location.hash = `/${destination}`;
+    const targetPath = getPathForRoute(destination);
+
+    // Update browser URL using clean HTML5 path (no '#')
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      if (replace) {
+        window.history.replaceState({ route: destination }, '', targetPath);
+      } else {
+        window.history.pushState({ route: destination }, '', targetPath);
+      }
+    }
     setRouteState(destination);
   };
 
+  // Sync state with browser Back/Forward navigation (popstate) and legacy hashchange
   useEffect(() => {
-    const onHashChange = () => {
-      const next = routeFromHash();
+    const onLocationChange = () => {
+      // If a legacy hash was hit (e.g. http://localhost:5173/#/dashboard),
+      // cleanly replace it with http://localhost:5173/dashboard without '#'
+      if (window.location.hash) {
+        const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim() as Route;
+        if (VALID_ROUTES.includes(rawHash)) {
+          const dest = !isAuthenticated && !PUBLIC_ROUTES.includes(rawHash) ? 'login' : rawHash;
+          const cleanPath = getPathForRoute(dest);
+          window.history.replaceState({ route: dest }, '', cleanPath);
+          setRouteState(dest);
+          return;
+        }
+      }
+
+      const next = getRouteFromUrl();
       if (!isAuthenticated && !PUBLIC_ROUTES.includes(next)) {
-        window.location.hash = '/login';
+        window.history.replaceState({ route: 'login' }, '', '/login');
         setRouteState('login');
         return;
       }
       setRouteState(next);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+
+    window.addEventListener('popstate', onLocationChange);
+    window.addEventListener('hashchange', onLocationChange);
+    return () => {
+      window.removeEventListener('popstate', onLocationChange);
+      window.removeEventListener('hashchange', onLocationChange);
+    };
+  }, [isAuthenticated]);
+
+  // Initial load sanitization: strip any '#' and ensure clean URL
+  useEffect(() => {
+    if (window.location.hash) {
+      const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim() as Route;
+      const target = VALID_ROUTES.includes(rawHash) ? rawHash : (isAuthenticated ? 'dashboard' : 'portal');
+      const dest = !isAuthenticated && !PUBLIC_ROUTES.includes(target) ? 'login' : target;
+      window.history.replaceState({ route: dest }, '', getPathForRoute(dest));
+      setRouteState(dest);
+    } else {
+      const current = getRouteFromUrl();
+      if (!isAuthenticated && !PUBLIC_ROUTES.includes(current)) {
+        window.history.replaceState({ route: 'login' }, '', '/login');
+        setRouteState('login');
+      } else if (isAuthenticated && window.location.pathname === '/') {
+        window.history.replaceState({ route: 'dashboard' }, '', '/dashboard');
+        setRouteState('dashboard');
+      }
+    }
   }, [isAuthenticated]);
 
   useEffect(() => {
@@ -96,14 +181,6 @@ export const App: React.FC = () => {
       void saveScreenState('navigation', { last_route: route, visited_at: new Date().toISOString() });
     }
   }, [isAuthenticated, route]);
-
-  useEffect(() => {
-    if (!window.location.hash) {
-      setRoute(isAuthenticated ? 'dashboard' : 'portal');
-    } else if (!isAuthenticated && !PUBLIC_ROUTES.includes(route)) {
-      setRoute('login');
-    }
-  }, [isAuthenticated]);
 
   const login = (_email: string, role?: UserRole) => {
     const nextRole = role || (
@@ -116,7 +193,7 @@ export const App: React.FC = () => {
     setUserRole(nextRole);
     setIsAuthenticated(true);
     const targetRoute: Route = nextRole === 'reviewer' ? 'queue' : nextRole === 'explorer' ? 'playground' : 'dashboard';
-    window.location.hash = `/${targetRoute}`;
+    window.history.pushState({ route: targetRoute }, '', getPathForRoute(targetRoute));
     setRouteState(targetRoute);
   };
 
@@ -125,7 +202,7 @@ export const App: React.FC = () => {
     window.sessionStorage.removeItem(ROLE_KEY);
     setUserRole('admin');
     setIsAuthenticated(false);
-    window.location.hash = '/portal';
+    window.history.pushState({ route: 'portal' }, '', '/');
     setRouteState('portal');
   };
 
@@ -204,12 +281,24 @@ export const App: React.FC = () => {
     }
   };
 
+  // Public and login routes render outside the Shell, so they get their own
+  // floating toggle rather than the one in the Topbar.
   if (!isAuthenticated && !PUBLIC_ROUTES.includes(route)) {
-    return <Login onLogin={login} onNavigate={setRoute} />;
+    return (
+      <>
+        <Login onLogin={login} onNavigate={setRoute} />
+        <ThemeToggle floating />
+      </>
+    );
   }
 
   if (PUBLIC_ROUTES.includes(route)) {
-    return renderActiveView();
+    return (
+      <>
+        {renderActiveView()}
+        <ThemeToggle floating />
+      </>
+    );
   }
 
   return (

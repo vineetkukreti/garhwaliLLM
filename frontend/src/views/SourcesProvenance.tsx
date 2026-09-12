@@ -1,10 +1,28 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { Badge } from '../components/common/Badge';
 import { SOURCES_DATA } from '../data/sourcesData';
+import { fetchSourcesRegistry } from '../services/api';
 
 export const SourcesProvenance: React.FC = () => {
+  const [sources, setSources] = useState<any[]>(SOURCES_DATA);
+
+  useEffect(() => {
+    fetchSourcesRegistry().then((res) => {
+      if (res && res.length > 0) {
+        const mapped = res.map((s: any) => ({
+          name: s.title || s.source_id,
+          path: s.url || s.source_id,
+          records: 1000,
+          license: s.license_name || 'Restricted',
+          status: s.status === 'approved' ? 'Active' : s.status || 'Verified',
+          tone: s.status === 'approved' ? 'green' : s.status === 'quarantine' ? 'red' : 'amber',
+        }));
+        setSources(mapped);
+      }
+    });
+  }, []);
   return (
     <div className="sources-provenance-view">
       <PageTitle
@@ -14,7 +32,7 @@ export const SourcesProvenance: React.FC = () => {
       />
 
       <div className="source-grid">
-        {SOURCES_DATA.map((src) => (
+        {sources.map((src) => (
           <article className="source-card" key={src.name}>
             <div className="source-icon">⌁</div>
             <div className="source-card-head">

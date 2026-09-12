@@ -1,15 +1,65 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Route } from '../types';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { Tag } from '../components/common/Tag';
+import { Pagination } from '../components/common/Pagination';
 import { INITIAL_LEXEMES } from '../data/lexiconData';
+import { fetchLexicon } from '../services/api';
 
 export const LexiconStudio: React.FC<{ onNavigate: (route: Route) => void }> = ({ onNavigate }) => {
+  const [lexemes, setLexemes] = useState(INITIAL_LEXEMES);
+  const [totalCount, setTotalCount] = useState(INITIAL_LEXEMES.length);
+  const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState(INITIAL_LEXEMES[0].id);
-  const current = INITIAL_LEXEMES.find((x) => x.id === selectedId) || INITIAL_LEXEMES[0];
+  const [dbLoaded, setDbLoaded] = useState(false);
+
+  // Pagination state
+  const [page, setPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(20);
+  const [totalPages, setTotalPages] = useState<number>(1);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const handleSearchChange = (val: string) => {
+    setSearch(val);
+    setPage(1);
+  };
+
+  useEffect(() => {
+    setIsLoading(true);
+    fetchLexicon(search, page, pageSize).then((res) => {
+      setIsLoading(false);
+      if (res && res.records && res.records.length > 0) {
+        setTotalCount(res.total);
+        setTotalPages(res.total_pages || Math.ceil(res.total / pageSize));
+        const mapped = res.records.map((r: any) => ({
+          id: r.id || r._id,
+          gbm: r.lemma_gbm_deva || '',
+          hi: Array.isArray(r.hindi_glosses) ? r.hindi_glosses.join(', ') : (r.hindi_glosses || ''),
+          gloss: r.english_gloss || '',
+          pos: r.part_of_speech || 'noun',
+          dialect: r.dialect || 'standard_central',
+          status: r.status === 'expert_curated' ? 'curated' : (r.status || 'needs review'),
+          issue: r.source_page_citation || r.source_document || 'Verified standard entry',
+          source: r.source || 'lexicon_master',
+          examples: r.example_gbm ? [{ gbm: r.example_gbm, hi: r.example_hi || '' }] : []
+        }));
+        setLexemes(mapped);
+        if (!mapped.some((x: any) => x.id === selectedId)) {
+          setSelectedId(mapped[0].id);
+        }
+        setDbLoaded(true);
+      } else if (res && res.records && res.records.length === 0) {
+        setTotalCount(0);
+        setTotalPages(1);
+        setLexemes([]);
+      }
+    }).catch(() => setIsLoading(false));
+  }, [search, page, pageSize]);
+
+  const current = lexemes.find((x) => x.id === selectedId) || lexemes[0] || INITIAL_LEXEMES[0];
 
   return (
     <div className="lexicon-studio-view">
@@ -17,13 +67,32 @@ export const LexiconStudio: React.FC<{ onNavigate: (route: Route) => void }> = (
         eyebrow="LINGUISTIC DATA / LEXICON"
         title="Lexeme Review Studio"
         subtitle="Verify meaning, part of speech, usage examples and dialect before a lexeme can enter Gold."
-        action={<Button variant="secondary" onClick={() => onNavigate('queue')}>← Back to Queue</Button>}
+        action={
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <Badge tone={dbLoaded ? 'green' : 'blue'}>
+              {dbLoaded ? `MongoDB Live (${totalCount.toLocaleString()} lexemes)` : 'Default Lexicon'}
+            </Badge>
+            <Button variant="secondary" onClick={() => onNavigate('queue')}>← Back to Queue</Button>
+          </div>
+        }
       />
 
       <div className="split-layout">
-        <Section title="Lexicon Queue" className="list-panel">
+        <Section
+          title={`Lexicon Queue (${totalCount.toLocaleString()} total)`}
+          className="list-panel"
+          action={
+            <input
+              type="text"
+              placeholder="Filter lexeme…"
+              value={search}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid var(--c-cccccc, #ccc)', fontSize: '12px' }}
+            />
+          }
+        >
           <div className="lexeme-list">
-            {INITIAL_LEXEMES.map((item) => (
+            {lexemes.map((item) => (
               <button
                 key={item.id}
                 className={item.id === selectedId ? 'selected' : ''}
@@ -31,12 +100,26 @@ export const LexiconStudio: React.FC<{ onNavigate: (route: Route) => void }> = (
               >
                 <span className="lexeme-word">{item.gbm}</span>
                 <span>{item.hi}</span>
-                <Badge tone={item.status === 'needs review' ? 'amber' : 'green'}>
+                <Badge tone={item.status === 'curated' ? 'green' : 'amber'}>
                   {item.status}
                 </Badge>
               </button>
             ))}
           </div>
+
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalItems={totalCount}
+            pageSize={pageSize}
+            onPageChange={(p) => setPage(p)}
+            onPageSizeChange={(sz) => {
+              setPageSize(sz);
+              setPage(1);
+            }}
+            pageSizeOptions={[10, 20, 50]}
+            loading={isLoading}
+          />
         </Section>
 
         <main className="lexeme-detail">

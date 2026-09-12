@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
+import { ThemeToggle } from '../theme/ThemeToggle';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { UserRole, UserProfile, ReviewerPreferences, ApiKeyItem, SpeechStatus, Route } from '../types';
@@ -131,7 +132,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
   const [issuedSecret, setIssuedSecret] = useState('');
 
   // AI Endpoint state
-  const [indictransUrl, setIndictransUrl] = useState('http://127.0.0.1:8011');
+  const [indictransUrl, setIndictransUrl] = useState('http://127.0.0.1:8000');
   const [sarvamApiKey, setSarvamApiKey] = useState('sk_sarvam_9a82f3c7b1e45901');
   const [hfToken, setHfToken] = useState('hf_27d89ab10c4f83e5');
   const [webhookUrl, setWebhookUrl] = useState('https://hooks.slack.com/services/T00/B00/XXXX');
@@ -310,7 +311,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
       <div className="role-switcher-banner">
         <div className="role-switcher-info">
           <div className="role-badge-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#3E9A68' }} />
+            <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--c-3e9a68, #3E9A68)' }} />
           </div>
           <div>
             <h4>
@@ -427,7 +428,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                   {profile.affiliation}
                 </span>
 
-                <div style={{ marginTop: '8px', width: '100%', borderTop: '1px solid #e1e8e3', paddingTop: '10px' }}>
+                <div style={{ marginTop: '8px', width: '100%', borderTop: '1px solid var(--c-e1e8e3, #e1e8e3)', paddingTop: '10px' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11.5px', cursor: 'pointer' }}>
                     <input
                       type="checkbox"
@@ -554,6 +555,17 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
           ========================================================================= */}
       {activeTab === 'preferences' && (
         <div style={{ display: 'grid', gap: '20px' }}>
+          <Section
+            title="Appearance"
+            action={<ThemeToggle variant="segmented" />}
+          >
+            <p className="theme-pref-copy">
+              Choose the colour theme for the workspace. <strong>System</strong> follows your
+              operating system setting and switches with it. Your choice is remembered on this
+              device and applies to every screen, including the public portal.
+            </p>
+          </Section>
+
           <div className="settings-grid">
             <Section
               title="Review Surface & Interaction"
@@ -621,7 +633,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                 </label>
               </div>
 
-              <div style={{ marginTop: '20px', borderTop: '1px solid #eef3ef', paddingTop: '16px' }}>
+              <div style={{ marginTop: '20px', borderTop: '1px solid var(--c-eef3ef, #eef3ef)', paddingTop: '16px' }}>
                 <div className="form-grid-2col">
                   <div className="field-item">
                     <label>Sarvam Speech Voice Preset</label>
@@ -780,7 +792,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                   {issuedSecret && (
                     <div className="key-issued">
                       <div>
-                        <span style={{ fontSize: '11px', fontWeight: 800, color: '#8d6413', display: 'block' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--c-8d6413, #8d6413)', display: 'block' }}>
                           COPY YOUR KEY NOW (Will not be shown again):
                         </span>
                         <span className="mono" style={{ fontSize: '13px', fontWeight: 700 }}>{issuedSecret}</span>
@@ -842,7 +854,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
               action={<Button variant="secondary" onClick={handleTestPing}>Test Connections</Button>}
             >
               {pingStatus && (
-                <div style={{ padding: '8px 12px', background: '#f2f8f4', border: '1px solid #bfdfcc', borderRadius: '8px', fontSize: '12px', color: '#17443d', marginBottom: '14px' }}>
+                <div style={{ padding: '8px 12px', background: 'var(--c-f2f8f4, #f2f8f4)', border: '1px solid var(--c-bfdfcc, #bfdfcc)', borderRadius: '8px', fontSize: '12px', color: 'var(--c-17443d, #17443d)', marginBottom: '14px' }}>
                   {pingStatus}
                 </div>
               )}
@@ -944,7 +956,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
             {/* Role Permissions Matrix */}
             <Section title="Role Capabilities & Access Control">
               <div style={{ display: 'grid', gap: '12px' }}>
-                <div style={{ padding: '14px', border: '1px solid #d8e5dc', borderRadius: '10px', background: role === 'admin' ? '#f4faf6' : '#fff' }}>
+                <div style={{ padding: '14px', border: '1px solid var(--c-d8e5dc, #d8e5dc)', borderRadius: '10px', background: role === 'admin' ? 'var(--c-f4faf6, #f4faf6)' : 'var(--c-ffffff, #fff)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                     <strong>Administrator (Lead Researcher)</strong>
                     {role === 'admin' && <Badge tone="green">Your Active Role</Badge>}
@@ -954,7 +966,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                   </p>
                 </div>
 
-                <div style={{ padding: '14px', border: '1px solid #d8e5dc', borderRadius: '10px', background: role === 'reviewer' ? '#f4faf6' : '#fff' }}>
+                <div style={{ padding: '14px', border: '1px solid var(--c-d8e5dc, #d8e5dc)', borderRadius: '10px', background: role === 'reviewer' ? 'var(--c-f4faf6, #f4faf6)' : 'var(--c-ffffff, #fff)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                     <strong>Bilingual Reviewer (Native Speaker)</strong>
                     {role === 'reviewer' && <Badge tone="violet">Your Active Role</Badge>}
@@ -964,7 +976,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                   </p>
                 </div>
 
-                <div style={{ padding: '14px', border: '1px solid #d8e5dc', borderRadius: '10px', background: role === 'explorer' ? '#f4faf6' : '#fff' }}>
+                <div style={{ padding: '14px', border: '1px solid var(--c-d8e5dc, #d8e5dc)', borderRadius: '10px', background: role === 'explorer' ? 'var(--c-f4faf6, #f4faf6)' : 'var(--c-ffffff, #fff)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                     <strong>Public Explorer (Community Guest)</strong>
                     {role === 'explorer' && <Badge tone="blue">Your Active Role</Badge>}
@@ -976,7 +988,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
               </div>
 
               {role === 'admin' && (
-                <div style={{ marginTop: '20px', borderTop: '1px solid #eef3ef', paddingTop: '16px' }}>
+                <div style={{ marginTop: '20px', borderTop: '1px solid var(--c-eef3ef, #eef3ef)', paddingTop: '16px' }}>
                   <strong style={{ fontSize: '13px', display: 'block', marginBottom: '10px' }}>Quality Consensus Thresholds</strong>
                   <div className="kv-list">
                     <div><span>Gold Promotion Rule</span><strong>2 independent native approvals</strong></div>
@@ -1035,7 +1047,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                   Update Password
                 </Button>
 
-                <div style={{ marginTop: '16px', borderTop: '1px solid #eef3ef', paddingTop: '14px' }}>
+                <div style={{ marginTop: '16px', borderTop: '1px solid var(--c-eef3ef, #eef3ef)', paddingTop: '14px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                     <div>
                       <strong>Two-Factor Authentication (2FA)</strong>
@@ -1053,9 +1065,9 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                   </div>
                 </div>
 
-                <div style={{ marginTop: '14px', borderTop: '1px solid #eef3ef', paddingTop: '14px' }}>
+                <div style={{ marginTop: '14px', borderTop: '1px solid var(--c-eef3ef, #eef3ef)', paddingTop: '14px' }}>
                   <strong style={{ fontSize: '13px', display: 'block', marginBottom: '8px' }}>Active Workspace Sessions</strong>
-                  <div style={{ padding: '10px 12px', background: '#f8faf8', border: '1px solid #e2ece5', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ padding: '10px 12px', background: 'var(--c-f8faf8, #f8faf8)', border: '1px solid var(--c-e2ece5, #e2ece5)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
                       <strong style={{ fontSize: '12px' }}>Current Device (Linux x86_64 · Chrome)</strong>
                       <span className="field-hint" style={{ display: 'block' }}>IP: 127.0.0.1 · Active session</span>
@@ -1138,13 +1150,13 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
           ========================================================================= */}
       {activeTab === 'explorer' && (
         <div style={{ display: 'grid', gap: '20px' }}>
-          <div style={{ padding: '24px', background: 'linear-gradient(135deg, #f0f7f3 0%, #e2efe7 100%)', border: '1px solid #bfdfcc', borderRadius: '16px' }}>
+          <div style={{ padding: '24px', background: 'linear-gradient(135deg, var(--c-f0f7f3, #f0f7f3) 0%, var(--c-e2efe7, #e2efe7) 100%)', border: '1px solid var(--c-bfdfcc, #bfdfcc)', borderRadius: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
               <div>
                 <h3 style={{ margin: '0 0 6px', color: 'var(--forest)', fontSize: '20px' }}>
                   Welcome, Community Explorer! 🏔️
                 </h3>
-                <p style={{ margin: 0, fontSize: '13.5px', color: '#385248', maxWidth: '780px', lineHeight: 1.6 }}>
+                <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--c-385248, #385248)', maxWidth: '780px', lineHeight: 1.6 }}>
                   As an Explorer, you can test translations in real-time, inspect Himalayan speech synthesis, explore our open research publications, and view the public overview dashboard.
                 </p>
               </div>
@@ -1212,15 +1224,15 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
             </div>
 
             {applicationSubmitted ? (
-              <div style={{ background: '#eaf5ee', border: '1px solid #b2d8be', borderRadius: '10px', padding: '20px', textAlign: 'center' }}>
-                <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#17443D', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', fontSize: '18px' }}>
+              <div style={{ background: 'var(--c-eaf5ee, #eaf5ee)', border: '1px solid var(--c-b2d8be, #b2d8be)', borderRadius: '10px', padding: '20px', textAlign: 'center' }}>
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--c-17443d, #17443D)', color: 'var(--c-ffffff, #fff)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', fontSize: '18px' }}>
                   ✓
                 </div>
-                <h4 style={{ margin: '0 0 6px', color: '#17443D', fontSize: '16px' }}>Application Received!</h4>
-                <p style={{ margin: '0 0 12px', fontSize: '13px', color: '#3d5c48' }}>
+                <h4 style={{ margin: '0 0 6px', color: 'var(--c-17443d, #17443D)', fontSize: '16px' }}>Application Received!</h4>
+                <p style={{ margin: '0 0 12px', fontSize: '13px', color: 'var(--c-3d5c48, #3d5c48)' }}>
                   Thank you for stepping forward to preserve our ancestral dialects. The lead research team will review your dialect profile within 48 hours.
                 </p>
-                <div style={{ display: 'inline-block', background: '#fff', border: '1px dashed #7bb892', padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: 700, color: '#17443D' }}>
+                <div style={{ display: 'inline-block', background: 'var(--c-ffffff, #fff)', border: '1px dashed var(--c-7bb892, #7bb892)', padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: 700, color: 'var(--c-17443d, #17443D)' }}>
                   Receipt ID: GBM-2026-NATIVE
                 </div>
               </div>
@@ -1296,8 +1308,8 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
             position: 'fixed',
             bottom: '24px',
             right: '24px',
-            background: '#17443D',
-            color: '#FFFFFF',
+            background: 'var(--c-17443d, #17443D)',
+            color: 'var(--c-ffffff, #FFFFFF)',
             padding: '12px 20px',
             borderRadius: '10px',
             boxShadow: '0 10px 30px rgba(0,0,0,0.25)',
@@ -1310,14 +1322,14 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
             border: '1px solid rgba(255,255,255,0.15)'
           }}
         >
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3E9A68', flexShrink: 0 }} />
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--c-3e9a68, #3E9A68)', flexShrink: 0 }} />
           <span>{toastMessage}</span>
           <button
             onClick={() => setToastMessage(null)}
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#B7DFC8',
+              color: 'var(--c-b7dfc8, #B7DFC8)',
               cursor: 'pointer',
               marginLeft: '8px',
               fontSize: '16px',

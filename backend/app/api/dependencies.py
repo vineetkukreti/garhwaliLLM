@@ -19,6 +19,8 @@ generation_lock = asyncio.Lock()
 FEEDBACK_PATH = project_root() / "data" / "staging" / "annotations.jsonl"
 
 MODEL_CANDIDATES = (
+    "artifacts/outputs/mt5-small-v4-production/best",
+    "artifacts/outputs/mt5-small-v3-gold-expansion/best",
     "outputs/mt5-small-v4-production/best",
     "outputs/mt5-small-v3-gold-expansion/best",
     "artifacts/models/v2/best",
@@ -60,9 +62,17 @@ def get_default_model_path() -> str | None:
 
 def get_translator() -> Translator:
     """Dependency that returns the active model Translator instance or raises 503."""
-    if translator is None:
-        raise HTTPException(status_code=503, detail="Model is not loaded")
-    return translator
+    global translator
+    if translator is not None:
+        return translator
+    try:
+        from ..core.translator import engine
+        if engine.translator is not None:
+            translator = engine.translator
+            return translator
+    except Exception:
+        pass
+    raise HTTPException(status_code=503, detail="Model is not loaded")
 
 
 def get_generation_lock() -> asyncio.Lock:

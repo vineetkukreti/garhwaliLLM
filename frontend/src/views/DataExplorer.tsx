@@ -1,21 +1,76 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { Tag } from '../components/common/Tag';
 import { Drawer } from '../components/common/Drawer';
+import { Pagination } from '../components/common/Pagination';
 import { SAMPLE_CORPUS } from '../data/sampleCorpus';
 import { UniversalCorpusItem, RecordType, DatasetSplit } from '../types';
+import { fetchCorpusRecords } from '../services/api';
 
 export const DataExplorer: React.FC = () => {
-  const [corpusData] = useState<UniversalCorpusItem[]>(SAMPLE_CORPUS);
+  const [corpusData, setCorpusData] = useState<UniversalCorpusItem[]>(SAMPLE_CORPUS);
+  const [releaseFilter, setReleaseFilter] = useState<string>('v4_1');
+  const [totalDatabaseCount, setTotalDatabaseCount] = useState<number>(31548);
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [splitFilter, setSplitFilter] = useState<string>('all');
   const [dialectFilter, setDialectFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedRecord, setSelectedRecord] = useState<UniversalCorpusItem | null>(null);
+
+  // Pagination state
+  const [page, setPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(25);
+  const [totalPages, setTotalPages] = useState<number>(1);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  // Reset page to 1 when filters or search change
+  const handleFilterChange = (setter: React.Dispatch<React.SetStateAction<any>>, val: string) => {
+    setter(val);
+    setPage(1);
+  };
+
+  useEffect(() => {
+    setIsLoading(true);
+    fetchCorpusRecords({
+      release: releaseFilter,
+      split: splitFilter,
+      dialect: dialectFilter,
+      status: statusFilter,
+      search: searchTerm,
+      page: page,
+      pageSize: pageSize,
+    }).then((res) => {
+      setIsLoading(false);
+      if (res && res.records && res.records.length > 0) {
+        setTotalDatabaseCount(res.total);
+        setTotalPages(res.total_pages || Math.ceil(res.total / pageSize));
+        const mapped: UniversalCorpusItem[] = res.records.map((r: any) => ({
+          id: r.pair_id || r._id,
+          type: 'sentence_pair' as RecordType,
+          split: (r.split || 'train') as DatasetSplit,
+          sourceText: r.source || r.source_text_raw || '',
+          targetText: r.target || r.target_text_raw || '',
+          glossEnglish: r.gloss_en || r.domain || '',
+          status: (r.quality_status === 'reviewed' ? 'reviewed' : r.quality_status === 'gold' ? 'gold' : 'candidate') as any,
+          dialect: r.dialect || 'srinagariya',
+          sourceId: r.source_id || r.source_document_id || 'corpus',
+          provenance: r._dataset?.quality_tier || 'silver',
+          tags: r.tags || [r.domain || 'general'],
+          createdAt: r._dataset?.imported_at || new Date().toISOString(),
+          rawJson: r
+        }));
+        setCorpusData(mapped);
+      } else if (res && res.records && res.records.length === 0) {
+        setTotalDatabaseCount(0);
+        setTotalPages(1);
+        setCorpusData([]);
+      }
+    }).catch(() => setIsLoading(false));
+  }, [releaseFilter, splitFilter, dialectFilter, statusFilter, searchTerm, page, pageSize]);
 
   const filteredData = useMemo(() => {
     return corpusData.filter((item) => {
@@ -88,17 +143,30 @@ export const DataExplorer: React.FC = () => {
             type="text"
             placeholder="Search Devanagari text, English gloss, record ID, or error tag…"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => handleFilterChange(setSearchTerm, e.target.value)}
           />
           {searchTerm && (
-            <button className="clear-search-btn" onClick={() => setSearchTerm('')}>×</button>
+            <button className="clear-search-btn" onClick={() => handleFilterChange(setSearchTerm, '')}>×</button>
           )}
         </label>
 
         <div className="filter-dropdowns-group">
           <select
+            value={releaseFilter}
+            onChange={(e) => handleFilterChange(setReleaseFilter, e.target.value)}
+            className="filter-select"
+            style={{ fontWeight: 600, color: 'var(--brand-forest, var(--c-17443d, #17443D))' }}
+          >
+            <option value="v4_1">Release v4.1 (Gold Production)</option>
+            <option value="v4">Release v4 (Production Candidate)</option>
+            <option value="v3">Release v3 (Grammar Candidate)</option>
+            <option value="v2">Release v2 (Defensible Silver)</option>
+            <option value="v1">Release v1 (Baseline Synthetic)</option>
+          </select>
+
+          <select
             value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value)}
+            onChange={(e) => handleFilterChange(setTypeFilter, e.target.value)}
             className="filter-select"
           >
             <option value="all">All Asset Types</option>
@@ -110,7 +178,7 @@ export const DataExplorer: React.FC = () => {
 
           <select
             value={splitFilter}
-            onChange={(e) => setSplitFilter(e.target.value)}
+            onChange={(e) => handleFilterChange(setSplitFilter, e.target.value)}
             className="filter-select"
           >
             <option value="all">All Dataset Splits</option>
@@ -121,7 +189,7 @@ export const DataExplorer: React.FC = () => {
 
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            onChange={(e) => handleFilterChange(setStatusFilter, e.target.value)}
             className="filter-select"
           >
             <option value="all">All Quality Tiers</option>
@@ -133,7 +201,7 @@ export const DataExplorer: React.FC = () => {
 
           <select
             value={dialectFilter}
-            onChange={(e) => setDialectFilter(e.target.value)}
+            onChange={(e) => handleFilterChange(setDialectFilter, e.target.value)}
             className="filter-select"
           >
             <option value="all">All Dialects</option>
@@ -230,6 +298,19 @@ export const DataExplorer: React.FC = () => {
             )}
           </div>
         </div>
+
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          totalItems={totalDatabaseCount}
+          pageSize={pageSize}
+          onPageChange={(p) => setPage(p)}
+          onPageSizeChange={(sz) => {
+            setPageSize(sz);
+            setPage(1);
+          }}
+          loading={isLoading}
+        />
       </Section>
 
       {/* Record Inspector Drawer */}

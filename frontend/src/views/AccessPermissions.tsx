@@ -303,8 +303,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
 
       {/* Active Identity Hero Card */}
       <div className="identity-card" style={{
-        background: 'var(--surface, #FFFFFF)',
-        border: '1px solid var(--border, #E2E8F0)',
+        background: 'var(--surface, var(--c-ffffff, #FFFFFF))',
+        border: '1px solid var(--border, var(--c-e2e8f0, #E2E8F0))',
         borderRadius: '12px',
         padding: '24px',
         marginBottom: '24px',
@@ -316,8 +316,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               width: '56px',
               height: '56px',
               borderRadius: '50%',
-              background: userRole === 'admin' ? '#E17055' : userRole === 'reviewer' ? '#6C5CE7' : '#0984E3',
-              color: '#FFFFFF',
+              background: userRole === 'admin' ? 'var(--c-e17055, #E17055)' : userRole === 'reviewer' ? 'var(--c-6c5ce7, #6C5CE7)' : 'var(--c-0984e3, #0984E3)',
+              color: 'var(--c-ffffff, #FFFFFF)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -329,27 +329,27 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                 <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 600 }}>{roleMeta.personName}</h2>
-                <Badge tone={userRole === 'admin' ? 'coral' : userRole === 'reviewer' ? 'violet' : 'blue'}>
+                <Badge tone={userRole === 'admin' ? 'amber' : userRole === 'reviewer' ? 'violet' : 'blue'}>
                   {userRole.toUpperCase()}
                 </Badge>
               </div>
-              <p style={{ margin: 0, color: 'var(--text-muted, #64748B)', fontSize: '13px' }}>
+              <p style={{ margin: 0, color: 'var(--text-muted, var(--c-64748b, #64748B))', fontSize: '13px' }}>
                 {roleMeta.email} · {roleMeta.affiliation}
               </p>
             </div>
           </div>
 
           <div style={{
-            background: 'var(--surface-sunken, #F8FAFC)',
+            background: 'var(--surface-sunken, var(--c-f8fafc, #F8FAFC))',
             padding: '12px 18px',
             borderRadius: '8px',
-            border: '1px solid var(--border-light, #EEF2F6)',
+            border: '1px solid var(--border-light, var(--c-eef2f6, #EEF2F6))',
             textAlign: 'right'
           }}>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted, #64748B)', marginBottom: '2px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted, var(--c-64748b, #64748B))', marginBottom: '2px' }}>
               Privilege Scope:
             </div>
-            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--brand-forest, #17443D)' }}>
+            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--brand-forest, var(--c-17443d, #17443D))' }}>
               {roleMeta.unlockedCount}
             </div>
           </div>
@@ -358,9 +358,9 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
         <div style={{
           marginTop: '16px',
           paddingTop: '16px',
-          borderTop: '1px solid var(--border-light, #EEF2F6)',
+          borderTop: '1px solid var(--border-light, var(--c-eef2f6, #EEF2F6))',
           fontSize: '13px',
-          color: 'var(--text-body, #334155)',
+          color: 'var(--text-body, var(--c-334155, #334155))',
           lineHeight: '1.6'
         }}>
           <strong>Active Privilege Tier:</strong> {roleMeta.title}. {roleMeta.description}
@@ -377,14 +377,14 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--brand-forest, #17443D)' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--brand-forest, var(--c-17443d, #17443D))' }}>
               Simulate Workspace As Another Role
             </h3>
-            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: 'var(--text-muted, #64748B)' }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: 'var(--text-muted, var(--c-64748b, #64748B))' }}>
               Switch personas to observe how the left navigation, topbar badge, and module guards change instantly.
             </p>
           </div>
-          <Badge tone={userRole === 'admin' ? 'coral' : userRole === 'reviewer' ? 'violet' : 'blue'}>
+          <Badge tone={userRole === 'admin' ? 'amber' : userRole === 'reviewer' ? 'violet' : 'blue'}>
             Simulating: {userRole.toUpperCase()}
           </Badge>
         </div>
@@ -398,17 +398,17 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               flex: '1 1 200px',
               padding: '12px 16px',
               borderRadius: '8px',
-              border: userRole === 'admin' ? '2px solid #E17055' : '1px solid #CBD5E1',
-              background: userRole === 'admin' ? '#FFF5F3' : '#FFFFFF',
+              border: userRole === 'admin' ? '2px solid var(--c-e17055, #E17055)' : '1px solid var(--c-cbd5e1, #CBD5E1)',
+              background: userRole === 'admin' ? 'var(--c-fff5f3, #FFF5F3)' : 'var(--c-ffffff, #FFFFFF)',
               cursor: 'pointer',
               textAlign: 'left',
               transition: 'all 0.15s ease'
             }}
           >
-            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'admin' ? '#D63031' : '#1E293B' }}>
+            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'admin' ? 'var(--c-d63031, #D63031)' : 'var(--c-1e293b, #1E293B)' }}>
               👑 Lead Admin (Vineet)
             </div>
-            <div style={{ fontSize: '12px', color: '#64748B', marginTop: '3px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--c-64748b, #64748B)', marginTop: '3px' }}>
               All 27 tools · Full release gates · API Keys
             </div>
           </button>
@@ -421,17 +421,17 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               flex: '1 1 200px',
               padding: '12px 16px',
               borderRadius: '8px',
-              border: userRole === 'reviewer' ? '2px solid #6C5CE7' : '1px solid #CBD5E1',
-              background: userRole === 'reviewer' ? '#F4F2FF' : '#FFFFFF',
+              border: userRole === 'reviewer' ? '2px solid var(--c-6c5ce7, #6C5CE7)' : '1px solid var(--c-cbd5e1, #CBD5E1)',
+              background: userRole === 'reviewer' ? 'var(--c-f4f2ff, #F4F2FF)' : 'var(--c-ffffff, #FFFFFF)',
               cursor: 'pointer',
               textAlign: 'left',
               transition: 'all 0.15s ease'
             }}
           >
-            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'reviewer' ? '#5B4CC4' : '#1E293B' }}>
+            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'reviewer' ? 'var(--c-5b4cc4, #5B4CC4)' : 'var(--c-1e293b, #1E293B)' }}>
               ✍ Bilingual Reviewer (Anita)
             </div>
-            <div style={{ fontSize: '12px', color: '#64748B', marginTop: '3px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--c-64748b, #64748B)', marginTop: '3px' }}>
               Annotation Studio · Review Queue · Copilot
             </div>
           </button>
@@ -444,17 +444,17 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               flex: '1 1 200px',
               padding: '12px 16px',
               borderRadius: '8px',
-              border: userRole === 'explorer' ? '2px solid #0984E3' : '1px solid #CBD5E1',
-              background: userRole === 'explorer' ? '#F0F7FF' : '#FFFFFF',
+              border: userRole === 'explorer' ? '2px solid var(--c-0984e3, #0984E3)' : '1px solid var(--c-cbd5e1, #CBD5E1)',
+              background: userRole === 'explorer' ? 'var(--c-f0f7ff, #F0F7FF)' : 'var(--c-ffffff, #FFFFFF)',
               cursor: 'pointer',
               textAlign: 'left',
               transition: 'all 0.15s ease'
             }}
           >
-            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'explorer' ? '#0984E3' : '#1E293B' }}>
+            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'explorer' ? 'var(--c-0984e3, #0984E3)' : 'var(--c-1e293b, #1E293B)' }}>
               🔍 Community Explorer (Priya)
             </div>
-            <div style={{ fontSize: '12px', color: '#64748B', marginTop: '3px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--c-64748b, #64748B)', marginTop: '3px' }}>
               Interactive playground · Voice & song studio
             </div>
           </button>
@@ -464,7 +464,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
       {/* Recommended Tailored Workspaces for Active Role */}
       <Section
         title={`Tailored Workspaces for ${userRole.toUpperCase()}`}
-        action={<span style={{ fontSize: '13px', color: '#64748B' }}>Primary hubs ready for your session</span>}
+        action={<span style={{ fontSize: '13px', color: 'var(--c-64748b, #64748B)' }}>Primary hubs ready for your session</span>}
       >
         <div style={{
           display: 'grid',
@@ -475,8 +475,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
           {userRole === 'admin' && (
             <>
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -490,7 +490,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="green">Primary</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Overview Dashboard</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     Platform metrics, annotation throughput, model benchmark milestones, and pending queue items.
                   </p>
                 </div>
@@ -498,8 +498,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               </div>
 
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -513,7 +513,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="violet">Admin Only</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Release Preview & Gates</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     Verify train/dev/test splits for 0% data leakage and publish validated dataset versions to HuggingFace.
                   </p>
                 </div>
@@ -521,8 +521,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               </div>
 
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -536,7 +536,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="blue">Team RBAC</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Users & Permissions</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     Manage native speaker reviewers, assign batches, monitor agreement scores, and configure credentials.
                   </p>
                 </div>
@@ -548,8 +548,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
           {userRole === 'reviewer' && (
             <>
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -563,7 +563,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="green">Primary</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Review Queue</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     Triage candidate Garhwali translations, flag dialect nuances, and approve gold standard pairs.
                   </p>
                 </div>
@@ -571,8 +571,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               </div>
 
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -586,7 +586,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="violet">Linguistic</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Annotation Studio</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     Create new Devanagari sentence pairs, apply morphological markers, and align vernacular idioms.
                   </p>
                 </div>
@@ -594,8 +594,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               </div>
 
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -609,7 +609,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="blue">AI Assistant</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Data Reviewer Copilot</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     AI assistance for detecting missing copula verbs, ergative -न particles, and dialect anomalies.
                   </p>
                 </div>
@@ -621,8 +621,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
           {userRole === 'explorer' && (
             <>
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -636,7 +636,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="green">Primary</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Model Playground</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     Interactive foundation model translation En/Hi ↔ Garhwali with real-time audio playback.
                   </p>
                 </div>
@@ -644,8 +644,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               </div>
 
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -659,7 +659,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="violet">Audio</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Voice & Song Studio</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     Listen to Garhwali folk chants, oral poems, and synthesized speech with Sarvam AI voices.
                   </p>
                 </div>
@@ -667,8 +667,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               </div>
 
               <div className="access-workspace-card" style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--c-ffffff, #FFFFFF)',
+                border: '1px solid var(--c-e2e8f0, #E2E8F0)',
                 borderRadius: '10px',
                 padding: '16px',
                 display: 'flex',
@@ -682,7 +682,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     <Badge tone="blue">Insights</Badge>
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Overview Dashboard</strong>
-                  <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
+                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
                     High-level progress on the Garhwali corpus, vocabulary size, and community milestones.
                   </p>
                 </div>
@@ -698,7 +698,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
         title="Role-Based Access Control (RBAC) Matrix"
         action={
           <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-            <span style={{ fontSize: '12px', color: '#64748B' }}>Filter:</span>
+            <span style={{ fontSize: '12px', color: 'var(--c-64748b, #64748B)' }}>Filter:</span>
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
@@ -706,8 +706,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                 fontSize: '12px',
                 padding: '4px 8px',
                 borderRadius: '6px',
-                border: '1px solid #CBD5E1',
-                background: '#FFFFFF'
+                border: '1px solid var(--c-cbd5e1, #CBD5E1)',
+                background: 'var(--c-ffffff, #FFFFFF)'
               }}
             >
               {categories.map(c => (
@@ -719,13 +719,13 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
       >
         <div className="rbac-table-container" style={{
           overflowX: 'auto',
-          background: '#FFFFFF',
+          background: 'var(--c-ffffff, #FFFFFF)',
           borderRadius: '10px',
-          border: '1px solid #E2E8F0'
+          border: '1px solid var(--c-e2e8f0, #E2E8F0)'
         }}>
           <table className="rbac-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
             <thead>
-              <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
+              <tr style={{ background: 'var(--c-f8fafc, #F8FAFC)', borderBottom: '1px solid var(--c-e2e8f0, #E2E8F0)' }}>
                 <th style={{ padding: '12px 16px', fontWeight: 600 }}>Feature / Module</th>
                 <th style={{ padding: '12px 16px', fontWeight: 600, width: '18%' }}>Admin Access</th>
                 <th style={{ padding: '12px 16px', fontWeight: 600, width: '18%' }}>Reviewer Access</th>
@@ -742,19 +742,19 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                   <tr
                     key={row.feature}
                     style={{
-                      borderBottom: '1px solid #EEF2F6',
-                      background: isLockedForCurrent ? 'rgba(241, 245, 249, 0.4)' : '#FFFFFF'
+                      borderBottom: '1px solid var(--c-eef2f6, #EEF2F6)',
+                      background: isLockedForCurrent ? 'rgba(241, 245, 249, 0.4)' : 'var(--c-ffffff, #FFFFFF)'
                     }}
                   >
                     <td style={{ padding: '12px 16px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, textTransform: 'uppercase' }}>
+                        <span style={{ fontSize: '11px', color: 'var(--c-64748b, #64748B)', fontWeight: 600, textTransform: 'uppercase' }}>
                           {row.category}
                         </span>
-                        <span style={{ color: '#CBD5E1' }}>•</span>
-                        <strong style={{ color: '#1E293B' }}>{row.feature}</strong>
+                        <span style={{ color: 'var(--c-cbd5e1, #CBD5E1)' }}>•</span>
+                        <strong style={{ color: 'var(--c-1e293b, #1E293B)' }}>{row.feature}</strong>
                       </div>
-                      <div style={{ fontSize: '12px', color: '#64748B', marginTop: '2px' }}>
+                      <div style={{ fontSize: '12px', color: 'var(--c-64748b, #64748B)', marginTop: '2px' }}>
                         {row.description}
                       </div>
                     </td>
@@ -766,8 +766,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                         borderRadius: '4px',
                         fontSize: '11px',
                         fontWeight: 600,
-                        background: '#DCFCE7',
-                        color: '#15803D'
+                        background: 'var(--c-dcfce7, #DCFCE7)',
+                        color: 'var(--c-15803d, #15803D)'
                       }}>
                         {row.admin.label}
                       </span>
@@ -780,8 +780,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                         borderRadius: '4px',
                         fontSize: '11px',
                         fontWeight: 600,
-                        background: row.reviewer.status === 'full' ? '#DCFCE7' : row.reviewer.status === 'partial' ? '#FEF3C7' : '#F1F5F9',
-                        color: row.reviewer.status === 'full' ? '#15803D' : row.reviewer.status === 'partial' ? '#B45309' : '#64748B'
+                        background: row.reviewer.status === 'full' ? 'var(--c-dcfce7, #DCFCE7)' : row.reviewer.status === 'partial' ? 'var(--c-fef3c7, #FEF3C7)' : 'var(--c-f1f5f9, #F1F5F9)',
+                        color: row.reviewer.status === 'full' ? 'var(--c-15803d, #15803D)' : row.reviewer.status === 'partial' ? 'var(--c-b45309, #B45309)' : 'var(--c-64748b, #64748B)'
                       }}>
                         {row.reviewer.label}
                       </span>
@@ -794,8 +794,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                         borderRadius: '4px',
                         fontSize: '11px',
                         fontWeight: 600,
-                        background: row.explorer.status === 'full' ? '#DCFCE7' : row.explorer.status === 'partial' ? '#DBEAFE' : '#F1F5F9',
-                        color: row.explorer.status === 'full' ? '#15803D' : row.explorer.status === 'partial' ? '#1D4ED8' : '#64748B'
+                        background: row.explorer.status === 'full' ? 'var(--c-dcfce7, #DCFCE7)' : row.explorer.status === 'partial' ? 'var(--c-dbeafe, #DBEAFE)' : 'var(--c-f1f5f9, #F1F5F9)',
+                        color: row.explorer.status === 'full' ? 'var(--c-15803d, #15803D)' : row.explorer.status === 'partial' ? 'var(--c-1d4ed8, #1D4ED8)' : 'var(--c-64748b, #64748B)'
                       }}>
                         {row.explorer.label}
                       </span>
@@ -809,15 +809,14 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                           borderRadius: '12px',
                           fontSize: '11px',
                           fontWeight: 600,
-                          background: '#F1F5F9',
-                          color: '#64748B'
+                          background: 'var(--c-f1f5f9, #F1F5F9)',
+                          color: 'var(--c-64748b, #64748B)'
                         }}>
                           Locked 🔒
                         </span>
                       ) : (
                         <Button
                           variant="secondary"
-                          size="small"
                           onClick={() => onNavigate(row.route)}
                           title={`Open ${row.feature}`}
                         >
@@ -836,21 +835,21 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
       {/* Privilege Elevation Request Section */}
       <Section
         title="Request Role Elevation / Special Permissions"
-        action={<span style={{ fontSize: '13px', color: '#64748B' }}>Audited by Lead Administrator</span>}
+        action={<span style={{ fontSize: '13px', color: 'var(--c-64748b, #64748B)' }}>Audited by Lead Administrator</span>}
       >
         <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--c-ffffff, #FFFFFF)',
+          border: '1px solid var(--c-e2e8f0, #E2E8F0)',
           borderRadius: '10px',
           padding: '20px'
         }}>
           {requestSubmitted ? (
             <div style={{
-              background: '#F0FDF4',
-              border: '1px solid #BBF7D0',
+              background: 'var(--c-f0fdf4, #F0FDF4)',
+              border: '1px solid var(--c-bbf7d0, #BBF7D0)',
               borderRadius: '8px',
               padding: '16px',
-              color: '#15803D',
+              color: 'var(--c-15803d, #15803D)',
               fontSize: '14px'
             }}>
               <strong style={{ display: 'block', marginBottom: '4px' }}>
@@ -864,7 +863,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
             <form onSubmit={handleElevationSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--c-475569, #475569)', marginBottom: '6px' }}>
                     Desired Role or Privilege Level
                   </label>
                   <select
@@ -874,7 +873,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                       width: '100%',
                       padding: '8px 12px',
                       borderRadius: '6px',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--c-cbd5e1, #CBD5E1)',
                       fontSize: '13px'
                     }}
                   >
@@ -885,7 +884,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--c-475569, #475569)', marginBottom: '6px' }}>
                     Your Verified Email
                   </label>
                   <input
@@ -896,17 +895,17 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                       width: '100%',
                       padding: '8px 12px',
                       borderRadius: '6px',
-                      border: '1px solid #E2E8F0',
-                      background: '#F8FAFC',
+                      border: '1px solid var(--c-e2e8f0, #E2E8F0)',
+                      background: 'var(--c-f8fafc, #F8FAFC)',
                       fontSize: '13px',
-                      color: '#64748B'
+                      color: 'var(--c-64748b, #64748B)'
                     }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--c-475569, #475569)', marginBottom: '6px' }}>
                   Linguistic Background & Justification
                 </label>
                 <textarea
@@ -918,7 +917,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                     width: '100%',
                     padding: '8px 12px',
                     borderRadius: '6px',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--c-cbd5e1, #CBD5E1)',
                     fontSize: '13px',
                     fontFamily: 'inherit',
                     resize: 'vertical'

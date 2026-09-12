@@ -195,7 +195,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <strong>कafal AI · v4.0</strong>
           <small>{userRole === 'admin' ? 'Admin Mode' : userRole === 'reviewer' ? 'Reviewer Mode' : 'Explorer Mode'}</small>
         </div>
-        <span style={{ marginLeft: 'auto', fontSize: '11px', color: '#66766F' }}>⚙</span>
+        <span style={{ marginLeft: 'auto', fontSize: '11px', color: 'var(--c-66766f, #66766F)' }}>⚙</span>
       </div>
 
       <nav>
