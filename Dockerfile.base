@@ -1,0 +1,52 @@
+# ==========================================================================
+# Kafal AI — frozen base image
+#
+# Contains the slow-changing layers: OS packages, PyTorch CPU, Python deps,
+# and the 2.1GB mT5-small v4 production checkpoint.
+#
+# This image is built and pushed MANUALLY from a machine that actually holds
+# artifacts/outputs/mt5-small-v4-production/best (that path is gitignored, so
+# CI runners never have it). Rebuild only when deps change or you retrain:
+#
+#   ACR=acrkafalai069557.azurecr.io
+#   az acr login --name acrkafalai069557
+#   docker build -f Dockerfile.base -t $ACR/kafal-base:v4 .
+#   docker push $ACR/kafal-base:v4
+#
+# The per-commit Dockerfile does `FROM .../kafal-base:v4` and only layers the
+# application code on top — so the model can never be missing from a deploy.
+# ==========================================================================
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=8000 \
+    DEVICE=cpu \
+    PYTHONPATH=/app/src:/app/backend
+
+# curl is used by the container health check
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# PyTorch CPU wheel (~180MB instead of 2.5GB CUDA)
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+RUN pip install --no-cache-dir \
+    "fastapi>=0.115.0" \
+    "uvicorn[standard]>=0.30.0" \
+    "pydantic>=2.8.0" \
+    "httpx>=0.27.0" \
+    "python-multipart>=0.0.9" \
+    "pymongo[srv]>=4.10,<5" \
+    "python-dotenv>=1.0.0" \
+    "transformers>=4.48.0" \
+    "sentencepiece>=0.2.0" \
+    "sacrebleu>=2.5.0" \
+    "PyYAML>=6.0.0" \
+    "jsonschema>=4.0.0"
+
+# Neural MT checkpoint — the reason this image exists.
+COPY artifacts/outputs/mt5-small-v4-production/best /app/artifacts/outputs/mt5-small-v4-production/best
