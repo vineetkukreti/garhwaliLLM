@@ -207,6 +207,14 @@ export class AudioRecorder {
       resolve(wavBlob);
     });
   }
+
+  public startRecording(): Promise<void> {
+    return this.start();
+  }
+
+  public stopRecording(): Promise<Blob> {
+    return this.stop();
+  }
 }
 
 export const recorderService = new AudioRecorder();

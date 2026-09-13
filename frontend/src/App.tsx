@@ -233,17 +233,17 @@ export const App: React.FC = () => {
       case 'grammar':
         return <GrammarStudio />;
       case 'blind':
-        return <BlindReview />;
+        return <BlindReview onNavigate={setRoute} />;
       case 'comparison':
         return <ComparisonDesk onOpenAdjudication={() => setRoute('adjudication')} />;
       case 'adjudication':
-        return <AdjudicationDesk />;
+        return <AdjudicationDesk onNavigate={setRoute} />;
       case 'audit':
         return <AuditTrail />;
       case 'analytics':
         return <AnalyticsView />;
       case 'import':
-        return <ImportWizard />;
+        return <ImportWizard onNavigate={setRoute} />;
       case 'users':
         return <UserManagement />;
       case 'taxonomy':

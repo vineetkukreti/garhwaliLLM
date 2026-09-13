@@ -76,6 +76,9 @@ export type TranslationResult = {
   warnings: string[];
   num_beams: number;
   model_version?: string;
+  phonetic?: string;
+  confidence?: string;
+  notes?: string;
 };
 
 export type SpeechStatus = {

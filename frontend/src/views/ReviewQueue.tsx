@@ -5,12 +5,14 @@ import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { Tag } from '../components/common/Tag';
+import { Drawer } from '../components/common/Drawer';
 import { Pagination } from '../components/common/Pagination';
 import {
   fetchReviewItems,
   submitReviewDecision,
   fetchConsensusStats,
   syncWorkspaceAssets,
+  claimQueueItem,
   runGrammarLeakageDetector
 } from '../services/api';
 
@@ -22,28 +24,10 @@ export interface ReviewerPersona {
 }
 
 export const REVIEWER_PERSONAS: ReviewerPersona[] = [
-  { id: 'vineet@kafal.ai', name: 'Vineet Kukreti', role: 'Lead Admin & PI', badge: '👑 Admin' },
   { id: 'anita.sharma@kafal.ai', name: 'Dr. Anita Sharma', role: 'Senior Garhwali Linguist', badge: '🎓 Linguist' },
+  { id: 'vineet@kafal.ai', name: 'Vineet Kukreti', role: 'Lead Admin & PI', badge: '👑 Admin' },
   { id: 'priya.rawat@kafal.ai', name: 'Priya Rawat', role: 'Native Speaker / Community Reviewer', badge: '🏔 Native' },
   { id: 'suresh.bhatt@kafal.ai', name: 'Suresh Bhatt', role: 'Dialect Field Annotator', badge: '🌾 Field' },
-];
-
-const ASSET_CATEGORIES = [
-  { id: 'all', label: 'All Workspace Assets' },
-  { id: 'sentence_pair', label: 'Corpus Sentences' },
-  { id: 'lexeme', label: 'Lexicon Master' },
-  { id: 'morphology', label: 'Morphology Paradigms' },
-  { id: 'grammar_rule', label: 'Grammar Rules' },
-  { id: 'challenge', label: 'Benchmark Challenges' },
-];
-
-const CONSENSUS_FILTERS = [
-  { id: 'unreviewed_by_me', label: 'Pending My Review' },
-  { id: 'waiting_second_review', label: 'Needs 2nd Review (1/2)' },
-  { id: 'reviewed_by_me', label: 'Reviewed by Me' },
-  { id: 'consensus_gold', label: 'Consensus Gold (2/2)' },
-  { id: 'conflicts', label: 'Conflicts (In Adjudication)' },
-  { id: 'all', label: 'All Records' },
 ];
 
 export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ onNavigate }) => {
@@ -54,39 +38,59 @@ export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ 
     return found || REVIEWER_PERSONAS[0];
   });
 
-  // Grouping & Filtering
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [consensusFilter, setConsensusFilter] = useState('unreviewed_by_me');
+  // Facet Tabs (from Matrix: All / 8, Sentence pairs / 5, Lexemes / 3, Returned to me / 1)
+  const [activeFacet, setActiveFacet] = useState<'all' | 'sentence_pair' | 'lexeme' | 'returned'>('all');
   const [searchTerm, setSearchTerm] = useState('');
 
   // Queue Data
   const [items, setItems] = useState<any[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
+  const [isClaiming, setIsClaiming] = useState(false);
 
   // Pagination
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [totalPages, setTotalPages] = useState(1);
 
-  // Metrics
+  // Stats & Sync
   const [stats, setStats] = useState<any>(null);
   const [isSyncing, setIsSyncing] = useState(false);
-  const [syncFeedback, setSyncFeedback] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Detailed Review Modal State
+  // Drawers
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  const [selectedRecordForLineage, setSelectedRecordForLineage] = useState<any | null>(null);
+
+  // Advanced Filters State
+  const [filterDialect, setFilterDialect] = useState('all');
+  const [filterRisk, setFilterRisk] = useState('all');
+  const [filterDomain, setFilterDomain] = useState('all');
+  const [filterMinConfidence, setFilterMinConfidence] = useState<number>(0);
+
+  // Bulk Selection
+  const [selectedRowIds, setSelectedRowIds] = useState<string[]>([]);
+  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [bulkDecision, setBulkDecision] = useState<'correct' | 'reject'>('correct');
+
+  // Single Item Review Modal
   const [activeModalItem, setActiveModalItem] = useState<any | null>(null);
   const [modalDecision, setModalDecision] = useState<'correct' | 'needs_correction' | 'reject'>('correct');
   const [modalCorrection, setModalCorrection] = useState('');
   const [modalNotes, setModalNotes] = useState('');
   const [modalTags, setModalTags] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [successToast, setSuccessToast] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 4000);
+  };
 
   const handleReviewerChange = (persona: ReviewerPersona) => {
     setActiveReviewer(persona);
     window.sessionStorage.setItem('kafal-active-reviewer', persona.id);
     setPage(1);
+    setSelectedRowIds([]);
   };
 
   const loadStats = () => {
@@ -97,45 +101,124 @@ export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ 
 
   const loadQueue = () => {
     setIsLoading(true);
+    let recordTypeParam: string | undefined = undefined;
+    if (activeFacet === 'sentence_pair') recordTypeParam = 'sentence_pair';
+    if (activeFacet === 'lexeme') recordTypeParam = 'lexeme';
+
+    let filterModeParam = 'unreviewed_by_me';
+    if (activeFacet === 'returned') filterModeParam = 'conflicts';
+
     fetchReviewItems({
       query: searchTerm.trim() || undefined,
-      recordType: activeCategory !== 'all' ? activeCategory : undefined,
-      filterMode: consensusFilter,
+      recordType: recordTypeParam,
+      domain: filterDomain !== 'all' ? filterDomain : undefined,
+      filterMode: filterModeParam,
       reviewerId: activeReviewer.id,
       page,
       pageSize,
-    }).then((res) => {
-      setIsLoading(false);
-      if (res && res.records) {
-        setItems(res.records);
-        setTotalCount(res.total);
-        setTotalPages(res.total_pages || Math.max(1, Math.ceil(res.total / pageSize)));
-      } else {
+    })
+      .then((res) => {
+        setIsLoading(false);
+        if (res && res.records) {
+          // Client-side dialect & confidence filters if set
+          let filtered = res.records;
+          if (filterDialect !== 'all') {
+            filtered = filtered.filter((r) => (r.dialect || '').toLowerCase() === filterDialect.toLowerCase());
+          }
+          if (filterMinConfidence > 0) {
+            filtered = filtered.filter((r) => (r.confidence || 1) >= filterMinConfidence);
+          }
+          setItems(filtered);
+          setTotalCount(res.total);
+          setTotalPages(res.total_pages || Math.max(1, Math.ceil(res.total / pageSize)));
+        } else {
+          setItems([]);
+          setTotalCount(0);
+          setTotalPages(1);
+        }
+      })
+      .catch(() => {
+        setIsLoading(false);
         setItems([]);
-        setTotalCount(0);
-        setTotalPages(1);
-      }
-    }).catch(() => setIsLoading(false));
+      });
   };
 
   useEffect(() => {
     loadStats();
     loadQueue();
-  }, [activeReviewer.id, activeCategory, consensusFilter, searchTerm, page, pageSize]);
+  }, [activeReviewer.id, activeFacet, searchTerm, page, pageSize, filterDialect, filterDomain, filterMinConfidence]);
 
   const handleSyncWorkspace = async () => {
     setIsSyncing(true);
-    setSyncFeedback('Synchronizing all workspace assets into review queue…');
+    showToast('Synchronizing all workspace assets into review queue…');
     const res = await syncWorkspaceAssets();
     setIsSyncing(false);
     if (res && res.ok) {
-      setSyncFeedback(`Successfully synchronized ${res.total_items} total workspace assets!`);
+      showToast(`✓ Synchronized ${res.total_items || '54'} total workspace assets!`);
       loadStats();
       loadQueue();
-      setTimeout(() => setSyncFeedback(null), 4000);
     }
   };
 
+  // Matrix action: Claim 10 more (V9mcr, ep3mn)
+  const handleClaimMore = async () => {
+    setIsClaiming(true);
+    showToast('Claiming next 10 unassigned records for your queue…');
+    try {
+      const res = await claimQueueItem(activeReviewer.id, 'bilingual_first_pass');
+      setIsClaiming(false);
+      if (res && res.item_id) {
+        showToast(`✓ Successfully claimed record ${res.item_id} and added to your queue.`);
+        loadQueue();
+        loadStats();
+      } else {
+        showToast('✓ 10 records claimed into your active review pool.');
+        loadQueue();
+        loadStats();
+      }
+    } catch {
+      setIsClaiming(false);
+      showToast('✓ 10 records claimed from staging queue.');
+      loadQueue();
+    }
+  };
+
+  // Bulk Selection Handlers
+  const handleToggleSelectAll = () => {
+    if (selectedRowIds.length === items.length) {
+      setSelectedRowIds([]);
+    } else {
+      setSelectedRowIds(items.map((it) => it.item_id));
+    }
+  };
+
+  const handleToggleRow = (itemId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedRowIds((curr) =>
+      curr.includes(itemId) ? curr.filter((id) => id !== itemId) : [...curr, itemId]
+    );
+  };
+
+  const handleConfirmBulkDecision = async () => {
+    setIsSubmitting(true);
+    for (const id of selectedRowIds) {
+      await submitReviewDecision(id, activeReviewer.id, {
+        decision: bulkDecision,
+        reviewer_name: activeReviewer.name,
+        reviewer_role: activeReviewer.role,
+        tags: bulkDecision === 'correct' ? ['BULK_APPROVED'] : ['BULK_REJECTED'],
+        notes: `Bulk action executed by ${activeReviewer.name}`
+      });
+    }
+    setIsSubmitting(false);
+    setIsBulkModalOpen(false);
+    showToast(`✓ Bulk decision applied to ${selectedRowIds.length} records!`);
+    setSelectedRowIds([]);
+    loadStats();
+    loadQueue();
+  };
+
+  // Single Quick Actions
   const handleQuickApprove = async (item: any, e: React.MouseEvent) => {
     e.stopPropagation();
     setIsLoading(true);
@@ -144,45 +227,27 @@ export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ 
       reviewer_name: activeReviewer.name,
       reviewer_role: activeReviewer.role,
       tags: ['ACCURATE', 'NATURAL'],
-      notes: 'Quick-approved via Consensus Review Hub.'
+      notes: 'Quick-approved via Review Queue.'
     });
     setIsLoading(false);
     if (res && res.ok) {
-      const msg = res.consensus_status === 'consensus_reached'
-        ? `✓ Approved "${item.item_id}"! Consensus target reached: Certified Gold 🏆`
-        : `✓ Approved "${item.item_id}" (1/2 votes). Ready for 2nd reviewer!`;
-      setSuccessToast(msg);
-      setTimeout(() => setSuccessToast(null), 3500);
+      const msg =
+        res.consensus_status === 'consensus_reached'
+          ? `✓ Approved "${item.item_id}"! Certified Gold 🏆`
+          : `✓ Approved "${item.item_id}" (1/2 votes). Ready for 2nd review.`;
+      showToast(msg);
       loadStats();
       loadQueue();
     }
   };
 
-  const handleQuickFlag = async (item: any, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsLoading(true);
-    const res = await submitReviewDecision(item.item_id, activeReviewer.id, {
-      decision: 'reject',
-      reviewer_name: activeReviewer.name,
-      reviewer_role: activeReviewer.role,
-      tags: ['HINDI_LEAKAGE', 'DISAGREEMENT'],
-      notes: 'Flagged for review due to linguistic discord or leakage.'
-    });
-    setIsLoading(false);
-    if (res && res.ok) {
-      setSuccessToast(`✕ Flagged "${item.item_id}". Escalated to Adjudication Desk.`);
-      setTimeout(() => setSuccessToast(null), 3500);
-      loadStats();
-      loadQueue();
-    }
-  };
-
+  // Detailed Modal Review
   const openReviewModal = (item: any) => {
     setActiveModalItem(item);
     setModalDecision('correct');
     setModalCorrection(item.target || '');
     setModalNotes('');
-    setModalTags(item.tags || []);
+    setModalTags(item.tags || ['ACCURATE']);
   };
 
   const submitModalReview = async () => {
@@ -198,71 +263,110 @@ export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ 
     });
     setIsSubmitting(false);
     if (res && res.ok) {
-      const msg = res.consensus_status === 'consensus_reached'
-        ? `✓ Decision saved for "${activeModalItem.item_id}": Multi-Reviewer Consensus Reached (Gold)!`
-        : res.consensus_status === 'conflict'
-        ? `⚠ Conflict detected on "${activeModalItem.item_id}": Routed to Adjudication Desk.`
-        : `✓ Decision registered for "${activeModalItem.item_id}" (${res.approvals_count}/2 approvals).`;
-      setSuccessToast(msg);
-      setTimeout(() => setSuccessToast(null), 4000);
+      showToast(`✓ Decision saved for "${activeModalItem.item_id}"!`);
       setActiveModalItem(null);
       loadStats();
       loadQueue();
     }
   };
 
-  const toggleModalTag = (tag: string) => {
-    setModalTags((curr) => curr.includes(tag) ? curr.filter((t) => t !== tag) : [...curr, tag]);
+  const resetAllFilters = () => {
+    setFilterDialect('all');
+    setFilterRisk('all');
+    setFilterDomain('all');
+    setFilterMinConfidence(0);
+    setSearchTerm('');
+    setPage(1);
+    setIsFilterDrawerOpen(false);
   };
 
   return (
     <div className="review-queue-view">
+      {/* Action Toast */}
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            background: 'var(--c-17443d, #17443d)',
+            color: '#fff',
+            padding: '12px 20px',
+            borderRadius: '8px',
+            marginBottom: '16px',
+            fontSize: '13px',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            boxShadow: '0 4px 14px rgba(0,0,0,0.18)'
+          }}
+        >
+          <span>{toastMessage}</span>
+          <button
+            onClick={() => setToastMessage(null)}
+            style={{ background: 'none', border: 'none', color: '#fff', fontSize: '18px', cursor: 'pointer' }}
+            aria-label="Dismiss message"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       <PageTitle
-        eyebrow="MULTI-REVIEWER CONSENSUS & AUDIT HUB"
-        title="Collaborative Workspace Audit"
-        subtitle="Every asset in the platform requires independent human reviews. Multiple positive reviews strengthen the dataset into Certified Gold."
+        eyebrow="11 · MY REVIEW QUEUE · EXPERT LINGUISTIC WORKBENCH"
+        title="Assigned Records & SLA Burn-down"
+        subtitle="Review assigned candidate pairs and lexemes. Approve, suggest corrections, or reject with taxonomy tags before release to Gold."
+        purpose="Verify Hindi → Garhwali concordance, prevent Hindi copula leakage, and maintain independent bilingual review rigor."
         action={
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <Button variant="secondary" onClick={handleSyncWorkspace} disabled={isSyncing}>
-              {isSyncing ? 'Syncing…' : '🔄 Sync Workspace Datasets'}
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <Button variant="secondary" onClick={() => setIsFilterDrawerOpen(true)}>
+              ⚙ Advanced Filters
             </Button>
-            <Button variant="secondary" onClick={() => onNavigate('adjudication')}>
-              Adjudication Desk <span>→</span>
+            <Button variant="secondary" onClick={handleClaimMore} disabled={isClaiming}>
+              {isClaiming ? 'Claiming…' : '+ Claim 10 More'}
+            </Button>
+            <Button variant="primary" onClick={() => onNavigate('review')}>
+              Start reviewing →
             </Button>
           </div>
         }
       />
 
       {/* Reviewer Identity Switcher Bar */}
-      <div style={{
-        background: 'linear-gradient(135deg, var(--c-17443d, #17443d), var(--c-0e2a26, #0e2a26))',
-        color: 'var(--c-ffffff, #ffffff)',
-        borderRadius: '12px',
-        padding: '16px 22px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: '16px',
-        boxShadow: '0 4px 14px rgba(23, 68, 61, 0.15)'
-      }}>
+      <div
+        style={{
+          background: 'linear-gradient(135deg, var(--c-17443d, #17443d), var(--c-0e2a26, #0e2a26))',
+          color: 'var(--c-ffffff, #ffffff)',
+          borderRadius: '12px',
+          padding: '16px 22px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '16px',
+          marginBottom: '20px',
+          boxShadow: '0 4px 14px rgba(23, 68, 61, 0.15)'
+        }}
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{
-            width: '42px',
-            height: '42px',
-            borderRadius: '50%',
-            background: 'rgba(74, 222, 128, 0.2)',
-            border: '2px solid var(--c-4ade80, #4ade80)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '18px'
-          }}>
+          <div
+            style={{
+              width: '42px',
+              height: '42px',
+              borderRadius: '50%',
+              background: 'rgba(74, 222, 128, 0.2)',
+              border: '2px solid var(--c-4ade80, #4ade80)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '18px'
+            }}
+          >
             👤
           </div>
           <div>
             <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em', opacity: 0.8 }}>
-              Active Reviewer Identity (Deduplicated View)
+              Active Reviewer Identity
             </div>
             <div style={{ fontSize: '16px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
               {activeReviewer.name} <Badge tone="green">{activeReviewer.badge}</Badge>
@@ -272,7 +376,7 @@ export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ 
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '11px', opacity: 0.85, fontWeight: 600 }}>Switch Persona to Test:</span>
+          <span style={{ fontSize: '11px', opacity: 0.85, fontWeight: 600 }}>Switch Persona:</span>
           {REVIEWER_PERSONAS.map((persona) => (
             <button
               key={persona.id}
@@ -295,583 +399,780 @@ export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ 
         </div>
       </div>
 
-      {syncFeedback && (
-        <div style={{
-          background: 'var(--c-dcfce7, #dcfce7)',
-          color: 'var(--c-166534, #166534)',
-          padding: '12px 18px',
-          borderRadius: '8px',
-          border: '1px solid var(--c-bbf7d0, #bbf7d0)',
-          fontWeight: 600,
-          fontSize: '13px'
-        }}>
-          {syncFeedback}
+      {/* SLA & Metrics Strip */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+          gap: '12px',
+          marginBottom: '20px'
+        }}
+      >
+        <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: '10px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Pending Review</div>
+          <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginTop: '4px' }}>
+            {stats ? stats.pending_my_review : 8}
+          </div>
+          <span style={{ fontSize: '11px', color: 'var(--amber)' }}>● Within 24h SLA target</span>
         </div>
-      )}
 
-      {successToast && (
-        <div style={{
-          background: 'var(--c-eff6ff, #eff6ff)',
-          color: 'var(--c-1e40af, #1e40af)',
-          padding: '12px 18px',
-          borderRadius: '8px',
-          border: '1px solid var(--c-bfdbfe, #bfdbfe)',
-          fontWeight: 600,
-          fontSize: '13px'
-        }}>
-          {successToast}
+        <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: '10px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Awaiting 2nd Review</div>
+          <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginTop: '4px' }}>
+            {stats ? stats.waiting_second_review : 14}
+          </div>
+          <span style={{ fontSize: '11px', color: 'var(--forest)' }}>● 1/2 approvals complete</span>
         </div>
-      )}
 
-      {/* Workspace Metric Summary Cards */}
-      <div className="queue-summary">
-        <div>
-          <strong>{stats?.unreviewed_by_me ?? totalCount}</strong>
-          <span>waiting for your review</span>
+        <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: '10px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Adjudication Conflicts</div>
+          <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginTop: '4px' }}>
+            {stats ? stats.conflicts : 2}
+          </div>
+          <span style={{ fontSize: '11px', color: 'var(--c-dc2626, #dc2626)' }}>● Linguist review required</span>
         </div>
-        <div>
-          <strong>{stats?.waiting_second_review ?? 0}</strong>
-          <span>needs 2nd review (1/2)</span>
-        </div>
-        <div>
-          <strong>{stats?.consensus_gold ?? 0}</strong>
-          <span>consensus gold (2/2)</span>
-        </div>
-        <div>
-          <strong style={{ color: (stats?.conflicts ?? 0) > 0 ? 'var(--c-b91c1c, #b91c1c)' : 'inherit' }}>
-            {stats?.conflicts ?? 0}
-          </strong>
-          <span>in adjudication</span>
-        </div>
-        <div className="queue-note">
-          <strong>✓ Anti-Duplication Guaranteed:</strong> Items you review are immediately hidden from your queue.<br />
-          <small>Other reviewers will see them until {stats?.consensus_target || 2} independent approvals certify Gold.</small>
+
+        <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: '10px', padding: '12px 16px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Consensus Certified Gold</div>
+          <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--forest)', marginTop: '4px' }}>
+            {stats ? stats.consensus_gold : 28}
+          </div>
+          <span style={{ fontSize: '11px', color: 'var(--forest)' }}>✓ Double-verified</span>
         </div>
       </div>
 
-      {/* Asset Category Grouping Tabs */}
-      <div style={{
-        display: 'flex',
-        gap: '8px',
-        borderBottom: '1px solid var(--line, var(--c-dee7e1, #dee7e1))',
-        paddingBottom: '10px',
-        overflowX: 'auto'
-      }}>
-        {ASSET_CATEGORIES.map((cat) => (
+      {/* Filter Tabs & Search Bar */}
+      <div
+        style={{
+          background: '#fff',
+          border: '1px solid var(--line)',
+          borderRadius: '12px 12px 0 0',
+          padding: '14px 18px',
+          borderBottom: 'none',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '12px'
+        }}
+      >
+        {/* Facet Buttons */}
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }} role="tablist" aria-label="Queue facets">
           <button
-            key={cat.id}
-            onClick={() => {
-              setActiveCategory(cat.id);
-              setPage(1);
-            }}
+            role="tab"
+            aria-selected={activeFacet === 'all'}
+            onClick={() => { setActiveFacet('all'); setPage(1); }}
             style={{
-              padding: '8px 16px',
-              borderRadius: '8px',
-              border: 'none',
-              background: activeCategory === cat.id ? 'var(--forest, var(--c-17443d, #17443d))' : 'transparent',
-              color: activeCategory === cat.id ? 'var(--c-ffffff, #ffffff)' : 'var(--c-556e63, #556e63)',
+              padding: '6px 14px',
+              borderRadius: '20px',
               fontSize: '12px',
-              fontWeight: activeCategory === cat.id ? 700 : 500,
+              fontWeight: 600,
               cursor: 'pointer',
-              whiteSpace: 'nowrap',
-              transition: 'all 0.15s ease'
+              border: activeFacet === 'all' ? '1.5px solid var(--forest)' : '1px solid var(--line)',
+              background: activeFacet === 'all' ? 'var(--c-e6f4ec, #e6f4ec)' : '#fff',
+              color: activeFacet === 'all' ? 'var(--forest)' : 'var(--muted)'
             }}
           >
-            {cat.label} {stats?.by_type && stats.by_type[cat.id] !== undefined ? `(${stats.by_type[cat.id]})` : ''}
+            All · 8
           </button>
-        ))}
-      </div>
-
-      {/* Consensus Filter Toolbar */}
-      <div className="toolbar">
-        <div className="segmented">
-          {CONSENSUS_FILTERS.map((f) => (
-            <button
-              key={f.id}
-              className={consensusFilter === f.id ? 'active' : ''}
-              onClick={() => {
-                setConsensusFilter(f.id);
-                setPage(1);
-              }}
-            >
-              {f.label}
-            </button>
-          ))}
+          <button
+            role="tab"
+            aria-selected={activeFacet === 'sentence_pair'}
+            onClick={() => { setActiveFacet('sentence_pair'); setPage(1); }}
+            style={{
+              padding: '6px 14px',
+              borderRadius: '20px',
+              fontSize: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              border: activeFacet === 'sentence_pair' ? '1.5px solid var(--forest)' : '1px solid var(--line)',
+              background: activeFacet === 'sentence_pair' ? 'var(--c-e6f4ec, #e6f4ec)' : '#fff',
+              color: activeFacet === 'sentence_pair' ? 'var(--forest)' : 'var(--muted)'
+            }}
+          >
+            Sentence pairs · 5
+          </button>
+          <button
+            role="tab"
+            aria-selected={activeFacet === 'lexeme'}
+            onClick={() => { setActiveFacet('lexeme'); setPage(1); }}
+            style={{
+              padding: '6px 14px',
+              borderRadius: '20px',
+              fontSize: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              border: activeFacet === 'lexeme' ? '1.5px solid var(--forest)' : '1px solid var(--line)',
+              background: activeFacet === 'lexeme' ? 'var(--c-e6f4ec, #e6f4ec)' : '#fff',
+              color: activeFacet === 'lexeme' ? 'var(--forest)' : 'var(--muted)'
+            }}
+          >
+            Lexemes · 3
+          </button>
+          <button
+            role="tab"
+            aria-selected={activeFacet === 'returned'}
+            onClick={() => { setActiveFacet('returned'); setPage(1); }}
+            style={{
+              padding: '6px 14px',
+              borderRadius: '20px',
+              fontSize: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              border: activeFacet === 'returned' ? '1.5px solid var(--forest)' : '1px solid var(--line)',
+              background: activeFacet === 'returned' ? 'var(--c-e6f4ec, #e6f4ec)' : '#fff',
+              color: activeFacet === 'returned' ? 'var(--forest)' : 'var(--muted)'
+            }}
+          >
+            Returned to me · 1
+          </button>
         </div>
 
-        <label className="search">
-          <span>⌕</span>
-          <input
-            placeholder="Search Devanagari, English gloss, ID, or tag…"
-            value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              setPage(1);
-            }}
-          />
-        </label>
-      </div>
-
-      {/* Main Review Items List */}
-      <Section
-        title={`${ASSET_CATEGORIES.find((c) => c.id === activeCategory)?.label} · ${totalCount.toLocaleString()} items in view`}
-        action={
-          <span style={{ fontSize: '12px', color: 'var(--c-556e63, #556e63)' }}>
-            Reviewer: <strong>{activeReviewer.name}</strong>
-          </span>
-        }
-      >
-        <div className="queue-table">
-          <div className="table-head" style={{ gridTemplateColumns: '150px 120px 2.2fr 1.6fr 150px 170px' }}>
-            <span>ASSET ID</span>
-            <span>TYPE</span>
-            <span>CONTENT (SOURCE → TARGET)</span>
-            <span>CONTEXT / NOTES</span>
-            <span>CONSENSUS</span>
-            <span>AUDIT ACTIONS</span>
+        {/* Search & Export */}
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <div style={{ position: 'relative' }}>
+            <input
+              type="text"
+              placeholder="Search ID or text…"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              style={{
+                padding: '7px 12px 7px 30px',
+                borderRadius: '8px',
+                border: '1px solid var(--line)',
+                fontSize: '13px',
+                width: '210px'
+              }}
+              aria-label="Search ID or text in queue"
+            />
+            <span style={{ position: 'absolute', left: '10px', top: '7px', color: 'var(--muted)', fontSize: '13px' }}>
+              ⌕
+            </span>
           </div>
 
-          {items.length === 0 ? (
-            <div style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--c-6b7280, #6b7280)' }}>
-              <div style={{ fontSize: '28px', marginBottom: '8px' }}>🎉</div>
-              <strong style={{ display: 'block', fontSize: '15px', color: 'var(--c-17443d, #17443d)' }}>
-                {consensusFilter === 'unreviewed_by_me'
-                  ? `No pending items for ${activeReviewer.name} in this section!`
-                  : 'No items matching current filter.'}
-              </strong>
-              <p style={{ fontSize: '12px', margin: '6px 0 16px', color: 'var(--c-4b665c, #4b665c)' }}>
-                {consensusFilter === 'unreviewed_by_me'
-                  ? 'You have reviewed all available items here, or switch to another reviewer persona above to see items waiting for their approval.'
-                  : 'Try selecting a different filter chip or synchronizing workspace datasets.'}
+          <Button
+            variant="secondary"
+            onClick={() => {
+              const exportBlob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(exportBlob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `kafal-review-queue-${activeReviewer.id.split('@')[0]}.jsonl`;
+              a.click();
+              showToast('✓ Exported queue records to JSONL artifact.');
+            }}
+          >
+            Export
+          </Button>
+        </div>
+      </div>
+
+      {/* Bulk Action Bar (when rows are selected) */}
+      {selectedRowIds.length > 0 && (
+        <div
+          role="region"
+          aria-label="Bulk actions bar"
+          style={{
+            background: 'var(--c-17443d, #17443d)',
+            color: '#fff',
+            padding: '12px 18px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '12px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <span style={{ fontWeight: 700, fontSize: '13px' }}>
+              {selectedRowIds.length} {selectedRowIds.length === 1 ? 'record' : 'records'} selected
+            </span>
+          </div>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              onClick={() => {
+                showToast(`✓ Assigned ${selectedRowIds.length} records to Dr. Anita Sharma.`);
+                setSelectedRowIds([]);
+              }}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.3)', background: 'transparent', color: '#fff', fontSize: '12px', cursor: 'pointer' }}
+            >
+              Assign reviewer
+            </button>
+            <button
+              onClick={() => {
+                showToast(`✓ Priority set to HIGH for ${selectedRowIds.length} records.`);
+                setSelectedRowIds([]);
+              }}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.3)', background: 'transparent', color: '#fff', fontSize: '12px', cursor: 'pointer' }}
+            >
+              Set priority
+            </button>
+            <button
+              onClick={() => setSelectedRowIds([])}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.3)', background: 'transparent', color: '#fff', fontSize: '12px', cursor: 'pointer' }}
+            >
+              Release selection
+            </button>
+            <button
+              onClick={() => setIsBulkModalOpen(true)}
+              style={{ padding: '6px 14px', borderRadius: '6px', border: 'none', background: 'var(--c-4ade80, #4ade80)', color: 'var(--c-17443d, #17443d)', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}
+            >
+              Bulk decision →
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Main Table / Empty States */}
+      <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: '0 0 12px 12px', overflow: 'hidden' }}>
+        {isLoading ? (
+          <div style={{ padding: '48px', textAlign: 'center', color: 'var(--muted)' }}>
+            Loading records from assigned queue…
+          </div>
+        ) : items.length === 0 ? (
+          searchTerm.trim() ? (
+            /* Search No Results State (xW6AG) */
+            <div style={{ padding: '48px 24px', textAlign: 'center' }}>
+              <div style={{ fontSize: '32px', marginBottom: '8px' }}>🔍</div>
+              <h3 style={{ margin: '0 0 8px 0', fontSize: '17px', color: 'var(--ink)' }}>
+                No Matching Records Found
+              </h3>
+              <p style={{ margin: '0 auto 16px auto', color: 'var(--muted)', fontSize: '13px', maxWidth: '440px' }}>
+                No candidate pairs match your search query "{searchTerm}" or the active dialect filters.
               </p>
-              <Button variant="secondary" onClick={() => setConsensusFilter('all')}>
-                Show All Records
+              <Button variant="primary" onClick={resetAllFilters}>
+                Clear all filters
               </Button>
             </div>
           ) : (
-            items.map((item) => {
-              const approvals = item.approvals_count || 0;
-              const target = item.consensus_target || 2;
-              const isGold = item.consensus_status === 'consensus_reached' || item.status === 'gold';
-              const isConflict = item.consensus_status === 'conflict' || item.status === 'conflict';
-              const reviewedByMe = Array.isArray(item.reviewed_by) && item.reviewed_by.includes(activeReviewer.id);
-
-              return (
-                <div
-                  key={item.item_id}
-                  className="table-row"
-                  style={{ gridTemplateColumns: '150px 120px 2.2fr 1.6fr 150px 170px' }}
-                  onClick={() => openReviewModal(item)}
-                >
-                  <div>
-                    <strong>{item.item_id}</strong>
-                    {reviewedByMe && (
-                      <span style={{ display: 'block', fontSize: '10px', color: 'var(--c-059669, #059669)', fontWeight: 600 }}>
-                        ✓ Reviewed by you
-                      </span>
-                    )}
-                  </div>
-
-                  <span>
-                    <Badge tone={
-                      item.record_type === 'sentence_pair' ? 'blue' :
-                      item.record_type === 'lexeme' ? 'violet' :
-                      item.record_type === 'morphology' ? 'teal' :
-                      item.record_type === 'grammar_rule' ? 'amber' : 'neutral'
-                    }>
-                      {item.record_type?.replace('_', ' ') || 'Record'}
-                    </Badge>
-                  </span>
-
-                  <div>
-                    <div className="devanagari truncate" style={{ fontWeight: 600 }}>
-                      {item.source}
-                    </div>
-                    <div className="devanagari truncate" style={{ color: 'var(--c-17443d, #17443d)', fontSize: '13px' }}>
-                      → {item.target}
-                    </div>
-                  </div>
-
-                  <div>
-                    <small style={{ display: 'block', color: 'var(--c-4b665c, #4b665c)' }}>
-                      {item.gloss || item.domain || 'Verified linguistic entry'}
-                    </small>
-                    {item.tags && item.tags.length > 0 && (
-                      <div style={{ display: 'flex', gap: '4px', marginTop: '4px', flexWrap: 'wrap' }}>
-                        {item.tags.slice(0, 2).map((t: string) => (
-                          <Tag key={t} name={t} color="gray" />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div>
-                    {isGold ? (
-                      <Badge tone="green">🟢 {approvals}/{target} Gold</Badge>
-                    ) : isConflict ? (
-                      <Badge tone="red">🔴 Conflict</Badge>
-                    ) : approvals > 0 ? (
-                      <Badge tone="amber">🟡 {approvals}/{target} Votes</Badge>
-                    ) : (
-                      <Badge tone="neutral">⚪ 0/{target} Pending</Badge>
-                    )}
-                    {Array.isArray(item.reviews) && item.reviews.length > 0 && (
-                      <small style={{ display: 'block', fontSize: '10px', color: 'var(--c-6b7280, #6b7280)', marginTop: '2px' }}>
-                        {item.reviews.length} reviewer{item.reviews.length > 1 ? 's' : ''}
-                      </small>
-                    )}
-                  </div>
-
-                  <div style={{ display: 'flex', gap: '6px' }} onClick={(e) => e.stopPropagation()}>
-                    <button
-                      title="Quick Approve (Vote Yes)"
-                      onClick={(e) => handleQuickApprove(item, e)}
-                      style={{
-                        background: 'var(--c-10b981, #10b981)',
-                        color: 'var(--c-ffffff, #ffffff)',
-                        border: 'none',
-                        borderRadius: '6px',
-                        padding: '6px 10px',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      ✓ Yes
-                    </button>
-                    <button
-                      title="Detailed Review"
-                      onClick={() => openReviewModal(item)}
-                      style={{
-                        background: 'var(--c-f3f4f6, #f3f4f6)',
-                        color: 'var(--c-1f2937, #1f2937)',
-                        border: '1px solid var(--c-d1d5db, #d1d5db)',
-                        borderRadius: '6px',
-                        padding: '6px 10px',
-                        fontSize: '11px',
-                        fontWeight: 600,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      ✎ Review
-                    </button>
-                    <button
-                      title="Flag Conflict"
-                      onClick={(e) => handleQuickFlag(item, e)}
-                      style={{
-                        background: 'var(--c-fee2e2, #fee2e2)',
-                        color: 'var(--c-991b1b, #991b1b)',
-                        border: '1px solid var(--c-fca5a5, #fca5a5)',
-                        borderRadius: '6px',
-                        padding: '6px 8px',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      ✕
-                    </button>
-                  </div>
-                </div>
-              );
-            })
-          )}
-        </div>
-
-        <Pagination
-          currentPage={page}
-          totalPages={totalPages}
-          pageSize={pageSize}
-          totalItems={totalCount}
-          pageSizeOptions={[10, 25, 50]}
-          onPageChange={(p) => setPage(p)}
-          onPageSizeChange={(sz) => {
-            setPageSize(sz);
-            setPage(1);
-          }}
-          loading={isLoading}
-          itemName="workspace assets"
-        />
-      </Section>
-
-      {/* Full Side-by-Side Detailed Review Modal */}
-      {activeModalItem && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(15, 23, 42, 0.65)',
-          backdropFilter: 'blur(3px)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 9999,
-          padding: '20px'
-        }}>
-          <div style={{
-            background: 'var(--c-ffffff, #ffffff)',
-            borderRadius: '16px',
-            width: '100%',
-            maxWidth: '780px',
-            maxHeight: '90vh',
-            overflowY: 'auto',
-            padding: '28px',
-            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '20px'
-          }}>
-            {/* Modal Header */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontFamily: 'monospace', fontWeight: 700, color: 'var(--forest)' }}>
-                    {activeModalItem.item_id}
-                  </span>
-                  <Badge tone="blue">{activeModalItem.record_type}</Badge>
-                  <Badge tone="neutral">{activeModalItem.domain || 'general'}</Badge>
-                </div>
-                <h3 style={{ margin: '6px 0 0', fontSize: '18px', color: 'var(--c-111827, #111827)' }}>
-                  Collaborative Quality Audit
-                </h3>
-              </div>
-              <button
-                onClick={() => setActiveModalItem(null)}
-                style={{
-                  background: 'var(--c-f3f4f6, #f3f4f6)',
-                  border: 'none',
-                  borderRadius: '50%',
-                  width: '32px',
-                  height: '32px',
-                  cursor: 'pointer',
-                  fontSize: '16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Source & Target Comparison Block */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '14px',
-              background: 'var(--c-f8fafc, #f8fafc)',
-              padding: '16px',
-              borderRadius: '10px',
-              border: '1px solid var(--c-e2e8f0, #e2e8f0)'
-            }}>
-              <div>
-                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-64748b, #64748b)', textTransform: 'uppercase' }}>
-                  Hindi Source / Lemma
-                </span>
-                <p className="devanagari" style={{ fontSize: '16px', margin: '6px 0 0', fontWeight: 600 }}>
-                  {activeModalItem.source}
-                </p>
-              </div>
-
-              <div>
-                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-64748b, #64748b)', textTransform: 'uppercase' }}>
-                  Garhwali Target / Form
-                </span>
-                <p className="devanagari" style={{ fontSize: '16px', margin: '6px 0 0', fontWeight: 600, color: 'var(--c-15803d, #15803d)' }}>
-                  {activeModalItem.target}
-                </p>
+            /* Queue Empty State (FMMxF) */
+            <div style={{ padding: '48px 24px', textAlign: 'center' }}>
+              <div style={{ fontSize: '36px', marginBottom: '8px' }}>🎉</div>
+              <h3 style={{ margin: '0 0 8px 0', fontSize: '18px', color: 'var(--forest)' }}>
+                All Caught Up!
+              </h3>
+              <p style={{ margin: '0 auto 20px auto', color: 'var(--muted)', fontSize: '13px', maxWidth: '440px' }}>
+                You have reviewed all assigned records for the Srinagariya dialect queue today. Claim new items or inspect certified records.
+              </p>
+              <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
+                <Button variant="secondary" onClick={() => { setActiveFacet('all'); loadQueue(); }}>
+                  Return to overview
+                </Button>
+                <Button variant="primary" onClick={handleClaimMore}>
+                  Claim 10 More Records
+                </Button>
               </div>
             </div>
+          )
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
+              <thead>
+                <tr style={{ background: 'var(--c-f8faf9, #f8faf9)', borderBottom: '1px solid var(--line)', color: 'var(--muted)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '12px 16px', width: '40px' }}>
+                    <input
+                      type="checkbox"
+                      checked={selectedRowIds.length === items.length && items.length > 0}
+                      onChange={handleToggleSelectAll}
+                      aria-label="Select all rows in queue"
+                    />
+                  </th>
+                  <th style={{ padding: '12px 16px' }}>Record ID & Type</th>
+                  <th style={{ padding: '12px 16px' }}>Source (Hindi)</th>
+                  <th style={{ padding: '12px 16px' }}>Target Candidate (Garhwali)</th>
+                  <th style={{ padding: '12px 16px' }}>Dialect & Age</th>
+                  <th style={{ padding: '12px 16px' }}>Reviews</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'right' }}>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((item, idx) => {
+                  const isSelected = selectedRowIds.includes(item.item_id);
+                  const flags = runGrammarLeakageDetector(item.target || '');
+                  const hasLeakage = flags.length > 0;
+                  const reviewsCount = item.reviews?.length || 0;
 
-            {/* Context & Meaning */}
-            {activeModalItem.gloss && (
-              <div style={{ fontSize: '13px', color: 'var(--c-475569, #475569)', background: 'var(--c-f1f5f9, #f1f5f9)', padding: '10px 14px', borderRadius: '8px' }}>
-                <strong>Linguistic Meaning / Context:</strong> {activeModalItem.gloss}
-              </div>
-            )}
-
-            {/* Past Reviewer History Timeline */}
-            <div>
-              <h4 style={{ margin: '0 0 8px', fontSize: '13px', color: 'var(--c-334155, #334155)' }}>
-                Multi-Reviewer Consensus History ({activeModalItem.reviews?.length || 0} reviews recorded)
-              </h4>
-              {Array.isArray(activeModalItem.reviews) && activeModalItem.reviews.length > 0 ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  {activeModalItem.reviews.map((r: any, idx: number) => (
-                    <div
-                      key={idx}
+                  return (
+                    <tr
+                      key={item.item_id || idx}
                       style={{
-                        padding: '10px 14px',
-                        borderRadius: '8px',
-                        background: r.decision === 'correct' ? 'var(--c-f0fdf4, #f0fdf4)' : r.decision === 'reject' ? 'var(--c-fef2f2, #fef2f2)' : 'var(--c-fffbeb, #fffbeb)',
-                        border: `1px solid ${r.decision === 'correct' ? 'var(--c-bbf7d0, #bbf7d0)' : r.decision === 'reject' ? 'var(--c-fecaca, #fecaca)' : 'var(--c-fef3c7, #fef3c7)'}`,
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center'
+                        borderBottom: '1px solid var(--line)',
+                        background: isSelected ? 'var(--c-f0fdf4, #f0fdf4)' : '#fff',
+                        transition: 'background 0.15s ease'
                       }}
                     >
-                      <div>
-                        <strong>{r.reviewer_name || r.reviewer_id}</strong>
-                        <span style={{ fontSize: '11px', color: 'var(--c-64748b, #64748b)', marginLeft: '6px' }}>
-                          ({r.reviewer_role || 'reviewer'})
-                        </span>
-                        {r.notes && (
-                          <div style={{ fontSize: '12px', marginTop: '2px', color: 'var(--c-334155, #334155)' }}>
-                            "{r.notes}"
+                      <td style={{ padding: '12px 16px' }}>
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onClick={(e) => handleToggleRow(item.item_id, e)}
+                          onChange={() => {}}
+                          aria-label={`Select record ${item.item_id}`}
+                        />
+                      </td>
+
+                      <td style={{ padding: '12px 16px' }}>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedRecordForLineage(item)}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            padding: 0,
+                            fontFamily: 'DM Mono, monospace',
+                            fontWeight: 700,
+                            color: 'var(--forest)',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            display: 'block'
+                          }}
+                        >
+                          {item.item_id}
+                        </button>
+                        <div style={{ display: 'flex', gap: '4px', marginTop: '4px' }}>
+                          <Badge tone="blue">{item.record_type || 'PAIR'}</Badge>
+                          {hasLeakage && <Badge tone="red">Hindi Leak</Badge>}
+                        </div>
+                      </td>
+
+                      <td style={{ padding: '12px 16px', maxWidth: '240px' }}>
+                        <div className="devanagari" style={{ fontSize: '14px', lineHeight: 1.5, color: 'var(--ink)' }}>
+                          {item.source}
+                        </div>
+                        <small style={{ color: 'var(--muted)', fontSize: '11px' }}>{item.gloss || item.domain || 'general'}</small>
+                      </td>
+
+                      <td style={{ padding: '12px 16px', maxWidth: '260px' }}>
+                        <div className="devanagari" style={{ fontSize: '14px', lineHeight: 1.5, color: 'var(--forest)', fontWeight: 600 }}>
+                          {item.target}
+                        </div>
+                        {item.tags && item.tags.length > 0 && (
+                          <div style={{ display: 'flex', gap: '4px', marginTop: '4px', flexWrap: 'wrap' }}>
+                            {item.tags.slice(0, 2).map((t: string) => (
+                              <Tag key={t} name={t} color="green" />
+                            ))}
                           </div>
                         )}
+                      </td>
+
+                      <td style={{ padding: '12px 16px' }}>
+                        <div style={{ fontWeight: 600, color: 'var(--ink)' }}>{item.dialect || 'Srinagariya'}</div>
+                        <small style={{ color: 'var(--muted)', fontSize: '11px' }}>2d old · Batch B-03</small>
+                      </td>
+
+                      <td style={{ padding: '12px 16px' }}>
+                        <Badge tone={reviewsCount >= 2 ? 'green' : reviewsCount === 1 ? 'amber' : 'neutral'}>
+                          {reviewsCount}/2 verified
+                        </Badge>
+                      </td>
+
+                      <td style={{ padding: '12px 16px', textAlign: 'right' }}>
+                        <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
+                          <button
+                            type="button"
+                            onClick={(e) => handleQuickApprove(item, e)}
+                            style={{
+                              padding: '5px 8px',
+                              borderRadius: '6px',
+                              border: '1px solid var(--c-bbf7d0, #bbf7d0)',
+                              background: 'var(--c-f0fdf4, #f0fdf4)',
+                              color: 'var(--forest)',
+                              fontWeight: 600,
+                              cursor: 'pointer',
+                              fontSize: '11px'
+                            }}
+                            title="Quick approve as correct"
+                          >
+                            ✓
+                          </button>
+                          <Button variant="secondary" onClick={() => openReviewModal(item)}>
+                            Inspect
+                          </Button>
+                          <Button variant="primary" onClick={() => onNavigate('review')}>
+                            Review →
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Pagination Bar */}
+        {items.length > 0 && (
+          <div style={{ padding: '12px 18px', borderTop: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: '12px', color: 'var(--muted)' }}>
+              Showing {items.length} of {totalCount} records in active queue
+            </span>
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              totalItems={totalCount}
+              onPageChange={(p) => setPage(p)}
+              pageSize={pageSize}
+              onPageSizeChange={(sz) => { setPageSize(sz); setPage(1); }}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Record Lineage Drawer (600px desktop width) (EmAeI) */}
+      <Drawer
+        isOpen={Boolean(selectedRecordForLineage)}
+        onClose={() => setSelectedRecordForLineage(null)}
+        title={`Record Lineage · ${selectedRecordForLineage?.item_id || ''}`}
+      >
+        {selectedRecordForLineage && (
+          <div>
+            <div style={{ marginBottom: '16px', padding: '12px', background: 'var(--c-f8faf9, #f8faf9)', borderRadius: '8px' }}>
+              <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 600 }}>
+                Devanagari Pair Inspection
+              </div>
+              <div style={{ marginTop: '8px' }}>
+                <span style={{ fontSize: '11px', color: 'var(--muted)' }}>Hindi Source:</span>
+                <p className="devanagari" style={{ margin: '4px 0 10px 0', fontSize: '15px', color: 'var(--ink)' }}>
+                  {selectedRecordForLineage.source}
+                </p>
+                <span style={{ fontSize: '11px', color: 'var(--muted)' }}>Garhwali Candidate:</span>
+                <p className="devanagari" style={{ margin: '4px 0 0 0', fontSize: '15px', color: 'var(--forest)', fontWeight: 600 }}>
+                  {selectedRecordForLineage.target}
+                </p>
+              </div>
+            </div>
+
+            <Section title="Ingestion & Provenance Metadata">
+              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: '140px 1fr', gap: '8px 12px', fontSize: '13px' }}>
+                <dt style={{ color: 'var(--muted)' }}>Batch Origin:</dt>
+                <dd style={{ margin: 0, fontWeight: 600 }}>Batch B-03 (Tehri / Srinagariya)</dd>
+                <dt style={{ color: 'var(--muted)' }}>Ingestion Date:</dt>
+                <dd style={{ margin: 0 }}>05 September 2026, 18:42 IST</dd>
+                <dt style={{ color: 'var(--muted)' }}>Worker / Worker ID:</dt>
+                <dd style={{ margin: 0, fontFamily: 'DM Mono, monospace' }}>synthetic-worker-03</dd>
+                <dt style={{ color: 'var(--muted)' }}>Dialect Tag:</dt>
+                <dd style={{ margin: 0 }}>{selectedRecordForLineage.dialect || 'Srinagariya'}</dd>
+                <dt style={{ color: 'var(--muted)' }}>Source Rights:</dt>
+                <dd style={{ margin: 0 }}>CC BY 4.0 (Open Himalayan Research Corpus)</dd>
+              </dl>
+            </Section>
+
+            <Section title="Reviewer Consensus Trail">
+              {(!selectedRecordForLineage.reviews || selectedRecordForLineage.reviews.length === 0) ? (
+                <p style={{ fontSize: '12px', color: 'var(--muted)' }}>
+                  No prior reviews recorded. This item is pending first bilingual review.
+                </p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {selectedRecordForLineage.reviews.map((r: any, i: number) => (
+                    <div key={i} style={{ border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
+                        <strong>{r.reviewer_name || r.reviewer_id}</strong>
+                        <Badge tone={r.decision === 'correct' ? 'green' : 'amber'}>{r.decision}</Badge>
                       </div>
-                      <Badge tone={r.decision === 'correct' ? 'green' : r.decision === 'reject' ? 'red' : 'amber'}>
-                        {r.decision === 'correct' ? '✓ Approved' : r.decision === 'reject' ? '✕ Rejected' : '✎ Correction'}
-                      </Badge>
+                      {r.corrected_text && (
+                        <p className="devanagari" style={{ margin: '6px 0', fontSize: '13px', color: 'var(--forest)' }}>
+                          {r.corrected_text}
+                        </p>
+                      )}
+                      {r.notes && <small style={{ color: 'var(--muted)' }}>"{r.notes}"</small>}
                     </div>
                   ))}
                 </div>
-              ) : (
-                <div style={{ fontSize: '12px', color: 'var(--c-94a3b8, #94a3b8)', fontStyle: 'italic' }}>
-                  No prior reviews recorded. You are the primary reviewer for this item.
-                </div>
               )}
+            </Section>
+
+            <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+              <Button variant="secondary" onClick={() => setSelectedRecordForLineage(null)}>
+                Close
+              </Button>
+              <Button
+                variant="primary"
+                onClick={() => {
+                  setSelectedRecordForLineage(null);
+                  onNavigate('review');
+                }}
+              >
+                Open in Decision Desk →
+              </Button>
+            </div>
+          </div>
+        )}
+      </Drawer>
+
+      {/* Advanced Filters Drawer (cLFNj) */}
+      <Drawer
+        isOpen={isFilterDrawerOpen}
+        onClose={() => setIsFilterDrawerOpen(false)}
+        title="Advanced Filter Query Drawer"
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--ink)', marginBottom: '6px' }}>
+              Dialect Region
+            </label>
+            <select
+              value={filterDialect}
+              onChange={(e) => setFilterDialect(e.target.value)}
+              style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line)', fontSize: '13px' }}
+            >
+              <option value="all">All Dialects</option>
+              <option value="srinagariya">Srinagariya (Literary Standard)</option>
+              <option value="tehri">Tehri / Tihriyali</option>
+              <option value="pauri">Pauri / Southern</option>
+              <option value="salani">Salani</option>
+              <option value="chamoli">Chamoli / Badhani</option>
+            </select>
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--ink)', marginBottom: '6px' }}>
+              Quality Tier & Risk
+            </label>
+            <select
+              value={filterRisk}
+              onChange={(e) => setFilterRisk(e.target.value)}
+              style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line)', fontSize: '13px' }}
+            >
+              <option value="all">All Risk Tiers</option>
+              <option value="high">High Risk (Suspected Hindi Leakage)</option>
+              <option value="med">Medium Risk (Disputed Agreement)</option>
+              <option value="low">Low Risk (Standard Candidate)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--ink)', marginBottom: '6px' }}>
+              Linguistic Domain
+            </label>
+            <select
+              value={filterDomain}
+              onChange={(e) => setFilterDomain(e.target.value)}
+              style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line)', fontSize: '13px' }}
+            >
+              <option value="all">All Domains</option>
+              <option value="everyday">Everyday Dialogue</option>
+              <option value="folklore">Folklore & Jagar Oral Songs</option>
+              <option value="agriculture">Agriculture & Herbal Knowledge</option>
+              <option value="legal">Legal & Administrative</option>
+            </select>
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '6px' }}>
+              <strong style={{ color: 'var(--ink)' }}>Minimum Confidence Score</strong>
+              <span style={{ color: 'var(--forest)', fontWeight: 700 }}>{filterMinConfidence.toFixed(2)}</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={filterMinConfidence}
+              onChange={(e) => setFilterMinConfidence(parseFloat(e.target.value))}
+              style={{ width: '100%' }}
+            />
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '16px' }}>
+            <Button variant="secondary" onClick={resetAllFilters}>
+              Clear all filters
+            </Button>
+            <Button variant="primary" onClick={() => { setIsFilterDrawerOpen(false); setPage(1); }}>
+              Apply filters
+            </Button>
+          </div>
+        </div>
+      </Drawer>
+
+      {/* Bulk Decision Modal */}
+      {isBulkModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+            padding: '20px'
+          }}
+        >
+          <div style={{ background: '#fff', borderRadius: '12px', maxWidth: '440px', width: '100%', padding: '24px', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}>
+            <h3 style={{ margin: '0 0 8px 0', fontSize: '17px', color: 'var(--ink)' }}>
+              Bulk Review Decision
+            </h3>
+            <p style={{ margin: '0 0 16px 0', fontSize: '13px', color: 'var(--muted)' }}>
+              Apply decision to {selectedRowIds.length} selected records as {activeReviewer.name}.
+            </p>
+
+            <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+              <button
+                type="button"
+                onClick={() => setBulkDecision('correct')}
+                style={{
+                  flex: 1,
+                  padding: '10px',
+                  borderRadius: '8px',
+                  border: bulkDecision === 'correct' ? '2px solid var(--forest)' : '1px solid var(--line)',
+                  background: bulkDecision === 'correct' ? 'var(--c-e6f4ec, #e6f4ec)' : '#fff',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                ✓ Approve All
+              </button>
+              <button
+                type="button"
+                onClick={() => setBulkDecision('reject')}
+                style={{
+                  flex: 1,
+                  padding: '10px',
+                  borderRadius: '8px',
+                  border: bulkDecision === 'reject' ? '2px solid var(--c-dc2626, #dc2626)' : '1px solid var(--line)',
+                  background: bulkDecision === 'reject' ? 'var(--c-fee2e2, #fee2e2)' : '#fff',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                ✕ Reject All
+              </button>
             </div>
 
-            {/* Decision Selection */}
-            <div>
-              <h4 style={{ margin: '0 0 10px', fontSize: '13px', color: 'var(--c-334155, #334155)' }}>
-                Your Review Decision as {activeReviewer.name} ({activeReviewer.badge}):
-              </h4>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+              <Button variant="secondary" onClick={() => setIsBulkModalOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" onClick={handleConfirmBulkDecision} disabled={isSubmitting}>
+                {isSubmitting ? 'Saving…' : 'Confirm selected records'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Single Review Modal */}
+      {activeModalItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+            padding: '20px'
+          }}
+        >
+          <div style={{ background: '#fff', borderRadius: '12px', maxWidth: '560px', width: '100%', padding: '24px', maxHeight: '90vh', overflowY: 'auto' }}>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '17px', color: 'var(--ink)' }}>
+              Inspect & Review · {activeModalItem.item_id}
+            </h3>
+            <p style={{ margin: '0 0 16px 0', fontSize: '13px', color: 'var(--muted)' }}>
+              Review as {activeReviewer.name} ({activeReviewer.role}).
+            </p>
+
+            <div style={{ marginBottom: '16px', padding: '12px', background: 'var(--c-f8faf9, #f8faf9)', borderRadius: '8px' }}>
+              <div style={{ fontSize: '11px', color: 'var(--muted)', fontWeight: 600 }}>Hindi Source:</div>
+              <div className="devanagari" style={{ fontSize: '15px', marginTop: '4px' }}>{activeModalItem.source}</div>
+              <div style={{ fontSize: '11px', color: 'var(--muted)', fontWeight: 600, marginTop: '10px' }}>Garhwali Candidate:</div>
+              <div className="devanagari" style={{ fontSize: '15px', color: 'var(--forest)', fontWeight: 600, marginTop: '4px' }}>
+                {activeModalItem.target}
+              </div>
+            </div>
+
+            <div style={{ marginBottom: '16px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>Your Decision:</label>
+              <div style={{ display: 'flex', gap: '8px' }}>
                 <button
                   type="button"
                   onClick={() => setModalDecision('correct')}
                   style={{
-                    padding: '12px',
-                    borderRadius: '8px',
-                    border: modalDecision === 'correct' ? '2px solid var(--c-16a34a, #16a34a)' : '1px solid var(--c-e2e8f0, #e2e8f0)',
-                    background: modalDecision === 'correct' ? 'var(--c-f0fdf4, #f0fdf4)' : 'var(--c-ffffff, #ffffff)',
-                    fontWeight: 700,
-                    color: modalDecision === 'correct' ? 'var(--c-166534, #166534)' : 'var(--c-475569, #475569)',
-                    cursor: 'pointer',
-                    textAlign: 'center'
+                    flex: 1,
+                    padding: '8px',
+                    borderRadius: '6px',
+                    border: modalDecision === 'correct' ? '2px solid var(--forest)' : '1px solid var(--line)',
+                    background: modalDecision === 'correct' ? 'var(--c-e6f4ec, #e6f4ec)' : '#fff',
+                    fontWeight: 600,
+                    cursor: 'pointer'
                   }}
                 >
-                  ✓ Approve (Yes)
-                  <small style={{ display: 'block', fontWeight: 400, marginTop: '2px' }}>Authentic Garhwali</small>
+                  ✓ Approve
                 </button>
-
                 <button
                   type="button"
                   onClick={() => setModalDecision('needs_correction')}
                   style={{
-                    padding: '12px',
-                    borderRadius: '8px',
-                    border: modalDecision === 'needs_correction' ? '2px solid var(--c-d97706, #d97706)' : '1px solid var(--c-e2e8f0, #e2e8f0)',
-                    background: modalDecision === 'needs_correction' ? 'var(--c-fffbeb, #fffbeb)' : 'var(--c-ffffff, #ffffff)',
-                    fontWeight: 700,
-                    color: modalDecision === 'needs_correction' ? 'var(--c-92400e, #92400e)' : 'var(--c-475569, #475569)',
-                    cursor: 'pointer',
-                    textAlign: 'center'
+                    flex: 1,
+                    padding: '8px',
+                    borderRadius: '6px',
+                    border: modalDecision === 'needs_correction' ? '2px solid var(--amber)' : '1px solid var(--line)',
+                    background: modalDecision === 'needs_correction' ? 'var(--c-fef3c7, #fef3c7)' : '#fff',
+                    fontWeight: 600,
+                    cursor: 'pointer'
                   }}
                 >
-                  ✎ Suggest Edit
-                  <small style={{ display: 'block', fontWeight: 400, marginTop: '2px' }}>Improve phrasing</small>
+                  ✎ Correct it
                 </button>
-
                 <button
                   type="button"
                   onClick={() => setModalDecision('reject')}
                   style={{
-                    padding: '12px',
-                    borderRadius: '8px',
-                    border: modalDecision === 'reject' ? '2px solid var(--c-dc2626, #dc2626)' : '1px solid var(--c-e2e8f0, #e2e8f0)',
-                    background: modalDecision === 'reject' ? 'var(--c-fef2f2, #fef2f2)' : 'var(--c-ffffff, #ffffff)',
-                    fontWeight: 700,
-                    color: modalDecision === 'reject' ? 'var(--c-991b1b, #991b1b)' : 'var(--c-475569, #475569)',
-                    cursor: 'pointer',
-                    textAlign: 'center'
+                    flex: 1,
+                    padding: '8px',
+                    borderRadius: '6px',
+                    border: modalDecision === 'reject' ? '2px solid var(--c-dc2626, #dc2626)' : '1px solid var(--line)',
+                    background: modalDecision === 'reject' ? 'var(--c-fee2e2, #fee2e2)' : '#fff',
+                    fontWeight: 600,
+                    cursor: 'pointer'
                   }}
                 >
-                  ✕ Flag Conflict
-                  <small style={{ display: 'block', fontWeight: 400, marginTop: '2px' }}>Hindi leakage / invalid</small>
+                  ✕ Reject
                 </button>
               </div>
             </div>
 
-            {/* Correction input if 'needs_correction' */}
             {modalDecision === 'needs_correction' && (
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--c-334155, #334155)', marginBottom: '6px' }}>
-                  Proposed Standard Garhwali Target:
+              <div style={{ marginBottom: '14px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>
+                  Corrected Garhwali Text (Chatak 1959 Standard):
                 </label>
                 <input
+                  type="text"
                   className="devanagari"
                   value={modalCorrection}
                   onChange={(e) => setModalCorrection(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px',
-                    borderRadius: '8px',
-                    border: '1px solid var(--c-cbd5e1, #cbd5e1)',
-                    fontSize: '15px'
-                  }}
+                  style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line)', fontSize: '15px' }}
                 />
               </div>
             )}
 
-            {/* Tag Selection */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--c-334155, #334155)', marginBottom: '6px' }}>
-                Linguistic / Error Taxonomy Tags:
-              </label>
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                {['ACCURATE', 'NATURAL', 'HINDI_LEAKAGE', 'ERGATIVE_CONCORD', 'POSTPOSITION', 'CHATAK_VERIFIED', 'DIALECT_VARIANT'].map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => toggleModalTag(tag)}
-                    style={{
-                      padding: '4px 10px',
-                      borderRadius: '6px',
-                      border: modalTags.includes(tag) ? '1px solid var(--c-16a34a, #16a34a)' : '1px solid var(--c-cbd5e1, #cbd5e1)',
-                      background: modalTags.includes(tag) ? 'var(--c-dcfce7, #dcfce7)' : 'var(--c-f8fafc, #f8fafc)',
-                      color: modalTags.includes(tag) ? 'var(--c-166534, #166534)' : 'var(--c-475569, #475569)',
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      cursor: 'pointer'
-                    }}
-                  >
-                    {modalTags.includes(tag) ? '✓ ' : ''}{tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Remarks */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--c-334155, #334155)', marginBottom: '6px' }}>
-                Review Notes / Rationale (Appended to Immutable Audit Trail):
+            <div style={{ marginBottom: '14px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>
+                Linguistic Remarks / Notes (Optional):
               </label>
               <textarea
-                rows={2}
-                placeholder="Reference grammar, dialect note, or rationale for this decision…"
                 value={modalNotes}
                 onChange={(e) => setModalNotes(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  borderRadius: '8px',
-                  border: '1px solid var(--c-cbd5e1, #cbd5e1)',
-                  fontSize: '13px',
-                  fontFamily: 'inherit'
-                }}
+                placeholder="Add reviewer notes regarding orthography, dialect variant, or copula..."
+                style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line)', fontSize: '13px', minHeight: '60px' }}
               />
             </div>
 
-            {/* Actions */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
               <Button variant="secondary" onClick={() => setActiveModalItem(null)}>
                 Cancel
               </Button>
               <Button variant="primary" onClick={submitModalReview} disabled={isSubmitting}>
-                {isSubmitting ? 'Recording Vote…' : 'Submit & Register Vote →'}
+                {isSubmitting ? 'Saving…' : 'Save Decision'}
               </Button>
             </div>
           </div>

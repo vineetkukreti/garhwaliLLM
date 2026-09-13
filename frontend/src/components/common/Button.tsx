@@ -8,6 +8,8 @@ type ButtonProps = {
   className?: string;
   type?: 'button' | 'submit' | 'reset';
   title?: string;
+  style?: React.CSSProperties;
+  id?: string;
 };
 
 export const Button: React.FC<ButtonProps> = ({
@@ -17,15 +19,19 @@ export const Button: React.FC<ButtonProps> = ({
   disabled = false,
   className = '',
   type = 'button',
-  title
+  title,
+  style,
+  id
 }) => {
   return (
     <button
+      id={id}
       type={type}
       className={`button button-${variant} ${className}`}
       disabled={disabled}
       onClick={onClick}
       title={title}
+      style={style}
     >
       {children}
     </button>

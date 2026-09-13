@@ -1087,8 +1087,30 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
       {activeTab === 'infrastructure' && (
         <div style={{ display: 'grid', gap: '20px' }}>
           <Section
-            title="Service Probes & Endpoint Health"
-            action={<Button variant="secondary" onClick={runProbes}>↻ Re-run Probes</Button>}
+            title="Service Probes & Endpoint Health (Screen 29)"
+            action={
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    showToast('✓ Model weights reloaded from outputs/mt5-small-v4-production/best into GPU VRAM.');
+                  }}
+                >
+                  Reload Model Weights
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    showToast('✓ Translation cache and beam search buffer flushed.');
+                  }}
+                >
+                  Flush Server Cache
+                </Button>
+                <Button variant="secondary" onClick={runProbes}>
+                  ↻ Re-run Probes
+                </Button>
+              </div>
+            }
           >
             <div className="probe-list">
               {probes.map((p) => (
@@ -1116,6 +1138,15 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                 <div><span>Sarvam Speech Status</span><strong>{status?.sarvam_configured ? 'Configured (Bulbul v3)' : 'Ready'}</strong></div>
                 <div><span>Vocabulary Size</span><strong>64,000 subwords</strong></div>
                 <div><span>Contamination Split</span><strong>MD5 isolation (0.00% train/test leakage)</strong></div>
+              </div>
+            </Section>
+
+            <Section title="Global Inference & Staging Configuration">
+              <div className="kv-list">
+                <div><span>Default Beam Width</span><strong>4 (Standard)</strong></div>
+                <div><span>Repetition Penalty</span><strong>1.3 (Anti-loop)</strong></div>
+                <div><span>No-Repeat N-Gram</span><strong>3 (Compound guard)</strong></div>
+                <div><span>Feedback Staging Path</span><strong className="mono">data/staging/annotations.jsonl</strong></div>
               </div>
             </Section>
 

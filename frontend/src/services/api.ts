@@ -522,4 +522,40 @@ export async function fetchBootstrapData(): Promise<any | null> {
   return null;
 }
 
+export async function claimQueueItem(
+  reviewerId: string,
+  stage: 'bilingual_first_pass' | 'independent_second_pass' | 'adjudication' = 'bilingual_first_pass',
+  preferredType?: string
+): Promise<any | null> {
+  try {
+    const res = await fetch('/v1/queue/claim', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        reviewer_id: reviewerId,
+        stage,
+        preferred_type: preferredType
+      })
+    });
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+export async function runDiagnosticBenchmark(
+  level: string = 'all',
+  numBeams: number = 4
+): Promise<any | null> {
+  try {
+    const res = await fetch('/v1/benchmark/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ level, num_beams: numBeams })
+    });
+    if (res.ok) return await res.json();
+  } catch (e) {}
+  return null;
+}
+
+
 
