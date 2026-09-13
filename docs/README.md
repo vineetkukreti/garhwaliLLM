@@ -35,6 +35,7 @@ Welcome to the comprehensive documentation index for the **Garhwali (`gbm`) ↔ 
 * **[10 · Command Reference](guides/10_COMMAND_REFERENCE.md)**: Complete CLI manual for training, evaluation, translation, and data auditing.
 * **[11 · Code Walkthrough](guides/11_CODE_WALKTHROUGH.md)**: Tour of core modules, utilities, and test suites.
 * **[12 · Current Status](guides/12_CURRENT_STATUS.md)**: Project state, completed milestones, and historical progression.
+* **[13 · Deployment & Cloud Operations](guides/13_DEPLOYMENT_AND_OPERATIONS.md)**: Azure Container Apps, local automated CI/CD hook, and repository hygiene.
 
 ---
 

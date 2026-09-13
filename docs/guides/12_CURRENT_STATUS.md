@@ -1,30 +1,27 @@
 # Current Status
 
-Last updated: 2026-09-01
+Last updated: 2026-09-13
 
 ## Summary
 
-This repository currently provides a working prototype for Hindi <-> Garhwali text translation, plus a local browser UI with speech input and speech output through Sarvam.
+The Kafal AI platform is now a full-stack, production-grade Garhwali (`gbm`) ↔ Hindi (`hi`) neural translation ecosystem. It is actively hosted on Microsoft Azure Container Apps with an mT5-small v4 neural model, unified FastAPI backend, full-featured React + Vite SPA, MongoDB Atlas persistence, and client-side 16kHz WAV speech recording.
 
-The current model is an mT5-small fine-tune trained on an experimental cleaned corpus. It is useful for demonstration, pipeline validation, and error analysis. It is not yet a production-quality or academically final Garhwali translator because most training rows are synthetic/candidate data rather than independently reviewed gold data.
+Repository deployments are automated locally via a Git pre-push hook (`.githooks/pre-push`), pushing directly to Azure Container Registry and rolling out zero-downtime revisions to Azure Container Apps.
 
 ## Working Components
 
-| Component | Status |
-|---|---|
-| Data ingestion | Working |
-| Corpus validation | Working |
-| Duplicate/conflict cleaning | Working |
-| Group-aware train/validation/test splitting | Working |
-| Standalone Colab notebook | Working |
-| mT5-small training | Working |
-| Local model inference | Working |
-| FastAPI translation endpoint | Working |
-| Browser translator UI | Working |
-| Sarvam speech-to-text dictation | Working with server-side WAV conversion |
-| Sarvam text-to-speech playback | Working with Garhwali proxied as Hindi |
-| VS Code `Ctrl+Shift+B` launcher | Working |
-| Tests | 60 passing in latest local run |
+| Component | Status | Details |
+|---|---|---|
+| **Neural MT Engine (v4)** | Production Live | Fine-tuned mT5-small, task prefix normalized, ~1.2s CPU latency |
+| **Cloud Hosting** | Production Live | Azure Container Apps (`rg-kafal-ai / kafal-ai-platform`) |
+| **Model Registry** | Live | Hugging Face Hub (v2/v3 public, v4 private) & ACR `kafal-base:v4` |
+| **Frontend UI (React+Vite)** | Production Live | 40+ screens, Dark mode, Workspace navigation, WorkflowMap |
+| **Backend API (FastAPI)** | Production Live | Translation `/v1/translate`, health, data catalog, review queue |
+| **Database & Persistence** | Production Live | MongoDB Atlas cluster (`garhwali_mt_platform`) |
+| **Speech Processing** | Production Live | Client-side 16kHz WAV recorder, Sarvam STT dictation & TTS |
+| **CI/CD Pipeline** | Automated Local | Pre-push Git hook auto-builds, tests, and deploys to Azure |
+| **Repository Hygiene** | Clean & Enforced | Zero model bloat, node_modules and dist ignored |
+| **Automated Test Suite** | Passing | Pytest suite covering normalization, quality, routing, schemas |
 
 ## Current Corpus Package
 

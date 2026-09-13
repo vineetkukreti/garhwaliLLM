@@ -195,10 +195,49 @@ python -m pip freeze > reports/environment.txt
 git rev-parse HEAD > reports/code_commit.txt
 ```
 
-## 11. Never do this
+## 11. Cloud Deployment & CI/CD
 
+Automatic deployment via local Git pre-push hook:
+
+```bash
+# Push to main automatically builds, tests, and deploys to Azure
+git push origin main
+
+# Bypass deployment on push (for docs/wip)
+git push --no-verify
+```
+
+Manual deployment without Git push:
+
+```bash
+./deploy/deploy.sh
+```
+
+Live cloud verification:
+
+```bash
+# Check production health
+curl -sSL https://kafal-ai-platform.yellowplant-4005cc80.southeastasia.azurecontainerapps.io/health
+
+# Test neural translation
+curl -sSL -X POST https://kafal-ai-platform.yellowplant-4005cc80.southeastasia.azurecontainerapps.io/v1/translate \
+  -H "Content-Type: application/json" \
+  -d '{"text":"किताब मेज़ पर रखी है","source_lang":"hi","target_lang":"gbm"}'
+```
+
+Rebuilding the 2.1GB frozen base container (only when updating model weights or system dependencies):
+
+```bash
+az acr login --name acrkafalai069557
+docker build -f Dockerfile.base -t acrkafalai069557.azurecr.io/kafal-base:v4 .
+docker push acrkafalai069557.azurecr.io/kafal-base:v4
+```
+
+## 12. Never do this
+
+- Never commit `frontend/node_modules/` or `frontend/dist/` into Git.
+- Never commit `.env` or plain-text secrets into Git.
 - Never copy the benchmark file into `data/gold`.
 - Never disable license validation just to start training.
-- Never save API tokens in Git or notebooks.
 - Never call a model result “accuracy” without defining a translation metric.
 - Never publish model weights before checking every upstream data/model license.
