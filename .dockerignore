@@ -13,10 +13,23 @@ htmlcov
 .zed
 .codex
 .claude
+.env
 frontend/node_modules
 frontend/.vite
 frontend/test-results
-data/archive
-data/raw
+data
+archive
+releases
+reports
 scratch
 *.log
+
+# Only the active production checkpoint is required by the Dockerfile. Sending
+# every historical training artifact would add several gigabytes to each build.
+artifacts/*
+!artifacts/outputs/
+artifacts/outputs/*
+!artifacts/outputs/mt5-small-v4-production/
+artifacts/outputs/mt5-small-v4-production/*
+!artifacts/outputs/mt5-small-v4-production/best/
+!artifacts/outputs/mt5-small-v4-production/best/**

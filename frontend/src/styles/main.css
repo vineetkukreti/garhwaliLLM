@@ -839,6 +839,7 @@ nav { flex: 1; overflow-y: auto; padding-right: 2px; }
   justify-content: flex-start;
 }
 .translation-result-text { font-size: 22px; line-height: 1.6; margin: 0; color: #164038; font-weight: 500; }
+.translation-error-text { font-size: 15px; line-height: 1.6; margin: 0; color: #B3261E; font-weight: 500; }
 .translation-placeholder { color: #9daea6; font-size: 14px; margin: 0; line-height: 1.5; }
 .translating-indicator { display: flex; align-items: center; gap: 10px; color: var(--forest); font-size: 13px; font-weight: 500; }
 .spin {

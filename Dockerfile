@@ -47,6 +47,7 @@ RUN pip install --no-cache-dir \
     "jsonschema>=4.0.0"
 
 # Copy core modules and resources
+COPY pyproject.toml /app/pyproject.toml
 COPY src/ /app/src/
 COPY backend/ /app/backend/
 COPY resources/ /app/resources/

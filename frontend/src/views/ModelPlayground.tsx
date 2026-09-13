@@ -22,6 +22,7 @@ export const ModelPlayground: React.FC = () => {
   const [srcText, setSrcText] = useState('');
   const [translationResult, setTranslationResult] = useState<TranslationResult | null>(null);
   const [isTranslating, setIsTranslating] = useState(false);
+  const [translationError, setTranslationError] = useState<string | null>(null);
   const [numBeams, setNumBeams] = useState(4);
   const [speechStatus, setSpeechStatus] = useState<SpeechStatus | null>(null);
 
@@ -73,12 +74,15 @@ export const ModelPlayground: React.FC = () => {
     if (!textToTranslate.trim() || srcLang === tgtLang) return;
     setIsTranslating(true);
     setTtsStatus('');
+    setTranslationError(null);
     try {
       const res = await translateText(textToTranslate, srcLang, tgtLang, numBeams);
       setTranslationResult(res);
       setCorrectionText(res.translation);
     } catch (e: any) {
       console.error(e);
+      setTranslationResult(null);
+      setTranslationError(e?.message || 'Translation failed. No output was produced.');
     } finally {
       setIsTranslating(false);
     }
@@ -316,6 +320,10 @@ export const ModelPlayground: React.FC = () => {
                 <span className="spin" />
                 <span>Translating with neural model…</span>
               </div>
+            ) : translationError ? (
+              <p className="translation-error-text" role="alert">
+                {translationError}
+              </p>
             ) : translationResult ? (
               <p className="translation-result-text devanagari">
                 {translationResult.translation}

@@ -2882,3 +2882,5 @@ html[data-theme="dark"] .theme-segmented button.active {
 html[data-theme="dark"] .theme-pref-copy {
   color: #b6c0bd;
 }
+
+html[data-theme="dark"] .translation-error-text { color: #F2B8B5; }

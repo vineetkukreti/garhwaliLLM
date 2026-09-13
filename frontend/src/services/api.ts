@@ -32,28 +32,6 @@ export function runGrammarLeakageDetector(garhwaliText: string): GrammarViolatio
   return flags;
 }
 
-// Fallback rule-based translation dictionary for demo/offline simulation
-const SIMULATED_TRANSLATION_MAP: Record<string, string> = {
-  'मैं ठीक हूँ।': 'मि ठीक छौं।',
-  'तुम कैसे हो?': 'तू कै छै?',
-  'वह घर पर था।': 'उ घौर पर छौ।',
-  'माँ बीमार थी।': 'ब्वै बिमार छी।',
-  'मैं गाँव में रहता हूँ।': 'मि गौं मा रौंदु छौं।',
-  'वह लड़की अच्छा गाती है।': 'या नौनी बढ़िया गान्दि च।',
-  'मैं घर जा रहा हूँ।': 'मि घौर जाणु छौं।',
-  'बच्चे मैदान में खेल रहे हैं।': 'बालक मैदान मा खेलणा छन।',
-  'मैंने खाना खाया।': 'मैन खाणु खायो।',
-  'उसने चाय पी।': 'वैन चाय पी।',
-  'मोहन ने दो पत्र लिखे।': 'मोहनन दुई चिट्ठी लिख्या।',
-  'मेरा घर पौड़ी में है।': 'म्यर घौर पौड़ी मा च।',
-  'मैं देहरादून से हूँ।': 'मि देहरादून बटि छौं।',
-  'मेरे साथ चलो।': 'म्यर दगड़ चला।',
-  'बच्चे को दूध दो।': 'बालक तैं दूध द्या।',
-  'कोटद्वार में एक नया बाज़ार खुला है।': 'कोटद्वार मा एक नौं बजार खुलो च।',
-  'हम कल चंबा जा रहे हैं।': 'हम भोल चंबा जाणा छन।',
-  'खेतों में धान और गेहूँ की बुवाई हो रही है।': 'खेतों मा धान अर ग्यों की बुवै हुणि च।'
-};
-
 export async function translateText(
   text: string,
   sourceLang: 'hi' | 'gbm' | 'en' = 'hi',
@@ -61,8 +39,10 @@ export async function translateText(
   numBeams: number = 4
 ): Promise<TranslationResult> {
   const startTime = performance.now();
+
+  let res: Response;
   try {
-    const res = await fetch('/v1/translate', {
+    res = await fetch('/v1/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -72,63 +52,32 @@ export async function translateText(
         num_beams: numBeams
       })
     });
-
-    if (res.ok) {
-      const data = await res.json();
-      const elapsed = performance.now() - startTime;
-      const grammarFlags = data.grammar_flags || runGrammarLeakageDetector(data.translation || '');
-      return {
-        source_text: text,
-        source_lang: sourceLang,
-        target_lang: targetLang,
-        translation: data.translation || '',
-        latency_ms: data.latency_ms || elapsed,
-        grammar_flags: grammarFlags,
-        warnings: data.warnings || [],
-        num_beams: numBeams,
-        model_version: data.model_version || 'v3.0-live'
-      };
-    }
   } catch (err) {
-    // Backend offline; fallback to simulated model
+    throw new Error(
+      'Cannot reach the translation service. The model backend is unavailable — no translation was produced.'
+    );
   }
 
-  // Simulated fallback with authentic linguistic transforms
-  await new Promise((r) => setTimeout(r, 220));
+  if (!res.ok) {
+    throw new Error(
+      `Translation service returned ${res.status}. No translation was produced.`
+    );
+  }
+
+  const data = await res.json();
   const elapsed = performance.now() - startTime;
-  let translated = SIMULATED_TRANSLATION_MAP[text.trim()];
-
-  if (!translated) {
-    // Heuristic translation helper for untyped sentences
-    let out = text
-      .replace(/मैं/g, 'मि')
-      .replace(/हूँ।?/g, 'छौं।')
-      .replace(/में/g, 'मा')
-      .replace(/घर/g, 'घौर')
-      .replace(/माँ/g, 'ब्वै')
-      .replace(/जा रहा हूँ/g, 'जाणु छौं')
-      .replace(/जा रहे हैं/g, 'जाणा छन')
-      .replace(/रहता हूँ/g, 'रौंदु छौं')
-      .replace(/से/g, 'बटि');
-    translated = out !== text ? out : `[गढ़वळि]: ${text}`;
-  }
-
-  const grammarFlags = runGrammarLeakageDetector(translated);
-  const warnings: string[] = [];
-  if (grammarFlags.length > 0) {
-    warnings.push('grammar_violation_detected');
-  }
+  const grammarFlags = data.grammar_flags || runGrammarLeakageDetector(data.translation || '');
 
   return {
     source_text: text,
     source_lang: sourceLang,
     target_lang: targetLang,
-    translation: translated,
-    latency_ms: Math.round(elapsed),
+    translation: data.translation || '',
+    latency_ms: data.latency_ms || elapsed,
     grammar_flags: grammarFlags,
-    warnings,
+    warnings: data.warnings || [],
     num_beams: numBeams,
-    model_version: 'v4.0-production (IndicTrans2)'
+    model_version: data.model_version || 'unknown'
   };
 }
 
@@ -141,10 +90,10 @@ export async function getSpeechStatus(): Promise<SpeechStatus> {
   } catch (e) {}
 
   return {
-    model_loaded: true,
-    model_version: 'v4.0-production (IndicTrans2)',
-    sarvam_configured: true,
-    device: 'cuda:0'
+    model_loaded: false,
+    model_version: 'unavailable',
+    sarvam_configured: false,
+    device: 'unknown'
   };
 }
 
@@ -159,11 +108,11 @@ export async function transcribeAudio(blob: Blob, langCode: string = 'hi-IN'): P
       const data = await res.json();
       return data.transcript || '';
     }
-  } catch (e) {}
+  } catch (e) {
+    throw new Error('Speech service unreachable. No transcript was produced.');
+  }
 
-  // Fallback demo transcript
-  await new Promise((r) => setTimeout(r, 600));
-  return 'मैं कल गाँव जा रहा हूँ।';
+  throw new Error('Speech service returned an error. No transcript was produced.');
 }
 
 export async function generateTTS(
