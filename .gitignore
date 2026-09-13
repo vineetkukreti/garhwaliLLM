@@ -1,12 +1,41 @@
 # Virtual Environment & Python Caches
 .venv/
+venv/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
 .ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Node & Frontend Build Artifacts
+node_modules/
+*/node_modules/
+**/node_modules/
+dist/
+*/dist/
+**/dist/
+*.tsbuildinfo
+.vite/
+*/.vite/
+**/vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Playwright & Testing
+test-results/
+**/test-results/
+playwright-report/
+**/playwright-report/
+blob-report/
+playwright/.cache/
 
 # Secrets & Local Configs
 .env
@@ -41,8 +70,18 @@ data/**/*.xlsx
 !data/DATASET_VERSIONS.md
 reports/**/*.jsonl
 
-# Scratch & Temporary
+# Scratch, Temporary & Backups
 scratch/
 tmp/
 *.log
 .gradio/
+*.bak
+*.bak_*
+*.backup
+*~
+*.swp
+*.swo
+
+# OS Metadata
+.DS_Store
+Thumbs.db
