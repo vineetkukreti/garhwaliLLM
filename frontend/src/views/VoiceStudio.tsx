@@ -105,9 +105,9 @@ export const VoiceStudio: React.FC = () => {
         const blob = await recorderService.stop();
         setTranscript(await transcribeAudio(blob, 'hi-IN'));
         setElderMeta('Live microphone capture');
-      } catch (e) {
+      } catch (e: any) {
         setTranscript('');
-        setElderMeta('Recording failed — microphone permission denied.');
+        setElderMeta(`Recording/transcription failed: ${e?.message || e}`);
       }
       setTranscribing(false);
       return;
@@ -115,8 +115,8 @@ export const VoiceStudio: React.FC = () => {
     try {
       await recorderService.start();
       setRecording(true);
-    } catch (e) {
-      setElderMeta('This browser does not support MediaRecorder dictation.');
+    } catch (e: any) {
+      setElderMeta(`Microphone capture failed: ${e?.message || e}`);
     }
   };
 

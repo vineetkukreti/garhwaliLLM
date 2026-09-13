@@ -35,6 +35,15 @@ app.include_router(diagnostics.router)
 app.include_router(platform.router)
 app.include_router(data_catalog.router)
 
+import os
+from starlette.responses import RedirectResponse
+
+@app.get("/space")
+async def redirect_to_live_space():
+    """Permanent vanity redirect to the live Kafal AI platform on Azure."""
+    target = os.getenv("LIVE_SPACE_URL", "https://kafal-ai-platform.yellowplant-4005cc80.southeastasia.azurecontainerapps.io")
+    return RedirectResponse(url=target, status_code=307)
+
 # Backward-compatibility references for existing tests and legacy scripts
 from .core.translator import engine
 speech = speech_module

@@ -101,18 +101,22 @@ export async function transcribeAudio(blob: Blob, langCode: string = 'hi-IN'): P
   try {
     const res = await fetch(`/v1/transcribe?language_code=${encodeURIComponent(langCode)}`, {
       method: 'POST',
-      headers: { 'Content-Type': blob.type || 'audio/webm' },
+      headers: { 'Content-Type': blob.type || 'audio/wav' },
       body: blob
     });
     if (res.ok) {
       const data = await res.json();
       return data.transcript || '';
     }
-  } catch (e) {
-    throw new Error('Speech service unreachable. No transcript was produced.');
+    const errData = await res.json().catch(() => null);
+    const detail = errData?.detail || `HTTP ${res.status}`;
+    throw new Error(detail);
+  } catch (e: any) {
+    if (e?.message && !e.message.includes('fetch')) {
+      throw e;
+    }
+    throw new Error('Speech service unreachable. Please check your network connection.');
   }
-
-  throw new Error('Speech service returned an error. No transcript was produced.');
 }
 
 export async function generateTTS(

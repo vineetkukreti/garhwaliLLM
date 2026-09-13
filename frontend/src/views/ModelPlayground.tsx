@@ -15,8 +15,11 @@ import {
 import { audioService, recorderService } from '../services/audio';
 import { TranslationResult, SpeechStatus, GrammarViolation } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
+import { LIVE_SPACE_CONFIG } from '../config/space';
+import { ApiDocsModal } from '../components/common/ApiDocsModal';
 
 export const ModelPlayground: React.FC = () => {
+  const [showApiDocs, setShowApiDocs] = useState(false);
   const [srcLang, setSrcLang] = useState<'hi' | 'gbm'>('hi');
   const [tgtLang, setTgtLang] = useState<'hi' | 'gbm'>('gbm');
   const [srcText, setSrcText] = useState('');
@@ -178,7 +181,47 @@ export const ModelPlayground: React.FC = () => {
         title="Interactive Model Playground"
         subtitle="Translate between Hindi and Garhwali in real-time, test audio STT/TTS, and inspect linguistic guardrail flags."
         action={
-          <div className="playground-actions-bar">
+          <div className="playground-actions-bar" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <a
+              href={LIVE_SPACE_CONFIG.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                borderRadius: '8px',
+                background: 'linear-gradient(135deg, #4f46e5, #4338ca)',
+                color: '#ffffff',
+                fontSize: '13px',
+                fontWeight: 600,
+                textDecoration: 'none',
+                boxShadow: '0 2px 4px rgba(79, 70, 229, 0.25)',
+              }}
+            >
+              <span>🚀 Visit Live Space to Test</span>
+              <span>↗</span>
+            </a>
+            <button
+              onClick={() => setShowApiDocs(true)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 12px',
+                borderRadius: '8px',
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#334155',
+                fontSize: '13px',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+              title="View Python, JavaScript, and cURL code snippets to call this model via API"
+            >
+              <span>⚡ API Docs</span>
+            </button>
             <div className="model-brand-pill" title="कafal AI Neural Inference Core">
               <img src={kafalIcon} alt="कafal AI" className="model-brand-icon-sm" />
               <span>कafal AI Engine</span>
@@ -500,6 +543,9 @@ export const ModelPlayground: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Programmatic API Documentation Modal */}
+      <ApiDocsModal isOpen={showApiDocs} onClose={() => setShowApiDocs(false)} />
     </div>
   );
 };

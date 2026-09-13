@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Route } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
+import { LIVE_SPACE_CONFIG } from '../config/space';
 
 interface PublicPageProps {
   onNavigate: (route: Route) => void;
@@ -209,6 +210,33 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
             <span className="lp-eyebrow">Uttarakhand Himalayan Language Revival</span>
           </div>
 
+          {/* Live Space Callout Banner */}
+          <div style={{ marginTop: '14px', marginBottom: '8px' }}>
+            <a
+              href={LIVE_SPACE_CONFIG.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 16px',
+                borderRadius: '9999px',
+                background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(245, 158, 11, 0.12))',
+                border: '1px solid rgba(79, 70, 229, 0.3)',
+                color: '#4338ca',
+                textDecoration: 'none',
+                fontWeight: 600,
+                fontSize: '13px',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+              }}
+            >
+              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 8px #10b981' }} />
+              <span>🚀 <strong>Use My Model Live:</strong> Visit the Space to Test v4</span>
+              <span style={{ fontSize: '11px', opacity: 0.8 }}>↗</span>
+            </a>
+          </div>
+
           <h1 className="lp-title">
             The Foundation AI for
             <span>Garhwali &amp; Himalayan Cultural Heritage</span>
@@ -225,6 +253,23 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
             <button className="lp-btn solid lg" onClick={() => onNavigate('playground')}>
               Explore Models &amp; Create in Playground
             </button>
+            <a
+              href={LIVE_SPACE_CONFIG.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lp-btn solid lg"
+              style={{
+                background: 'linear-gradient(135deg, #4f46e5, #4338ca)',
+                color: '#ffffff',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
+              <span>🌐 Visit Live Space to Test</span>
+              <span>↗</span>
+            </a>
             <button className="lp-btn outline lg" onClick={() => onNavigate('login')}>
               Join as Native Reviewer
             </button>
