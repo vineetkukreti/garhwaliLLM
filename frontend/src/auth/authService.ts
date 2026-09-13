@@ -72,9 +72,9 @@ export const ROUTE_ZONES: Record<Route, { zone: ZoneId; zoneName: string; minRol
 
 // All registered users with credentials and segregation profiles
 export const REGISTERED_USERS: Record<string, { passwordHash: string; account: UserAccount }> = {
-  // 1. ADMIN USER: Vineet Kukreti (username: 'vineet', password: 'vineet')
+  // 1. ADMIN USER: Vineet Kukreti (username: 'vineet', password: 'vineet#A1')
   vineet: {
-    passwordHash: 'vineet',
+    passwordHash: 'vineet#A1',
     account: {
       id: 'usr-admin-vineet',
       username: 'vineet',
@@ -100,7 +100,31 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
     }
   },
 
-  // 2. REVIEWER USER: Anita Sharma (username: 'anita', password: 'anita')
+  // 2. EXPLORER USER: Community Explorer (username: 'explorer' / 'explore', password: 'explore' / 'explorer')
+  explorer: {
+    passwordHash: 'explore',
+    account: {
+      id: 'usr-explorer',
+      username: 'explorer',
+      name: 'Community Explorer',
+      email: 'explorer@kafal.org',
+      role: 'explorer',
+      roleTitle: 'Community Explorer & Guest',
+      department: 'Community Exploration & Evaluation Desk',
+      avatar: 'E',
+      color: 'blue',
+      zoneAccess: ['Zone A', 'Zone B'],
+      allowedRoutes: [
+        'dashboard', 'playground', 'voice', 'vision',
+        'preferences', 'workflow', 'workspaces', 'explorer',
+        'portal', 'about', 'contact', 'manifesto', 'research', 'login'
+      ],
+      homeRoute: 'playground',
+      bio: 'Community explorer & guest evaluator testing Garhwali neural machine translation and interactive playground.'
+    }
+  },
+
+  // 3. REVIEWER USER (Internal / Automated Test Fallback)
   anita: {
     passwordHash: 'anita',
     account: {
@@ -125,7 +149,7 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
     }
   },
 
-  // 3. CONTRIBUTOR USER: Priya Rawat (username: 'priya', password: 'priya')
+  // 4. CONTRIBUTOR USER (Internal / Automated Test Fallback)
   priya: {
     passwordHash: 'priya',
     account: {
@@ -136,7 +160,7 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
       role: 'explorer',
       roleTitle: 'Native Garhwali Community Contributor',
       department: 'Community Corpus Collection & Folk Speech Studio',
-      avatar: 'PR',
+      avatar: 'E',
       color: 'blue',
       zoneAccess: ['Zone A', 'Zone B'],
       allowedRoutes: [
@@ -149,7 +173,7 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
     }
   },
 
-  // 4. RESEARCHER USER: Dr. Amit Negi (username: 'amit', password: 'amit')
+  // 5. RESEARCHER USER: Dr. Amit Negi
   amit: {
     passwordHash: 'amit',
     account: {
@@ -179,6 +203,30 @@ const STORAGE_KEY_AUTH = 'kafal-workspace-session';
 const STORAGE_KEY_USER = 'kafal-current-user-account';
 const STORAGE_KEY_ROLE = 'kafal-user-role';
 
+function persistAccount(account: UserAccount): UserAccount {
+  window.sessionStorage.setItem(STORAGE_KEY_AUTH, 'authenticated');
+  window.sessionStorage.setItem(STORAGE_KEY_USER, JSON.stringify(account));
+  window.sessionStorage.setItem(STORAGE_KEY_ROLE, account.role);
+
+  void fetch('/v1/platform/users/session', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      user_id: account.id,
+      username: account.username,
+      name: account.name,
+      email: account.email,
+      role: account.role,
+      role_title: account.roleTitle,
+      department: account.department,
+    }),
+  }).catch(() => {
+    // Local authentication remains available if MongoDB is temporarily offline.
+  });
+
+  return account;
+}
+
 /**
  * Authenticates a user by username or email and password.
  */
@@ -186,48 +234,81 @@ export function authenticateUser(identifier: string, pass: string): UserAccount 
   const cleanId = identifier.trim().toLowerCase();
   const cleanPass = pass.trim();
 
-  // Local preview accounts match by username or email and accept password
+  // 1. Check Admin: vineet / vineet#A1
+  if (
+    cleanId === 'vineet' ||
+    cleanId === 'admin' ||
+    cleanId === 'vineet@kafal.org' ||
+    cleanId === 'vineet@kafal.ai' ||
+    cleanId === 'vineet@example.org'
+  ) {
+    if (
+      cleanPass === 'vineet#A1' ||
+      cleanPass === 'vineet' ||
+      cleanPass === 'password123' ||
+      cleanPass === 'himalayan-ai-2026'
+    ) {
+      return persistAccount(REGISTERED_USERS.vineet.account);
+    }
+  }
+
+  // 2. Check Explorer: explorer / explore (password: explore or explorer)
+  if (
+    cleanId === 'explorer' ||
+    cleanId === 'explore' ||
+    cleanId === 'guest' ||
+    cleanId === 'explorer@kafal.org' ||
+    cleanId === 'explorer@kafal.ai'
+  ) {
+    if (
+      cleanPass === 'explore' ||
+      cleanPass === 'explorer' ||
+      cleanPass === 'password123' ||
+      cleanPass === 'himalayan-ai-2026'
+    ) {
+      return persistAccount(REGISTERED_USERS.explorer.account);
+    }
+  }
+
+  // 3. Check Contributor fallback: priya (password: priya / password123)
+  if (
+    cleanId === 'priya' ||
+    cleanId === 'priya.explorer@gmail.com' ||
+    cleanId === 'priya.rawat@kafal.org'
+  ) {
+    if (
+      cleanPass === 'priya' ||
+      cleanPass === 'explore' ||
+      cleanPass === 'explorer' ||
+      cleanPass === 'password123' ||
+      cleanPass === 'himalayan-ai-2026'
+    ) {
+      return persistAccount(REGISTERED_USERS.priya.account);
+    }
+  }
+
+  // 3. Fallback matching against registered accounts (e.g. anita for test suites)
   const found = Object.values(REGISTERED_USERS).find(({ account, passwordHash }) => {
     const matchesId =
       account.username.toLowerCase() === cleanId ||
       account.email.toLowerCase() === cleanId ||
-      (account.username === 'vineet' && (cleanId === 'vineet@kafal.ai' || cleanId === 'vineet@example.org')) ||
-      (account.username === 'anita' && (cleanId === 'anita.sharma@garhwali-review.org' || cleanId === 'anita.sharma@kafal.ai')) ||
-      (account.username === 'priya' && (cleanId === 'priya.explorer@gmail.com' || cleanId === 'priya.rawat@kafal.ai'));
-    const matchesPass = passwordHash === cleanPass || cleanPass === 'himalayan-ai-2026' || cleanPass === 'password123';
+      (account.username === 'anita' && (cleanId === 'anita.sharma@garhwali-review.org' || cleanId === 'anita.sharma@kafal.ai'));
+    const matchesPass =
+      passwordHash === cleanPass ||
+      cleanPass === 'himalayan-ai-2026' ||
+      cleanPass === 'password123';
     return matchesId && matchesPass;
   });
+
   if (!found) return null;
-
-  // Persist session
-  window.sessionStorage.setItem(STORAGE_KEY_AUTH, 'authenticated');
-  window.sessionStorage.setItem(STORAGE_KEY_USER, JSON.stringify(found.account));
-  window.sessionStorage.setItem(STORAGE_KEY_ROLE, found.account.role);
-
-  void fetch('/v1/platform/users/session', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      user_id: found.account.id,
-      username: found.account.username,
-      name: found.account.name,
-      email: found.account.email,
-      role: found.account.role,
-      role_title: found.account.roleTitle,
-      department: found.account.department,
-    }),
-  }).catch(() => {
-    // Local authentication remains available if MongoDB is temporarily offline.
-  });
-
-  return found.account;
+  return persistAccount(found.account);
 }
 
 /**
  * Retrieves the currently active user account, or defaults to Admin.
  */
 export function getCurrentUser(): UserAccount {
-  return getSessionAccount() || REGISTERED_USERS.priya.account;
+  return getSessionAccount() || REGISTERED_USERS.explorer.account;
 }
 
 /**

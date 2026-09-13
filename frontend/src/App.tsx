@@ -215,7 +215,7 @@ export const App: React.FC = () => {
     setIsAuthenticated(true);
     const targetRoute: Route = nextRole === 'reviewer'
       ? 'queue'
-      : (_email.includes('explorer') ? 'playground' : (nextRole === 'explorer' ? 'annotate' : 'dashboard'));
+      : (_email.includes('explorer') || _email.includes('explore') ? 'playground' : (nextRole === 'explorer' ? 'annotate' : 'dashboard'));
     if (window.location.hash) {
       window.location.hash = `/${targetRoute}`;
     } else {

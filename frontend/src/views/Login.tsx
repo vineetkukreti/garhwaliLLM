@@ -44,40 +44,14 @@ const PERSONA_OPTIONS: PersonaOption[] = [
     restrictedFeatures: []
   },
   {
-    role: 'reviewer',
-    name: 'Anita Sharma',
-    email: 'anita.sharma@garhwali-review.org',
-    title: 'Bilingual Native Reviewer',
-    badge: '✍ Native Reviewer',
-    badgeTone: 'violet',
-    icon: '✍',
-    description: 'Linguistic curation tier: triage incoming parallel sentences, vote on dialect variants, curate vernacular lexicon paradigms, and run blind reviews.',
-    unlockedFeatures: [
-      'Annotation Studio',
-      'Review Queue',
-      'Sentence Pair Deep Review',
-      'Lexicon & Morphology Studios',
-      'Blind Quality Review',
-      'Adjudication Desk',
-      'Voice & Song Studio',
-      'Data Reviewer AI Copilot'
-    ],
-    restrictedFeatures: [
-      'Release Preview & HF Publication 🔒',
-      'API Keys & Cloud Secrets 🔒',
-      'User Management & Permissions 🔒',
-      'Audit Trail Export 🔒'
-    ]
-  },
-  {
     role: 'explorer',
-    name: 'Priya Rawat',
-    email: 'priya.explorer@gmail.com',
+    name: 'Community Explorer',
+    email: 'explorer@kafal.org',
     title: 'Community Explorer & Guest',
     badge: '🔍 Community Explorer',
     badgeTone: 'blue',
     icon: '🔍',
-    description: 'Community contribution tier: test interactive translations, annotate folk narratives, experiment with Sarvam voice synthesis, and browse the public manifesto.',
+    description: 'Community exploration tier: test interactive translations, evaluate playground models, experiment with voice synthesis, and inspect open research.',
     unlockedFeatures: [
       'Model Playground',
       'Voice & Song Audio Studio',
@@ -144,9 +118,9 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
   const [reqFullName, setReqFullName] = useState('Vineet Kukreti');
   const [reqInstitution, setReqInstitution] = useState('BITS Pilani');
   const [reqEmail, setReqEmail] = useState('vineet@example.org');
-  const [reqRole, setReqRole] = useState('Reviewer');
+  const [reqRole, setReqRole] = useState('Explorer');
   const [reqProficiency, setReqProficiency] = useState('Garhwali: Native · Hindi: Fluent');
-  const [reqReason, setReqReason] = useState('I will review Garhwali translations and annotate dialect variation.');
+  const [reqReason, setReqReason] = useState('I will test Garhwali translations and provide community feedback.');
   const [reqTrackingCode, setReqTrackingCode] = useState('');
   const [reqError, setReqError] = useState('');
 
@@ -162,9 +136,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
   const handleEmailChange = (val: string) => {
     setEmail(val);
     const lower = val.toLowerCase();
-    if (lower.includes('anita') || lower.includes('reviewer')) {
-      setSelectedRole('reviewer');
-    } else if (lower.includes('priya') || lower.includes('explorer')) {
+    if (lower.includes('explore') || lower.includes('explorer') || lower.includes('priya') || lower.includes('guest')) {
       setSelectedRole('explorer');
     } else if (lower.includes('vineet') || lower.includes('admin') || lower.includes('kafal.ai')) {
       setSelectedRole('admin');
@@ -318,108 +290,8 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
                 lineHeight: '1.4'
               }}
             >
-              Sign in with your assigned account or select a quick persona.
+              Sign in to your assigned account to access the workspace.
             </p>
-          </div>
-
-          {/* Role Persona Cards (Plain, no decorative emojis) */}
-          <div
-            className="login-personas-grid"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: '8px',
-              marginBottom: '14px'
-            }}
-          >
-            {PERSONA_OPTIONS.map((p) => {
-              const isSelected = selectedRole === p.role;
-              return (
-                <div
-                  key={p.role}
-                  className={`login-persona-card ${isSelected ? 'selected' : ''}`}
-                  onClick={() => handleSelectPersona(p)}
-                  style={{
-                    border: `1.5px solid ${isSelected ? '#1B4332' : '#E5E7EB'}`,
-                    background: isSelected ? '#F0FDF4' : '#FFFFFF',
-                    borderRadius: '8px',
-                    padding: '10px 8px',
-                    cursor: 'pointer',
-                    textAlign: 'center',
-                    transition: 'all 0.15s ease'
-                  }}
-                >
-                  <strong
-                    style={{
-                      fontSize: '11.5px',
-                      display: 'block',
-                      color: isSelected ? '#1B4332' : '#111827',
-                      lineHeight: '1.25',
-                      marginBottom: '3px',
-                      fontWeight: 600
-                    }}
-                  >
-                    {p.title}
-                  </strong>
-                  <span style={{ fontSize: '11px', color: '#6B7280', display: 'block' }}>
-                    {p.name}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Dynamic Access Preview Box */}
-          <div
-            className="login-access-preview"
-            style={{
-              background: '#F9FAFB',
-              border: '1px solid #E5E7EB',
-              borderRadius: '8px',
-              padding: '10px 12px',
-              marginBottom: '18px',
-              fontSize: '12px'
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-              <span style={{ fontWeight: 600, color: '#1B4332' }}>
-                {renderAccessibleBadge(activePersona.badge)}
-              </span>
-              <span style={{ fontSize: '11px', color: '#6B7280' }}>
-                {activePersona.role === 'admin' ? 'All 54 modules' : activePersona.role === 'reviewer' ? '17 modules' : '8 modules'}
-              </span>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '6px' }}>
-              {activePersona.unlockedFeatures.slice(0, 3).map((f) => (
-                <span
-                  key={f}
-                  style={{
-                    fontSize: '10.5px',
-                    padding: '2px 6px',
-                    borderRadius: '4px',
-                    background: '#DCFCE7',
-                    color: '#15803D',
-                    fontWeight: 500
-                  }}
-                >
-                  {renderAccessibleFeature(f)}
-                </span>
-              ))}
-              {activePersona.restrictedFeatures.slice(0, 2).map((r) => (
-                <span
-                  key={r}
-                  style={{
-                    fontSize: '10.5px',
-                    padding: '2px 6px',
-                    borderRadius: '4px',
-                    background: '#F3F4F6',
-                    color: '#6B7280'
-                  }}
-                >
-                  {renderAccessibleFeature(r)}
-                </span>
-              ))}
-            </div>
           </div>
 
           {/* Plain Credentials Form */}
@@ -439,7 +311,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
                 value={email}
                 onChange={(e) => handleEmailChange(e.target.value)}
                 autoComplete="username email"
-                placeholder="vineet, anita, priya or email"
+                placeholder="Enter email or username"
                 style={{
                   width: '100%',
                   border: '1px solid #D1D5DB',
@@ -579,7 +451,15 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
             }}
           >
             <div>
-              Demo logins: <strong>vineet</strong> / <strong>vineet</strong> (admin) · <strong>anita</strong> / <strong>anita</strong> (reviewer) · <strong>priya</strong> / <strong>priya</strong> (contributor)
+              Demo account:{' '}
+              <button
+                type="button"
+                onClick={() => { setEmail('explorer'); setPassword('explore'); setError(''); }}
+                style={{ background: 'none', border: 'none', padding: 0, color: '#1B4332', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}
+              >
+                explorer
+              </button>{' '}
+              (password: explore)
             </div>
             <div>
               <span>Need access? </span>

@@ -258,8 +258,8 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
     },
     explorer: {
       title: 'Community Explorer & Cultural Guest',
-      personName: 'Priya Rawat',
-      email: 'priya.explorer@gmail.com',
+      personName: 'Community Explorer',
+      email: 'explorer@kafal.org',
       badgeTone: 'blue' as const,
       affiliation: 'Himalayan Youth Cultural Enthusiast',
       dialect: 'Tehri (Western Garhwali)',
@@ -323,7 +323,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               fontSize: '20px',
               fontWeight: 700
             }}>
-              {activeRole === 'admin' ? 'VK' : activeRole === 'reviewer' ? 'AS' : 'PR'}
+              {activeRole === 'admin' ? 'VK' : activeRole === 'reviewer' ? 'AS' : 'E'}
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>

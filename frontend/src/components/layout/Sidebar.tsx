@@ -2,7 +2,7 @@ import React from 'react';
 import { Route, UserRole } from '../../types';
 import { DesignEmblem } from '../common/DesignEmblem';
 import { ThemeToggle } from '../../theme/ThemeToggle';
-import { checkRouteAccess } from '../../auth/authService';
+import { checkRouteAccess, getSessionAccount } from '../../auth/authService';
 
 type SidebarProps = {
   currentRoute: Route;
@@ -85,10 +85,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRoute, onNavigate, mobi
       : 'Native contribution';
   const navigate = (route: Route) => { onNavigate(route); onCloseMobile(); };
   const renderLink = ([route, label]: [Route, string]) => <button key={route} className={currentRoute === route ? 'active' : ''} aria-current={currentRoute === route ? 'page' : undefined} onClick={() => navigate(route)}>{label}</button>;
+  const sessionUser = getSessionAccount();
   const profileMeta = {
-    admin: { name: 'Vineet Kukreti', role: 'Founder & Lead Researcher', avatar: 'VK' },
-    reviewer: { name: 'Anita Sharma', role: 'Bilingual Native Reviewer', avatar: 'AS' },
-    explorer: { name: 'Priya Rawat', role: 'Community Explorer', avatar: 'PR' }
+    admin: { name: sessionUser?.name || 'Vineet Kukreti', role: 'Founder & Lead Researcher', avatar: 'VK' },
+    reviewer: { name: sessionUser?.name || 'Anita Sharma', role: 'Bilingual Native Reviewer', avatar: 'AS' },
+    explorer: { name: sessionUser?.name || 'Community Explorer', role: 'Community Explorer', avatar: 'E' }
   }[userRole];
 
   return <aside className={'sidebar pen-sidebar ' + (mobileOpen ? 'mobile-open' : '')}>

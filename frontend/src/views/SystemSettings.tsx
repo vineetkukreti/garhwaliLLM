@@ -52,17 +52,17 @@ const PERSONAS: Record<UserRole, UserProfile> = {
     specializations: ['Folk Metrical Concord', 'Verb Conjugation', 'Native Lexicon Verification']
   },
   explorer: {
-    name: 'Priya Rawat (Guest Explorer)',
-    email: 'priya.explorer@gmail.com',
+    name: 'Community Explorer',
+    email: 'explorer@kafal.org',
     role: 'explorer',
     nativeDialect: 'Tehri (Western Garhwali)',
     dialectFluency: 'heritage',
-    affiliation: 'Himalayan Youth Cultural Enthusiast',
-    bio: 'Exploring the open-source कafal AI platform to learn and preserve my grandparents ancestral mountain songs and sayings.',
-    initials: 'PR',
+    affiliation: 'Community Guest & Explorer',
+    bio: 'Exploring the open-source कafal AI platform to test and evaluate Garhwali neural machine translation.',
+    initials: 'E',
     avatarColor: 'blue',
     isPublicProfile: false,
-    specializations: ['Dialect Exploration', 'Community Storytelling', 'Folk Proverb Collection']
+    specializations: ['Dialect Exploration', 'Community Storytelling', 'Model Testing']
   }
 };
 

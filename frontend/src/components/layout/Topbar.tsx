@@ -59,7 +59,7 @@ export const Topbar: React.FC<TopbarProps> = ({
   const roleMeta = {
     admin: { label: 'Admin', title: 'Administrator: Full platform access', avatar: 'VK' },
     reviewer: { label: 'Reviewer', title: 'Reviewer: Verification & annotation', avatar: 'AS' },
-    explorer: { label: 'Explorer', title: 'Community Explorer: Public guest', avatar: 'PR' }
+    explorer: { label: 'Explorer', title: 'Community Explorer: Public guest', avatar: 'E' }
   }[userRole];
 
   return (

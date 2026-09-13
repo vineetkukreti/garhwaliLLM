@@ -2,51 +2,23 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Role-Based Access Control (RBAC), Login Personas & Access Hub', () => {
 
-  test('Login screen displays role persona cards and dynamic access preview', async ({ page }) => {
+  test('Login screen displays clean credentials form and title', async ({ page }) => {
     await page.goto('/#/login');
 
     // Verify login card and title
     await expect(page.locator('.login-card')).toBeVisible();
     await expect(page.locator('#login-title')).toContainText(/Welcome back/i);
-
-    // Verify 3 Persona Cards exist
-    const adminPersona = page.locator('.login-persona-card').filter({ hasText: 'Lead Researcher & Admin' });
-    const reviewerPersona = page.locator('.login-persona-card').filter({ hasText: 'Bilingual Native Reviewer' });
-    const explorerPersona = page.locator('.login-persona-card').filter({ hasText: 'Community Explorer & Guest' });
-
-    await expect(adminPersona).toBeVisible();
-    await expect(reviewerPersona).toBeVisible();
-    await expect(explorerPersona).toBeVisible();
-
-    // 1. Click Reviewer Persona
-    await reviewerPersona.click();
-    await expect(page.locator('#login-email')).toHaveValue('anita.sharma@garhwali-review.org');
-    await expect(page.locator('.login-access-preview')).toContainText('✍ Native Reviewer');
-    await expect(page.locator('.login-access-preview')).toContainText('Annotation Studio');
-    await expect(page.locator('.login-access-preview')).toContainText('Review Queue');
-    await expect(page.locator('.login-access-preview')).toContainText('Release Preview & HF Publication 🔒');
-
-    // 2. Click Explorer Persona
-    await explorerPersona.click();
-    await expect(page.locator('#login-email')).toHaveValue('priya.explorer@gmail.com');
-    await expect(page.locator('.login-access-preview')).toContainText('🔍 Community Explorer');
-    await expect(page.locator('.login-access-preview')).toContainText('Model Playground');
-    await expect(page.locator('.login-access-preview')).toContainText('Voice & Song Audio Studio');
-    await expect(page.locator('.login-access-preview')).toContainText('Annotation Studio 🔒');
-
-    // 3. Click Admin Persona
-    await adminPersona.click();
-    await expect(page.locator('#login-email')).toHaveValue('vineet@kafal.ai');
-    await expect(page.locator('.login-access-preview')).toContainText('👑 Full Platform Admin');
-    await expect(page.locator('.login-access-preview')).toContainText('All 27 Modules Unlocked');
+    await expect(page.locator('#login-email')).toBeVisible();
+    await expect(page.locator('#login-password')).toBeVisible();
+    await expect(page.locator('button[type="submit"]')).toBeVisible();
   });
 
   test('Signing in as Reviewer directs to Review Queue with reviewer-specific navigation', async ({ page, isMobile }) => {
     await page.goto('/#/login');
 
-    // Click Reviewer Persona & Submit
-    const reviewerPersona = page.locator('.login-persona-card').filter({ hasText: 'Bilingual Native Reviewer' });
-    await reviewerPersona.click();
+    // Sign in as Reviewer & Submit
+    await page.fill('#login-email', 'anita.sharma@garhwali-review.org');
+    await page.fill('#login-password', 'password123');
     await page.locator('button[type="submit"]').click();
 
     // Verify landed on Review Queue
@@ -74,9 +46,9 @@ test.describe('Role-Based Access Control (RBAC), Login Personas & Access Hub', (
   test('Signing in as Explorer directs to Playground with guest navigation and no public side panel links', async ({ page, isMobile }) => {
     await page.goto('/#/login');
 
-    // Click Explorer Persona & Submit
-    const explorerPersona = page.locator('.login-persona-card').filter({ hasText: 'Community Explorer & Guest' });
-    await explorerPersona.click();
+    // Sign in as Explorer & Submit
+    await page.fill('#login-email', 'priya.explorer@gmail.com');
+    await page.fill('#login-password', 'password123');
     await page.locator('button[type="submit"]').click();
 
     // Verify landed on Playground
@@ -143,6 +115,39 @@ test.describe('Role-Based Access Control (RBAC), Login Personas & Access Hub', (
 
     // Verify confirmation message
     await expect(page.locator('text=Submitted Successfully')).toBeVisible();
+  });
+
+  test('Admin authentication succeeds with saved password: vineet / vineet#A1', async ({ page }) => {
+    await page.goto('/#/login');
+    await page.fill('#login-email', 'vineet');
+    await page.fill('#login-password', 'vineet#A1');
+    await page.locator('button[type="submit"]').click();
+    await expect(page).toHaveURL(/#\/dashboard$/);
+    await expect(page.locator('.sidebar')).toContainText('Vineet Kukreti');
+  });
+
+  test('Explorer authentication succeeds with demo password: explorer / explore and explorer', async ({ page }) => {
+    // 1. Test with password 'explore'
+    await page.goto('/#/login');
+    await page.fill('#login-email', 'explorer');
+    await page.fill('#login-password', 'explore');
+    await page.locator('button[type="submit"]').click();
+    await expect(page).toHaveURL(/#\/playground$/);
+    await expect(page.locator('.top-avatar')).toHaveText('E');
+    await expect(page.locator('.pen-avatar')).toHaveText('E');
+
+    // Sign out
+    await page.getByRole('button', { name: /Sign out/i }).click({ force: true });
+    await expect(page).toHaveURL(/#\/portal$/);
+
+    // 2. Test with password 'explorer'
+    await page.goto('/#/login');
+    await page.fill('#login-email', 'explorer');
+    await page.fill('#login-password', 'explorer');
+    await page.locator('button[type="submit"]').click();
+    await expect(page).toHaveURL(/#\/playground$/);
+    await expect(page.locator('.top-avatar')).toHaveText('E');
+    await expect(page.locator('.pen-avatar')).toHaveText('E');
   });
 
 });
