@@ -28,18 +28,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (userRole === 'explorer') {
       return [
         {
-          label: 'COMMUNITY EXPLORER',
+          label: 'CONTRIBUTOR STUDIO',
           items: [
-            { route: 'dashboard', label: 'Overview Dashboard', icon: '⌂' },
-            { route: 'playground', label: 'Model Playground', icon: '▶', badgeTone: 'green' },
-            { route: 'voice', label: 'Voice & Song Studio', icon: '∿' },
-            { route: 'access', label: 'Role Access Hub', icon: '🔐' }
-          ]
-        },
-        {
-          label: 'ACCOUNT & ACCESS',
-          items: [
-            { route: 'settings', label: 'Explorer Profile & Settings', icon: '⚙' }
+            { route: 'dashboard', label: 'Today', icon: '⌂' },
+            { route: 'annotate', label: 'Annotation studio', icon: '✎', count: 'Live', badgeTone: 'violet' },
+            { route: 'voice', label: 'Voice studio', icon: '∿' },
+            { route: 'vision', label: 'Manuscripts & OCR', icon: '⊡' },
+            { route: 'preferences', label: 'Preferences', icon: '⚙' }
           ]
         }
       ];
@@ -48,56 +43,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (userRole === 'reviewer') {
       return [
         {
-          label: 'MODEL & TESTING',
+          label: 'LINGUISTIC REVIEW',
           items: [
-            { route: 'playground', label: 'Model Playground', icon: '▶', badgeTone: 'green' },
-            { route: 'benchmark', label: 'Diagnostic Level Tester', icon: '◒' }
-          ]
-        },
-        {
-          label: 'DATA ANNOTATION',
-          items: [
-            { route: 'annotate', label: 'Annotation Studio', icon: '✎', count: 'Live', badgeTone: 'violet' }
-          ]
-        },
-        {
-          label: 'EXPLORE ALL DATA',
-          items: [
-            { route: 'explorer', label: 'Corpus Explorer', icon: '⌕' }
-          ]
-        },
-        {
-          label: 'REVIEW WORKSPACE',
-          items: [
-            { route: 'dashboard', label: 'Overview', icon: '⌂' },
-            { route: 'queue', label: 'Review Queue', icon: '≡', count: queueCount, badgeTone: 'amber' },
-            { route: 'review', label: 'Sentence Pairs', icon: '↔' },
-            { route: 'lexicon', label: 'Lexicon Studio', icon: '◈' },
+            { route: 'queue', label: 'My review queue', icon: '≡', count: queueCount, badgeTone: 'amber' },
+            { route: 'dashboard', label: 'Assigned records', icon: '⌂' },
+            { route: 'review', label: 'Decision desk', icon: '↔' },
+            { route: 'blind', label: 'Blind second review', icon: '◉', count: secondReviewCount, badgeTone: 'violet' },
+            { route: 'adjudication', label: 'Adjudication', icon: '⚖', count: adjudicationCount, badgeTone: 'red' },
+            { route: 'explorer', label: 'Corpus & lexicon', icon: '⌕' },
             { route: 'morphology', label: 'Morphology', icon: '▦' },
-            { route: 'grammar', label: 'Grammar Rules', icon: '✦' }
-          ]
-        },
-        {
-          label: 'QUALITY CONTROL',
-          items: [
-            { route: 'blind', label: 'Second Review', icon: '◉', count: secondReviewCount, badgeTone: 'violet' },
-            { route: 'comparison', label: 'Compare Decisions', icon: '⇄' },
-            { route: 'adjudication', label: 'Adjudication Desk', icon: '⚖', count: adjudicationCount, badgeTone: 'red' }
-          ]
-        },
-        {
-          label: 'SPEECH & TOOLS',
-          items: [
-            { route: 'voice', label: 'Voice & Song Studio', icon: '∿' },
-            { route: 'copilot', label: 'Data Reviewer Copilot', icon: '⌥', count: 'AI', badgeTone: 'violet' }
-          ]
-        },
-        {
-          label: 'ACCOUNT & ACCESS',
-          items: [
-            { route: 'access', label: 'Role Access Hub', icon: '🔐' },
-            { route: 'preferences', label: 'My Preferences', icon: '⚡' },
-            { route: 'settings', label: 'Reviewer Settings & Preferences', icon: '⚙' }
+            { route: 'grammar', label: 'Grammar rules', icon: '✦' },
+            { route: 'preferences', label: 'Preferences', icon: '⚙' }
           ]
         }
       ];
@@ -105,66 +61,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
     return [
       {
-        label: 'MODEL & TESTING',
+        label: 'ADMIN & INFRASTRUCTURE',
         items: [
-          { route: 'playground', label: 'Model Playground', icon: '▶', badgeTone: 'green' },
-          { route: 'benchmark', label: 'Diagnostic Level Tester', icon: '◒' },
-          { route: 'comparison-model', label: 'Compare Checkpoints', icon: '⇄' }
-        ]
-      },
-      {
-        label: 'DATA ANNOTATION',
-        items: [
-          { route: 'annotate', label: 'Annotation Studio', icon: '✎', count: 'Live', badgeTone: 'violet' }
-        ]
-      },
-      {
-        label: 'EXPLORE ALL DATA',
-        items: [
-          { route: 'explorer', label: 'Corpus Explorer', icon: '⌕' },
-          { route: 'sources', label: 'Sources & Provenance', icon: '⌁' }
-        ]
-      },
-      {
-        label: 'REVIEW WORKSPACE',
-        items: [
-          { route: 'dashboard', label: 'Overview', icon: '⌂' },
-          { route: 'queue', label: 'Review Queue', icon: '≡', count: queueCount, badgeTone: 'amber' },
-          { route: 'review', label: 'Sentence Pairs', icon: '↔' },
-          { route: 'lexicon', label: 'Lexicon Studio', icon: '◈' },
-          { route: 'morphology', label: 'Morphology', icon: '▦' },
-          { route: 'grammar', label: 'Grammar Rules', icon: '✦' }
-        ]
-      },
-      {
-        label: 'QUALITY CONTROL',
-        items: [
-          { route: 'blind', label: 'Second Review', icon: '◉', count: secondReviewCount, badgeTone: 'violet' },
-          { route: 'comparison', label: 'Compare Decisions', icon: '⇄' },
-          { route: 'adjudication', label: 'Adjudication Desk', icon: '⚖', count: adjudicationCount, badgeTone: 'red' },
-          { route: 'audit', label: 'Audit Trail', icon: '◷' }
-        ]
-      },
-      {
-        label: 'SPEECH & TOOLS',
-        items: [
-          { route: 'voice', label: 'Voice & Song Studio', icon: '∿' },
-          { route: 'vision', label: 'Vision & Manuscript OCR', icon: '⊡' },
-          { route: 'copilot', label: 'Data Reviewer Copilot', icon: '⌥', count: 'AI', badgeTone: 'violet' }
-        ]
-      },
-      {
-        label: 'ADMIN & RELEASE',
-        items: [
-          { route: 'analytics', label: 'Quality Analytics', icon: '◒' },
-          { route: 'import', label: 'Import Data', icon: '⇧' },
-          { route: 'users', label: 'Users & Roles', icon: '♙' },
-          { route: 'taxonomy', label: 'Tag Taxonomy', icon: '⌘' },
-          { route: 'release', label: 'Release Preview', icon: '✓' },
-          { route: 'access', label: 'Role Access Hub', icon: '🔐' },
-          { route: 'apikeys', label: 'API Keys & Integrations', icon: '🔑' },
-          { route: 'settings', label: 'Settings & Health', icon: '⚙' },
-          { route: 'preferences', label: 'My Preferences', icon: '⚡' }
+          { route: 'import', label: 'Import data', icon: '⇧' },
+          { route: 'analytics', label: 'Corpus analytics', icon: '◒' },
+          { route: 'release', label: 'Quality & releases', icon: '✓' },
+          { route: 'playground', label: 'Model playground', icon: '▶', badgeTone: 'green' },
+          { route: 'benchmark', label: 'Benchmarks', icon: '◒' },
+          { route: 'users', label: 'Users & permissions', icon: '♙' },
+          { route: 'audit', label: 'Audit log', icon: '◷' },
+          { route: 'apikeys', label: 'Keys & integrations', icon: '🔑' },
+          { route: 'settings', label: 'System health', icon: '⚙' }
         ]
       }
     ];
