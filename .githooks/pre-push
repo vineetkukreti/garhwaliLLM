@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Git Pre-Push Hook: Local Action for Azure Container Apps Deployment
+# ==============================================================================
+# Automatically triggers local Azure build & deploy whenever pushing to main.
+# To bypass when pushing work-in-progress, use: git push --no-verify
+# ==============================================================================
+
+set -euo pipefail
+
+DEPLOY_NEEDED=false
+
+# Git passes: <local_ref> <local_sha> <remote_ref> <remote_sha> via stdin
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ "$remote_ref" = "refs/heads/main" ] || [ "$local_ref" = "refs/heads/main" ]; then
+        DEPLOY_NEEDED=true
+        break
+    fi
+done
+
+if [ "$DEPLOY_NEEDED" = true ]; then
+    echo ""
+    echo "============================================================"
+    echo "🚀 [Local Action] Push to main detected!"
+    echo "   Triggering local build and deployment to Azure..."
+    echo "   (To bypass this deployment, use: git push --no-verify)"
+    echo "============================================================"
+    echo ""
+
+    REPO_ROOT="$(git rev-parse --show-toplevel)"
+    "$REPO_ROOT/deploy/deploy.sh" --skip-pull --skip-push
+fi
+
+exit 0
