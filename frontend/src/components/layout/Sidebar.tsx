@@ -1,159 +1,110 @@
-import kafalIcon from '../../assets/kafal_ai_icon.png';
 import React from 'react';
-import { Route, NavGroup, UserRole } from '../../types';
+import { Route, UserRole } from '../../types';
+import { DesignEmblem } from '../common/DesignEmblem';
+import { ThemeToggle } from '../../theme/ThemeToggle';
+import { checkRouteAccess } from '../../auth/authService';
 
 type SidebarProps = {
   currentRoute: Route;
   onNavigate: (route: Route) => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  onLogout: () => void;
   queueCount?: string;
   adjudicationCount?: string;
   secondReviewCount?: string;
   userRole?: UserRole;
-  onRoleChange?: (role: UserRole) => void;
 };
+const explorerItems: [Route, string][] = [
+  ['playground', 'Model Playground'],
+  ['voice', 'Voice & Song Studio'],
+  ['vision', 'Vision & Manuscript OCR'],
+  ['preferences', 'My Preferences']
+];
 
-export const Sidebar: React.FC<SidebarProps> = ({
-  currentRoute,
-  onNavigate,
-  mobileOpen,
-  onCloseMobile,
-  queueCount = '8',
-  adjudicationCount = '2',
-  secondReviewCount = '3',
-  userRole = 'admin'
-}) => {
-  const getNavGroups = (): NavGroup[] => {
-    if (userRole === 'explorer') {
-      return [
-        {
-          label: 'CONTRIBUTOR STUDIO',
-          items: [
-            { route: 'dashboard', label: 'Today', icon: '⌂' },
-            { route: 'annotate', label: 'Annotation studio', icon: '✎', count: 'Live', badgeTone: 'violet' },
-            { route: 'voice', label: 'Voice studio', icon: '∿' },
-            { route: 'vision', label: 'Manuscripts & OCR', icon: '⊡' },
-            { route: 'preferences', label: 'Preferences', icon: '⚙' }
-          ]
-        }
-      ];
-    }
+const reviewerItems: [Route, string][] = [
+  ['queue', 'Review Queue'],
+  ['annotate', 'Annotation Studio'],
+  ['review', 'Sentence Pairs'],
+  ['blind', 'Second Review'],
+  ['adjudication', 'Adjudication Desk'],
+  ['explorer', 'Corpus Explorer'],
+  ['lexicon', 'Lexicon Studio'],
+  ['morphology', 'Morphology'],
+  ['grammar', 'Grammar Rules'],
+  ['copilot', 'Data Reviewer Copilot'],
+  ['preferences', 'My Preferences']
+];
 
-    if (userRole === 'reviewer') {
-      return [
-        {
-          label: 'LINGUISTIC REVIEW',
-          items: [
-            { route: 'queue', label: 'My review queue', icon: '≡', count: queueCount, badgeTone: 'amber' },
-            { route: 'dashboard', label: 'Assigned records', icon: '⌂' },
-            { route: 'review', label: 'Decision desk', icon: '↔' },
-            { route: 'blind', label: 'Blind second review', icon: '◉', count: secondReviewCount, badgeTone: 'violet' },
-            { route: 'adjudication', label: 'Adjudication', icon: '⚖', count: adjudicationCount, badgeTone: 'red' },
-            { route: 'explorer', label: 'Corpus & lexicon', icon: '⌕' },
-            { route: 'morphology', label: 'Morphology', icon: '▦' },
-            { route: 'grammar', label: 'Grammar rules', icon: '✦' },
-            { route: 'preferences', label: 'Preferences', icon: '⚙' }
-          ]
-        }
-      ];
-    }
+const adminItems: [Route, string][] = [
+  ['dashboard', 'Overview'],
+  ['playground', 'Model Playground'],
+  ['benchmark', 'Diagnostic Level Tester'],
+  ['comparison-model', 'Compare Checkpoints'],
+  ['annotate', 'Annotation Studio'],
+  ['explorer', 'Corpus Explorer'],
+  ['sources', 'Sources & Provenance'],
+  ['queue', 'Review Queue'],
+  ['review', 'Sentence Pairs'],
+  ['lexicon', 'Lexicon Studio'],
+  ['morphology', 'Morphology'],
+  ['grammar', 'Grammar Rules'],
+  ['blind', 'Second Review'],
+  ['comparison', 'Compare Decisions'],
+  ['adjudication', 'Adjudication Desk'],
+  ['audit', 'Audit Trail'],
+  ['voice', 'Voice & Song Studio'],
+  ['vision', 'Vision & Manuscript OCR'],
+  ['copilot', 'Data Reviewer Copilot'],
+  ['analytics', 'Quality Analytics'],
+  ['import', 'Import Data'],
+  ['users', 'Users & Roles'],
+  ['taxonomy', 'Tag Taxonomy'],
+  ['release', 'Release Preview'],
+  ['access', 'Role Access Hub'],
+  ['apikeys', 'API Keys & Integrations'],
+  ['settings', 'Settings & Health'],
+  ['preferences', 'My Preferences']
+];
 
-    return [
-      {
-        label: 'ADMIN & INFRASTRUCTURE',
-        items: [
-          { route: 'import', label: 'Import data', icon: '⇧' },
-          { route: 'analytics', label: 'Corpus analytics', icon: '◒' },
-          { route: 'release', label: 'Quality & releases', icon: '✓' },
-          { route: 'playground', label: 'Model playground', icon: '▶', badgeTone: 'green' },
-          { route: 'benchmark', label: 'Benchmarks', icon: '◒' },
-          { route: 'users', label: 'Users & permissions', icon: '♙' },
-          { route: 'audit', label: 'Audit log', icon: '◷' },
-          { route: 'apikeys', label: 'Keys & integrations', icon: '🔑' },
-          { route: 'settings', label: 'System health', icon: '⚙' }
-        ]
-      }
-    ];
-  };
-
+export const Sidebar: React.FC<SidebarProps> = ({ currentRoute, onNavigate, mobileOpen, onCloseMobile, onLogout, userRole = 'admin' }) => {
+  const items = userRole === 'admin'
+    ? adminItems
+    : userRole === 'reviewer'
+      ? reviewerItems
+      : explorerItems;
+  const title = userRole === 'admin'
+    ? 'Admin & infrastructure'
+    : userRole === 'reviewer'
+      ? 'Linguistic review'
+      : 'Community Explorer';
+  const subtitle = userRole === 'admin'
+    ? 'v4 environment • Audit active'
+    : userRole === 'reviewer'
+      ? 'Independent review'
+      : 'Native contribution';
+  const navigate = (route: Route) => { onNavigate(route); onCloseMobile(); };
+  const renderLink = ([route, label]: [Route, string]) => <button key={route} className={currentRoute === route ? 'active' : ''} aria-current={currentRoute === route ? 'page' : undefined} onClick={() => navigate(route)}>{label}</button>;
   const profileMeta = {
-    admin: { name: 'Vineet Kukreti', role: 'Founder & Lead Researcher', avatar: 'VK', color: 'coral' },
-    reviewer: { name: 'Anita Sharma', role: 'Bilingual Native Reviewer', avatar: 'AS', color: 'violet' },
-    explorer: { name: 'Priya Rawat', role: 'Community Explorer', avatar: 'PR', color: 'blue' }
+    admin: { name: 'Vineet Kukreti', role: 'Founder & Lead Researcher', avatar: 'VK' },
+    reviewer: { name: 'Anita Sharma', role: 'Bilingual Native Reviewer', avatar: 'AS' },
+    explorer: { name: 'Priya Rawat', role: 'Community Explorer', avatar: 'PR' }
   }[userRole];
 
-  return (
-    <aside className={`sidebar ${mobileOpen ? 'mobile-open' : ''}`}>
-      <div className="brand">
-        <img src={kafalIcon} alt="कafal AI" className="brand-logo-img" />
-        <div>
-          <strong>कafal AI</strong>
-          <small>Himalayan Cultural AI</small>
-        </div>
-        <button className="mobile-close" onClick={onCloseMobile} aria-label="Close menu">
-          ×
-        </button>
+  return <aside className={'sidebar pen-sidebar ' + (mobileOpen ? 'mobile-open' : '')}>
+    <div className="pen-sidebar-heading"><DesignEmblem /><button className="mobile-close" onClick={onCloseMobile} aria-label="Close menu">×</button></div>
+    <h2>{title}</h2><p>{subtitle}</p>
+    <nav aria-label={title}>{items.map(renderLink)}</nav>
+    <p className="pen-sidebar-note">{userRole === 'explorer' ? <>Dialect: Srinagariya<br />Shortcuts: ? for guidelines</> : userRole === 'reviewer' ? <>Independent review<br />Blind mode hides prior decisions</> : <>Server permissions required<br />Release gates remain enforced</>}</p>
+    <div className="pen-sidebar-user" style={{ padding: '10px 14px', margin: '8px 0', borderRadius: '8px', background: 'rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <span className="pen-avatar" style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--c-17443d, #17443D)', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '11px', flexShrink: 0 }}>
+        {profileMeta.avatar}
+      </span>
+      <div style={{ minWidth: 0, lineHeight: 1.2 }}>
+        <strong style={{ display: 'block', fontSize: '12.5px', color: '#FFFFFF', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{profileMeta.name}</strong>
+        <small style={{ color: 'rgba(255,255,255,0.7)', fontSize: '11px' }}>{profileMeta.role}</small>
       </div>
-
-      <div className="workspace-switch" onClick={() => onNavigate('settings')} style={{ cursor: 'pointer' }}>
-        <span className="workspace-dot" />
-        <div>
-          <strong>कafal AI · v4.0</strong>
-          <small>{userRole === 'admin' ? 'Admin Mode' : userRole === 'reviewer' ? 'Reviewer Mode' : 'Explorer Mode'}</small>
-        </div>
-        <span style={{ marginLeft: 'auto', fontSize: '11px', color: 'var(--c-66766f, #66766F)' }}>⚙</span>
-      </div>
-
-      <nav>
-        {getNavGroups().map((group) => (
-          <div className="nav-group" key={group.label}>
-            <span className="nav-label">{group.label}</span>
-            {group.items.map((item) => (
-              <button
-                key={item.route}
-                className={currentRoute === item.route ? 'active' : ''}
-                onClick={() => {
-                  onNavigate(item.route);
-                  onCloseMobile();
-                }}
-              >
-                <span className="nav-icon">{item.icon}</span>
-                <span>{item.label}</span>
-                {item.count && <b>{item.count}</b>}
-              </button>
-            ))}
-          </div>
-        ))}
-      </nav>
-
-      <div className="sidebar-bottom">
-        <div
-          className="support clickable"
-          onClick={() => onNavigate('portal')}
-          style={{ cursor: 'pointer' }}
-          title="Learn how कafal AI works: Data collection, review, verification, release & evaluation"
-        >
-          <span>?</span>
-          <div>
-            <strong>How कafal AI Works</strong>
-            <small>Lifecycle Map & Guides</small>
-          </div>
-        </div>
-        <div
-          className="profile"
-          onClick={() => onNavigate('settings')}
-          style={{ cursor: 'pointer' }}
-          title="Click to open Settings & Bio"
-        >
-          <span className={`avatar avatar-${profileMeta.color}`}>{profileMeta.avatar}</span>
-          <div>
-            <strong>{profileMeta.name}</strong>
-            <small>{profileMeta.role}</small>
-          </div>
-          <span style={{ fontSize: '14px' }}>⚙</span>
-        </div>
-      </div>
-    </aside>
-  );
+    </div>
+    <div className="pen-session-controls"><ThemeToggle /><button onClick={onLogout}>Sign out</button></div>
+  </aside>;
 };

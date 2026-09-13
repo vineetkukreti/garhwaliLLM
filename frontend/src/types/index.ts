@@ -35,6 +35,13 @@ export type Route =
   | 'apikeys'
   | 'preferences'
   | 'access'
+  // Lifecycle, Specifications & Gallery
+  | 'workflow'
+  | 'workspaces'
+  | 'export'
+  | 'states'
+  | 'matrix'
+  | 'ux-review'
   // Public Portal & Cultural Heritage
   | 'portal'
   | 'about'

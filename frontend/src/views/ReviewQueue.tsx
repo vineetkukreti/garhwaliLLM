@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Route } from '../types';
+import { getCurrentUser } from '../auth/authService';
 import { PageTitle } from '../components/common/PageTitle';
 import { Section } from '../components/common/Section';
 import { Button } from '../components/common/Button';
@@ -31,12 +32,10 @@ export const REVIEWER_PERSONAS: ReviewerPersona[] = [
 ];
 
 export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ onNavigate }) => {
-  // Reviewer Persona
-  const [activeReviewer, setActiveReviewer] = useState<ReviewerPersona>(() => {
-    const saved = window.sessionStorage.getItem('kafal-active-reviewer');
-    const found = REVIEWER_PERSONAS.find((p) => p.id === saved);
-    return found || REVIEWER_PERSONAS[0];
-  });
+  const account = getCurrentUser();
+  const activeReviewer: ReviewerPersona = {
+    id: account.id, name: account.name, role: account.roleTitle, badge: account.role
+  };
 
   // Facet Tabs (from Matrix: All / 8, Sentence pairs / 5, Lexemes / 3, Returned to me / 1)
   const [activeFacet, setActiveFacet] = useState<'all' | 'sentence_pair' | 'lexeme' | 'returned'>('all');
@@ -86,12 +85,6 @@ export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ 
     setTimeout(() => setToastMessage(null), 4000);
   };
 
-  const handleReviewerChange = (persona: ReviewerPersona) => {
-    setActiveReviewer(persona);
-    window.sessionStorage.setItem('kafal-active-reviewer', persona.id);
-    setPage(1);
-    setSelectedRowIds([]);
-  };
 
   const loadStats = () => {
     fetchConsensusStats(activeReviewer.id).then((st) => {
@@ -375,28 +368,6 @@ export const ReviewQueue: React.FC<{ onNavigate: (route: Route) => void }> = ({ 
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '11px', opacity: 0.85, fontWeight: 600 }}>Switch Persona:</span>
-          {REVIEWER_PERSONAS.map((persona) => (
-            <button
-              key={persona.id}
-              onClick={() => handleReviewerChange(persona)}
-              style={{
-                background: activeReviewer.id === persona.id ? 'var(--c-4ade80, #4ade80)' : 'rgba(255, 255, 255, 0.12)',
-                color: activeReviewer.id === persona.id ? 'var(--c-17443d, #17443d)' : 'var(--c-ffffff, #ffffff)',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                borderRadius: '8px',
-                padding: '6px 12px',
-                fontSize: '11px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              {persona.name.split(' ')[0]} ({persona.badge.split(' ')[1] || persona.badge})
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* SLA & Metrics Strip */}

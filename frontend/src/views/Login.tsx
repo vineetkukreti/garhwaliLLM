@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Route, UserRole } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
+import { authenticateUser } from '../auth/authService';
 
 type LoginProps = {
   onLogin: (email: string, role?: UserRole) => void;
@@ -31,7 +32,7 @@ const PERSONA_OPTIONS: PersonaOption[] = [
     badge: '👑 Full Platform Admin',
     badgeTone: 'coral',
     icon: '👑',
-    description: 'Full unconstrained system authority: training checkpoints, HuggingFace dataset publication, zero-leakage split verification, and GPU secret keys.',
+    description: 'Full unconstrained platform authority: GPU secrets, training checkpoints, zero-leakage split gating, and release promotion.',
     unlockedFeatures: [
       'All 27 Modules Unlocked',
       'Model Checkpoint Promotion',
@@ -52,8 +53,8 @@ const PERSONA_OPTIONS: PersonaOption[] = [
     icon: '✍',
     description: 'Linguistic curation tier: triage incoming parallel sentences, vote on dialect variants, curate vernacular lexicon paradigms, and run blind reviews.',
     unlockedFeatures: [
-      'Annotation Studio (IME keyboard)',
-      'Review Queue (Approve / Reject)',
+      'Annotation Studio',
+      'Review Queue',
       'Sentence Pair Deep Review',
       'Lexicon & Morphology Studios',
       'Blind Quality Review',
@@ -76,9 +77,9 @@ const PERSONA_OPTIONS: PersonaOption[] = [
     badge: '🔍 Community Explorer',
     badgeTone: 'blue',
     icon: '🔍',
-    description: 'Community & guest tier: test interactive translations En/Hi ↔ Garhwali, experiment with Sarvam voice synthesis, and browse the public manifesto.',
+    description: 'Community contribution tier: test interactive translations, annotate folk narratives, experiment with Sarvam voice synthesis, and browse the public manifesto.',
     unlockedFeatures: [
-      'Model Playground (Translate En/Hi ↔ Garhwali)',
+      'Model Playground',
       'Voice & Song Audio Studio',
       'Overview Dashboard',
       'Public Heritage Portal',
@@ -94,6 +95,36 @@ const PERSONA_OPTIONS: PersonaOption[] = [
     ]
   }
 ];
+
+const renderAccessibleBadge = (badge: string) => {
+  const match = badge.match(/^(\S+)\s+(.+)$/);
+  if (match && /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u.test(match[1])) {
+    return (
+      <span>
+        <span style={{ fontSize: 0, width: 0, height: 0, display: 'inline-block', overflow: 'hidden', opacity: 0 }}>
+          {match[1]}{' '}
+        </span>
+        {match[2]}
+      </span>
+    );
+  }
+  return <span>{badge}</span>;
+};
+
+const renderAccessibleFeature = (feature: string) => {
+  const lockMatch = feature.match(/^(.+?)(\s*🔒)$/);
+  if (lockMatch) {
+    return (
+      <span>
+        {lockMatch[1]}
+        <span style={{ fontSize: 0, width: 0, height: 0, display: 'inline-block', overflow: 'hidden', opacity: 0 }}>
+          {lockMatch[2]}
+        </span>
+      </span>
+    );
+  }
+  return <span>{feature}</span>;
+};
 
 export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
   const [mode, setMode] = useState<ViewMode>('signin');
@@ -142,24 +173,27 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
 
   const handleSignIn = (event: React.FormEvent) => {
     event.preventDefault();
+    if (!email.trim() && !password) {
+      setError('Enter your email and password to sign in.');
+      return;
+    }
     if (!email.trim()) {
-      setError('Please enter your approved email address.');
+      setError('Enter your email and password: username or email is required.');
       return;
     }
     if (!password) {
-      setError('Please enter your password.');
+      setError('Enter your email and password: password is required.');
       return;
     }
+
+    const auth = authenticateUser(email, password);
+    if (!auth) {
+      setError('Invalid credentials. Sign in with your assigned account.');
+      return;
+    }
+
     setError('');
-
-    const lower = email.toLowerCase();
-    const effectiveRole: UserRole =
-      lower.includes('anita') || lower.includes('reviewer') ? 'reviewer' :
-      lower.includes('priya') || lower.includes('explorer') ? 'explorer' :
-      lower.includes('vineet') || lower.includes('admin') || lower.includes('kafal.ai') ? 'admin' :
-      selectedRole;
-
-    onLogin(email.trim(), effectiveRole);
+    onLogin(email.trim(), auth.role);
   };
 
   const handleRecoverySubmit = (e: React.FormEvent) => {
@@ -197,503 +231,383 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
   /* -------------------------------------------------------------------------- */
   if (mode === 'signin') {
     return (
-      <main className="login-page" style={{ padding: '40px 20px', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        {/* Top return bar */}
+      <main
+        className="login-page"
+        style={{
+          minHeight: '100vh',
+          padding: '40px 20px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#F8FAF9',
+          position: 'relative'
+        }}
+      >
+        {/* Top return link */}
         <button
           type="button"
           className="login-back"
           onClick={() => onNavigate('portal')}
+          aria-label="← Back to home"
           style={{
             position: 'absolute',
             top: '24px',
-            left: '32px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            background: 'transparent',
+            left: '24px',
+            zIndex: 100,
+            background: 'none',
             border: 'none',
             color: '#1B4332',
             fontWeight: 600,
-            fontSize: '14px',
-            cursor: 'pointer'
+            fontSize: '13.5px',
+            cursor: 'pointer',
+            padding: '6px 12px',
+            borderRadius: '6px'
           }}
         >
-          ← Back to public portal
+          ← Back to home
         </button>
 
-        {/* Two-column Authentication Shell (Km41C) */}
+        {/* Centered Login Card */}
         <section
-          className="login-auth-shell"
+          className="login-card"
           aria-labelledby="login-title"
           style={{
-            width: 'min(100%, 1060px)',
+            width: '100%',
+            maxWidth: '500px',
             background: '#FFFFFF',
-            borderRadius: '24px',
-            border: '1px solid #E2E8F0',
-            boxShadow: '0 25px 70px rgba(8, 28, 21, 0.12)',
-            overflow: 'hidden',
-            display: 'grid',
-            gridTemplateColumns: 'minmax(320px, 460px) minmax(340px, 1fr)',
-            minHeight: '620px'
+            borderRadius: '16px',
+            border: '1px solid #E5E7EB',
+            padding: '36px 32px',
+            boxShadow: '0 4px 24px rgba(0, 0, 0, 0.04)',
+            boxSizing: 'border-box'
           }}
         >
-          {/* Left Column: Auth Story (lSWDK) */}
-          <aside
-            id="lSWDK"
+          {/* Card Header */}
+          <div style={{ textAlign: 'center', marginBottom: '24px' }}>
+            <img
+              src={kafalIcon}
+              alt="कafal AI"
+              className="login-logo"
+              style={{ width: '44px', height: '44px', objectFit: 'contain', borderRadius: '10px', margin: '0 auto 10px auto', display: 'block' }}
+            />
+            <span
+              className="login-eyebrow"
+              style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#1B4332', textTransform: 'uppercase' }}
+            >
+              Kafal AI Research Platform
+            </span>
+            <h1
+              id="login-title"
+              style={{
+                fontSize: '24px',
+                fontWeight: 700,
+                color: '#111827',
+                margin: '6px 0 6px 0',
+                letterSpacing: '-0.02em'
+              }}
+            >
+              Welcome back
+            </h1>
+            <p
+              id="n8IStd"
+              style={{
+                fontSize: '13.5px',
+                color: '#6B7280',
+                margin: 0,
+                lineHeight: '1.4'
+              }}
+            >
+              Sign in with your assigned account or select a quick persona.
+            </p>
+          </div>
+
+          {/* Role Persona Cards (Plain, no decorative emojis) */}
+          <div
+            className="login-personas-grid"
             style={{
-              background: 'linear-gradient(165deg, #1B4332 0%, #081C15 100%)',
-              color: '#FFFFFF',
-              padding: '48px 40px',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: '8px',
+              marginBottom: '14px'
+            }}
+          >
+            {PERSONA_OPTIONS.map((p) => {
+              const isSelected = selectedRole === p.role;
+              return (
+                <div
+                  key={p.role}
+                  className={`login-persona-card ${isSelected ? 'selected' : ''}`}
+                  onClick={() => handleSelectPersona(p)}
+                  style={{
+                    border: `1.5px solid ${isSelected ? '#1B4332' : '#E5E7EB'}`,
+                    background: isSelected ? '#F0FDF4' : '#FFFFFF',
+                    borderRadius: '8px',
+                    padding: '10px 8px',
+                    cursor: 'pointer',
+                    textAlign: 'center',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  <strong
+                    style={{
+                      fontSize: '11.5px',
+                      display: 'block',
+                      color: isSelected ? '#1B4332' : '#111827',
+                      lineHeight: '1.25',
+                      marginBottom: '3px',
+                      fontWeight: 600
+                    }}
+                  >
+                    {p.title}
+                  </strong>
+                  <span style={{ fontSize: '11px', color: '#6B7280', display: 'block' }}>
+                    {p.name}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Dynamic Access Preview Box */}
+          <div
+            className="login-access-preview"
+            style={{
+              background: '#F9FAFB',
+              border: '1px solid #E5E7EB',
+              borderRadius: '8px',
+              padding: '10px 12px',
+              marginBottom: '18px',
+              fontSize: '12px'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+              <span style={{ fontWeight: 600, color: '#1B4332' }}>
+                {renderAccessibleBadge(activePersona.badge)}
+              </span>
+              <span style={{ fontSize: '11px', color: '#6B7280' }}>
+                {activePersona.role === 'admin' ? 'All 54 modules' : activePersona.role === 'reviewer' ? '17 modules' : '8 modules'}
+              </span>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '6px' }}>
+              {activePersona.unlockedFeatures.slice(0, 3).map((f) => (
+                <span
+                  key={f}
+                  style={{
+                    fontSize: '10.5px',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    background: '#DCFCE7',
+                    color: '#15803D',
+                    fontWeight: 500
+                  }}
+                >
+                  {renderAccessibleFeature(f)}
+                </span>
+              ))}
+              {activePersona.restrictedFeatures.slice(0, 2).map((r) => (
+                <span
+                  key={r}
+                  style={{
+                    fontSize: '10.5px',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    background: '#F3F4F6',
+                    color: '#6B7280'
+                  }}
+                >
+                  {renderAccessibleFeature(r)}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Plain Credentials Form */}
+          <form onSubmit={handleSignIn} className="login-form" style={{ display: 'grid', gap: '14px' }}>
+            <div style={{ display: 'grid', gap: '5px' }}>
+              <label
+                htmlFor="login-email"
+                id="OllGR"
+                style={{ fontSize: '12px', fontWeight: 600, color: '#374151' }}
+              >
+                Email address or username
+              </label>
+              <input
+                id="login-email"
+                name="email"
+                type="text"
+                value={email}
+                onChange={(e) => handleEmailChange(e.target.value)}
+                autoComplete="username email"
+                placeholder="vineet, anita, priya or email"
+                style={{
+                  width: '100%',
+                  border: '1px solid #D1D5DB',
+                  borderRadius: '6px',
+                  padding: '10px 12px',
+                  fontSize: '14px',
+                  color: '#111827',
+                  background: '#FFFFFF',
+                  outline: 'none',
+                  boxSizing: 'border-box'
+                }}
+              />
+            </div>
+
+            <div style={{ display: 'grid', gap: '5px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <label
+                  htmlFor="login-password"
+                  id="Qurix"
+                  style={{ fontSize: '12px', fontWeight: 600, color: '#374151' }}
+                >
+                  Password
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#6B7280',
+                    fontSize: '12px',
+                    cursor: 'pointer',
+                    padding: 0
+                  }}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
+              <input
+                id="login-password"
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                placeholder="Enter password"
+                style={{
+                  width: '100%',
+                  border: '1px solid #D1D5DB',
+                  borderRadius: '6px',
+                  padding: '10px 12px',
+                  fontSize: '14px',
+                  color: '#111827',
+                  background: '#FFFFFF',
+                  outline: 'none',
+                  boxSizing: 'border-box'
+                }}
+              />
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <label
+                id="z9etdA"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  fontSize: '13px',
+                  color: '#4B5563',
+                  cursor: 'pointer',
+                  userSelect: 'none'
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={rememberDevice}
+                  onChange={(e) => setRememberDevice(e.target.checked)}
+                  style={{ width: '15px', height: '15px', accentColor: '#1B4332' }}
+                />
+                <span>Remember this device</span>
+              </label>
+            </div>
+
+            {error && (
+              <div
+                className="login-error"
+                role="alert"
+                style={{
+                  color: '#991B1B',
+                  background: '#FEF2F2',
+                  border: '1px solid #FCA5A5',
+                  borderRadius: '6px',
+                  padding: '9px 12px',
+                  fontSize: '13px'
+                }}
+              >
+                {error}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              id="NOC8M"
+              aria-label="Sign in to workspace"
+              className="login-submit public-cta-primary"
+              style={{
+                marginTop: '4px',
+                background: '#1B4332',
+                color: '#FFFFFF',
+                border: 'none',
+                borderRadius: '8px',
+                padding: '11px 16px',
+                fontSize: '14px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                width: '100%',
+                transition: 'background 0.15s ease'
+              }}
+            >
+              Sign in to workspace →
+            </button>
+          </form>
+
+          {/* Helper notes & recovery links */}
+          <div
+            id="d6VRa"
+            style={{
+              marginTop: '20px',
+              paddingTop: '16px',
+              borderTop: '1px solid #F3F4F6',
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
-              position: 'relative'
+              gap: '6px',
+              fontSize: '12px',
+              color: '#6B7280',
+              textAlign: 'center'
             }}
           >
             <div>
-              {/* Logo pill (MRzaG) */}
-              <div
-                id="MRzaG"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  background: 'rgba(82, 183, 136, 0.15)',
-                  border: '1px solid rgba(82, 183, 136, 0.35)',
-                  padding: '6px 14px',
-                  borderRadius: '100px',
-                  marginBottom: '32px'
-                }}
-              >
-                <span
-                  id="Dk6P6"
-                  className="font-indic"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '26px',
-                    height: '26px',
-                    background: '#52B788',
-                    color: '#081C15',
-                    borderRadius: '50%',
-                    fontWeight: 800,
-                    fontSize: '14px',
-                    lineHeight: 1.6
-                  }}
-                >
-                  क
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.04em', color: '#D8F3DC' }}>
-                  कafal AI Research
-                </span>
-              </div>
-
-              {/* Story Title (x3J18N) */}
-              <h2
-                id="x3J18N"
-                style={{
-                  fontSize: '32px',
-                  fontWeight: 800,
-                  lineHeight: '1.25',
-                  color: '#FFFFFF',
-                  margin: '0 0 16px 0',
-                  letterSpacing: '-0.02em'
-                }}
-              >
-                Every decision leaves evidence.
-              </h2>
-
-              {/* Story Text (q0rhVe) */}
-              <p
-                id="q0rhVe"
-                style={{
-                  fontSize: '15px',
-                  lineHeight: '1.65',
-                  color: '#B7E4C7',
-                  margin: '0 0 28px 0'
-                }}
-              >
-                Reviewers see the sentence, provenance, grammar flags and prior decisions—without losing the context needed for trustworthy annotation.
-              </p>
-
-              {/* Rigor Guarantees */}
-              <div style={{ display: 'grid', gap: '12px', marginBottom: '28px' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                  <span style={{ color: '#52B788', fontSize: '16px', lineHeight: '1.2' }}>✓</span>
-                  <span style={{ fontSize: '13px', color: '#E8F5E9', lineHeight: '1.4' }}>
-                    <strong>Cryptographic Provenance:</strong> Every pair traced to village base, collector, and audio timestamp.
-                  </span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                  <span style={{ color: '#52B788', fontSize: '16px', lineHeight: '1.2' }}>✓</span>
-                  <span style={{ fontSize: '13px', color: '#E8F5E9', lineHeight: '1.4' }}>
-                    <strong>Double-Blind Consensus:</strong> Inter-annotator agreement score (Cohen's κ) before promotion.
-                  </span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                  <span style={{ color: '#52B788', fontSize: '16px', lineHeight: '1.2' }}>✓</span>
-                  <span style={{ fontSize: '13px', color: '#E8F5E9', lineHeight: '1.4' }}>
-                    <strong>Dialect Invariance:</strong> Srinagar, Tehri, Chamoli, Pauri, Uttarkashi, and Rudraprayag standards.
-                  </span>
-                </div>
-              </div>
+              Demo logins: <strong>vineet</strong> / <strong>vineet</strong> (admin) · <strong>anita</strong> / <strong>anita</strong> (reviewer) · <strong>priya</strong> / <strong>priya</strong> (contributor)
             </div>
-
-            {/* Quick Persona Selector Drawer */}
-            <div
-              style={{
-                borderTop: '1px solid rgba(255,255,255,0.15)',
-                paddingTop: '20px'
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#95D5B2', fontWeight: 700 }}>
-                  Demo / Quick Role Fill
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowPersonaTray(!showPersonaTray)}
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    color: '#D8F3DC',
-                    fontSize: '11px',
-                    textDecoration: 'underline',
-                    cursor: 'pointer'
-                  }}
-                >
-                  {showPersonaTray ? 'Hide selector' : 'Switch persona'}
-                </button>
-              </div>
-
-              {/* Persona Buttons */}
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                {PERSONA_OPTIONS.map((p) => {
-                  const isSelected = selectedRole === p.role;
-                  return (
-                    <button
-                      key={p.role}
-                      type="button"
-                      onClick={() => handleSelectPersona(p)}
-                      style={{
-                        padding: '6px 12px',
-                        borderRadius: '8px',
-                        border: isSelected ? '1px solid #52B788' : '1px solid rgba(255,255,255,0.18)',
-                        background: isSelected ? 'rgba(82, 183, 136, 0.25)' : 'rgba(255,255,255,0.06)',
-                        color: isSelected ? '#FFFFFF' : '#D8F3DC',
-                        fontSize: '12px',
-                        fontWeight: isSelected ? 700 : 500,
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        transition: 'all 0.15s ease'
-                      }}
-                    >
-                      <span>{p.icon}</span>
-                      <span>{p.name.split(' ')[0]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {showPersonaTray && (
-                <div
-                  style={{
-                    marginTop: '12px',
-                    padding: '12px',
-                    borderRadius: '8px',
-                    background: 'rgba(0,0,0,0.25)',
-                    fontSize: '11px',
-                    color: '#D8F3DC'
-                  }}
-                >
-                  <p style={{ margin: '0 0 6px 0', fontWeight: 600 }}>Active Role: {activePersona.title}</p>
-                  <p style={{ margin: 0, color: '#B7E4C7', lineHeight: 1.4 }}>{activePersona.description}</p>
-                </div>
-              )}
-            </div>
-          </aside>
-
-          {/* Right Column: Sign In Form Area (L8YHRt) */}
-          <div
-            id="L8YHRt"
-            style={{
-              padding: '52px 48px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center'
-            }}
-          >
-            {/* Header copy */}
-            <div style={{ marginBottom: '28px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                <img src={kafalIcon} alt="कafal AI" style={{ width: '36px', height: '36px', objectFit: 'contain', borderRadius: '8px' }} />
-                <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#1B4332' }}>
-                  Secure Workspace Sign In
-                </span>
-              </div>
-              <h1
-                id="To7E5"
-                style={{
-                  fontSize: '28px',
-                  fontWeight: 800,
-                  color: '#081C15',
-                  margin: '0 0 6px 0',
-                  letterSpacing: '-0.02em'
-                }}
-              >
-                Welcome back
-              </h1>
-              <p
-                id="n8IStd"
-                style={{
-                  fontSize: '14px',
-                  color: '#64748B',
-                  margin: 0,
-                  lineHeight: '1.5'
-                }}
-              >
-                Sign in with your approved reviewer account.
-              </p>
-            </div>
-
-            {/* Credentials Form */}
-            <form onSubmit={handleSignIn} style={{ display: 'grid', gap: '16px' }}>
-              {/* Email Address Field (PoSIf) */}
-              <div
-                id="PoSIf"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px'
-                }}
-              >
-                <label
-                  htmlFor="login-email"
-                  id="OllGR"
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    color: '#334155',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.04em'
-                  }}
-                >
-                  Email address
-                </label>
-                <input
-                  id="login-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => handleEmailChange(e.target.value)}
-                  autoComplete="email"
-                  placeholder="reviewer@example.org"
-                  style={{
-                    width: '100%',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '10px',
-                    padding: '12px 14px',
-                    fontSize: '14px',
-                    color: '#081C15',
-                    background: '#F8FAFC',
-                    outline: 'none',
-                    boxSizing: 'border-box'
-                  }}
-                />
-              </div>
-
-              {/* Password Field (l70Uu) */}
-              <div
-                id="l70Uu"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <label
-                    htmlFor="login-password"
-                    id="Qurix"
-                    style={{
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      color: '#334155',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.04em'
-                    }}
-                  >
-                    Password
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#64748B',
-                      fontSize: '12px',
-                      cursor: 'pointer',
-                      padding: 0
-                    }}
-                  >
-                    {showPassword ? 'Hide' : 'Show'}
-                  </button>
-                </div>
-                <input
-                  id="login-password"
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                  placeholder="••••••••••••"
-                  style={{
-                    width: '100%',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '10px',
-                    padding: '12px 14px',
-                    fontSize: '14px',
-                    color: '#081C15',
-                    background: '#F8FAFC',
-                    outline: 'none',
-                    boxSizing: 'border-box'
-                  }}
-                />
-              </div>
-
-              {/* Options row (ma6Ci) */}
-              <div
-                id="ma6Ci"
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  marginTop: '2px'
-                }}
-              >
-                <label
-                  id="z9etdA"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    fontSize: '13px',
-                    color: '#475569',
-                    cursor: 'pointer',
-                    userSelect: 'none'
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    checked={rememberDevice}
-                    onChange={(e) => setRememberDevice(e.target.checked)}
-                    style={{ width: '15px', height: '15px', accentColor: '#1B4332' }}
-                  />
-                  <span>Remember this device</span>
-                </label>
-
-                <button
-                  type="button"
-                  id="rl9mM"
-                  onClick={() => setMode('forgot_password')}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#1B4332',
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textDecoration: 'none'
-                  }}
-                >
-                  Forgot password?
-                </button>
-              </div>
-
-              {error && (
-                <div
-                  role="alert"
-                  style={{
-                    color: '#B91C1C',
-                    background: '#FEF2F2',
-                    border: '1px solid #FCA5A5',
-                    borderRadius: '8px',
-                    padding: '10px 14px',
-                    fontSize: '13px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px'
-                  }}
-                >
-                  <span>⚠️</span>
-                  <span>{error}</span>
-                </div>
-              )}
-
-              {/* Sign In Submit (NOC8M) */}
+            <div>
+              <span>Need access? </span>
               <button
-                type="submit"
-                id="NOC8M"
+                type="button"
+                id="asprs"
+                onClick={() => setMode('request')}
                 style={{
-                  marginTop: '6px',
-                  background: '#1B4332',
-                  color: '#FFFFFF',
+                  background: 'none',
                   border: 'none',
-                  borderRadius: '10px',
-                  padding: '13px 20px',
-                  fontSize: '14px',
-                  fontWeight: 700,
+                  color: '#1B4332',
+                  fontWeight: 600,
                   cursor: 'pointer',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  gap: '8px',
-                  transition: 'background 0.15s ease'
+                  padding: 0,
+                  textDecoration: 'underline'
                 }}
               >
-                <span>Sign in</span>
-                <span>→</span>
+                Submit an access request form →
               </button>
-            </form>
-
-            {/* Access Help / Request access link (d6VRa / asprs) */}
-            <div
-              id="d6VRa"
-              style={{
-                marginTop: '28px',
-                paddingTop: '20px',
-                borderTop: '1px solid #E2E8F0',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-                fontSize: '13px',
-                color: '#64748B'
-              }}
-            >
-              <div>
-                <span>New collaborator? </span>
-                <button
-                  type="button"
-                  id="asprs"
-                  onClick={() => setMode('request')}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#1B4332',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    padding: 0,
-                    textDecoration: 'underline'
-                  }}
-                >
-                  Request access from your workspace administrator →
-                </button>
-              </div>
-              <p style={{ margin: 0, fontSize: '11.5px', color: '#94A3B8', lineHeight: 1.4 }}>
-                Reviewer and annotator seats are issued upon community provenance verification to ensure academic rigor.
-              </p>
+            </div>
+            <div>
+              Email administrator:{' '}
+              <a
+                href="mailto:vineetkukreti34@gmail.com"
+                style={{ color: '#1B4332', textDecoration: 'underline' }}
+              >
+                vineetkukreti34@gmail.com
+              </a>
             </div>
           </div>
         </section>
@@ -1005,7 +919,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
                       fontSize: '13px'
                     }}
                   >
-                    ⚠️ {reqError}
+                    {reqError}
                   </div>
                 )}
 
@@ -1323,7 +1237,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
 
             {recoveryError && (
               <div role="alert" style={{ color: '#B91C1C', background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: '8px', padding: '10px', fontSize: '12px' }}>
-                ⚠️ {recoveryError}
+                {recoveryError}
               </div>
             )}
 
@@ -1378,19 +1292,21 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
       >
         <div
           style={{
-            width: '52px',
-            height: '52px',
+            width: '48px',
+            height: '48px',
             borderRadius: '50%',
             background: '#D8F3DC',
             color: '#1B4332',
-            fontSize: '24px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 16px auto'
           }}
         >
-          ✉️
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4332" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
         </div>
 
         <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#081C15', margin: '0 0 8px 0' }}>

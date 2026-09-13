@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from typing import Optional
 from fastapi import APIRouter, Query
-from ...models.schemas import UIStateUpsert
+from ...models.schemas import UIStateUpsert, UserSessionCreate
 from ...repository.review_repo import review_repo
 
 router = APIRouter(prefix="/v1/platform", tags=["Platform Persistence"])
@@ -16,6 +16,11 @@ def bootstrap():
         "workspace": db.workspaces.find_one({"status": "active"}, {"_id": 0}),
         "tags": list(db.tag_definitions.find({"active": True}, {"_id": 0})),
     }
+
+@router.post("/users/session")
+def record_user_session(body: UserSessionCreate):
+    """Create or update a platform user and append a login/session event."""
+    return review_repo.record_user_session(body.model_dump())
 
 @router.get("/ui-state/{user_id}/{screen}")
 def get_ui_state(user_id: str, screen: str):

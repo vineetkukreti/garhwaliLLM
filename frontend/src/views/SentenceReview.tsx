@@ -13,6 +13,7 @@ import {
   claimQueueItem,
   fetchReviewItems
 } from '../services/api';
+import { getCurrentUser } from '../auth/authService';
 
 const SAMPLE_RECORDS = [
   {
@@ -88,7 +89,7 @@ const SAMPLE_RECORDS = [
 ];
 
 export const SentenceReview: React.FC<{ onNavigate: (route: Route) => void }> = ({ onNavigate }) => {
-  const reviewerId = window.sessionStorage.getItem('kafal-active-reviewer') || 'anita.sharma@kafal.ai';
+  const reviewerId = getCurrentUser().id;
 
   const [recordIndex, setRecordIndex] = useState(0);
   const currentRecord = SAMPLE_RECORDS[recordIndex] || SAMPLE_RECORDS[0];

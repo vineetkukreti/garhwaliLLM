@@ -5,6 +5,8 @@ import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { StatCard } from '../components/common/StatCard';
 
+import { Route } from '../types';
+
 interface ApiKeyItem {
   id: string;
   name: string;
@@ -15,13 +17,17 @@ interface ApiKeyItem {
   revoked?: boolean;
 }
 
+interface ApiKeysProps {
+  onNavigate?: (route: Route) => void;
+}
+
 const INITIAL_KEYS: ApiKeyItem[] = [
   { id: 'key_live_corpus_exp_7f', name: 'corpus-export-service', scopes: ['Read corpus', 'Write staging'], tier: 'Standard (100 req/min)', lastUsed: 'Just now', created: '2026-08-10' },
   { id: 'key_live_kaggle_t4_9a', name: 'kaggle-training-pipeline', scopes: ['Inference', 'Read corpus'], tier: 'High-Throughput (500 req/min)', lastUsed: '2h ago', created: '2026-07-28' },
   { id: 'key_live_research_cli_4b', name: 'local-researcher-cli', scopes: ['Read corpus'], tier: 'Development (20 req/min)', lastUsed: 'Sep 09', created: '2026-06-15' }
 ];
 
-export const ApiKeys: React.FC = () => {
+export const ApiKeys: React.FC<ApiKeysProps> = ({ onNavigate }) => {
   const [keys, setKeys] = useState<ApiKeyItem[]>(INITIAL_KEYS);
   const [isTestingConnections, setIsTestingConnections] = useState(false);
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);

@@ -9,7 +9,6 @@ type ShellProps = {
   children: ReactNode;
   onLogout: () => void;
   userRole?: UserRole;
-  onRoleChange?: (role: UserRole) => void;
 };
 
 export const Shell: React.FC<ShellProps> = ({
@@ -18,19 +17,18 @@ export const Shell: React.FC<ShellProps> = ({
   children,
   onLogout,
   userRole = 'admin',
-  onRoleChange
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell pen-workspace ${route === 'dashboard' ? 'pen-today-shell' : ''}`}>
       <Sidebar
         currentRoute={route}
         onNavigate={setRoute}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
+        onLogout={onLogout}
         userRole={userRole}
-        onRoleChange={onRoleChange}
       />
       <div className="content">
         <Topbar
@@ -39,8 +37,7 @@ export const Shell: React.FC<ShellProps> = ({
           onNavigate={setRoute}
           onLogout={onLogout}
           userRole={userRole}
-          onRoleChange={onRoleChange}
-        />
+          />
         <main className="main-content">
           {children}
         </main>

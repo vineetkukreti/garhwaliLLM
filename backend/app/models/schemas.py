@@ -132,6 +132,15 @@ class UIStateUpsert(BaseModel):
     user_id: str = Field(..., min_length=1, max_length=120)
     state: dict[str, Any] = Field(default_factory=dict)
 
+class UserSessionCreate(BaseModel):
+    user_id: str = Field(..., min_length=1, max_length=120)
+    username: str = Field(..., min_length=1, max_length=120)
+    name: str = Field(..., min_length=1, max_length=200)
+    email: str = Field(..., min_length=3, max_length=320)
+    role: Literal["admin", "reviewer", "explorer"]
+    role_title: Optional[str] = Field(None, max_length=200)
+    department: Optional[str] = Field(None, max_length=200)
+
 # ==================== Diagnostic Benchmark ====================
 
 class DiagnosticTestItem(BaseModel):

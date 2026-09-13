@@ -16,6 +16,7 @@ class MongoReviewRepository:
         self.database = self.client[settings.mongo_db_name]
         self.client.admin.command("ping")
         self.items, self.audit, self.tags = self.database.items, self.database.audit_events, self.database.tag_definitions
+        self.users, self.user_sessions = self.database.users, self.database.user_sessions
         self._ensure_indexes_and_seed()
 
     def _ensure_indexes_and_seed(self) -> None:
@@ -26,6 +27,18 @@ class MongoReviewRepository:
         self.items.create_index("approvals_count")
         self.audit.create_index([("occurred_at", -1)])
         self.tags.create_index("tag_id", unique=True)
+        self.database.decisions.create_index("review_id", unique=True)
+        self.database.decisions.create_index([("item_id", 1), ("reviewed_at", -1)])
+        self.users.create_index(
+            "user_id",
+            unique=True,
+            partialFilterExpression={"user_id": {"$type": "string"}},
+        )
+        try:
+            self.users.create_index("email", unique=True)
+        except Exception:
+            pass
+        self.user_sessions.create_index([("user_id", 1), ("started_at", -1)])
 
         # Ensure all existing items have multi-reviewer consensus defaults
         self.items.update_many(
@@ -40,8 +53,16 @@ class MongoReviewRepository:
                 "consensus_status": "pending"
             }}
         )
+        # Raw imported values are immutable evidence. Reviews only propose alternatives.
+        self.items.update_many(
+            {"original_source": {"$exists": False}},
+            [{"$set": {
+                "original_source": "$source",
+                "original_target": "$target",
+            }}],
+        )
 
-        samples = [
+        samples: list[dict[str, Any]] = [
             {"item_id": "V3-B03-0142", "record_type": "sentence_pair", "source": "मैं कल गाँव जा रहा हूँ।", "target": "मि काल गौं जाणु छौं।", "status": "candidate", "priority": "High", "batch": "B-03", "tags": ["HINDI_LEAKAGE", "PROGRESSIVE_ASPECT"], "domain": "dialogue", "reviewed_by": [], "reviews": [], "approvals_count": 0, "rejections_count": 0, "corrections_count": 0, "consensus_target": 2, "consensus_status": "pending"},
             {"item_id": "LEX-00042", "record_type": "lexeme", "source": "माँ", "target": "ब्वै", "status": "needs_review", "priority": "Medium", "batch": "core_117", "tags": ["GENDER_NUMBER"], "domain": "lexicon", "reviewed_by": [], "reviews": [], "approvals_count": 0, "rejections_count": 0, "corrections_count": 0, "consensus_target": 2, "consensus_status": "pending"},
             {"item_id": "V3-B02-0088", "record_type": "sentence_pair", "source": "वह घर पर था।", "target": "उ घौर पर छौ।", "status": "conflict", "priority": "High", "batch": "B-02", "tags": ["MORPHOLOGY"], "domain": "grammar", "reviewed_by": ["priya.rawat@kafal.ai", "suresh.bhatt@kafal.ai"], "reviews": [
@@ -50,7 +71,12 @@ class MongoReviewRepository:
             ], "approvals_count": 1, "rejections_count": 1, "corrections_count": 0, "consensus_target": 2, "consensus_status": "conflict"},
         ]
         for sample in samples:
-            sample.update(created_at=utcnow(), updated_at=utcnow())
+            sample.update(
+                original_source=sample.get("source"),
+                original_target=sample.get("target"),
+                created_at=utcnow(),
+                updated_at=utcnow(),
+            )
             self.items.update_one({"item_id": sample["item_id"]}, {"$setOnInsert": sample}, upsert=True)
 
     @property
@@ -60,6 +86,29 @@ class MongoReviewRepository:
     def health(self) -> dict[str, Any]:
         self.client.admin.command("ping")
         return {"status": "connected", "database": settings.mongo_db_name}
+
+    def record_user_session(self, profile: dict[str, Any]) -> dict[str, Any]:
+        now = utcnow()
+        user_id = profile["user_id"]
+        session_id = f"SES-{uuid4().hex.upper()}"
+        immutable_profile = {**profile, "updated_at": now, "last_seen_at": now}
+        self.users.update_one(
+            {"user_id": user_id},
+            {
+                "$set": immutable_profile,
+                "$setOnInsert": {"created_at": now},
+                "$inc": {"login_count": 1},
+            },
+            upsert=True,
+        )
+        self.user_sessions.insert_one({
+            "session_id": session_id,
+            "user_id": user_id,
+            "profile_snapshot": profile,
+            "started_at": now,
+        })
+        self._audit(user_id, "user.session_started", "user", user_id, {"session_id": session_id})
+        return {"ok": True, "user_id": user_id, "session_id": session_id, "recorded_at": now}
 
     def get_dashboard_metrics(self) -> dict[str, Any]:
         return {
@@ -157,14 +206,23 @@ class MongoReviewRepository:
             "reviewed_at": utcnow().isoformat(),
         }
 
-        # Replace any prior review from same reviewer or append
-        existing_reviews = [r for r in item.get("reviews", []) if r.get("reviewer_id") != reviewer_id]
-        updated_reviews = existing_reviews + [review_entry]
+        # Append every submission. Earlier reviewer statements are immutable history.
+        prior_reviews = item.get("reviews", [])
+        prior_by_reviewer = [r for r in prior_reviews if r.get("reviewer_id") == reviewer_id]
+        if prior_by_reviewer:
+            review_entry["supersedes_review_id"] = prior_by_reviewer[-1].get("review_id")
+        updated_reviews = prior_reviews + [review_entry]
 
-        # Calculate consensus metrics
-        approvals_count = sum(1 for r in updated_reviews if r.get("decision") in ("correct", "yes"))
-        rejections_count = sum(1 for r in updated_reviews if r.get("decision") in ("reject", "no"))
-        corrections_count = sum(1 for r in updated_reviews if r.get("decision") == "needs_correction")
+        # Count only the latest submission per reviewer toward consensus.
+        latest_reviews: dict[str, dict[str, Any]] = {}
+        for review in updated_reviews:
+            identity = review.get("reviewer_id")
+            if identity and review.get("reviewer_role") != "adjudicator":
+                latest_reviews[identity] = review
+        active_reviews = list(latest_reviews.values())
+        approvals_count = sum(1 for r in active_reviews if r.get("decision") in ("correct", "yes"))
+        rejections_count = sum(1 for r in active_reviews if r.get("decision") in ("reject", "no"))
+        corrections_count = sum(1 for r in active_reviews if r.get("decision") == "needs_correction")
         consensus_target = item.get("consensus_target", 2)
 
         # Multi-reviewer consensus evaluation
@@ -203,8 +261,6 @@ class MongoReviewRepository:
             "reviews": updated_reviews,
             "updated_at": utcnow(),
         }
-        if corrected_text and decision == "needs_correction":
-            changes["target"] = corrected_text
 
         updated_item = self.items.find_one_and_update(
             {"item_id": item_id},
@@ -219,7 +275,12 @@ class MongoReviewRepository:
             projection={"_id": 0},
         )
 
-        self.database.decisions.insert_one(review_entry)
+        self.database.decisions.insert_one({
+            **review_entry,
+            "item_id": item_id,
+            "original_source": item.get("original_source", item.get("source")),
+            "original_target": item.get("original_target", item.get("target")),
+        })
         self._audit(
             reviewer_id,
             f"review.{decision}",
@@ -298,8 +359,6 @@ class MongoReviewRepository:
             "reviews": updated_reviews,
             "updated_at": utcnow(),
         }
-        if adjudicated_text and decision == "accept":
-            changes["target"] = adjudicated_text
 
         updated_item = self.items.find_one_and_update(
             {"item_id": item_id},
@@ -314,7 +373,12 @@ class MongoReviewRepository:
             projection={"_id": 0},
         )
 
-        self.database.decisions.insert_one(adjudication_entry)
+        self.database.decisions.insert_one({
+            **adjudication_entry,
+            "item_id": item_id,
+            "original_source": item.get("original_source", item.get("source")),
+            "original_target": item.get("original_target", item.get("target")),
+        })
         self._audit(
             adjudicator_id,
             f"review.adjudicate_{decision}",
@@ -581,6 +645,10 @@ class MongoReviewRepository:
             )
             synced_counts["challenge"] += 1
 
+        self.items.update_many(
+            {"original_source": {"$exists": False}},
+            [{"$set": {"original_source": "$source", "original_target": "$target"}}],
+        )
         self._seed_collaborative_states()
         return {"ok": True, "synced": synced_counts, "total_items": self.items.count_documents({})}
 

@@ -6,6 +6,7 @@ import './styles/main.css';
 import './styles/dark.css';
 import './styles/inline-dark-vars.css';
 import './styles/dark-overrides.css';
+import './styles/pencil-match.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

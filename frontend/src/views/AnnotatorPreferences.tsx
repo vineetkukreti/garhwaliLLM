@@ -4,6 +4,7 @@ import { Section } from '../components/common/Section';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { saveScreenState } from '../services/api';
+import { Route } from '../types';
 
 const STORAGE_KEY = 'kafal-annotator-preferences';
 
@@ -20,15 +21,19 @@ export interface UserPreferences {
   blindModeDefault: boolean;
 }
 
+interface AnnotatorPreferencesProps {
+  onNavigate?: (route: Route) => void;
+}
+
 const DEFAULT_PREFS: UserPreferences = {
   dialect: 'Srinagariya (Standard Literary Garhwali — Pauri/Tehri)',
   fontSize: '16px (Comfortable)',
   enforceOrthography: true,
   phoneticIme: true,
-  ttsSpeaker: 'shubh (Garhwali accent tuned)',
-  ttsSpeed: '1.0x (Normal)',
+  ttsSpeaker: 'Himalayan Native 01 (F)',
+  ttsSpeed: '1.0x',
   autoPlayTts: false,
-  dailyTarget: 35,
+  dailyTarget: 50,
   slaAlerts: true,
   blindModeDefault: false
 };
@@ -44,7 +49,7 @@ const SHORTCUTS = [
   { key: 'J / K', label: 'Previous / Next Sentence', desc: 'Speed-skimming navigation in Review Queue.' }
 ];
 
-export const AnnotatorPreferences: React.FC = () => {
+export const AnnotatorPreferences: React.FC<AnnotatorPreferencesProps> = ({ onNavigate }) => {
   const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFS);
   const [savedToast, setSavedToast] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);

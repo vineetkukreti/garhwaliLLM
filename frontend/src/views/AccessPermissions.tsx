@@ -7,7 +7,6 @@ import { UserRole, Route } from '../types';
 
 type AccessPermissionsProps = {
   userRole: UserRole;
-  onRoleChange: (role: UserRole) => void;
   onNavigate: (route: Route) => void;
 };
 
@@ -224,9 +223,9 @@ const RBAC_MATRIX: MatrixRow[] = [
 
 export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
   userRole,
-  onRoleChange,
   onNavigate
 }) => {
+  const [activeRole, setActiveRole] = useState<UserRole>(userRole);
   const [requestedRole, setRequestedRole] = useState<'admin' | 'reviewer' | 'export'>('reviewer');
   const [justification, setJustification] = useState('');
   const [requestSubmitted, setRequestSubmitted] = useState(false);
@@ -234,7 +233,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
 
   const roleMeta = {
     admin: {
-      title: '👑 Lead AI Researcher & Administrator',
+      title: 'Lead AI Researcher & Administrator',
       personName: 'Vineet Kukreti',
       email: 'vineet@kafal.ai',
       badgeTone: 'coral' as const,
@@ -246,7 +245,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
       description: 'Full administrative rights across the foundation model pipeline, including model checkpoint promotion, Hugging Face release gates, zero-leakage split verification, and API key provisioning.'
     },
     reviewer: {
-      title: '✍ Bilingual Native Reviewer & Linguist',
+      title: 'Bilingual Native Reviewer & Linguist',
       personName: 'Anita Sharma',
       email: 'anita.sharma@garhwali-review.org',
       badgeTone: 'violet' as const,
@@ -258,7 +257,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
       description: 'Linguistic verification tier authorized to annotate parallel text, approve or reject sentence pairs in the triage queue, resolve adjudication ties, curate lexicon paradigms, and test with the AI copilot.'
     },
     explorer: {
-      title: '🔍 Community Explorer & Cultural Guest',
+      title: 'Community Explorer & Cultural Guest',
       personName: 'Priya Rawat',
       email: 'priya.explorer@gmail.com',
       badgeTone: 'blue' as const,
@@ -269,7 +268,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
       primaryLabel: 'Open Model Playground →',
       description: 'Public community tier with interactive exploration privileges: test foundation model translations En/Hi ↔ Garhwali, experiment with Sarvam voice synthesis, and inspect cultural preservation manifests.'
     }
-  }[userRole];
+  }[activeRole];
 
   const handleElevationSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -316,7 +315,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               width: '56px',
               height: '56px',
               borderRadius: '50%',
-              background: userRole === 'admin' ? 'var(--c-e17055, #E17055)' : userRole === 'reviewer' ? 'var(--c-6c5ce7, #6C5CE7)' : 'var(--c-0984e3, #0984E3)',
+              background: activeRole === 'admin' ? 'var(--c-e17055, #E17055)' : activeRole === 'reviewer' ? 'var(--c-6c5ce7, #6C5CE7)' : 'var(--c-0984e3, #0984E3)',
               color: 'var(--c-ffffff, #FFFFFF)',
               display: 'flex',
               alignItems: 'center',
@@ -324,13 +323,13 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
               fontSize: '20px',
               fontWeight: 700
             }}>
-              {userRole === 'admin' ? 'VK' : userRole === 'reviewer' ? 'AS' : 'PR'}
+              {activeRole === 'admin' ? 'VK' : activeRole === 'reviewer' ? 'AS' : 'PR'}
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                 <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 600 }}>{roleMeta.personName}</h2>
-                <Badge tone={userRole === 'admin' ? 'amber' : userRole === 'reviewer' ? 'violet' : 'blue'}>
-                  {userRole.toUpperCase()}
+                <Badge tone={activeRole === 'admin' ? 'amber' : activeRole === 'reviewer' ? 'violet' : 'blue'}>
+                  {activeRole.toUpperCase()}
                 </Badge>
               </div>
               <p style={{ margin: 0, color: 'var(--text-muted, var(--c-64748b, #64748B))', fontSize: '13px' }}>
@@ -367,94 +366,95 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
         </div>
       </div>
 
-      {/* Interactive Role Switcher Banner */}
-      <div className="role-switcher-banner" style={{
-        background: 'linear-gradient(135deg, rgba(23, 68, 61, 0.05) 0%, rgba(225, 112, 85, 0.05) 100%)',
-        border: '1px solid rgba(23, 68, 61, 0.15)',
+      {/* Role Switcher & Live Simulation Bar */}
+      <div style={{
+        background: 'var(--surface, #FFFFFF)',
+        border: '1px solid var(--border, #E2E8F0)',
         borderRadius: '12px',
         padding: '20px',
-        marginBottom: '28px'
+        marginBottom: '24px',
+        boxShadow: '0 2px 6px rgba(0,0,0,0.04)'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--brand-forest, var(--c-17443d, #17443D))' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--brand-forest, #17443D)' }}>
               Simulate Workspace As Another Role
             </h3>
-            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: 'var(--text-muted, var(--c-64748b, #64748B))' }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: 'var(--text-muted, #64748B)' }}>
               Switch personas to observe how the left navigation, topbar badge, and module guards change instantly.
             </p>
           </div>
-          <Badge tone={userRole === 'admin' ? 'amber' : userRole === 'reviewer' ? 'violet' : 'blue'}>
-            Simulating: {userRole.toUpperCase()}
+          <Badge tone={activeRole === 'admin' ? 'amber' : activeRole === 'reviewer' ? 'violet' : 'blue'}>
+            Simulating: {activeRole.toUpperCase()}
           </Badge>
         </div>
 
         <div className="role-switcher-buttons" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <button
             type="button"
-            className={`role-persona-btn ${userRole === 'admin' ? 'active-persona' : ''}`}
-            onClick={() => onRoleChange('admin')}
+            className={`role-persona-btn ${activeRole === 'admin' ? 'active-persona' : ''}`}
+            onClick={() => setActiveRole('admin')}
             style={{
               flex: '1 1 200px',
               padding: '12px 16px',
               borderRadius: '8px',
-              border: userRole === 'admin' ? '2px solid var(--c-e17055, #E17055)' : '1px solid var(--c-cbd5e1, #CBD5E1)',
-              background: userRole === 'admin' ? 'var(--c-fff5f3, #FFF5F3)' : 'var(--c-ffffff, #FFFFFF)',
+              border: activeRole === 'admin' ? '2px solid #E17055' : '1px solid #CBD5E1',
+              background: activeRole === 'admin' ? '#FFF5F3' : '#FFFFFF',
               cursor: 'pointer',
               textAlign: 'left',
               transition: 'all 0.15s ease'
             }}
           >
-            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'admin' ? 'var(--c-d63031, #D63031)' : 'var(--c-1e293b, #1E293B)' }}>
-              👑 Lead Admin (Vineet)
+            <div style={{ fontWeight: 600, fontSize: '14px', color: activeRole === 'admin' ? '#D63031' : '#1E293B' }}>
+              Lead Admin (Vineet)
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--c-64748b, #64748B)', marginTop: '3px' }}>
+            <div style={{ fontSize: '12px', color: '#64748B', marginTop: '3px' }}>
               All 27 tools · Full release gates · API Keys
             </div>
           </button>
 
           <button
             type="button"
-            className={`role-persona-btn ${userRole === 'reviewer' ? 'active-persona' : ''}`}
-            onClick={() => onRoleChange('reviewer')}
+            className={`role-persona-btn ${activeRole === 'reviewer' ? 'active-persona' : ''}`}
+            onClick={() => setActiveRole('reviewer')}
             style={{
               flex: '1 1 200px',
               padding: '12px 16px',
               borderRadius: '8px',
-              border: userRole === 'reviewer' ? '2px solid var(--c-6c5ce7, #6C5CE7)' : '1px solid var(--c-cbd5e1, #CBD5E1)',
-              background: userRole === 'reviewer' ? 'var(--c-f4f2ff, #F4F2FF)' : 'var(--c-ffffff, #FFFFFF)',
+              border: activeRole === 'reviewer' ? '2px solid #6C5CE7' : '1px solid #CBD5E1',
+              background: activeRole === 'reviewer' ? '#F4F2FF' : '#FFFFFF',
               cursor: 'pointer',
               textAlign: 'left',
               transition: 'all 0.15s ease'
             }}
           >
-            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'reviewer' ? 'var(--c-5b4cc4, #5B4CC4)' : 'var(--c-1e293b, #1E293B)' }}>
-              ✍ Bilingual Reviewer (Anita)
+            <div style={{ fontWeight: 600, fontSize: '14px', color: activeRole === 'reviewer' ? '#5B4CC4' : '#1E293B' }}>
+              Bilingual Reviewer (Anita)
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--c-64748b, #64748B)', marginTop: '3px' }}>
+            <div style={{ fontSize: '12px', color: '#64748B', marginTop: '3px' }}>
               Annotation Studio · Review Queue · Copilot
             </div>
           </button>
 
           <button
             type="button"
-            className={`role-persona-btn ${userRole === 'explorer' ? 'active-persona' : ''}`}
-            onClick={() => onRoleChange('explorer')}
+            className={`role-persona-btn ${activeRole === 'explorer' ? 'active-persona' : ''}`}
+            onClick={() => setActiveRole('explorer')}
             style={{
               flex: '1 1 200px',
               padding: '12px 16px',
               borderRadius: '8px',
-              border: userRole === 'explorer' ? '2px solid var(--c-0984e3, #0984E3)' : '1px solid var(--c-cbd5e1, #CBD5E1)',
-              background: userRole === 'explorer' ? 'var(--c-f0f7ff, #F0F7FF)' : 'var(--c-ffffff, #FFFFFF)',
+              border: activeRole === 'explorer' ? '2px solid #0984E3' : '1px solid #CBD5E1',
+              background: activeRole === 'explorer' ? '#F0F7FF' : '#FFFFFF',
               cursor: 'pointer',
               textAlign: 'left',
               transition: 'all 0.15s ease'
             }}
           >
-            <div style={{ fontWeight: 600, fontSize: '14px', color: userRole === 'explorer' ? 'var(--c-0984e3, #0984E3)' : 'var(--c-1e293b, #1E293B)' }}>
-              🔍 Community Explorer (Priya)
+            <div style={{ fontWeight: 600, fontSize: '14px', color: activeRole === 'explorer' ? '#0984E3' : '#1E293B' }}>
+              Community Explorer (Priya)
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--c-64748b, #64748B)', marginTop: '3px' }}>
+            <div style={{ fontSize: '12px', color: '#64748B', marginTop: '3px' }}>
               Interactive playground · Voice & song studio
             </div>
           </button>
@@ -463,7 +463,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
 
       {/* Recommended Tailored Workspaces for Active Role */}
       <Section
-        title={`Tailored Workspaces for ${userRole.toUpperCase()}`}
+        title={`Tailored Workspaces for ${activeRole.toUpperCase()}`}
         action={<span style={{ fontSize: '13px', color: 'var(--c-64748b, #64748B)' }}>Primary hubs ready for your session</span>}
       >
         <div style={{
@@ -472,7 +472,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
           gap: '16px',
           marginBottom: '24px'
         }}>
-          {userRole === 'admin' && (
+          {activeRole === 'admin' && (
             <>
               <div className="access-workspace-card" style={{
                 background: 'var(--c-ffffff, #FFFFFF)',
@@ -545,7 +545,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
             </>
           )}
 
-          {userRole === 'reviewer' && (
+          {activeRole === 'reviewer' && (
             <>
               <div className="access-workspace-card" style={{
                 background: 'var(--c-ffffff, #FFFFFF)',
@@ -618,7 +618,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
             </>
           )}
 
-          {userRole === 'explorer' && (
+          {activeRole === 'explorer' && (
             <>
               <div className="access-workspace-card" style={{
                 background: 'var(--c-ffffff, #FFFFFF)',
@@ -735,7 +735,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
             </thead>
             <tbody>
               {filteredMatrix.map((row) => {
-                const currentStatus = row[userRole].status;
+                const currentStatus = row[activeRole].status;
                 const isLockedForCurrent = currentStatus === 'locked';
 
                 return (

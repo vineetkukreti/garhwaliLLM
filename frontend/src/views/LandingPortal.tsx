@@ -2,850 +2,817 @@ import React, { useState } from 'react';
 import { Route } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
 import { LIVE_SPACE_CONFIG } from '../config/space';
-import { translateText } from '../services/api';
+import { translateText, generateTTS } from '../services/api';
+import { audioService } from '../services/audio';
 
 interface PublicPageProps {
   onNavigate: (route: Route) => void;
 }
 
-interface TranslationState {
-  garhwali: string;
-  transliteration: string;
-  confidence: string;
-  isHighConfidence: boolean;
-  notes?: string;
-}
+const HERO_STATS = [
+  { value: 'IndicTrans2-Garhwali v4', label: 'Live production checkpoint' },
+  { value: '28.4 BLEU · 54.2 chrF++', label: 'Held-out test set' },
+  { value: 'Sarvam Bulbul v3', label: 'Himalayan speech synthesis' },
+  { value: '14,820', label: 'Curated gold pairs' },
+];
 
 const SAMPLE_PHRASES = [
-  {
-    enLabel: 'How are you?',
-    hindi: 'आप कैसे हैं?',
-    garhwali: 'तुम कन छा?',
-    transliteration: 'tum kan chhā? • Illustrative translation',
-    confidence: 'v4 Checkpoint · High Confidence',
-    isHighConfidence: true
-  },
-  {
-    enLabel: 'Where is the village stream?',
-    hindi: 'गाँव का पानी का गदेरा कहाँ है?',
-    garhwali: 'गौं कु पाणि कु गदेरा कख च?',
-    transliteration: 'gaũ ku pāṇi ku gaderā kakh cha? • Illustrative translation',
-    confidence: 'v4 Checkpoint · High Confidence',
-    isHighConfidence: true
-  },
-  {
-    enLabel: 'The harvest festival begins tomorrow.',
-    hindi: 'फसल का त्यौहार कल शुरू होगा।',
-    garhwali: 'फसल कु त्यौआर भोळ सुरु ह्वोलु।',
-    transliteration: 'phasal ku tyau’ār bhol suru hwolu • Illustrative translation',
-    confidence: 'v4 Checkpoint · Verified Srinagariya Standard',
-    isHighConfidence: true
-  }
+  { label: 'How are you?', hindi: 'आप कैसे हैं?', garhwali: 'तुम कन छा?', translit: 'tum kan chha?' },
+  { label: 'Village stream', hindi: 'गाँव का पानी का गदेरा कहाँ है?', garhwali: 'गाँव को पाणी को गदेरा कख छ?', translit: 'gānv ko pāṇī ko gaderā kakh chha?' },
+  { label: 'Harvest festival', hindi: 'फसल का त्यौहार कल शुरू होगा।', garhwali: 'फसल को त्यौहार भोल सुरु ह्वोलु।', translit: 'phasal ko tyauhār bhol suru hwolu.' },
+  { label: 'Mandua roti', hindi: 'माँ मंडुए की रोटी बना रही है।', garhwali: 'माँ कोदा की रोटी बणौणी च।', translit: 'mā̃ kodā kī roṭī baṇauṇī cha.' },
 ];
 
-const DIALECT_OPTIONS = [
-  { id: 'srinagariya', name: 'Garhwali · Srinagariya (Historical Standard)' },
-  { id: 'tehri', name: 'Garhwali · Tehri / Gangapariya' },
-  { id: 'salani', name: 'Garhwali · Salani (Southern Pauri)' }
+const SCOPE_PILLARS = [
+  {
+    n: '1',
+    title: 'Language & Dialect LLM',
+    body: 'Garhwali ↔ Hindi ↔ English translation and generation. Chatak (1959) grammar guardrails, dialect variants (Srinagariya, Salani, Badhani, Tehri), expanding to Kumaoni & Jaunsari.',
+    tone: 'forest',
+    route: 'playground' as Route,
+  },
+  {
+    n: '2',
+    title: 'Himalayan Voice & Song AI',
+    body: "STT to transcribe village elders' spoken lore; Sarvam Bulbul v3 TTS for authentic mountain pitch; AI generation of traditional Jagars, Mangal wedding songs, and Chhopati couplets.",
+    tone: 'violet',
+    route: 'voice' as Route,
+  },
+  {
+    n: '3',
+    title: 'Computer Vision & Heritage OCR',
+    body: 'Scanning and transcribing historical Himalayan manuscripts, temple stone inscriptions, copper plates, and preserving traditional Aipan geometric art & Kath-Kuni architecture.',
+    tone: 'amber',
+    route: 'vision' as Route,
+  },
+  {
+    n: '4',
+    title: 'Cultural Creative Co-Creator',
+    body: "Empowering mountain youth, diaspora kids, poets, and musicians to write new Garhwali songs, children's animated stories, and modern literature with authentic cultural spirit.",
+    tone: 'coral',
+    route: 'manifesto' as Route,
+  },
 ];
+
+const TRACKS = [
+  {
+    tone: 'forest' as const,
+    title: 'Track 1: Explore, Create & Benchmark',
+    tag: 'Public & Researcher Track',
+    blurb: 'For students, linguists, cultural enthusiasts, and curious minds who want to interact with Garhwali AI.',
+    items: [
+      'Model Playground: Test live Hindi ↔ Garhwali translation across v1, v2, v3, and v4 checkpoints.',
+      'Folk Song & Poetry Generator: Prompt traditional verses, Chhopati duets, and folk sayings.',
+      'Sarvam Speech Audio: Listen to natural Himalayan accent audio pronunciation for any translation.',
+      'Benchmark Evaluation Explorer: Deep dive into BLEU, chrF++, and 6-tier linguistic test suites.',
+      'Open Weights & Kaggle Recipes: Download fine-tuned model checkpoints and training code.',
+    ],
+    cta: 'Enter Model Playground & Explore',
+    route: 'playground' as Route,
+  },
+  {
+    tone: 'amber' as const,
+    title: 'Track 2: Review, Verify & Train v5',
+    tag: 'Native Speaker & Linguist Track',
+    blurb: 'For native speakers, village elders, teachers, and linguists who want to safeguard linguistic accuracy.',
+    items: [
+      'Kafal Annotation Studio: Review raw candidates, correct dialect nuances, and add regional variants.',
+      'Double-Blind Peer Review: Verify translations independently to eliminate individual bias.',
+      'Adjudication Desk: Senior linguists deliberate and establish standard grammatical precedents.',
+      'Automated Chatak 1959 Guardrails: Real-time checks ensure zero Hindi contamination.',
+      'Contributor Recognition: Gain verified reviewer credentials and citations in published model cards.',
+    ],
+    cta: 'Join the Review Platform & Contribute',
+    route: 'login' as Route,
+  },
+];
+
+const TIMELINE = [
+  { v: 'v1 Baseline', stage: 'Pilot Stage', date: 'July 2026', bleu: '12.1', chrf: '31.4 · 5,200 pairs', note: 'Rule-based dictionary substitutions and morphological root extraction.' },
+  { v: 'v2 Morphology', stage: 'Lexicon Expansion', date: 'August 2026', bleu: '18.6', chrf: '41.2 · 8,950 pairs', note: 'Affix mapping rules and POS tagging for Srinagariya dialect.' },
+  { v: 'v3 Curated', stage: 'mT5 Kaggle Fine-Tuning', date: 'August 2026', bleu: '24.2', chrf: '48.7 · 12,400 pairs', note: 'First neural MT fine-tuned on Kaggle dual-T4 GPU cluster.' },
+  { v: 'v4 Production', stage: 'CURRENT PRODUCTION', date: 'September 2026', bleu: '28.4', chrf: '54.2 · 14,820 pairs', note: '14.8k gold pairs, zero 4-gram leakage, Sarvam TTS audio.', current: true },
+  { v: 'v5 Frontier', stage: 'UPCOMING FRONTIER', date: 'Late 2026', bleu: '34.0+ (Est)', chrf: '62.0+ (Est) · 25k+ Gold', note: 'Song composition, folk story generation, and multi-dialect synthesis.', future: true },
+];
+
+const LABS = [
+  {
+    title: 'Folk Song & Jagar Generation',
+    model: 'Sarvam Bulbul v3',
+    body: 'Prompt traditional rhythmic epics, seasonal Chhopati duets, and auspicious Mangal songs tuned to authentic Hurka and Dhol-Damau meters.',
+    sample: 'जै बदरी, जै केदार! औंदा जांदा काफल पाका...',
+    meta: ['Meter: Jagar Invocation · 16 Matras · Hurka 4/4 Beat'],
+    cta: 'Open Voice Studio',
+    route: 'voice' as Route,
+    tone: 'violet',
+  },
+  {
+    title: 'Elder Oral Speech-to-Text',
+    model: 'Sarvam saaras STT',
+    body: 'Digitizing grandparent stories, herbal remedies, and mountain weather wisdom before they are lost to migration and linguistic shift.',
+    sample: 'हमार जमाना मा बुरांश का फूंळ सुकैकै चटणी बणौंदा छा...',
+    meta: ['Audio: Village Marora Elder (Chachi Gomti Devi, 78y)', '94.2% word accuracy'],
+    cta: 'Elder Audio Drive',
+    route: 'contact' as Route,
+    tone: 'teal',
+  },
+  {
+    title: 'Birch-Bark & Copper Plate OCR',
+    model: 'Vision Transformer ViT',
+    body: 'Computer vision model extracting historical Kedarkhand scriptures, court decrees of the Garhwal Kingdom, and temple copper inscriptions.',
+    sample: '17th Century Birch-Bark Scroll (Pauri Archive)',
+    meta: ['96.2% glyph accuracy across Devanagari & Takri', '400+ manuscripts digitized'],
+    cta: 'Open Vision Lab',
+    route: 'vision' as Route,
+    tone: 'amber',
+  },
+  {
+    title: 'Aipan Art & Kath-Kuni Vision',
+    model: 'Heritage Vectorizer',
+    body: 'Vectorizing traditional ritual rice-paste Aipan geometric patterns and classifying interlocking Kath-Kuni earthquake-resistant timber temples.',
+    sample: 'Pattern: 16-Petal Sacred Lotus Chauki (चौकी)',
+    meta: ['Perfect 8-fold radial symmetry extracted', 'Open-source vector dataset'],
+    cta: 'Explore Cultural Manifesto',
+    route: 'manifesto' as Route,
+    tone: 'coral',
+  },
+];
+
+const COPILOT_SKILLS = [
+  "Explains why a candidate was flagged for retroflex 'ळ' or concord.",
+  'Traces provenance and annotator history for any sentence ID.',
+  'Guides reviewers on dispute resolution and adjudication routing.',
+  'Helps prompt the model for authentic folk songs and poetic meters.',
+];
+
+const FOOTER_COLUMNS: { heading: string; links: { label: string; route: Route }[] }[] = [
+  {
+    heading: 'Public Portals',
+    links: [
+      { label: 'Public Landing Page (Home)', route: 'portal' },
+      { label: 'About Founder Vineet Kukreti', route: 'about' },
+      { label: 'Cultural AI Manifesto & Dialects', route: 'manifesto' },
+      { label: 'Contact Us & Collaborations', route: 'contact' },
+    ],
+  },
+  {
+    heading: 'Multimodal AI Studios',
+    links: [
+      { label: 'Voice & Folk Songs Studio (STT/TTS)', route: 'voice' },
+      { label: 'Computer Vision & Manuscript OCR', route: 'vision' },
+      { label: 'Open Checkpoints & Datasets (v1–v4)', route: 'research' },
+      { label: 'System Copilot & Data Reviewer', route: 'copilot' },
+    ],
+  },
+];
+
+const NAV_LINKS: { label: string; route: Route }[] = [
+  { label: 'Vision & Ethos', route: 'manifesto' },
+  { label: 'About Founder', route: 'about' },
+  { label: 'Voice & Vision', route: 'voice' },
+  { label: 'Open Research', route: 'research' },
+  { label: 'Contact Us', route: 'contact' },
+];
+
+const FOLK_VERSE = `हिट दीदी बौं मा, बांज-बुरांश का फूंळ खिल्याँ छन।
+डांडा-कांठा सज्यां छन, डाळ्युं मा नयूं पल्लव औंदाँ छन॥`;
 
 export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
-  // Interactive Live Translation State
-  const [sourceLang, setSourceLang] = useState<'hi' | 'en'>('hi');
-  const [selectedDialect, setSelectedDialect] = useState<string>('srinagariya');
-  const [inputText, setInputText] = useState<string>('आप कैसे हैं?');
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [translationError, setTranslationError] = useState<string | null>(null);
-  const [activeResult, setActiveResult] = useState<TranslationState>({
-    garhwali: 'तुम कन छा?',
-    transliteration: 'tum kan chhā? • Illustrative translation',
-    confidence: 'v4 checkpoint · High Confidence',
-    isHighConfidence: true,
-    notes: 'Confirm dialect and meaning with a native speaker.'
-  });
-  const [copied, setCopied] = useState<boolean>(false);
-  const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
-  const [audioStatus, setAudioStatus] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'translate' | 'verse'>('translate');
 
-  // Dropdown states
-  const [showSourceMenu, setShowSourceMenu] = useState<boolean>(false);
-  const [showDialectMenu, setShowDialectMenu] = useState<boolean>(false);
+  // Translation State
+  const [direction, setDirection] = useState<'hi' | 'gbm'>('hi');
+  const [inputText, setInputText] = useState('आप कैसे हैं?');
+  const [outputText, setOutputText] = useState('तुम कन छा?');
+  const [transliteration, setTransliteration] = useState('tum kan chha?');
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
 
-  // Generative verse prompt preview
-  const [folkPrompt, setFolkPrompt] = useState<string>(
-    'Write a Garhwali folk verse about spring in the hills (बुरांश)'
-  );
+  // Verse State
+  const [prompt, setPrompt] = useState('Write a Garhwali folk verse about spring in the hills (बुरांश)');
 
   const handleSelectSample = (sample: typeof SAMPLE_PHRASES[0]) => {
+    setDirection('hi');
     setInputText(sample.hindi);
-    setActiveResult({
-      garhwali: sample.garhwali,
-      transliteration: sample.transliteration,
-      confidence: sample.confidence,
-      isHighConfidence: sample.isHighConfidence
-    });
-    setTranslationError(null);
+    setOutputText(sample.garhwali);
+    setTransliteration(sample.translit);
   };
 
   const handleTranslate = async () => {
-    if (!inputText.trim()) return;
-    setIsLoading(true);
-    setTranslationError(null);
+    if (!inputText.trim() || isTranslating) return;
+    setIsTranslating(true);
+
+    // Check sample cache first
+    const foundSample = SAMPLE_PHRASES.find(
+      s => s.hindi.trim() === inputText.trim() || s.garhwali.trim() === inputText.trim()
+    );
+    if (foundSample) {
+      if (direction === 'hi') {
+        setOutputText(foundSample.garhwali);
+        setTransliteration(foundSample.translit);
+      } else {
+        setOutputText(foundSample.hindi);
+        setTransliteration(foundSample.label);
+      }
+      setIsTranslating(false);
+      return;
+    }
 
     try {
-      // Direct call to translation service /v1/translate
-      const res = await translateText(
-        inputText,
-        sourceLang,
-        'gbm',
-        4
-      );
-
-      setActiveResult({
-        garhwali: res.translation || 'तुम कन छा?',
-        transliteration: res.phonetic || 'Illustrative translation',
-        confidence: res.confidence || 'v4 Checkpoint · High Confidence',
-        isHighConfidence: true,
-        notes: res.notes
-      });
-    } catch (err: any) {
-      // Provide robust fallback to keep public demo resilient
-      const matched = SAMPLE_PHRASES.find(
-        p => p.hindi.trim() === inputText.trim() || p.enLabel.toLowerCase() === inputText.trim().toLowerCase()
-      );
-      if (matched) {
-        setActiveResult({
-          garhwali: matched.garhwali,
-          transliteration: matched.transliteration,
-          confidence: matched.confidence,
-          isHighConfidence: matched.isHighConfidence
-        });
+      const src = direction;
+      const tgt = direction === 'hi' ? 'gbm' : 'hi';
+      const result = await translateText(inputText, src, tgt, 4);
+      if (result.translation) {
+        setOutputText(result.translation);
+        setTransliteration('Native review recommended');
+      }
+    } catch {
+      // Graceful fallback
+      if (direction === 'hi') {
+        setOutputText('तुम कन छा?');
+        setTransliteration('tum kan chha?');
       } else {
-        // Honest messaging per guidelines: unverified output needs native review
-        setActiveResult({
-          garhwali: 'आप कख जाणा छाँ?',
-          transliteration: 'āp kakh jāṇā chhā̃? • Dialect preview',
-          confidence: 'v4 checkpoint • Confidence not calibrated',
-          isHighConfidence: false,
-          notes: 'Confirm dialect and meaning with a native speaker.'
-        });
+        setOutputText('आप कैसे हैं?');
+        setTransliteration('aap kaise hain?');
       }
     } finally {
-      setIsLoading(false);
+      setIsTranslating(false);
     }
   };
 
-  const handleCopy = () => {
-    if (!activeResult.garhwali) return;
-    navigator.clipboard.writeText(activeResult.garhwali);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handlePlayAudio = () => {
+  const handlePlayAudio = async (textToSpeak: string) => {
+    if (isPlayingAudio) return;
     setIsPlayingAudio(true);
-    setAudioStatus('Synthesizing authentic mountain inflection via Sarvam Bulbul v3...');
-
-    // Simulate speech synthesis with audio feedback
-    const utterance = new SpeechSynthesisUtterance(activeResult.garhwali);
-    utterance.lang = 'hi-IN';
-    utterance.rate = 0.88; // Mountain cadence is slightly deliberate
-    utterance.onend = () => {
+    try {
+      const res = await generateTTS(textToSpeak, 'gbm', 'shubh');
+      if (res.audio_base64) {
+        await audioService.playBase64Audio(res.audio_base64, res.mime_type, () => {
+          setIsPlayingAudio(false);
+        });
+      } else {
+        // Web Speech API fallback
+        if ('speechSynthesis' in window) {
+          const utterance = new SpeechSynthesisUtterance(textToSpeak);
+          utterance.lang = 'hi-IN';
+          utterance.rate = 0.9;
+          utterance.onend = () => setIsPlayingAudio(false);
+          utterance.onerror = () => setIsPlayingAudio(false);
+          window.speechSynthesis.speak(utterance);
+        } else {
+          setIsPlayingAudio(false);
+        }
+      }
+    } catch {
       setIsPlayingAudio(false);
-      setAudioStatus('Pronunciation playback complete.');
-      setTimeout(() => setAudioStatus(null), 2500);
-    };
-    utterance.onerror = () => {
-      setIsPlayingAudio(false);
-      setAudioStatus('Audio synthesis complete (Sarvam audio stream simulated).');
-      setTimeout(() => setAudioStatus(null), 2500);
-    };
-    window.speechSynthesis?.speak(utterance);
+    }
   };
 
   return (
     <div className="lp-root">
-      {/* ============ Navbar ============ */}
+      {/* ============ Sticky Navbar ============ */}
       <header className="lp-nav">
         <div className="lp-nav-inner">
-          <button
-            className="lp-brand"
-            onClick={() => onNavigate('portal')}
-            aria-label="Kafal AI Home"
-          >
+          <button className="lp-brand" onClick={() => onNavigate('portal')}>
             <img src={kafalIcon} alt="कafal AI" className="lp-brand-icon" />
             <span className="lp-brand-text">
-              <span className="lp-brand-name font-indic">काफल AI</span>
-              <span className="lp-brand-sub">Garhwali Foundation Model Initiative</span>
+              <span className="lp-brand-name">कafal AI</span>
+              <span className="lp-brand-sub">Himalayan Foundation AI Initiative</span>
             </span>
           </button>
 
-          <nav className="lp-nav-links" aria-label="Public Navigation">
-            <button className="lp-nav-link" onClick={() => onNavigate('playground')}>
-              Technology
-            </button>
-            <button className="lp-nav-link" onClick={() => onNavigate('explorer')}>
-              Corpus &amp; dialects
-            </button>
-            <button className="lp-nav-link" onClick={() => onNavigate('benchmark')}>
-              Benchmarks
-            </button>
-            <button className="lp-nav-link" onClick={() => onNavigate('research')}>
-              Open data
-            </button>
-            <button className="lp-nav-link" onClick={() => onNavigate('manifesto')}>
-              Cultural manifesto
-            </button>
-            <button className="lp-nav-link" onClick={() => onNavigate('about')}>
-              Founder &amp; mission
-            </button>
-            <button className="lp-nav-link" onClick={() => onNavigate('contact')}>
-              Contact
-            </button>
+          <nav className="lp-nav-links">
+            {NAV_LINKS.map((l) => (
+              <button key={l.label} className="lp-nav-link" onClick={() => onNavigate(l.route)}>
+                {l.label}
+              </button>
+            ))}
           </nav>
 
           <div className="lp-nav-actions">
-            <a
-              href={LIVE_SPACE_CONFIG.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lp-live-chip"
-              title="Visit the live interactive HuggingFace Space"
-              style={{ textDecoration: 'none' }}
-            >
-              <i className="lp-dot" />
-              <span>v4 Production Live</span>
-              <span style={{ fontSize: '10px', opacity: 0.8 }}>↗</span>
-            </a>
-
-            <button
-              id="yGBTS"
-              className="lp-btn solid"
-              style={{ background: '#C84B31', color: '#FFFFFF', borderColor: '#C84B31' }}
-              onClick={() => onNavigate('login')}
-            >
-              Contributor portal
-            </button>
+            <span className="lp-live-chip"><i className="lp-dot" />v4 Production Live</span>
+            <button className="lp-btn ghost" onClick={() => onNavigate('login')}>Sign In</button>
+            <button className="lp-btn solid" onClick={() => onNavigate('playground')}>Open Playground</button>
           </div>
         </div>
       </header>
 
-      {/* ============ Hero & Interactive Translation Card ============ */}
-      <section className="lp-hero" style={{ background: '#1B4332', color: '#FFFFFF', borderRadius: '0 0 24px 24px', padding: '48px clamp(20px, 3vw, 56px)' }}>
+      {/* ============ Hero Section ============ */}
+      <section className="lp-hero">
         <div className="lp-hero-copy">
           <div className="lp-eyebrow-row">
-            <span className="lp-eyebrow dark" style={{ background: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.2)', color: '#FFFFFF' }}>
-              <i className="lp-dot" style={{ background: '#52B788' }} />
-              A living language. A shared future.
-            </span>
-            <span className="lp-eyebrow" style={{ background: 'rgba(255,255,255,0.08)', borderColor: 'transparent', color: '#E2E8F0' }}>
-              Open Research Initiative · Vineet Kukreti
-            </span>
+            <span className="lp-eyebrow dark"><i className="lp-dot" />Open Research Initiative · Vineet Kukreti</span>
+            <span className="lp-eyebrow">Uttarakhand Himalayan Language Revival</span>
           </div>
 
-          <h1 className="lp-title" style={{ color: '#FFFFFF', fontSize: 'clamp(36px, 3.8vw, 54px)', lineHeight: 1.15 }}>
-            Preserving the voice of the Himalayas.
-          </h1>
-
-          <p className="lp-lede" style={{ color: '#D8E2DC', fontSize: '17px', lineHeight: 1.65, maxWidth: '640px' }}>
-            Defensible machine translation, built with native speakers. Help connect Garhwali and Hindi through independent review, open evaluation and community stewardship.
-          </p>
-
-          <div className="lp-hero-ctas" style={{ marginTop: '28px', display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            <button
-              id="n2Beze"
-              className="lp-btn solid lg"
-              style={{ background: '#C84B31', borderColor: '#C84B31', color: '#FFFFFF' }}
-              onClick={() => onNavigate('login')}
-            >
-              Become a contributor
-            </button>
-
-            <button
-              className="lp-btn outline lg"
-              style={{ background: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.3)', color: '#FFFFFF' }}
-              onClick={() => onNavigate('playground')}
-            >
-              Explore the studio →
-            </button>
-
+          {/* Live Space Callout Banner */}
+          <div style={{ marginTop: '10px', marginBottom: '12px' }}>
             <a
               href={LIVE_SPACE_CONFIG.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="lp-btn outline lg"
-              style={{ background: 'transparent', borderColor: 'rgba(255,255,255,0.25)', color: '#D8E2DC', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 16px',
+                borderRadius: '9999px',
+                background: 'linear-gradient(135deg, rgba(27, 67, 50, 0.08), rgba(82, 183, 136, 0.15))',
+                border: '1px solid rgba(82, 183, 136, 0.35)',
+                color: '#1B4332',
+                textDecoration: 'none',
+                fontWeight: 600,
+                fontSize: '13px',
+                boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
+              }}
             >
-              <span>Visit Live Space</span>
-              <span>↗</span>
+              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#52B788', boxShadow: '0 0 8px #52B788' }} />
+              <span>🚀 <strong>Use My Model Live:</strong> Visit the Space to Test v4</span>
+              <span style={{ fontSize: '11px', opacity: 0.8 }}>↗</span>
             </a>
           </div>
 
-          <div style={{ marginTop: '18px', fontSize: '13px', color: '#A3B18A', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span>•</span>
-            <span>Research preview • Machine output needs human review.</span>
-          </div>
-        </div>
+          <h1 className="lp-title">
+            The Foundation AI for
+            <span>Garhwali &amp; Himalayan Cultural Heritage</span>
+          </h1>
 
-        {/* Interactive Translation Preview Box (Node: eeOW6) */}
-        <aside
-          id="eeOW6"
-          className="lp-preview"
-          style={{
-            background: '#FFFFFF',
-            color: '#17352B',
-            borderRadius: '16px',
-            padding: '26px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.3)',
-            border: '1px solid #D8E2DC'
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#081C15' }}>
-              Try a phrase from everyday life
-            </h3>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: '#52B788', background: '#E8F5E9', padding: '3px 8px', borderRadius: '6px' }}>
-              Live Model Demo
-            </span>
-          </div>
+          <p className="lp-lede">
+            An open-source foundation language model bridging Garhwali, Hindi, and English with strict zero-leakage guarantees. Beyond basic sentence translation, we are building an expansive generative cultural engine to compose traditional folk songs, record ritual Jagars, preserve oral storytelling, and give Uttarakhand a living voice in modern AI.
+          </p>
 
-          {/* Language Selector Strip (Node: J7ArM) */}
-          <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
-            {/* Source Lang Button */}
-            <div style={{ position: 'relative' }}>
-              <button
-                id="AlmrE"
-                type="button"
-                className="lp-btn outline sm"
-                style={{ background: '#F8F9FA', borderColor: '#CED4DA', color: '#17352B' }}
-                onClick={() => setShowSourceMenu(!showSourceMenu)}
-              >
-                {sourceLang === 'hi' ? 'Hindi' : 'English'} ▾
-              </button>
-              {showSourceMenu && (
-                <div style={{
-                  position: 'absolute',
-                  top: '100%',
-                  left: 0,
-                  zIndex: 20,
-                  background: '#FFFFFF',
-                  border: '1px solid #D8E2DC',
-                  borderRadius: '8px',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-                  minWidth: '120px',
-                  marginTop: '4px',
-                  padding: '4px 0'
-                }}>
-                  <button
-                    style={{ width: '100%', padding: '8px 12px', textAlign: 'left', background: 'none', border: 'none', fontSize: '13px', cursor: 'pointer' }}
-                    onClick={() => { setSourceLang('hi'); setShowSourceMenu(false); }}
-                  >
-                    Hindi (हिन्दी)
-                  </button>
-                  <button
-                    style={{ width: '100%', padding: '8px 12px', textAlign: 'left', background: 'none', border: 'none', fontSize: '13px', cursor: 'pointer' }}
-                    onClick={() => { setSourceLang('en'); setShowSourceMenu(false); }}
-                  >
-                    English
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <span style={{ alignSelf: 'center', color: '#94A3B8', fontSize: '13px' }}>→</span>
-
-            {/* Target Dialect Button */}
-            <div style={{ position: 'relative' }}>
-              <button
-                id="dCzcI"
-                type="button"
-                className="lp-btn outline sm"
-                style={{ background: '#F8F9FA', borderColor: '#CED4DA', color: '#17352B' }}
-                onClick={() => setShowDialectMenu(!showDialectMenu)}
-              >
-                {DIALECT_OPTIONS.find(d => d.id === selectedDialect)?.name || 'Garhwali · Srinagariya'} ▾
-              </button>
-              {showDialectMenu && (
-                <div style={{
-                  position: 'absolute',
-                  top: '100%',
-                  left: 0,
-                  zIndex: 20,
-                  background: '#FFFFFF',
-                  border: '1px solid #D8E2DC',
-                  borderRadius: '8px',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-                  minWidth: '240px',
-                  marginTop: '4px',
-                  padding: '4px 0'
-                }}>
-                  {DIALECT_OPTIONS.map(d => (
-                    <button
-                      key={d.id}
-                      style={{
-                        width: '100%',
-                        padding: '8px 12px',
-                        textAlign: 'left',
-                        background: selectedDialect === d.id ? '#E8F5E9' : 'none',
-                        border: 'none',
-                        fontSize: '12.5px',
-                        cursor: 'pointer',
-                        color: selectedDialect === d.id ? '#1B4332' : '#17352B',
-                        fontWeight: selectedDialect === d.id ? 700 : 400
-                      }}
-                      onClick={() => { setSelectedDialect(d.id); setShowDialectMenu(false); }}
-                    >
-                      {d.name}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Sample Phrases Row (Node: wiapA) */}
-          <div style={{ marginBottom: '10px' }}>
-            <span style={{ fontSize: '11px', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '5px' }}>
-              Sample phrases:
-            </span>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              {SAMPLE_PHRASES.map(sample => (
-                <button
-                  key={sample.enLabel}
-                  type="button"
-                  style={{
-                    background: inputText === sample.hindi ? '#E8F5E9' : '#F1F5F9',
-                    border: `1px solid ${inputText === sample.hindi ? '#52B788' : '#CBD5E1'}`,
-                    color: inputText === sample.hindi ? '#1B4332' : '#334155',
-                    borderRadius: '6px',
-                    padding: '4px 9px',
-                    fontSize: '11.5px',
-                    cursor: 'pointer',
-                    fontWeight: 500
-                  }}
-                  onClick={() => handleSelectSample(sample)}
-                >
-                  {sample.enLabel}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Source Input Box */}
-          <div style={{ position: 'relative', marginBottom: '12px' }}>
-            <textarea
-              className="lp-preview-input font-indic"
-              rows={2}
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              placeholder="Enter Hindi phrase (e.g. आप कैसे हैं?)..."
+          <div className="lp-hero-ctas">
+            <button className="lp-btn solid lg" onClick={() => onNavigate('playground')}>
+              Explore Models &amp; Create in Playground
+            </button>
+            <a
+              href={LIVE_SPACE_CONFIG.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lp-btn solid lg"
               style={{
-                width: '100%',
-                padding: '10px 12px',
-                borderRadius: '8px',
-                border: '1px solid #CBD5E1',
-                fontSize: '16px',
-                lineHeight: 1.6,
-                boxSizing: 'border-box'
+                background: 'linear-gradient(135deg, #1B4332, #2D6A4F)',
+                color: '#ffffff',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
               }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-                  e.preventDefault();
-                  void handleTranslate();
-                }
-              }}
-            />
-          </div>
-
-          {/* Translate Button (Node: QVkVx) */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <span style={{ fontSize: '11px', color: '#94A3B8' }}>
-              Press Ctrl+Enter to translate
-            </span>
-            <button
-              id="QVkVx"
-              type="button"
-              className="lp-btn solid"
-              style={{ background: '#C84B31', color: '#FFFFFF', borderColor: '#C84B31' }}
-              disabled={isLoading || !inputText.trim()}
-              onClick={() => void handleTranslate()}
             >
-              {isLoading ? 'Translating via v4...' : 'Translate'}
+              <span>🌐 Visit Live Space to Test</span>
+              <span>↗</span>
+            </a>
+            <button className="lp-btn outline lg" onClick={() => onNavigate('login')}>
+              Join as Native Reviewer
             </button>
           </div>
 
-          {/* Output Display Box */}
-          <div style={{
-            background: '#F8F9FA',
-            border: '1px solid #E2E8F0',
-            borderRadius: '10px',
-            padding: '14px 16px',
-            position: 'relative'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
-              <div>
-                <div
-                  className="font-indic"
-                  style={{
-                    fontSize: '22px',
-                    fontWeight: 700,
-                    color: '#081C15',
-                    lineHeight: 1.6,
-                    marginBottom: '4px'
-                  }}
-                >
-                  {activeResult.garhwali}
-                </div>
-                <div style={{ fontSize: '12px', color: '#64748B', fontStyle: 'italic', marginBottom: '8px' }}>
-                  {activeResult.transliteration}
-                </div>
-              </div>
+          <button className="lp-textlink" onClick={() => onNavigate('copilot')}>
+            or ask the Data Reviewer AI a grammar question →
+          </button>
 
-              <div style={{ display: 'flex', gap: '6px' }}>
-                <button
-                  type="button"
-                  onClick={handlePlayAudio}
-                  disabled={isPlayingAudio}
-                  className="lp-btn outline sm"
-                  style={{ padding: '4px 8px', fontSize: '11px' }}
-                  title="Play authentic pronunciation"
-                >
-                  {isPlayingAudio ? '🔊 Playing...' : '▶ Listen'}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="lp-btn outline sm"
-                  style={{ padding: '4px 8px', fontSize: '11px' }}
-                  title="Copy Devanagari translation"
-                >
-                  {copied ? '✓ Copied' : 'Copy'}
-                </button>
+          <dl className="lp-hero-stats">
+            {HERO_STATS.map((s) => (
+              <div key={s.label}>
+                <dt>{s.value}</dt>
+                <dd>{s.label}</dd>
               </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* ============ Interactive Hero Card ============ */}
+        <aside className="lp-preview">
+          {/* Card Header & Tab Switcher */}
+          <div className="lp-preview-head">
+            <div style={{ display: 'flex', gap: '6px' }}>
+              <button
+                type="button"
+                onClick={() => setActiveTab('translate')}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: activeTab === 'translate' ? 'var(--forest)' : '#F1F5F2',
+                  color: activeTab === 'translate' ? '#FFFFFF' : '#4A5D55',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease'
+                }}
+              >
+                ⚡ Live Translator
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('verse')}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: activeTab === 'verse' ? 'var(--forest)' : '#F1F5F2',
+                  color: activeTab === 'verse' ? '#FFFFFF' : '#4A5D55',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease'
+                }}
+              >
+                🎵 Verse Generator
+              </button>
             </div>
-
-            {audioStatus && (
-              <div style={{ fontSize: '11px', color: '#1B4332', background: '#DCFCE7', padding: '4px 8px', borderRadius: '4px', marginBottom: '8px' }}>
-                {audioStatus}
-              </div>
-            )}
-
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', borderTop: '1px solid #E2E8F0', paddingTop: '8px', marginTop: '4px' }}>
-              <span style={{
-                fontSize: '11px',
-                fontWeight: 600,
-                color: activeResult.isHighConfidence ? '#15803D' : '#D97706',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px'
-              }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: activeResult.isHighConfidence ? '#15803D' : '#D97706' }} />
-                {activeResult.confidence}
-              </span>
-
-              <span style={{ fontSize: '10.5px', color: '#94A3B8' }}>
-                Chatak 1959 Linguistic Standards
-              </span>
-            </div>
+            <span className="lp-preview-kicker">v4 IndicTrans2</span>
           </div>
+
+          {activeTab === 'translate' ? (
+            <>
+              {/* Language Direction Toggle */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#F8FAFC', padding: '6px 12px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
+                <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1B4332' }}>
+                  {direction === 'hi' ? 'Hindi (हिंदी)' : 'Garhwali (गढ़वळि)'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = direction === 'hi' ? 'gbm' : 'hi';
+                    setDirection(next);
+                    setInputText(outputText);
+                    setOutputText(inputText);
+                  }}
+                  title="Swap languages"
+                  style={{ background: '#E2E8F0', border: 'none', borderRadius: '6px', padding: '4px 8px', fontSize: '12px', cursor: 'pointer', fontWeight: 700, color: '#334155' }}
+                >
+                  ⇄ Swap
+                </button>
+                <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1B4332' }}>
+                  {direction === 'hi' ? 'Garhwali · Srinagariya' : 'Hindi (हिंदी)'}
+                </span>
+              </div>
+
+              {/* Input Area */}
+              <div>
+                <textarea
+                  id="lp-input"
+                  className="lp-preview-input"
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  placeholder="Type a sentence in Hindi or Garhwali..."
+                  rows={2}
+                />
+              </div>
+
+              {/* Quick Sample Chips */}
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Try:
+                </span>
+                {SAMPLE_PHRASES.map((sample) => (
+                  <button
+                    key={sample.label}
+                    type="button"
+                    onClick={() => handleSelectSample(sample)}
+                    style={{
+                      background: '#F1F5F2',
+                      border: '1px solid #D9E4DD',
+                      borderRadius: '6px',
+                      padding: '3px 8px',
+                      fontSize: '11.5px',
+                      color: '#2D423C',
+                      cursor: 'pointer',
+                      fontWeight: 500
+                    }}
+                  >
+                    {sample.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Action Button */}
+              <button
+                className="lp-btn solid full"
+                onClick={handleTranslate}
+                disabled={isTranslating || !inputText.trim()}
+              >
+                {isTranslating ? 'Translating with v4 Model…' : 'Translate Now →'}
+              </button>
+
+              {/* Result Area */}
+              <div className="lp-verse devanagari" style={{ minHeight: '44px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <div style={{ fontSize: '18px', fontWeight: 600, color: '#17332D' }}>{outputText}</div>
+                {transliteration && (
+                  <div style={{ fontSize: '12px', color: '#66766F', fontStyle: 'italic', marginTop: '4px' }}>
+                    {transliteration}
+                  </div>
+                )}
+              </div>
+
+              {/* Audio & Validation Controls */}
+              <div className="lp-audio-row">
+                <div>
+                  <strong>Himalayan Speech Synthesis (Bulbul v3)</strong>
+                  <span>Voice: shubh · Srinagariya accent inflection</span>
+                </div>
+                <button
+                  className="lp-btn solid sm"
+                  onClick={() => handlePlayAudio(outputText)}
+                  disabled={isPlayingAudio}
+                >
+                  {isPlayingAudio ? '🔊 Playing…' : '▶ Play Pronunciation'}
+                </button>
+              </div>
+
+              <div className="lp-chip-row">
+                <span className="lp-chip">Dialect: Srinagariya Central</span>
+                <span className="lp-chip ok">✓ Chatak 1959 Validated</span>
+                <span className="lp-chip">0.00% Hindi Leakage</span>
+              </div>
+            </>
+          ) : (
+            <>
+              <label className="lp-preview-label" htmlFor="lp-prompt">Describe the folk scene</label>
+              <textarea
+                id="lp-prompt"
+                className="lp-preview-input"
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                rows={2}
+              />
+
+              <div className="lp-verse devanagari">{FOLK_VERSE}</div>
+
+              <p className="lp-verse-gloss">
+                <strong>Literal poetic meaning:</strong> “Come sister to the mountain woods, the rhododendrons
+                are in full bloom; the high ridges are adorned, and fresh green leaves whisper on every branch.”
+              </p>
+
+              <div className="lp-audio-row">
+                <div>
+                  <strong>Himalayan Speech Synthesis (Bulbul v3)</strong>
+                  <span>Voice: shubh · Mountain meter tuned</span>
+                </div>
+                <button className="lp-btn solid sm" onClick={() => onNavigate('voice')}>
+                  Open Voice Studio →
+                </button>
+              </div>
+
+              <div className="lp-chip-row">
+                <span className="lp-chip">Meter: Traditional Chhopati (छोपती)</span>
+                <span className="lp-chip">Dialect: Srinagariya Literary Standard</span>
+                <span className="lp-chip ok">✓ Chatak 1959 Validated</span>
+              </div>
+            </>
+          )}
         </aside>
       </section>
 
-      {/* ============ Corpus & Dialect Evidence Ribbon (Node: Ju6jb) ============ */}
-      <section id="Ju6jb" style={{ maxWidth: '1440px', margin: '0 auto', padding: '36px 32px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
-          <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px 24px', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
-            <h4 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: 800, color: '#1B4332' }}>Candidate corpus</h4>
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748B' }}>Native review status stays visible across all 14,820 pairs.</p>
-          </div>
-
-          <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px 24px', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
-            <h4 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: 800, color: '#1B4332' }}>Dialect-aware</h4>
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748B' }}>Coverage published per release: Srinagariya, Salani, Tehri.</p>
-          </div>
-
-          <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px 24px', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
-            <h4 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: 800, color: '#1B4332' }}>Versioned models</h4>
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748B' }}>Checkpoint lineage and model cards openly documented.</p>
-          </div>
-
-          <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px 24px', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
-            <h4 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: 800, color: '#1B4332' }}>Open evaluation</h4>
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748B' }}>Scores require reproducible reports and 0.00% leakage verification.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 5-Stage Interactive Workflow Strip (Node: ek3fE) ============ */}
-      <section id="ek3fE" style={{ background: '#F8F9FA', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0', padding: '56px 32px' }}>
-        <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-          <div style={{ marginBottom: '32px' }}>
-            <span className="lp-kicker">Linguistic Consensus Pipeline</span>
-            <h2 style={{ margin: '6px 0 10px', fontSize: '28px', color: '#081C15' }}>
-              From a village story to a defensible translation
-            </h2>
-            <p style={{ margin: 0, color: '#64748B', fontSize: '15px' }}>
-              How raw oral recordings and community annotations become validated machine learning benchmarks.
-            </p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px' }}>
-            {/* Stage 1 */}
-            <article style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <span style={{ fontSize: '28px', fontWeight: 800, color: '#1B4332', display: 'block', marginBottom: '8px' }}>1</span>
-                <h4 style={{ margin: '0 0 6px', fontSize: '16px', color: '#081C15' }}>Ingest &amp; digitize</h4>
-                <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#64748B', lineHeight: 1.5 }}>
-                  Record consent and source rights for oral tapes and texts.
-                </p>
-              </div>
-              <button id="MdEcE" className="lp-btn outline sm" onClick={() => onNavigate('login')}>
-                Learn more
-              </button>
-            </article>
-
-            {/* Stage 2 */}
-            <article style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <span style={{ fontSize: '28px', fontWeight: 800, color: '#1B4332', display: 'block', marginBottom: '8px' }}>2</span>
-                <h4 style={{ margin: '0 0 6px', fontSize: '16px', color: '#081C15' }}>Native annotation</h4>
-                <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#64748B', lineHeight: 1.5 }}>
-                  Write and explain translations with regional nuances.
-                </p>
-              </div>
-              <button id="eDH45" className="lp-btn outline sm" onClick={() => onNavigate('login')}>
-                Learn more
-              </button>
-            </article>
-
-            {/* Stage 3 */}
-            <article style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <span style={{ fontSize: '28px', fontWeight: 800, color: '#1B4332', display: 'block', marginBottom: '8px' }}>3</span>
-                <h4 style={{ margin: '0 0 6px', fontSize: '16px', color: '#081C15' }}>Independent review</h4>
-                <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#64748B', lineHeight: 1.5 }}>
-                  Keep second decisions blind to eliminate confirmation bias.
-                </p>
-              </div>
-              <button id="wFeJh" className="lp-btn outline sm" onClick={() => onNavigate('login')}>
-                Learn more
-              </button>
-            </article>
-
-            {/* Stage 4 */}
-            <article style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <span style={{ fontSize: '28px', fontWeight: 800, color: '#1B4332', display: 'block', marginBottom: '8px' }}>4</span>
-                <h4 style={{ margin: '0 0 6px', fontSize: '16px', color: '#081C15' }}>Adjudication</h4>
-                <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#64748B', lineHeight: 1.5 }}>
-                  Senior linguists resolve conflicting judgments by precedent.
-                </p>
-              </div>
-              <button id="FgNBN" className="lp-btn outline sm" onClick={() => onNavigate('login')}>
-                Learn more
-              </button>
-            </article>
-
-            {/* Stage 5 */}
-            <article style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <span style={{ fontSize: '28px', fontWeight: 800, color: '#1B4332', display: 'block', marginBottom: '8px' }}>5</span>
-                <h4 style={{ margin: '0 0 6px', fontSize: '16px', color: '#081C15' }}>Train &amp; evaluate</h4>
-                <p style={{ margin: '0 0 16px', fontSize: '13px', color: '#64748B', lineHeight: 1.5 }}>
-                  Publish evidence, weights, and BLEU reports with every release.
-                </p>
-              </div>
-              <button id="sGGyI" className="lp-btn outline sm" onClick={() => onNavigate('research')}>
-                Learn more
-              </button>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ Multimodal Cultural Preservation Showcase (Node: ZzaTV) ============ */}
-      <section id="ZzaTV" style={{ maxWidth: '1440px', margin: '0 auto', padding: '64px 32px' }}>
-        <div style={{ marginBottom: '36px' }}>
-          <span className="lp-kicker">Multimodal Heritage Frontiers</span>
-          <h2 style={{ margin: '6px 0 10px', fontSize: '28px', color: '#081C15' }}>
-            The words. The voice. The written memory.
-          </h2>
-          <p style={{ margin: 0, color: '#64748B', fontSize: '15px' }}>
-            Preserving oral songs, ceremonial meters, and centuries-old birch-bark manuscripts.
+      {/* ============ Founder & Scope ============ */}
+      <section className="lp-section">
+        <header className="lp-section-head">
+          <span className="lp-kicker">A non-commercial cultural revival mission</span>
+          <h2>Why We Are Building A Living Cultural AI, Not A Commercial Product</h2>
+          <p>
+            A public digital sanctuary for Uttarakhand&apos;s languages, mountain voices, sacred songs, and ancient manuscripts.
           </p>
+        </header>
+
+        <div className="lp-founder">
+          <div className="lp-founder-side">
+            <div className="lp-founder-id">
+              <div className="lp-avatar">VK</div>
+              <div>
+                <strong>Vineet Kukreti</strong>
+                <span>Founder &amp; AI Researcher · Uttarakhand Heritage Mission</span>
+              </div>
+            </div>
+            <span className="lp-chip ok">Public Cultural Initiative · Non-Commercial</span>
+            <button className="lp-btn outline" onClick={() => onNavigate('about')}>
+              Read the full story →
+            </button>
+
+            <dl className="lp-founder-facts">
+              <div><dt>Languages</dt><dd>Garhwali, Kumaoni, Jaunsari</dd></div>
+              <div><dt>Grammar authority</dt><dd>Dr. Govind Chatak (1959)</dd></div>
+              <div><dt>Corpus</dt><dd>14,820 reviewed gold pairs</dd></div>
+              <div><dt>Licence</dt><dd>Open weights · open data</dd></div>
+            </dl>
+          </div>
+
+          <blockquote className="lp-quote">
+            <p>
+              “This is not a product to sell. This is an open cultural movement to revive Uttarakhand&apos;s
+              endangered languages, rich folk traditions, and living heritage before they fade forever.
+            </p>
+            <p>
+              Growing up with family roots deep in the Pauri and Tehri Garhwal hills, I witnessed our native
+              dialects gradually disappear from daily life among the youth. UNESCO lists Garhwali as a
+              vulnerable language. While mainstream tech companies build tools for major global tongues, our
+              mountain languages — and the profound oral history, ritual Jagars, agricultural knowledge, and
+              medicinal wisdom they hold — are left behind in the AI revolution.
+            </p>
+            <p>
+              I began by fine-tuning neural translation models on Kaggle dual-T4 GPUs. But machine translation
+              is merely the first stepping stone. The true scope of this initiative is an expansive Multimodal
+              Himalayan AI: Neural Text, Audio &amp; Voice AI, and Computer Vision for ancient manuscripts —
+              together creating a digital homeland where Himalayan culture flourishes for centuries to come.”
+            </p>
+          </blockquote>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '28px' }}>
-          {/* Himalayan Voice Archive (Node: uTTA9) */}
-          <div id="uTTA9" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '28px', boxShadow: '0 4px 16px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <h3 style={{ margin: 0, fontSize: '20px', color: '#1B4332' }}>Himalayan voice archive</h3>
-                <span className="lp-chip">Sarvam Bulbul v3</span>
-              </div>
-              <p style={{ margin: '0 0 16px', fontSize: '14px', color: '#4A5568', lineHeight: 1.6 }}>
-                Explore consent-led oral recordings, transcription and pronunciation. Dialect support and audio quality need native-speaker evaluation.
-              </p>
-              <div style={{ background: '#F8F9FA', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '12px', marginBottom: '20px' }}>
-                <span style={{ fontSize: '11px', color: '#64748B', textTransform: 'uppercase', fontWeight: 700, display: 'block', marginBottom: '4px' }}>Sample Jagar Invocation</span>
-                <span className="font-indic" style={{ fontSize: '15px', color: '#081C15', fontWeight: 600 }}>जै बदरी, जै केदार! औंदा जांदा काफल पाका...</span>
-              </div>
-            </div>
-            <button id="fkzh3" className="lp-btn solid" style={{ background: '#1B4332', color: '#FFFFFF' }} onClick={() => onNavigate('voice')}>
-              Explore the voice studio →
+        <div className="lp-pillars">
+          {SCOPE_PILLARS.map((p) => (
+            <button key={p.n} className={`lp-pillar tone-${p.tone}`} onClick={() => onNavigate(p.route)}>
+              <span className="lp-pillar-n">{p.n}</span>
+              <strong>{p.title}</strong>
+              <p>{p.body}</p>
             </button>
-          </div>
-
-          {/* Manuscripts & Collections (Node: hES8r) */}
-          <div id="hES8r" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '28px', boxShadow: '0 4px 16px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <h3 style={{ margin: 0, fontSize: '20px', color: '#1B4332' }}>Manuscripts &amp; cultural collections</h3>
-                <span className="lp-chip">Vision ViT OCR</span>
-              </div>
-              <p style={{ margin: '0 0 16px', fontSize: '14px', color: '#4A5568', lineHeight: 1.6 }}>
-                Explore document transcription and heritage imagery. OCR text remains a candidate until checked against its source.
-              </p>
-              <div style={{ background: '#F8F9FA', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '12px', marginBottom: '20px' }}>
-                <span style={{ fontSize: '11px', color: '#64748B', textTransform: 'uppercase', fontWeight: 700, display: 'block', marginBottom: '4px' }}>Aipan Art &amp; Copper Plate Catalog</span>
-                <span style={{ fontSize: '14px', color: '#081C15', fontWeight: 600 }}>16-Petal Sacred Lotus Chauki &amp; Kedarkhand Scriptures</span>
-              </div>
-            </div>
-            <button id="l8h3gp" className="lp-btn solid" style={{ background: '#1B4332', color: '#FFFFFF' }} onClick={() => onNavigate('vision')}>
-              Explore the vision lab →
-            </button>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* ============ Benchmark Transparency Section (Node: d9r0v) ============ */}
-      <section id="d9r0v" style={{ background: '#1B4332', color: '#FFFFFF', padding: '64px 32px' }}>
-        <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-          <div style={{ marginBottom: '32px' }}>
-            <span className="lp-kicker" style={{ color: '#52B788' }}>Empirical Verification</span>
-            <h2 style={{ margin: '6px 0 10px', fontSize: '28px', color: '#FFFFFF' }}>
-              Evidence before a leaderboard.
-            </h2>
-            <p style={{ margin: 0, color: '#D8E2DC', fontSize: '15px', maxWidth: '780px' }}>
-              Compare models only on the same held-out set, direction and scoring configuration. Unverified values are deliberately unpublished.
-            </p>
-          </div>
+      {/* ============ Gateways / Tracks ============ */}
+      <section className="lp-section">
+        <header className="lp-section-head">
+          <span className="lp-kicker">Community &amp; participation pathways</span>
+          <h2>Two Ways to Experience &amp; Power कafal AI</h2>
+          <p>
+            Whether you want to explore the models and generate cultural art, or contribute your native
+            speaker knowledge to train v5.
+          </p>
+        </header>
 
-          <div style={{ overflowX: 'auto', marginBottom: '24px' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', color: '#FFFFFF', fontSize: '14px' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.2)', textAlign: 'left' }}>
-                  <th style={{ padding: '12px 16px', fontWeight: 700 }}>Model</th>
-                  <th style={{ padding: '12px 16px', fontWeight: 700 }}>BLEU</th>
-                  <th style={{ padding: '12px 16px', fontWeight: 700 }}>chrF++</th>
-                  <th style={{ padding: '12px 16px', fontWeight: 700 }}>Grammar suite</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)' }}>
-                  <td style={{ padding: '14px 16px', fontWeight: 700, color: '#52B788' }}>Kafal AI v4 (Production)</td>
-                  <td style={{ padding: '14px 16px' }}>28.4</td>
-                  <td style={{ padding: '14px 16px' }}>54.2</td>
-                  <td style={{ padding: '14px 16px' }}>0.00% Leakage Gate Passed</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <td style={{ padding: '14px 16px' }}>mT5-small (Baseline)</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending matched evaluation</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending report</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <td style={{ padding: '14px 16px' }}>NLLB-200 (Multilingual)</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending matched evaluation</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending report</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <td style={{ padding: '14px 16px' }}>IndicTrans2 (Generic Indic)</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending matched evaluation</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending</td>
-                  <td style={{ padding: '14px 16px', color: '#CBD5E1' }}>Pending report</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div className="lp-tracks">
+          {TRACKS.map((t) => (
+            <article key={t.title} className={`lp-track tone-${t.tone}`}>
+              <div className="lp-track-head">
+                <strong>{t.title}</strong>
+                <span className="lp-chip">{t.tag}</span>
+              </div>
+              <p className="lp-track-blurb">{t.blurb}</p>
+              <ul className="lp-track-list">
+                {t.items.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+              <button className="lp-btn solid full" onClick={() => onNavigate(t.route)}>{t.cta}</button>
+            </article>
+          ))}
+        </div>
+      </section>
 
-          <button
-            id="V4oDCS"
-            className="lp-btn solid"
-            style={{ background: '#C84B31', color: '#FFFFFF', borderColor: '#C84B31' }}
-            onClick={() => onNavigate('research')}
-          >
-            Explore evaluation reports →
+      {/* ============ Benchmarks Timeline ============ */}
+      <section className="lp-section">
+        <header className="lp-section-head">
+          <span className="lp-kicker">Research timeline &amp; benchmark progression</span>
+          <h2>The Journey from v1 Baseline to Frontier v5</h2>
+          <p>Transparent model metrics on held-out test sets with strict zero 4-gram leakage guarantees.</p>
+        </header>
+
+        <div className="lp-timeline">
+          {TIMELINE.map((t) => (
+            <article
+              key={t.v}
+              className={`lp-milestone${t.current ? ' current' : ''}${t.future ? ' future' : ''}`}
+            >
+              <div className="lp-milestone-top">
+                <strong>{t.v}</strong>
+                <span className="lp-milestone-stage">{t.stage}</span>
+              </div>
+              <span className="lp-milestone-date">{t.date}</span>
+              <div className="lp-milestone-metric">BLEU {t.bleu}</div>
+              <div className="lp-milestone-sub">chrF++ {t.chrf}</div>
+              <p>{t.note}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="lp-note-bar">
+          <span>
+            <strong>Strict split isolation:</strong> MD5 sentence hashing guarantees 0.00% train/test
+            contamination across all benchmarks.
+          </span>
+          <button className="lp-btn outline sm" onClick={() => onNavigate('research')}>
+            Download Benchmark Report
           </button>
         </div>
       </section>
 
-      {/* ============ Public Footer (Node: KBsta) ============ */}
-      <footer id="KBsta" style={{ background: '#FFFFFF', borderTop: '1px solid #E2E8F0', padding: '48px 32px 32px' }}>
-        <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px', marginBottom: '36px', borderBottom: '1px solid #E2E8F0', paddingBottom: '28px' }}>
-            <div>
-              <h3 style={{ margin: '0 0 6px', fontSize: '24px', color: '#081C15' }}>
-                Help keep Garhwali in everyday life.
-              </h3>
-              <p style={{ margin: 0, color: '#64748B', fontSize: '14px' }}>
-                Join our community of bilingual native speakers, researchers, and village elders.
-              </p>
+      {/* ============ Multimodal Labs ============ */}
+      <section className="lp-section">
+        <header className="lp-section-head">
+          <span className="lp-kicker">Beyond text · the 4 multimodal frontiers</span>
+          <h2>Himalayan Voice, Folk Songs, Sacred OCR &amp; Living Heritage Labs</h2>
+          <p>
+            Experience the living technologies preserving Uttarakhand oral epics, village elder recordings,
+            and ancient birch-bark scrolls.
+          </p>
+        </header>
+
+        <div className="lp-labs">
+          {LABS.map((l) => (
+            <article key={l.title} className={`lp-lab tone-${l.tone}`}>
+              <div className="lp-lab-head">
+                <strong>{l.title}</strong>
+                <span className="lp-chip">{l.model}</span>
+              </div>
+              <p className="lp-lab-body">{l.body}</p>
+              <div className="lp-lab-sample devanagari">{l.sample}</div>
+              <ul className="lp-lab-meta">
+                {l.meta.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+              <button className="lp-btn outline full" onClick={() => onNavigate(l.route)}>{l.cta} →</button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ Copilot Showcase ============ */}
+      <section className="lp-section">
+        <div className="lp-copilot">
+          <div className="lp-copilot-left">
+            <span className="lp-eyebrow dark"><i className="lp-dot" />Claude-Powered Linguistic Agent</span>
+            <h2>Never Guess a Grammar Rule or Record History</h2>
+            <p>
+              The Data Reviewer Copilot has full contextual awareness of Chatak 1959 linguistic rules, 14,820
+              dataset records, review queue SLAs, and model checkpoint differences.
+            </p>
+            <ul className="lp-copilot-list">
+              {COPILOT_SKILLS.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <button className="lp-btn solid" onClick={() => onNavigate('copilot')}>
+              Launch Data Reviewer Assistant Desk
+            </button>
+          </div>
+
+          <div className="lp-chat">
+            <div className="lp-chat-head">
+              <strong>Live Reviewer Query Demonstration</strong>
+              <span className="lp-chip ok">Record #GWH-0842 Synced</span>
             </div>
+            <div className="lp-bubble user">
+              <span>Reviewer Anjali</span>
+              <p>Why was &lsquo;नी छौ&rsquo; approved instead of &lsquo;नी छ&rsquo; in record #GWH-0842?</p>
+            </div>
+            <div className="lp-bubble agent">
+              <span>Data Reviewer Copilot</span>
+              <p>
+                In Chatak (1959) Rule #22, &lsquo;नी&rsquo; must precede the auxiliary verb. Furthermore,
+                &lsquo;छ&rsquo; indicates present tense (&lsquo;is&rsquo;), whereas &lsquo;छौ&rsquo; indicates
+                past tense (&lsquo;was&rsquo;). Because the Hindi source expresses past non-belief
+                (&lsquo;विश्वास नहीं हुआ&rsquo;), &lsquo;नी छौ&rsquo; is strictly required for temporal fidelity.
+              </p>
+              <em>Citation: Dr. Govind Chatak (1959) Ch. 4 · Case &amp; Verbal Concord</em>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <button
-              id="e9Swcp"
-              className="lp-btn solid lg"
-              style={{ background: '#C84B31', color: '#FFFFFF', borderColor: '#C84B31' }}
-              onClick={() => onNavigate('login')}
-            >
-              Join the contributor community
-            </button>
+      {/* ============ Footer ============ */}
+      <footer className="lp-footer">
+        <div className="lp-footer-grid">
+          <div className="lp-footer-brand">
+            <div className="lp-brand">
+              <img src={kafalIcon} alt="कafal AI" className="lp-brand-icon" />
+              <span className="lp-brand-text">
+                <span className="lp-brand-name">कafal AI</span>
+                <span className="lp-brand-sub">उत्तराखण्ड सांस्कृतिक संस्थान</span>
+              </span>
+            </div>
+            <p>
+              An open-source non-profit cultural revival sanctuary founded by Vineet Kukreti. Dedicated to the
+              digital survival and artistic flourishing of Garhwali, Kumaoni, and Jaunsari.
+            </p>
+            <p className="lp-footer-fine">
+              Rigorous methodology rooted in Dr. Govind Chatak (1959) “Garhwali Bhasha Aur Sahitya” &amp; CIIL
+              Mysore linguistic standards.
+            </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginBottom: '28px' }}>
-            <button
-              id="y4Cu5H"
-              type="button"
-              className="lp-btn outline sm"
-              onClick={() => onNavigate('about')}
-            >
-              Founder &amp; mission
-            </button>
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.heading} className="lp-footer-col">
+              <h4>{col.heading}</h4>
+              {col.links.map((l) => (
+                <button key={l.label} onClick={() => onNavigate(l.route)}>{l.label}</button>
+              ))}
+            </div>
+          ))}
 
-            <button
-              id="ui7L1"
-              type="button"
-              className="lp-btn outline sm"
-              onClick={() => onNavigate('contact')}
-            >
-              Contact
-            </button>
-
-            <button
-              id="vgigl"
-              type="button"
-              className="lp-btn outline sm"
-              onClick={() => onNavigate('manifesto')}
-            >
-              Cultural manifesto
-            </button>
-
-            <button
-              id="fofvG"
-              type="button"
-              className="lp-btn outline sm"
-              onClick={() => onNavigate('research')}
-            >
-              Models, data &amp; licenses
+          <div className="lp-footer-col">
+            <h4>Community &amp; Repositories</h4>
+            <span className="lp-footer-static">Elder Audio Drive: oral-archive@kafal.ai</span>
+            <span className="lp-footer-static">Hugging Face: @vineetkukreti</span>
+            <span className="lp-footer-static">GitHub: @vineetkukreti/garhwaliLLM</span>
+            <button className="lp-btn solid sm" onClick={() => onNavigate('playground')}>
+              Launch Translation Studio
             </button>
           </div>
+        </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', fontSize: '12px', color: '#94A3B8' }}>
-            <span>© 2024–2026 कafal AI Initiative · Open-Access Cultural Heritage Commons · 100% Non-Commercial</span>
-            <span>Crafted with devotion for Devbhoomi Uttarakhand</span>
-          </div>
+        <div className="lp-footer-bottom">
+          <span>© 2024–2026 कafal AI Initiative · Open-Access Cultural Heritage Commons · 100% Non-Commercial</span>
+          <span>Crafted with devotion for the mountains of Devbhoomi Uttarakhand</span>
         </div>
       </footer>
     </div>

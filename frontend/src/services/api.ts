@@ -6,6 +6,7 @@ import {
   GrammarViolation
 } from '../types';
 import { GRAMMAR_RULES_DATA } from '../data/grammarRules';
+import { getCurrentUser, UserAccount } from '../auth/authService';
 
 // Helper: Check text against machine-checkable grammar regexes
 export function runGrammarLeakageDetector(garhwaliText: string): GrammarViolation[] {
@@ -217,12 +218,33 @@ export async function submitAnnotation(payload: AnnotationSubmitPayload): Promis
   return { ok: true, warnings: [] };
 }
 
+export async function recordUserSession(user: UserAccount): Promise<void> {
+  try {
+    await fetch('/v1/platform/users/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        user_id: user.id,
+        username: user.username,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        role_title: user.roleTitle,
+        department: user.department,
+      }),
+    });
+  } catch {
+    // Authentication remains usable while the persistence service is unavailable.
+  }
+}
+
 export async function saveScreenState(screen: string, state: Record<string, unknown>): Promise<void> {
   try {
+    const user = getCurrentUser();
     await fetch(`/v1/platform/ui-state/${encodeURIComponent(screen)}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ user_id: 'vineet-local', state })
+      body: JSON.stringify({ user_id: user.id, state })
     });
   } catch {
     // Navigation must remain usable if the local backend is temporarily offline.

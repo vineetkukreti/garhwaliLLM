@@ -92,20 +92,15 @@ const SHORTCUTS = [
 type SystemSettingsProps = {
   defaultTab?: SettingsTab;
   userRole?: UserRole;
-  onRoleChange?: (role: UserRole) => void;
   onNavigate?: (route: Route) => void;
 };
 
 export const SystemSettings: React.FC<SystemSettingsProps> = ({
   defaultTab = 'profile',
   userRole: propRole,
-  onRoleChange,
   onNavigate
 }) => {
-  const [role, setRole] = useState<UserRole>(() => {
-    if (propRole) return propRole;
-    return (window.sessionStorage.getItem('kafal-user-role') as UserRole) || 'admin';
-  });
+  const role = propRole || 'explorer';
 
   const [activeTab, setActiveTab] = useState<SettingsTab>(() => {
     if (defaultTab) return defaultTab;
@@ -163,20 +158,6 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3200);
-  };
-
-  // Sync role when props or switch changes
-  const switchRole = (newRole: UserRole) => {
-    setRole(newRole);
-    window.sessionStorage.setItem('kafal-user-role', newRole);
-    setProfile(PERSONAS[newRole]);
-    if (onRoleChange) onRoleChange(newRole);
-    if (newRole === 'explorer') {
-      setActiveTab('explorer');
-    } else if (activeTab === 'explorer') {
-      setActiveTab('profile');
-    }
-    showToast(`Switched active persona to ${newRole.toUpperCase()} (${PERSONAS[newRole].name})`);
   };
 
   const runProbes = async () => {
@@ -315,7 +296,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
           </div>
           <div>
             <h4>
-              Active Persona: <strong>{role === 'admin' ? 'Administrator (Project Owner)' : role === 'reviewer' ? 'Bilingual Reviewer' : 'Public Explorer'}</strong>
+              Signed-in role: <strong>{role === 'admin' ? 'Administrator (Project Owner)' : role === 'reviewer' ? 'Bilingual Reviewer' : 'Public Explorer'}</strong>
             </h4>
             <p>
               {role === 'admin'
@@ -327,29 +308,6 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
           </div>
         </div>
 
-        <div className="role-pills-group">
-          <button
-            className={`role-pill-btn ${role === 'admin' ? 'active' : ''}`}
-            onClick={() => switchRole('admin')}
-            title="Switch to Admin persona"
-          >
-            Admin · Vineet
-          </button>
-          <button
-            className={`role-pill-btn ${role === 'reviewer' ? 'active' : ''}`}
-            onClick={() => switchRole('reviewer')}
-            title="Switch to Reviewer persona"
-          >
-            Reviewer · Anita
-          </button>
-          <button
-            className={`role-pill-btn ${role === 'explorer' ? 'active' : ''}`}
-            onClick={() => switchRole('explorer')}
-            title="Switch to Explorer persona"
-          >
-            Explorer · Guest
-          </button>
-        </div>
       </div>
 
       {/* Horizontal Tab Navigation */}
@@ -758,7 +716,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                 <p>
                   You are currently signed in as a <strong>{role.toUpperCase()}</strong>. API key generation, secret tokens,
                   and backend endpoint modifications require <strong>Admin</strong> privileges.
-                  You can view active connection statuses below or switch to the Admin persona using the banner at the top.
+                  You can view active connection statuses below and contact your administrator for changes.
                 </p>
               </div>
             </div>

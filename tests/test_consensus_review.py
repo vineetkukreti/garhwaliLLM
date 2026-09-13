@@ -245,10 +245,54 @@ def test_authoritative_adjudication(ensure_clean_test_items):
     assert adj_res["consensus_status"] == "adjudicated_gold"
 
     saved = review_repo.items.find_one({"item_id": item_id})
-    assert saved["target"] == "उ घौर पर छौ।"
+    assert saved["target"] == "उ घौर पर था।"
+    assert saved["reviews"][-1]["adjudicated_text"] == "उ घौर पर छौ।"
     assert saved["status"] == "gold"
     assert saved["consensus_status"] == "adjudicated_gold"
     assert saved["adjudicated_by"] == "adjudicator@kafal.ai"
+
+
+def test_repeat_review_is_append_only_without_double_counting(ensure_clean_test_items):
+    item_id = "TEST-CONSENSUS-HISTORY"
+    ensure_clean_test_items.append(item_id)
+    review_repo.items.insert_one({
+        "item_id": item_id,
+        "record_type": "sentence_pair",
+        "source": "मूल स्रोत",
+        "target": "मूल लक्ष्य",
+        "original_source": "मूल स्रोत",
+        "original_target": "मूल लक्ष्य",
+        "status": "needs_review",
+        "consensus_status": "pending",
+        "consensus_target": 2,
+        "approvals_count": 0,
+        "rejections_count": 0,
+        "corrections_count": 0,
+        "reviewed_by": [],
+        "reviews": [],
+    })
+
+    first = review_repo.record_decision(
+        item_id=item_id,
+        reviewer_id="repeat@kafal.ai",
+        decision="needs_correction",
+        corrected_text="पहला सुझाव",
+        notes="First opinion",
+    )
+    second = review_repo.record_decision(
+        item_id=item_id,
+        reviewer_id="repeat@kafal.ai",
+        decision="correct",
+        notes="Changed opinion",
+    )
+
+    saved = review_repo.items.find_one({"item_id": item_id})
+    assert first["item"]["target"] == "मूल लक्ष्य"
+    assert second["approvals_count"] == 1
+    assert saved["target"] == "मूल लक्ष्य"
+    assert len(saved["reviews"]) == 2
+    assert saved["reviews"][0]["corrected_text"] == "पहला सुझाव"
+    assert saved["reviews"][1]["supersedes_review_id"] == saved["reviews"][0]["review_id"]
 
 
 def test_sync_workspace_assets():

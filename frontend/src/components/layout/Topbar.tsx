@@ -11,7 +11,6 @@ type TopbarProps = {
   modelLoaded?: boolean;
   modelVersion?: string;
   userRole?: UserRole;
-  onRoleChange?: (role: UserRole) => void;
 };
 
 export const Topbar: React.FC<TopbarProps> = ({
@@ -50,6 +49,9 @@ export const Topbar: React.FC<TopbarProps> = ({
       case 'preferences': return 'Settings / Reviewer Preferences';
       case 'apikeys': return 'Settings / API Keys & Integrations';
       case 'access': return 'Account & Governance / Role Access Hub';
+      case 'export': return 'Admin & Release / Dataset Export Pipeline';
+      case 'workflow': return 'Contributor Studio / Workflow Guidelines';
+      case 'workspaces': return 'Workspace / Selector';
       default: return 'Workspace / Overview';
     }
   };

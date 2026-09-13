@@ -7,6 +7,7 @@ import { Badge } from '../components/common/Badge';
 import { Tag } from '../components/common/Tag';
 import { Drawer } from '../components/common/Drawer';
 import { submitReviewDecision, claimQueueItem } from '../services/api';
+import { getCurrentUser } from '../auth/authService';
 
 interface BlindReviewProps {
   onNavigate?: (route: Route) => void;
@@ -46,7 +47,7 @@ const BLIND_SAMPLE_RECORDS = [
 ];
 
 export const BlindReview: React.FC<BlindReviewProps> = ({ onNavigate }) => {
-  const reviewerId = window.sessionStorage.getItem('kafal-active-reviewer') || 'priya.rawat@kafal.ai';
+  const reviewerId = getCurrentUser().id;
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentItem = BLIND_SAMPLE_RECORDS[currentIndex] || BLIND_SAMPLE_RECORDS[0];

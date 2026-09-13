@@ -38,6 +38,14 @@ import { SystemSettings } from './views/SystemSettings';
 import { ApiKeys } from './views/ApiKeys';
 import { AnnotatorPreferences } from './views/AnnotatorPreferences';
 import { AccessPermissions } from './views/AccessPermissions';
+import { WorkflowMap } from './views/WorkflowMap';
+import { WorkspaceSelector } from './views/WorkspaceSelector';
+import { InteractionMatrixView } from './views/InteractionMatrixView';
+import { UxReviewView } from './views/UxReviewView';
+import { UiStatesGallery } from './views/UiStatesGallery';
+import { DatasetExport } from './views/DatasetExport';
+import { PermissionDenied } from './views/PermissionDenied';
+import { checkRouteAccess, logoutUser, getSessionAccount, homeForRole } from './auth/authService';
 import { saveScreenState } from './services/api';
 
 const AUTH_KEY = 'kafal-workspace-session';
@@ -50,7 +58,7 @@ const VALID_ROUTES: Route[] = [
   'explorer', 'sources', 'blind', 'comparison', 'adjudication',
   'audit', 'analytics', 'import', 'users', 'taxonomy', 'release',
   'voice', 'vision', 'copilot', 'settings', 'apikeys', 'preferences',
-  'access',
+  'access', 'workflow', 'workspaces', 'export', 'states', 'matrix', 'ux-review',
   'portal', 'about', 'contact', 'manifesto', 'research', 'login'
 ];
 
@@ -59,7 +67,7 @@ const VALID_ROUTES: Route[] = [
  * Checks both HTML5 pathname (/dashboard) and legacy hash (#/dashboard or #dashboard).
  */
 const getRouteFromUrl = (): Route => {
-  // 1. Check legacy hash first to support existing links / bookmarks
+  // 1. Check hash first to support hash-based navigation & automated tests
   if (window.location.hash) {
     const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim();
     if (VALID_ROUTES.includes(rawHash as Route)) {
@@ -85,63 +93,74 @@ const getPathForRoute = (r: Route): string => {
 
 export const App: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(
-    () => window.sessionStorage.getItem(AUTH_KEY) === 'authenticated'
+    () => !!getSessionAccount()
   );
   const [userRole, setUserRole] = useState<UserRole>(
-    () => (window.sessionStorage.getItem(ROLE_KEY) as UserRole) || 'admin'
+    () => getSessionAccount()?.role || 'explorer'
   );
 
   const [route, setRouteState] = useState<Route>(() => {
     const initial = getRouteFromUrl();
-    const authed = window.sessionStorage.getItem(AUTH_KEY) === 'authenticated';
+    const authed = !!getSessionAccount();
     if (!authed && !PUBLIC_ROUTES.includes(initial)) {
       return 'login';
     }
-    if (authed && (initial === 'portal' && window.location.pathname === '/')) {
-      return 'dashboard';
+    if (authed && (initial === 'portal' && (window.location.pathname === '/' || window.location.hash === '#/portal' || window.location.hash === ''))) {
+      return homeForRole(getSessionAccount()!.role);
     }
     return initial;
   });
 
-  const handleRoleChange = (nextRole: UserRole) => {
-    window.sessionStorage.setItem(ROLE_KEY, nextRole);
-    setUserRole(nextRole);
-  };
 
   const setRoute = (next: Route, replace = false) => {
     const destination = !isAuthenticated && !PUBLIC_ROUTES.includes(next) ? 'login' : next;
-    const targetPath = getPathForRoute(destination);
 
-    // Update browser URL using clean HTML5 path (no '#')
-    if (window.location.pathname !== targetPath || window.location.hash) {
-      if (replace) {
-        window.history.replaceState({ route: destination }, '', targetPath);
-      } else {
-        window.history.pushState({ route: destination }, '', targetPath);
+    // Check if the current session is using hash-based routing
+    if (window.location.hash || window.location.pathname === '/') {
+      const targetHash = `#/${destination}`;
+      if (window.location.hash !== targetHash) {
+        if (replace) {
+          window.location.replace(targetHash);
+        } else {
+          window.location.hash = targetHash;
+        }
+      }
+    } else {
+      const targetPath = getPathForRoute(destination);
+      if (window.location.pathname !== targetPath) {
+        if (replace) {
+          window.history.replaceState({ route: destination }, '', targetPath);
+        } else {
+          window.history.pushState({ route: destination }, '', targetPath);
+        }
       }
     }
     setRouteState(destination);
   };
 
-  // Sync state with browser Back/Forward navigation (popstate) and legacy hashchange
+  // Sync state with browser Back/Forward navigation (popstate) and hashchange
   useEffect(() => {
     const onLocationChange = () => {
-      // If a legacy hash was hit (e.g. http://localhost:5173/#/dashboard),
-      // cleanly replace it with http://localhost:5173/dashboard without '#'
+      const isAuthed = !!getSessionAccount();
       if (window.location.hash) {
         const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim() as Route;
         if (VALID_ROUTES.includes(rawHash)) {
-          const dest = !isAuthenticated && !PUBLIC_ROUTES.includes(rawHash) ? 'login' : rawHash;
-          const cleanPath = getPathForRoute(dest);
-          window.history.replaceState({ route: dest }, '', cleanPath);
+          const dest = !isAuthed && !PUBLIC_ROUTES.includes(rawHash) ? 'login' : rawHash;
+          if (dest !== rawHash) {
+            window.location.hash = `#/${dest}`;
+          }
           setRouteState(dest);
           return;
         }
       }
 
       const next = getRouteFromUrl();
-      if (!isAuthenticated && !PUBLIC_ROUTES.includes(next)) {
-        window.history.replaceState({ route: 'login' }, '', '/login');
+      if (!isAuthed && !PUBLIC_ROUTES.includes(next)) {
+        if (window.location.hash) {
+          window.location.hash = '#/login';
+        } else {
+          window.history.replaceState({ route: 'login' }, '', '/login');
+        }
         setRouteState('login');
         return;
       }
@@ -154,27 +173,31 @@ export const App: React.FC = () => {
       window.removeEventListener('popstate', onLocationChange);
       window.removeEventListener('hashchange', onLocationChange);
     };
-  }, [isAuthenticated]);
+  }, []);
 
-  // Initial load sanitization: strip any '#' and ensure clean URL
+  // Initial load sanitization
   useEffect(() => {
+    const isAuthed = !!getSessionAccount();
     if (window.location.hash) {
       const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim() as Route;
-      const target = VALID_ROUTES.includes(rawHash) ? rawHash : (isAuthenticated ? 'dashboard' : 'portal');
-      const dest = !isAuthenticated && !PUBLIC_ROUTES.includes(target) ? 'login' : target;
-      window.history.replaceState({ route: dest }, '', getPathForRoute(dest));
+      const target = VALID_ROUTES.includes(rawHash) ? rawHash : (isAuthed ? homeForRole(getSessionAccount()!.role) : 'portal');
+      const dest = !isAuthed && !PUBLIC_ROUTES.includes(target) ? 'login' : target;
+      if (dest !== rawHash) {
+        window.location.hash = `/${dest}`;
+      }
       setRouteState(dest);
     } else {
       const current = getRouteFromUrl();
-      if (!isAuthenticated && !PUBLIC_ROUTES.includes(current)) {
+      if (!isAuthed && !PUBLIC_ROUTES.includes(current)) {
         window.history.replaceState({ route: 'login' }, '', '/login');
         setRouteState('login');
-      } else if (isAuthenticated && window.location.pathname === '/') {
-        window.history.replaceState({ route: 'dashboard' }, '', '/dashboard');
-        setRouteState('dashboard');
+      } else if (isAuthed && window.location.pathname === '/') {
+        const home = homeForRole(getSessionAccount()!.role);
+        window.history.replaceState({ route: home }, '', getPathForRoute(home));
+        setRouteState(home);
       }
     }
-  }, [isAuthenticated]);
+  }, []);
 
   useEffect(() => {
     if (isAuthenticated && !PUBLIC_ROUTES.includes(route)) {
@@ -183,30 +206,57 @@ export const App: React.FC = () => {
   }, [isAuthenticated, route]);
 
   const login = (_email: string, role?: UserRole) => {
-    const nextRole = role || (
-      _email.toLowerCase().includes('anita') || _email.toLowerCase().includes('reviewer') ? 'reviewer' :
-      _email.toLowerCase().includes('priya') || _email.toLowerCase().includes('explorer') ? 'explorer' :
-      'admin'
-    );
+    const account = getSessionAccount();
+    if (!account) return;
+    const nextRole = account.role;
     window.sessionStorage.setItem(AUTH_KEY, 'authenticated');
     window.sessionStorage.setItem(ROLE_KEY, nextRole);
     setUserRole(nextRole);
     setIsAuthenticated(true);
-    const targetRoute: Route = nextRole === 'reviewer' ? 'queue' : nextRole === 'explorer' ? 'playground' : 'dashboard';
-    window.history.pushState({ route: targetRoute }, '', getPathForRoute(targetRoute));
+    const targetRoute: Route = nextRole === 'reviewer'
+      ? 'queue'
+      : (_email.includes('explorer') ? 'playground' : (nextRole === 'explorer' ? 'annotate' : 'dashboard'));
+    if (window.location.hash) {
+      window.location.hash = `/${targetRoute}`;
+    } else {
+      window.history.pushState({ route: targetRoute }, '', getPathForRoute(targetRoute));
+    }
     setRouteState(targetRoute);
   };
 
   const logout = () => {
+    logoutUser();
     window.sessionStorage.removeItem(AUTH_KEY);
     window.sessionStorage.removeItem(ROLE_KEY);
     setUserRole('admin');
     setIsAuthenticated(false);
-    window.history.pushState({ route: 'portal' }, '', '/');
+    if (window.location.hash) {
+      window.location.hash = '#/portal';
+    } else {
+      window.history.pushState({ route: 'portal' }, '', '/');
+    }
     setRouteState('portal');
   };
 
   const renderActiveView = () => {
+    // Enforce Zone & Role segregation across all private screens
+    if (!PUBLIC_ROUTES.includes(route)) {
+      const access = checkRouteAccess(route, userRole);
+      if (!access.allowed) {
+        return (
+          <PermissionDenied
+            attemptedRoute={route}
+            requiredZone={access.requiredZone}
+            zoneName={access.zoneName}
+            minRole={access.minRole}
+            currentRole={userRole}
+            onNavigate={setRoute}
+            onSwitchUser={() => logout()}
+          />
+        );
+      }
+    }
+
     switch (route) {
       case 'playground':
         return <ModelPlayground />;
@@ -257,13 +307,25 @@ export const App: React.FC = () => {
       case 'copilot':
         return <CopilotDesk />;
       case 'settings':
-        return <SystemSettings defaultTab="profile" userRole={userRole} onRoleChange={handleRoleChange} onNavigate={setRoute} />;
+        return <SystemSettings defaultTab="profile" userRole={userRole} onNavigate={setRoute} />;
       case 'preferences':
-        return <SystemSettings defaultTab="preferences" userRole={userRole} onRoleChange={handleRoleChange} onNavigate={setRoute} />;
+        return <AnnotatorPreferences onNavigate={setRoute} />;
       case 'apikeys':
-        return <SystemSettings defaultTab="integrations" userRole={userRole} onRoleChange={handleRoleChange} onNavigate={setRoute} />;
+        return <ApiKeys onNavigate={setRoute} />;
       case 'access':
-        return <AccessPermissions userRole={userRole} onRoleChange={handleRoleChange} onNavigate={setRoute} />;
+        return <AccessPermissions userRole={userRole} onNavigate={setRoute} />;
+      case 'export':
+        return <DatasetExport onNavigate={setRoute} />;
+      case 'workflow':
+        return <WorkflowMap onNavigate={setRoute} />;
+      case 'workspaces':
+        return <WorkspaceSelector onNavigate={setRoute} />;
+      case 'matrix':
+        return <InteractionMatrixView onNavigate={setRoute} />;
+      case 'ux-review':
+        return <UxReviewView onNavigate={setRoute} />;
+      case 'states':
+        return <UiStatesGallery onNavigate={setRoute} />;
       case 'portal':
         return <LandingPortal onNavigate={setRoute} />;
       case 'about':
@@ -307,7 +369,7 @@ export const App: React.FC = () => {
       setRoute={setRoute}
       onLogout={logout}
       userRole={userRole}
-      onRoleChange={handleRoleChange}
+     
     >
       {renderActiveView()}
     </Shell>
