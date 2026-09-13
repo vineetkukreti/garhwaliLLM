@@ -1,3 +1,6 @@
+# Global build arg: must be declared before ANY FROM to be usable in a FROM line.
+ARG BASE_IMAGE=acrkafalai069557.azurecr.io/kafal-base:v4
+
 # ==========================================
 # Stage 1: Build Frontend (Vite + React)
 # ==========================================
@@ -17,7 +20,6 @@ RUN npm run build
 # It is built separately from Dockerfile.base (see that file's header) because
 # the 2.1GB checkpoint is gitignored and absent on CI runners.
 # ==========================================
-ARG BASE_IMAGE=acrkafalai069557.azurecr.io/kafal-base:v4
 FROM ${BASE_IMAGE} AS runner
 
 WORKDIR /app
