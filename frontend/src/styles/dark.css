@@ -2075,6 +2075,14 @@ html[data-theme="dark"] .lp-nav {
   background: rgba(43, 50, 36, 0.86);
   border-bottom: 1px solid var(--line);
 }
+html[data-theme="dark"] .lp-brand-logo-img,
+html[data-theme="dark"] .public-brand-logo-img,
+html[data-theme="dark"] .topbar-logo-img {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 3px 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
 html[data-theme="dark"] .lp-brand-icon {
   background: #151b19;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.396);

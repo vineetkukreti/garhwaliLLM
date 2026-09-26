@@ -1,6 +1,7 @@
 import React from 'react';
 import { Route, UserRole } from '../../types';
 import kafalIcon from '../../assets/kafal_ai_icon.png';
+import kafalBrandLogo from '../../assets/kafal_brand_logo.png';
 import { ThemeToggle } from '../../theme/ThemeToggle';
 
 type TopbarProps = {
@@ -69,8 +70,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           ☰
         </button>
         <div className="topbar-brand-chip" onClick={() => onNavigate('dashboard')} title="कafal AI · Dashboard">
-          <img src={kafalIcon} alt="कafal AI" className="topbar-logo-img" />
-          <span className="topbar-brand-name">कafal AI</span>
+          <img src={kafalBrandLogo} alt="कafal AI" className="topbar-logo-img" />
         </div>
         <span className="topbar-divider">/</span>
         <div className="crumb">

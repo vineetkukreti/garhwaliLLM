@@ -4,16 +4,24 @@ from __future__ import annotations
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
-from .api.routes import inference, speech as speech_router, annotation, review, diagnostics, system, platform, data_catalog
+import os
+from .api.routes import inference, speech as speech_router, annotation, review, diagnostics, system, platform, data_catalog, auth
 from . import speech as speech_module
 from .api import dependencies as deps
+
+is_prod = settings.environment.lower() in ("production", "prod") or os.getenv("ENVIRONMENT", "").lower() in ("production", "prod")
+enable_docs = os.getenv("ENABLE_DOCS", "false").lower() in ("true", "1")
+docs_url = "/docs" if (not is_prod or enable_docs) else None
+redoc_url = "/redoc" if (not is_prod or enable_docs) else None
+openapi_url = "/openapi.json" if (not is_prod or enable_docs) else None
 
 app = FastAPI(
     title=settings.app_name,
     description="Unified REST API for Neural MT Translation, Sarvam Audio, Annotation Studio, Review Platform, and Diagnostic Benchmarks.",
     version=settings.version,
-    docs_url="/docs",
-    redoc_url="/redoc"
+    docs_url=docs_url,
+    redoc_url=redoc_url,
+    openapi_url=openapi_url,
 )
 
 # Enable CORS for Frontend UI
@@ -27,6 +35,7 @@ app.add_middleware(
 
 # Mount all unified routers
 app.include_router(system.router)
+app.include_router(auth.router)
 app.include_router(inference.router)
 app.include_router(speech_router.router)
 app.include_router(annotation.router)
@@ -41,7 +50,7 @@ from starlette.responses import RedirectResponse
 @app.get("/space")
 async def redirect_to_live_space():
     """Permanent vanity redirect to the live Kafal AI platform on Azure."""
-    target = os.getenv("LIVE_SPACE_URL", "https://kafal-ai-platform.yellowplant-4005cc80.southeastasia.azurecontainerapps.io")
+    target = os.getenv("LIVE_SPACE_URL", "https://www.kafalai.in")
     return RedirectResponse(url=target, status_code=307)
 
 # Backward-compatibility references for existing tests and legacy scripts

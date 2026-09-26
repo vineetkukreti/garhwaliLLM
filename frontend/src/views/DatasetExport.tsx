@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Route } from '../types';
+import { Route, UserRole } from '../types';
+import { getCurrentUser } from '../auth/authService';
 
 interface DatasetExportProps {
   onNavigate?: (route: Route) => void;
+  userRole?: UserRole;
 }
 
 interface ReleaseSnapshot {
@@ -18,7 +20,9 @@ interface ReleaseSnapshot {
   downloadUrl: string;
 }
 
-export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate }) => {
+export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate, userRole }) => {
+  const activeRole = userRole || getCurrentUser().role;
+  const isAdmin = activeRole === 'admin';
   const [releaseTag, setReleaseTag] = useState('v4.2-gold-release-20260911');
   const [gateHumanGold, setGateHumanGold] = useState(true);
   const [gateConfidence, setGateConfidence] = useState(true);
@@ -99,6 +103,11 @@ export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate }) => {
   };
 
   const handleDownload = (artifactName: string) => {
+    if (!isAdmin) {
+      setToastMessage('⛔ Access Denied: Only administrators are authorized to download release dataset packages.');
+      setTimeout(() => setToastMessage(null), 5000);
+      return;
+    }
     setActiveDownloadArtifact(artifactName);
     setShowDownloadModal(true);
   };
@@ -219,6 +228,8 @@ export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate }) => {
           <button
             id="79X3Lt"
             onClick={() => handleDownload('v4.2-manifest.sha256')}
+            disabled={!isAdmin}
+            title={isAdmin ? "Download Manifest" : "Admin Only: Downloading manifests is restricted to administrators"}
             style={{
               padding: '8px 14px',
               borderRadius: '8px',
@@ -227,13 +238,14 @@ export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate }) => {
               color: 'var(--text-color, #19211E)',
               fontSize: '13px',
               fontWeight: 600,
-              cursor: 'pointer',
+              cursor: isAdmin ? 'pointer' : 'not-allowed',
               display: 'flex',
               alignItems: 'center',
-              gap: '6px'
+              gap: '6px',
+              opacity: isAdmin ? 1 : 0.6
             }}
           >
-            <span>📄</span> Download Manifest
+            <span>{isAdmin ? '📄' : '🔒'}</span> {isAdmin ? 'Download Manifest' : 'Download Manifest (Admin Only)'}
           </button>
 
           <button
@@ -688,6 +700,8 @@ export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate }) => {
                     <td style={{ padding: '14px 8px', textAlign: 'right' }}>
                       <button
                         onClick={() => handleDownload(row.downloadUrl)}
+                        disabled={!isAdmin}
+                        title={isAdmin ? `Download ${row.downloadUrl}` : "Admin Only: Dataset downloads are restricted to administrators"}
                         style={{
                           padding: '6px 12px',
                           borderRadius: '6px',
@@ -696,13 +710,14 @@ export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate }) => {
                           color: 'var(--text-color, #19211E)',
                           fontSize: '12px',
                           fontWeight: 600,
-                          cursor: 'pointer',
+                          cursor: isAdmin ? 'pointer' : 'not-allowed',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '4px'
+                          gap: '4px',
+                          opacity: isAdmin ? 1 : 0.6
                         }}
                       >
-                        <span>📥</span> Download .tar.gz
+                        <span>{isAdmin ? '📥' : '🔒'}</span> {isAdmin ? 'Download .tar.gz' : 'Admin Only'}
                       </button>
                     </td>
                   </tr>
@@ -890,7 +905,12 @@ export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate }) => {
                 Close
               </button>
               <button
+                disabled={!isAdmin}
                 onClick={() => {
+                  if (!isAdmin) {
+                    alert('Access Denied: Only administrators are authorized to download release artifacts.');
+                    return;
+                  }
                   setShowDownloadModal(false);
                   setToastMessage(`Download started: ${activeDownloadArtifact}`);
                   setTimeout(() => setToastMessage(null), 4000);
@@ -899,14 +919,14 @@ export const DatasetExport: React.FC<DatasetExportProps> = ({ onNavigate }) => {
                   padding: '8px 16px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: '#1B4332',
+                  background: isAdmin ? '#1B4332' : '#94A3B8',
                   color: '#FFFFFF',
                   fontSize: '13px',
                   fontWeight: 700,
-                  cursor: 'pointer'
+                  cursor: isAdmin ? 'pointer' : 'not-allowed'
                 }}
               >
-                Download File
+                {isAdmin ? 'Download File' : '🔒 Admin Only'}
               </button>
             </div>
           </div>

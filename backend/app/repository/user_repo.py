@@ -4,9 +4,12 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 from uuid import uuid4
 
-import bcrypt
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
+try:
+    from bson import ObjectId
+except ImportError:
+    ObjectId = None  # type: ignore
 from ..config import settings
 
 
@@ -14,12 +17,7 @@ def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _hash_password(plain: str) -> str:
-    return bcrypt.hashpw(plain.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
-
-
-def _check_password(plain: str, hashed: str) -> bool:
-    return bcrypt.checkpw(plain.encode("utf-8"), hashed.encode("utf-8"))
+from ..core.security import hash_password as _hash_password, check_password as _check_password
 
 
 # Default zone/route maps per role
@@ -65,9 +63,18 @@ class MongoUserRepository:
         self._seed_users()
 
     def _ensure_indexes(self) -> None:
-        self.users.create_index("username", unique=True)
-        self.users.create_index("email", unique=True)
-        self.users.create_index("role")
+        try:
+            self.users.create_index("username", unique=True, sparse=True)
+        except Exception:
+            pass
+        try:
+            self.users.create_index("email", unique=True, sparse=True)
+        except Exception:
+            pass
+        try:
+            self.users.create_index("role")
+        except Exception:
+            pass
 
     def _seed_users(self) -> None:
         """Seed the 4 default users if they don't exist."""
@@ -170,11 +177,14 @@ class MongoUserRepository:
             },
         ]
         for user in seed:
-            self.users.update_one(
-                {"_id": user["_id"]},
-                {"$setOnInsert": user},
-                upsert=True,
-            )
+            try:
+                existing = self.users.find_one({"$or": [{"_id": user["_id"]}, {"username": user["username"]}]})
+                if not existing:
+                    self.users.insert_one(user)
+                elif "password_hash" not in existing:
+                    self.users.update_one({"_id": existing["_id"]}, {"$set": {"password_hash": user["password_hash"]}})
+            except Exception:
+                pass
 
     # ── Public API ──────────────────────────────────────────────────────
 
@@ -198,7 +208,17 @@ class MongoUserRepository:
         return self._safe_user({k: v for k, v in user.items()})
 
     def get_by_id(self, user_id: str) -> Optional[dict[str, Any]]:
-        doc = self.users.find_one({"_id": user_id}, {"password_hash": 0})
+        query_conditions: list[dict[str, Any]] = [
+            {"_id": user_id},
+            {"user_id": user_id},
+            {"username": user_id},
+        ]
+        if ObjectId:
+            try:
+                query_conditions.append({"_id": ObjectId(user_id)})
+            except Exception:
+                pass
+        doc = self.users.find_one({"$or": query_conditions}, {"password_hash": 0})
         return doc
 
     def get_by_username(self, username: str) -> Optional[dict[str, Any]]:

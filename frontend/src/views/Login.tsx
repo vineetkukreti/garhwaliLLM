@@ -143,7 +143,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
     }
   };
 
-  const handleSignIn = (event: React.FormEvent) => {
+  const handleSignIn = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!email.trim() && !password) {
       setError('Enter your email and password to sign in.');
@@ -158,7 +158,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onNavigate }) => {
       return;
     }
 
-    const auth = authenticateUser(email, password);
+    const auth = await authenticateUser(email, password);
     if (!auth) {
       setError('Invalid credentials. Sign in with your assigned account.');
       return;

@@ -8,6 +8,15 @@ import {
 import { GRAMMAR_RULES_DATA } from '../data/grammarRules';
 import { getCurrentUser, UserAccount } from '../auth/authService';
 
+export function getAuthHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  const token = typeof window !== 'undefined' ? window.sessionStorage.getItem('kafal-auth-token') : null;
+  const headers: Record<string, string> = { ...extra };
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  return headers;
+}
+
 // Helper: Check text against machine-checkable grammar regexes
 export function runGrammarLeakageDetector(garhwaliText: string): GrammarViolation[] {
   const flags: GrammarViolation[] = [];
@@ -207,7 +216,7 @@ export async function submitAnnotation(payload: AnnotationSubmitPayload): Promis
   try {
     const res = await fetch('/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(payload)
     });
     if (res.ok) {
@@ -222,7 +231,7 @@ export async function recordUserSession(user: UserAccount): Promise<void> {
   try {
     await fetch('/v1/platform/users/session', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         user_id: user.id,
         username: user.username,
@@ -243,7 +252,7 @@ export async function saveScreenState(screen: string, state: Record<string, unkn
     const user = getCurrentUser();
     await fetch(`/v1/platform/ui-state/${encodeURIComponent(screen)}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ user_id: user.id, state })
     });
   } catch {
@@ -388,7 +397,7 @@ export async function fetchBenchmarkReports(): Promise<any[] | null> {
 
 export async function fetchPlatformUsers(): Promise<any[] | null> {
   try {
-    const res = await fetch('/v1/platform/users');
+    const res = await fetch('/v1/platform/users', { headers: getAuthHeaders() });
     if (res.ok) return await res.json();
   } catch (e) {}
   return null;
@@ -461,7 +470,7 @@ export async function submitReviewDecision(
   try {
     const res = await fetch(`/v1/items/${encodeURIComponent(itemId)}/decision?reviewer_id=${encodeURIComponent(reviewerId)}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(payload)
     });
     if (res.ok) return await res.json();
@@ -483,7 +492,7 @@ export async function submitAdjudication(
   try {
     const res = await fetch(`/v1/items/${encodeURIComponent(itemId)}/adjudicate?adjudicator_id=${encodeURIComponent(adjudicatorId)}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(payload)
     });
     if (res.ok) return await res.json();
@@ -502,7 +511,10 @@ export async function fetchConsensusStats(reviewerId?: string): Promise<any | nu
 
 export async function syncWorkspaceAssets(): Promise<any | null> {
   try {
-    const res = await fetch('/v1/review/sync-assets', { method: 'POST' });
+    const res = await fetch('/v1/review/sync-assets', {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    });
     if (res.ok) return await res.json();
   } catch (e) {}
   return null;
@@ -530,7 +542,9 @@ export async function fetchAuditEvents(
       if (params.pageSize) q.set('page_size', String(params.pageSize));
       if (params.limit) q.set('limit', String(params.limit));
     }
-    const res = await fetch(`/v1/platform/audit?${q.toString()}`);
+    const res = await fetch(`/v1/platform/audit?${q.toString()}`, {
+      headers: getAuthHeaders(),
+    });
     if (res.ok) return await res.json();
   } catch (e) {}
   return null;
@@ -552,7 +566,7 @@ export async function claimQueueItem(
   try {
     const res = await fetch('/v1/queue/claim', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         reviewer_id: reviewerId,
         stage,

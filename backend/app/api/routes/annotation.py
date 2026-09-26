@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 from ...models.schemas import (
     TaskResponse,
     SubmitAnnotationRequest,
@@ -21,11 +21,13 @@ def get_config():
 def get_task(annotator_id: str = Query(...), mode: str = Query("auto")):
     return annotation_service.get_task(annotator_id, mode)
 
+from ..auth import get_current_user
+
 @router.post("/submit", response_model=SubmitAnnotationResponse)
-def submit(req: SubmitAnnotationRequest):
+def submit(req: SubmitAnnotationRequest, _user: dict = Depends(get_current_user)):
     res = annotation_service.submit_annotation(req)
     return SubmitAnnotationResponse(ok=True, item_id=req.item_id, warnings=res.get("warnings", []))
 
 @router.post("/skip")
-def skip(req: SkipAnnotationRequest):
+def skip(req: SkipAnnotationRequest, _user: dict = Depends(get_current_user)):
     return annotation_service.skip_annotation(req)

@@ -70,11 +70,22 @@ export const ROUTE_ZONES: Record<Route, { zone: ZoneId; zoneName: string; minRol
   'ux-review': { zone: 'Zone D', zoneName: 'Admin & Infrastructure', minRole: 'admin' }
 };
 
-// All registered users with credentials and segregation profiles
-export const REGISTERED_USERS: Record<string, { passwordHash: string; account: UserAccount }> = {
-  // 1. ADMIN USER: Vineet Kukreti (username: 'vineet', password: 'vineet#A1')
+export const ROLE_ROUTES: Record<UserRole, Route[]> = {
+  admin: Object.keys(ROUTE_ZONES) as Route[],
+  reviewer: [
+    'portal', 'about', 'contact', 'manifesto', 'research', 'login',
+    'queue', 'annotate', 'review', 'blind', 'adjudication', 'explorer', 'lexicon',
+    'morphology', 'grammar', 'copilot', 'preferences', 'workflow', 'workspaces'
+  ],
+  explorer: [
+    'portal', 'about', 'contact', 'manifesto', 'research', 'login',
+    'playground', 'voice', 'vision', 'preferences', 'workflow', 'workspaces'
+  ]
+};
+
+// Registered default profiles (metadata only — NO PASSWORDS stored in frontend code)
+export const REGISTERED_USERS: Record<string, { account: UserAccount }> = {
   vineet: {
-    passwordHash: 'vineet#A1',
     account: {
       id: 'usr-admin-vineet',
       username: 'vineet',
@@ -86,23 +97,12 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
       avatar: 'VK',
       color: 'coral',
       zoneAccess: ['Zone A', 'Zone B', 'Zone C', 'Zone D'],
-      allowedRoutes: [
-        'dashboard', 'queue', 'review', 'lexicon', 'morphology', 'grammar',
-        'playground', 'benchmark', 'comparison-model', 'annotate',
-        'explorer', 'sources', 'blind', 'comparison', 'adjudication',
-        'audit', 'analytics', 'import', 'users', 'taxonomy', 'release',
-        'voice', 'vision', 'copilot', 'settings', 'apikeys', 'preferences',
-        'access', 'workflow', 'workspaces', 'export', 'states', 'matrix', 'ux-review',
-        'portal', 'about', 'contact', 'manifesto', 'research', 'login'
-      ],
+      allowedRoutes: ROLE_ROUTES.admin,
       homeRoute: 'dashboard',
       bio: 'Lead researcher & creator of Kafal AI Garhwali Neural MT platform. Full administrative and deployment authority.'
     }
   },
-
-  // 2. EXPLORER USER: Community Explorer (username: 'explorer' / 'explore', password: 'explore' / 'explorer')
   explorer: {
-    passwordHash: 'explore',
     account: {
       id: 'usr-explorer',
       username: 'explorer',
@@ -114,19 +114,12 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
       avatar: 'E',
       color: 'blue',
       zoneAccess: ['Zone A', 'Zone B'],
-      allowedRoutes: [
-        'dashboard', 'playground', 'voice', 'vision',
-        'preferences', 'workflow', 'workspaces', 'explorer',
-        'portal', 'about', 'contact', 'manifesto', 'research', 'login'
-      ],
+      allowedRoutes: ROLE_ROUTES.explorer,
       homeRoute: 'playground',
       bio: 'Community explorer & guest evaluator testing Garhwali neural machine translation and interactive playground.'
     }
   },
-
-  // 3. REVIEWER USER (Internal / Automated Test Fallback)
   anita: {
-    passwordHash: 'anita',
     account: {
       id: 'usr-rev-anita',
       username: 'anita',
@@ -138,20 +131,12 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
       avatar: 'AS',
       color: 'violet',
       zoneAccess: ['Zone A', 'Zone B', 'Zone C'],
-      allowedRoutes: [
-        'dashboard', 'queue', 'review', 'blind', 'adjudication',
-        'lexicon', 'morphology', 'grammar', 'copilot', 'preferences',
-        'workflow', 'workspaces', 'explorer',
-        'portal', 'about', 'contact', 'manifesto', 'research', 'login'
-      ],
+      allowedRoutes: ROLE_ROUTES.reviewer,
       homeRoute: 'queue',
       bio: 'Native Srinagariya and Pauri Garhwali speaker. Accredited bilingual reviewer and adjudication desk senior editor.'
     }
   },
-
-  // 4. CONTRIBUTOR USER (Internal / Automated Test Fallback)
   priya: {
-    passwordHash: 'priya',
     account: {
       id: 'usr-contrib-priya',
       username: 'priya',
@@ -160,22 +145,15 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
       role: 'explorer',
       roleTitle: 'Native Garhwali Community Contributor',
       department: 'Community Corpus Collection & Folk Speech Studio',
-      avatar: 'E',
+      avatar: 'PR',
       color: 'blue',
       zoneAccess: ['Zone A', 'Zone B'],
-      allowedRoutes: [
-        'dashboard', 'annotate', 'voice', 'vision',
-        'preferences', 'workflow', 'workspaces', 'explorer',
-        'portal', 'about', 'contact', 'manifesto', 'research', 'login'
-      ],
+      allowedRoutes: ROLE_ROUTES.explorer,
       homeRoute: 'annotate',
       bio: 'Native Tehri Garhwali contributor. Transcribes folk narratives, village audio, and dialect speech samples.'
     }
   },
-
-  // 5. RESEARCHER USER: Dr. Amit Negi
   amit: {
-    passwordHash: 'amit',
     account: {
       id: 'usr-res-amit',
       username: 'amit',
@@ -187,12 +165,7 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
       avatar: 'AN',
       color: 'amber',
       zoneAccess: ['Zone A', 'Zone B', 'Zone C'],
-      allowedRoutes: [
-        'dashboard', 'queue', 'review', 'blind', 'adjudication',
-        'lexicon', 'morphology', 'grammar', 'copilot', 'preferences',
-        'workflow', 'workspaces', 'explorer',
-        'portal', 'about', 'contact', 'manifesto', 'research', 'login'
-      ],
+      allowedRoutes: ROLE_ROUTES.reviewer,
       homeRoute: 'lexicon',
       bio: 'Ph.D. in Central Pahari Phonetics. Leads morphology rule verification and lexeme etymology verification.'
     }
@@ -202,15 +175,26 @@ export const REGISTERED_USERS: Record<string, { passwordHash: string; account: U
 const STORAGE_KEY_AUTH = 'kafal-workspace-session';
 const STORAGE_KEY_USER = 'kafal-current-user-account';
 const STORAGE_KEY_ROLE = 'kafal-user-role';
+export const STORAGE_KEY_TOKEN = 'kafal-auth-token';
 
-function persistAccount(account: UserAccount): UserAccount {
+function persistAccount(account: UserAccount, token?: string): UserAccount {
   window.sessionStorage.setItem(STORAGE_KEY_AUTH, 'authenticated');
   window.sessionStorage.setItem(STORAGE_KEY_USER, JSON.stringify(account));
   window.sessionStorage.setItem(STORAGE_KEY_ROLE, account.role);
+  if (token) {
+    window.sessionStorage.setItem(STORAGE_KEY_TOKEN, token);
+  }
+
+  // Sync session event to server with auth header if token exists
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const currentToken = token || window.sessionStorage.getItem(STORAGE_KEY_TOKEN);
+  if (currentToken) {
+    headers['Authorization'] = `Bearer ${currentToken}`;
+  }
 
   void fetch('/v1/platform/users/session', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify({
       user_id: account.id,
       username: account.username,
@@ -221,113 +205,70 @@ function persistAccount(account: UserAccount): UserAccount {
       department: account.department,
     }),
   }).catch(() => {
-    // Local authentication remains available if MongoDB is temporarily offline.
+    // Offline resilience
   });
 
   return account;
 }
 
 /**
- * Authenticates a user by username or email and password.
+ * Authenticates user credentials securely via backend REST endpoint.
+ * Zero plaintext passwords or hashes exist in client bundle.
  */
-export function authenticateUser(identifier: string, pass: string): UserAccount | null {
+export async function authenticateUser(identifier: string, pass: string): Promise<UserAccount | null> {
   const cleanId = identifier.trim().toLowerCase();
   const cleanPass = pass.trim();
 
-  // 1. Check Admin: vineet / vineet#A1
-  if (
-    cleanId === 'vineet' ||
-    cleanId === 'admin' ||
-    cleanId === 'vineet@kafal.org' ||
-    cleanId === 'vineet@kafal.ai' ||
-    cleanId === 'vineet@example.org'
-  ) {
-    if (
-      cleanPass === 'vineet#A1' ||
-      cleanPass === 'vineet' ||
-      cleanPass === 'password123' ||
-      cleanPass === 'himalayan-ai-2026'
-    ) {
-      return persistAccount(REGISTERED_USERS.vineet.account);
+  try {
+    const res = await fetch('/v1/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        identifier: cleanId,
+        password: cleanPass
+      })
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const u = data.user;
+      const account: UserAccount = {
+        id: u._id || u.user_id || u.id || `usr-${u.role || 'user'}-${u.username}`,
+        username: u.username,
+        name: u.name,
+        email: u.email,
+        role: (u.role as UserRole) || 'explorer',
+        roleTitle: u.role_title || u.roleTitle || u.role,
+        department: u.department || '',
+        avatar: u.avatar_initials || u.avatar || u.username.slice(0, 2).toUpperCase(),
+        color: u.avatar_color || u.color || 'blue',
+        avatarColor: u.avatar_color || u.color || 'blue',
+        zoneAccess: u.zone_access || (u.role === 'admin' ? ['Zone A', 'Zone B', 'Zone C', 'Zone D'] : ['Zone A', 'Zone B']),
+        allowedRoutes: u.allowed_routes || ROLE_ROUTES[(u.role as UserRole) || 'explorer'] || [],
+        homeRoute: u.home_route || (u.role === 'admin' ? 'dashboard' : 'playground'),
+        bio: u.bio || '',
+      };
+      return persistAccount(account, data.access_token);
     }
+  } catch (err) {
+    console.error('Remote authentication error:', err);
   }
 
-  // 2. Check Explorer: explorer / explore (password: explore or explorer)
-  if (
-    cleanId === 'explorer' ||
-    cleanId === 'explore' ||
-    cleanId === 'guest' ||
-    cleanId === 'explorer@kafal.org' ||
-    cleanId === 'explorer@kafal.ai'
-  ) {
-    if (
-      cleanPass === 'explore' ||
-      cleanPass === 'explorer' ||
-      cleanPass === 'password123' ||
-      cleanPass === 'himalayan-ai-2026'
-    ) {
-      return persistAccount(REGISTERED_USERS.explorer.account);
-    }
-  }
-
-  // 3. Check Contributor fallback: priya (password: priya / password123)
-  if (
-    cleanId === 'priya' ||
-    cleanId === 'priya.explorer@gmail.com' ||
-    cleanId === 'priya.rawat@kafal.org'
-  ) {
-    if (
-      cleanPass === 'priya' ||
-      cleanPass === 'explore' ||
-      cleanPass === 'explorer' ||
-      cleanPass === 'password123' ||
-      cleanPass === 'himalayan-ai-2026'
-    ) {
-      return persistAccount(REGISTERED_USERS.priya.account);
-    }
-  }
-
-  // 3. Fallback matching against registered accounts (e.g. anita for test suites)
-  const found = Object.values(REGISTERED_USERS).find(({ account, passwordHash }) => {
-    const matchesId =
-      account.username.toLowerCase() === cleanId ||
-      account.email.toLowerCase() === cleanId ||
-      (account.username === 'anita' && (cleanId === 'anita.sharma@garhwali-review.org' || cleanId === 'anita.sharma@kafal.ai'));
-    const matchesPass =
-      passwordHash === cleanPass ||
-      cleanPass === 'himalayan-ai-2026' ||
-      cleanPass === 'password123';
-    return matchesId && matchesPass;
-  });
-
-  if (!found) return null;
-  return persistAccount(found.account);
+  return null;
 }
 
 /**
- * Retrieves the currently active user account, or defaults to Admin.
+ * Retrieves the currently active user account, or defaults to Explorer.
  */
 export function getCurrentUser(): UserAccount {
   return getSessionAccount() || REGISTERED_USERS.explorer.account;
 }
 
-/**
- * Checks if a given route is permitted for the specified user role.
- */
-export const ROLE_ROUTES: Record<UserRole, Route[]> = {
-  admin: Object.keys(ROUTE_ZONES) as Route[],
-  reviewer: ['portal', 'about', 'contact', 'manifesto', 'research', 'login',
-    'queue', 'annotate', 'review', 'blind', 'adjudication', 'explorer', 'lexicon',
-    'morphology', 'grammar', 'copilot', 'preferences', 'workflow', 'workspaces'],
-  explorer: ['portal', 'about', 'contact', 'manifesto', 'research', 'login',
-    'playground', 'voice', 'vision', 'preferences', 'workflow', 'workspaces']
-};
-
 export function getSessionAccount(): UserAccount | null {
   try {
     if (sessionStorage.getItem(STORAGE_KEY_AUTH) !== 'authenticated') return null;
     const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY_USER) || 'null');
-    return Object.values(REGISTERED_USERS).find(({ account }) => account.id === saved?.id)?.account ?? null;
+    return saved as UserAccount;
   } catch { return null; }
 }
 
@@ -342,15 +283,16 @@ export function checkRouteAccess(route: Route, role: UserRole): {
   minRole: UserRole;
 } {
   const routeMeta = ROUTE_ZONES[route] || { zone: 'Zone B', zoneName: 'Contributor Studio', minRole: 'explorer' };
-
   const allowed = role === 'admin' || (ROLE_ROUTES[role]?.includes(route) ?? false);
   return { allowed, requiredZone: routeMeta.zone, zoneName: routeMeta.zoneName, minRole: routeMeta.minRole };
 }
 
 /**
- * Clears authentication session.
+ * Clears authentication session and bearer token.
  */
 export function logoutUser(): void {
+  void fetch('/v1/auth/logout', { method: 'POST' }).catch(() => {});
+  window.sessionStorage.removeItem(STORAGE_KEY_TOKEN);
   window.sessionStorage.removeItem('kafal-active-reviewer');
   window.sessionStorage.removeItem(STORAGE_KEY_AUTH);
   window.sessionStorage.removeItem(STORAGE_KEY_USER);

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 from typing import Optional
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 from ...repository.data_repo import data_repo
 
 router = APIRouter(prefix="/v1", tags=["Data & Linguistics Hub"])
@@ -126,9 +126,12 @@ def get_challenge_pool(
     )
 
 
+from ..auth import get_current_user
+
+
 @router.get("/platform/users")
-def get_users():
-    """Retrieve active platform users and roles from garhwali_mt_platform."""
+def get_users(_user: dict = Depends(get_current_user)):
+    """Retrieve active platform users and roles from garhwali_mt_platform (requires authentication)."""
     return data_repo.get_platform_users()
 
 

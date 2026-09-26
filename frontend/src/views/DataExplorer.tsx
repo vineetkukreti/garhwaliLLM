@@ -7,8 +7,9 @@ import { Tag } from '../components/common/Tag';
 import { Drawer } from '../components/common/Drawer';
 import { Pagination } from '../components/common/Pagination';
 import { SAMPLE_CORPUS } from '../data/sampleCorpus';
-import { UniversalCorpusItem, RecordType, DatasetSplit } from '../types';
+import { UniversalCorpusItem, RecordType, DatasetSplit, UserRole } from '../types';
 import { fetchCorpusRecords } from '../services/api';
+import { getCurrentUser } from '../auth/authService';
 
 const CANONICAL_RECORDS: UniversalCorpusItem[] = [
   {
@@ -103,7 +104,15 @@ const CANONICAL_RECORDS: UniversalCorpusItem[] = [
   }
 ];
 
-export const DataExplorer: React.FC = () => {
+interface DataExplorerProps {
+  userRole?: UserRole;
+}
+
+export const DataExplorer: React.FC<DataExplorerProps> = ({ userRole }) => {
+  const activeRole = userRole || getCurrentUser().role;
+  const isAdmin = activeRole === 'admin';
+  const [downloadNotice, setDownloadNotice] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
+
   const [corpusData, setCorpusData] = useState<UniversalCorpusItem[]>(CANONICAL_RECORDS);
   const [searchTerm, setSearchTerm] = useState('');
   const [splitFilter, setSplitFilter] = useState<string>('all');
@@ -138,50 +147,30 @@ export const DataExplorer: React.FC = () => {
   useEffect(() => {
     fetchCorpusRecords({
       split: splitFilter !== 'all' ? splitFilter : undefined,
-      dialect: dialectFilter !== 'all' ? dialectFilter : undefined,
-      search: searchTerm.trim() || undefined,
+      dialect: dialectFilter !== 'all' ? dialectFilter.toLowerCase() : undefined,
+      search: searchTerm || undefined,
       page,
       pageSize
     }).then((res) => {
       if (res && res.records && res.records.length > 0) {
-        setTotalCount(res.total);
-        const mapped: UniversalCorpusItem[] = res.records.map((r: any) => ({
-          id: r.pair_id || r._id,
-          type: 'sentence_pair' as RecordType,
-          split: (r.split || 'train') as DatasetSplit,
-          sourceText: r.source || r.source_text_raw || '',
-          targetText: r.target || r.target_text_raw || '',
-          glossEnglish: r.gloss_en || r.domain || '',
-          status: (r.quality_status === 'reviewed' ? 'reviewed' : r.quality_status === 'gold' ? 'gold' : 'candidate') as any,
-          dialect: r.dialect || 'srinagariya',
-          sourceId: r.source_id || r.source_document_id || 'corpus',
-          provenance: r.provenance || 'v4_gold',
-          tags: r.tags || [r.domain || 'general'],
-          createdAt: r.created_at || new Date().toISOString(),
-          rawJson: {
-            chrF: r.chrf || 91.5,
-            auditState: r.audit_state || 'Verified',
-            version: r.version || 'v4_gold'
-          }
-        }));
-        setCorpusData([...CANONICAL_RECORDS, ...mapped]);
+        setCorpusData(res.records);
+        if (res.total) setTotalCount(res.total);
       }
     }).catch(() => {});
-  }, [page, pageSize, splitFilter, dialectFilter, searchTerm]);
+  }, [splitFilter, dialectFilter, versionFilter, searchTerm, page, pageSize]);
 
   const filteredRecords = useMemo(() => {
-    return corpusData.filter((item) => {
-      if (splitFilter !== 'all' && item.split !== splitFilter) return false;
-      if (dialectFilter !== 'all' && item.dialect.toLowerCase() !== dialectFilter.toLowerCase()) return false;
-      if (versionFilter !== 'all' && item.provenance !== versionFilter) return false;
-      if (leakageOnly && item.rawJson?.auditState !== 'Flagged Leak' && !item.tags.includes('leakage_flag')) return false;
-
-      if (searchTerm.trim()) {
+    return corpusData.filter((r) => {
+      if (splitFilter !== 'all' && r.split !== splitFilter) return false;
+      if (dialectFilter !== 'all' && r.dialect.toLowerCase() !== dialectFilter.toLowerCase()) return false;
+      if (versionFilter !== 'all' && r.provenance !== versionFilter) return false;
+      if (leakageOnly && !r.tags.includes('leakage_flag')) return false;
+      if (searchTerm) {
         const q = searchTerm.toLowerCase();
         return (
-          item.id.toLowerCase().includes(q) ||
-          item.sourceText.toLowerCase().includes(q) ||
-          item.targetText.toLowerCase().includes(q)
+          r.sourceText.toLowerCase().includes(q) ||
+          r.targetText.toLowerCase().includes(q) ||
+          r.id.toLowerCase().includes(q)
         );
       }
       return true;
@@ -189,6 +178,15 @@ export const DataExplorer: React.FC = () => {
   }, [corpusData, splitFilter, dialectFilter, versionFilter, leakageOnly, searchTerm]);
 
   const handleExportJSONL = () => {
+    if (!isAdmin) {
+      setDownloadNotice({
+        type: 'error',
+        text: 'Access Denied: Only administrators are authorized to export or download corpus datasets.'
+      });
+      setTimeout(() => setDownloadNotice(null), 5000);
+      return;
+    }
+
     const jsonlContent = filteredRecords
       .map((r) =>
         JSON.stringify({
@@ -213,6 +211,12 @@ export const DataExplorer: React.FC = () => {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+
+    setDownloadNotice({
+      type: 'success',
+      text: `✓ Exported ${filteredRecords.length} records to JSONL file.`
+    });
+    setTimeout(() => setDownloadNotice(null), 4000);
   };
 
   const handleSaveNewRecord = () => {
@@ -263,6 +267,26 @@ export const DataExplorer: React.FC = () => {
           ✓ Record escalated to Adjudication Desk for dispute resolution.
         </div>
       )}
+      {downloadNotice && (
+        <div
+          role="alert"
+          style={{
+            padding: '10px 16px',
+            background: downloadNotice.type === 'error' ? 'var(--red, #dc2626)' : 'var(--forest, #166534)',
+            color: '#fff',
+            borderRadius: '8px',
+            marginBottom: '16px',
+            fontSize: '13px',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}
+        >
+          <span>{downloadNotice.type === 'error' ? '⛔' : '✓'}</span>
+          <span>{downloadNotice.text}</span>
+        </div>
+      )}
 
       {/* Screen 17 Header */}
       <PageTitle
@@ -280,8 +304,17 @@ export const DataExplorer: React.FC = () => {
             <Button
               variant="secondary"
               onClick={handleExportJSONL}
+              disabled={!isAdmin}
+              title={isAdmin ? "Export filtered corpus as JSONL" : "Admin Only: Downloading corpus data is restricted to administrators"}
+              style={{
+                opacity: isAdmin ? 1 : 0.6,
+                cursor: isAdmin ? 'pointer' : 'not-allowed',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px'
+              }}
             >
-              Export JSONL
+              {isAdmin ? 'Export JSONL' : '🔒 Export JSONL (Admin Only)'}
             </Button>
             <Button
               variant="primary"

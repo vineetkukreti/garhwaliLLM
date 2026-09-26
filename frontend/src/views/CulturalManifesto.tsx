@@ -1,6 +1,7 @@
 import React from 'react';
 import { Route } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
+import kafalBrandLogo from '../assets/kafal_brand_logo.png';
 
 interface Props {
   onNavigate: (route: Route) => void;
@@ -12,9 +13,8 @@ export const CulturalManifesto: React.FC<Props> = ({ onNavigate }) => {
       {/* Public Header */}
       <header className="public-nav">
         <div className="public-nav-left" onClick={() => onNavigate('portal')}>
-          <img src={kafalIcon} alt="कafal AI" className="public-nav-icon" />
-          <div>
-            <div className="public-brand-title">कafal AI</div>
+          <div className="public-brand-wrap">
+            <img src={kafalBrandLogo} alt="कafal AI" className="public-brand-logo-img" />
             <div className="public-brand-sub">Uttarakhand Cultural AI Foundation</div>
           </div>
         </div>

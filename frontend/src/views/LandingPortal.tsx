@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Route } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
+import kafalBrandLogo from '../assets/kafal_brand_logo.png';
 import { LIVE_SPACE_CONFIG } from '../config/space';
 import { translateText, generateTTS } from '../services/api';
 import { audioService } from '../services/audio';
@@ -272,12 +273,11 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
       {/* ============ Sticky Navbar ============ */}
       <header className="lp-nav">
         <div className="lp-nav-inner">
-          <button className="lp-brand" onClick={() => onNavigate('portal')}>
-            <img src={kafalIcon} alt="कafal AI" className="lp-brand-icon" />
-            <span className="lp-brand-text">
-              <span className="lp-brand-name">कafal AI</span>
+          <button className="lp-brand" onClick={() => onNavigate('portal')} title="कafal AI">
+            <div className="lp-brand-wrap">
+              <img src={kafalBrandLogo} alt="कafal AI" className="lp-brand-logo-img" />
               <span className="lp-brand-sub">Himalayan Foundation AI Initiative</span>
-            </span>
+            </div>
           </button>
 
           <nav className="lp-nav-links">
@@ -774,11 +774,10 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
         <div className="lp-footer-grid">
           <div className="lp-footer-brand">
             <div className="lp-brand">
-              <img src={kafalIcon} alt="कafal AI" className="lp-brand-icon" />
-              <span className="lp-brand-text">
-                <span className="lp-brand-name">कafal AI</span>
+              <div className="lp-brand-wrap">
+                <img src={kafalBrandLogo} alt="कafal AI" className="lp-brand-logo-img" />
                 <span className="lp-brand-sub">उत्तराखण्ड सांस्कृतिक संस्थान</span>
-              </span>
+              </div>
             </div>
             <p>
               An open-source non-profit cultural revival sanctuary founded by Vineet Kukreti. Dedicated to the

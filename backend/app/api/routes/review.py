@@ -1,5 +1,5 @@
 from typing import Optional
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from ...models.schemas import DecisionCreate, AdjudicationCreate, QueueClaimRequest
 from ...repository.review_repo import review_repo
 
@@ -18,20 +18,33 @@ def get_consensus_stats(reviewer_id: Optional[str] = Query(None)):
     """Retrieve multi-reviewer consensus metrics, per-reviewer queue progress, and breakdown by asset category."""
     return review_repo.get_consensus_metrics(reviewer_id=reviewer_id)
 
+from ..auth import require_role
+
 @router.post("/review/sync-assets")
-def sync_workspace_assets(limit_per_type: int = Query(150, ge=10, le=500)):
-    """Synchronize representative assets from across all workspace collections into the review queue."""
+def sync_workspace_assets(
+    limit_per_type: int = Query(150, ge=10, le=500),
+    _admin: dict = Depends(require_role(["admin"])),
+):
+    """Synchronize representative assets from across all workspace collections into the review queue (admin-only)."""
     return review_repo.sync_all_workspace_assets(limit_per_type=limit_per_type)
 
 @router.post("/queue/claim")
-def claim_queue_item(req: QueueClaimRequest):
+def claim_queue_item(
+    req: QueueClaimRequest,
+    _user: dict = Depends(require_role(["admin", "reviewer", "explorer"])),
+):
     item = review_repo.claim_next(req.reviewer_id, req.stage)
     if not item:
         raise HTTPException(404, "No items available in queue.")
     return item
 
 @router.post("/items/{item_id}/decision")
-def submit_decision(item_id: str, reviewer_id: str, body: DecisionCreate):
+def submit_decision(
+    item_id: str,
+    reviewer_id: str,
+    body: DecisionCreate,
+    _user: dict = Depends(require_role(["admin", "reviewer"])),
+):
     return review_repo.record_decision(
         item_id=item_id,
         reviewer_id=reviewer_id,
@@ -44,7 +57,12 @@ def submit_decision(item_id: str, reviewer_id: str, body: DecisionCreate):
     )
 
 @router.post("/items/{item_id}/adjudicate")
-def submit_adjudication(item_id: str, adjudicator_id: str, body: AdjudicationCreate):
+def submit_adjudication(
+    item_id: str,
+    adjudicator_id: str,
+    body: AdjudicationCreate,
+    _admin: dict = Depends(require_role(["admin"])),
+):
     return review_repo.record_adjudication(
         item_id=item_id,
         adjudicator_id=adjudicator_id,
