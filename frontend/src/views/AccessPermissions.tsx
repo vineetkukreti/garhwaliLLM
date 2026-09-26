@@ -856,7 +856,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                 ✓ Elevation Request #PRV-8841 Submitted Successfully
               </strong>
               <span>
-                Your request to elevate access to <strong>{requestedRole.toUpperCase()}</strong> has been recorded in the audit log. The Lead Researcher (vineet@kafal.ai) has been notified.
+                Your request to elevate access to <strong>{requestedRole.toUpperCase()}</strong> has been recorded in the audit log. The Lead Researcher (vineetkukreti34@gmail.com) has been notified.
               </span>
             </div>
           ) : (

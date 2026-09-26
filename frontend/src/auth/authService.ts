@@ -92,14 +92,14 @@ export const REGISTERED_USERS: Record<string, { account: UserAccount }> = {
       name: 'Vineet Kukreti',
       email: 'vineet@kafal.org',
       role: 'admin',
-      roleTitle: 'Founder & Lead System Architect',
+      roleTitle: 'Research Engineer & Lead Researcher',
       department: 'Garhwali Neural MT Core & Infrastructure',
       avatar: 'VK',
       color: 'coral',
       zoneAccess: ['Zone A', 'Zone B', 'Zone C', 'Zone D'],
       allowedRoutes: ROLE_ROUTES.admin,
       homeRoute: 'dashboard',
-      bio: 'Lead researcher & creator of Kafal AI Garhwali Neural MT platform. Full administrative and deployment authority.'
+      bio: 'Research Engineer & Lead Researcher building open-source Himalayan language AI models for Devbhoomi Uttarakhand.'
     }
   },
   explorer: {

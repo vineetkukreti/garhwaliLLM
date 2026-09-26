@@ -38,7 +38,7 @@ export const OpenResearch: React.FC<Props> = ({ onNavigate }) => {
           <button className="public-nav-link" onClick={() => onNavigate('portal')}>Home</button>
           <button className="public-nav-link" onClick={() => onNavigate('manifesto')}>Manifesto</button>
           <button className="public-nav-link active" onClick={() => onNavigate('research')}>Open Research</button>
-          <button className="public-nav-link" onClick={() => onNavigate('about')}>About Founder</button>
+          <button className="public-nav-link" onClick={() => onNavigate('about')}>About Researcher</button>
           <button className="public-nav-link" onClick={() => onNavigate('contact')}>Contact</button>
         </nav>
 
@@ -199,7 +199,7 @@ export const OpenResearch: React.FC<Props> = ({ onNavigate }) => {
           <div className="footer-links">
             <button onClick={() => onNavigate('portal')}>Home</button>
             <button onClick={() => onNavigate('manifesto')}>Linguistic Manifesto</button>
-            <button onClick={() => onNavigate('about')}>About Founder</button>
+            <button onClick={() => onNavigate('about')}>About Researcher</button>
             <button onClick={() => onNavigate('contact')}>Contact & Contribute</button>
           </div>
         </div>

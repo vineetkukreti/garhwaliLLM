@@ -24,7 +24,7 @@ export const AboutFounder: React.FC<Props> = ({ onNavigate }) => {
           <button className="public-nav-link" onClick={() => onNavigate('portal')}>Home</button>
           <button className="public-nav-link" onClick={() => onNavigate('manifesto')}>Manifesto</button>
           <button className="public-nav-link" onClick={() => onNavigate('research')}>Open Research</button>
-          <button className="public-nav-link active" onClick={() => onNavigate('about')}>About Founder</button>
+          <button className="public-nav-link active" onClick={() => onNavigate('about')}>About Researcher</button>
           <button className="public-nav-link" onClick={() => onNavigate('contact')}>Contact</button>
         </nav>
 
@@ -38,14 +38,14 @@ export const AboutFounder: React.FC<Props> = ({ onNavigate }) => {
       {/* Main Content */}
       <section className="public-hero-section">
         <div className="public-hero-badge">
-          <span>Founder Profile & Cultural AI Vision</span>
+          <span>Research Engineer · Learning in Public &amp; Building for Uttarakhand</span>
         </div>
 
         <h1 className="public-hero-title">
           Vineet Kukreti
         </h1>
         <p className="public-hero-subtitle">
-          Founder, Lead AI Researcher & Creator of the कafal AI Foundation Model
+          Research Engineer &amp; Lead Researcher · Dedicated to the Languages &amp; Cultural Heritage of Devbhoomi Uttarakhand
         </p>
 
         <div className="about-grid">
@@ -53,43 +53,41 @@ export const AboutFounder: React.FC<Props> = ({ onNavigate }) => {
           <div className="about-story-card">
             <div className="quote-block">
               <p>
-                “I did not build कafal AI as a commercial product. I built it because our grandmothers’ songs,
-                sacred Jagar epics, and childhood mountain proverbs are slipping away with each passing generation.
-                AI must serve culture before commerce.”
+                “I don’t call myself a founder or claim to have everything figured out. Right now, our model isn’t 100% accurate, and giant foundation models exist that can do all kinds of things. People might even ask why bother, or think it’s just a timepass. But to me, what matters is that I am actively doing it — taking whatever knowledge and skills I have learned and applying them where they count: to give back to my state, preserve our mother tongue, and honor our roots. If you care about this too, let’s learn and build it together.”
               </p>
-              <span>— Vineet Kukreti (Founder & Lead Researcher)</span>
+              <span>— Vineet Kukreti (Research Engineer &amp; Lead Researcher)</span>
             </div>
 
-            <h3>The Vision Behind कafal AI</h3>
+            <h3>Why I Am Building कafal AI</h3>
             <p>
-              Growing up in the hills of Pauri Garhwal and studying computer science in Dehradun, Vineet realized that
-              major tech giants consistently neglect mountain languages like Garhwali (gbm), classifying them merely
-              as “dialects of Hindi.” This leads to devastating Hindi copula leakage, morphological erasure, and synthetic translation hallucinations.
+              Growing up with family roots in the hills of Pauri Garhwal and studying computer science in Dehradun, I watched mountain languages like Garhwali (gbm), Kumaoni, and Jaunsari slowly fade from everyday conversations among our generation. Major tech giants routinely neglect our languages, grouping them merely as “dialects of Hindi” and leaving them out of modern AI breakthroughs.
             </p>
             <p>
-              The <strong>कafal AI (काफल AI)</strong> project was born out of a commitment to give Garhwali and Himalayan languages
-              a true native foundation model — built with strict grammatical guardrails, verified regional synsets, and double-blind elder review.
+              I am an engineer learning every day. The current model (v4) still has edge cases and imperfections, but waiting for big corporations to care about our culture is not an option. At least by building open datasets, verifying gold sentence pairs with native speakers, and training dedicated models, we are taking tangible action to safeguard our heritage.
+            </p>
+            <p>
+              Every small contribution counts — whether it is correcting a word, sharing a folk song recording, or improving the tokenization. This is an open initiative for anyone who loves Uttarakhand.
             </p>
 
-            <h3>Academic & Engineering Background</h3>
+            <h3>Academic &amp; Engineering Background</h3>
             <ul className="about-list">
               <li>
-                <strong>BITS Pilani WILP MTech</strong> — Work Integrated Learning Programme in Artificial Intelligence & Machine Learning.
+                <strong>BITS Pilani WILP MTech</strong> — Work Integrated Learning Programme in Artificial Intelligence &amp; Machine Learning.
               </li>
               <li>
                 <strong>B.Tech in Computer Science</strong> — Graphic Era University, Dehradun (Alumni Network).
               </li>
               <li>
-                <strong>Domain Specialization</strong> — Low-Resource NLP, Subword Tokenization for Morphologically Rich Languages, Audio Acoustic Tuning (Bulbul/Sarvam), and Cultural Preservation.
+                <strong>Focus Areas</strong> — Low-Resource NLP, Subword Tokenization for Morphologically Rich Languages, Speech &amp; Acoustic Tuning, and Open Cultural Data Pipelines.
               </li>
             </ul>
 
             <div className="about-actions">
-              <button className="public-cta-primary" onClick={() => onNavigate('manifesto')}>
-                Read the 7 Linguistic Tenets →
+              <button className="public-cta-primary" onClick={() => onNavigate('contact')}>
+                Collaborate &amp; Build Together 🤝
               </button>
-              <button className="public-cta-secondary" onClick={() => onNavigate('contact')}>
-                Reach Out Directly ✉
+              <button className="public-cta-secondary" onClick={() => onNavigate('playground')}>
+                Test Model in Playground ↗
               </button>
             </div>
           </div>
@@ -113,10 +111,10 @@ export const AboutFounder: React.FC<Props> = ({ onNavigate }) => {
             </div>
 
             <div className="about-contact-box">
-              <h4>Direct Research Inquiries</h4>
-              <p><strong>Email:</strong> <a href="mailto:vineet@kafal.ai">vineet@kafal.ai</a> / <a href="mailto:research@kafal.ai">research@kafal.ai</a></p>
-              <p><strong>Location:</strong> Dehradun & Pauri Garhwal, Uttarakhand</p>
-              <p><strong>Oral Archive Helpline:</strong> oral-archive@kafal.ai</p>
+              <h4>Direct Inquiries &amp; Collaborations</h4>
+              <p><strong>Email:</strong> <a href="mailto:vineetkukreti34@gmail.com">vineetkukreti34@gmail.com</a></p>
+              <p><strong>Location:</strong> Dehradun &amp; Pauri Garhwal, Uttarakhand</p>
+              <p><strong>Open Door:</strong> Always happy to connect with anyone who wants to learn, share feedback, or contribute data for Uttarakhand.</p>
             </div>
           </div>
         </div>
@@ -126,17 +124,18 @@ export const AboutFounder: React.FC<Props> = ({ onNavigate }) => {
       <footer className="public-footer">
         <div className="public-footer-top">
           <div className="footer-brand">
-            <img src={kafalIcon} alt="कafal AI" className="footer-brand-icon" />
+            <img src={kafalBrandLogo} alt="कafal AI" className="footer-brand-logo-img" style={{ height: '32px' }} />
             <div>
-              <strong>कafal AI Foundation</strong>
-              <p>Uttarakhand Cultural AI & Himalayan Languages Initiative</p>
+              <strong>कafal AI Initiative</strong>
+              <p>Uttarakhand Cultural AI &amp; Himalayan Languages Initiative</p>
             </div>
           </div>
           <div className="footer-links">
             <button onClick={() => onNavigate('portal')}>Home</button>
             <button onClick={() => onNavigate('manifesto')}>Linguistic Manifesto</button>
             <button onClick={() => onNavigate('research')}>Open Datasets</button>
-            <button onClick={() => onNavigate('contact')}>Contact & Contribute</button>
+            <button onClick={() => onNavigate('about')}>About Researcher</button>
+            <button onClick={() => onNavigate('contact')}>Contact &amp; Contribute</button>
           </div>
         </div>
         <div className="public-footer-bottom">

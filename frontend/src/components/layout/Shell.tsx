@@ -46,7 +46,7 @@ export const Shell: React.FC<ShellProps> = ({
             <span className="workspace-footer-brand">कafal AI · Himalayan Cultural AI</span>
             <div className="workspace-footer-links">
               <button onClick={() => setRoute('portal')}>Public Portal</button>
-              <button onClick={() => setRoute('about')}>About Founder</button>
+              <button onClick={() => setRoute('about')}>About Researcher</button>
               <button onClick={() => setRoute('manifesto')}>Cultural Manifesto</button>
               <button onClick={() => setRoute('research')}>Open Research</button>
               <button onClick={() => setRoute('contact')}>Contact Us</button>

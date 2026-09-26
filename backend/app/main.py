@@ -9,7 +9,12 @@ from .api.routes import inference, speech as speech_router, annotation, review, 
 from . import speech as speech_module
 from .api import dependencies as deps
 
-is_prod = settings.environment.lower() in ("production", "prod") or os.getenv("ENVIRONMENT", "").lower() in ("production", "prod")
+is_container = bool(
+    os.getenv("CONTAINER_APP_NAME")
+    or os.getenv("KUBERNETES_SERVICE_HOST")
+    or os.getenv("AZURE_CONTAINER_APPS_ENVIRONMENT_ID")
+)
+is_prod = settings.environment.lower() in ("production", "prod") or os.getenv("ENVIRONMENT", "").lower() in ("production", "prod") or is_container
 enable_docs = os.getenv("ENABLE_DOCS", "false").lower() in ("true", "1")
 docs_url = "/docs" if (not is_prod or enable_docs) else None
 redoc_url = "/redoc" if (not is_prod or enable_docs) else None

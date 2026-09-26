@@ -769,7 +769,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                 </>
               ) : (
                 <p style={{ margin: 0, fontSize: '13px', color: 'var(--muted)' }}>
-                  API key issuance is restricted to project administrators. Contact <code>vineet@kafal.ai</code> to request personal developer credentials.
+                  API key issuance is restricted to project administrators. Contact <code>vineetkukreti34@gmail.com</code> to request personal developer credentials.
                 </p>
               )}
 

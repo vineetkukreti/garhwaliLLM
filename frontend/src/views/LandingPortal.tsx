@@ -151,7 +151,7 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; route: Route }[
     heading: 'Public Portals',
     links: [
       { label: 'Public Landing Page (Home)', route: 'portal' },
-      { label: 'About Founder Vineet Kukreti', route: 'about' },
+      { label: 'About Researcher Vineet Kukreti', route: 'about' },
       { label: 'Cultural AI Manifesto & Dialects', route: 'manifesto' },
       { label: 'Contact Us & Collaborations', route: 'contact' },
     ],
@@ -169,7 +169,7 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; route: Route }[
 
 const NAV_LINKS: { label: string; route: Route }[] = [
   { label: 'Vision & Ethos', route: 'manifesto' },
-  { label: 'About Founder', route: 'about' },
+  { label: 'About Researcher', route: 'about' },
   { label: 'Voice & Vision', route: 'voice' },
   { label: 'Open Research', route: 'research' },
   { label: 'Contact Us', route: 'contact' },
@@ -580,7 +580,7 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
               <div className="lp-avatar">VK</div>
               <div>
                 <strong>Vineet Kukreti</strong>
-                <span>Founder &amp; AI Researcher · Uttarakhand Heritage Mission</span>
+                <span>Research Engineer &amp; Lead Researcher · Uttarakhand Heritage Mission</span>
               </div>
             </div>
             <span className="lp-chip ok">Public Cultural Initiative · Non-Commercial</span>
@@ -598,21 +598,13 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
 
           <blockquote className="lp-quote">
             <p>
-              “This is not a product to sell. This is an open cultural movement to revive Uttarakhand&apos;s
-              endangered languages, rich folk traditions, and living heritage before they fade forever.
+              “I don’t call myself a founder or claim to have solved everything. Right now, our model isn’t 100% accurate, and giant foundation models exist that can do all kinds of things. People might even ask why bother, or think it’s just a timepass.
             </p>
             <p>
-              Growing up with family roots deep in the Pauri and Tehri Garhwal hills, I witnessed our native
-              dialects gradually disappear from daily life among the youth. UNESCO lists Garhwali as a
-              vulnerable language. While mainstream tech companies build tools for major global tongues, our
-              mountain languages — and the profound oral history, ritual Jagars, agricultural knowledge, and
-              medicinal wisdom they hold — are left behind in the AI revolution.
+              But to me, what matters is that I am actively doing it — taking whatever knowledge, engineering skills, and time I have, and applying them where they truly count: to give back to my state, revive our mother tongue, and preserve our living culture.
             </p>
             <p>
-              I began by fine-tuning neural translation models on Kaggle dual-T4 GPUs. But machine translation
-              is merely the first stepping stone. The true scope of this initiative is an expansive Multimodal
-              Himalayan AI: Neural Text, Audio &amp; Voice AI, and Computer Vision for ancient manuscripts —
-              together creating a digital homeland where Himalayan culture flourishes for centuries to come.”
+              Growing up with roots in Pauri Garhwal, watching our languages fade among youth broke my heart. I am learning in public every day. If you care about Uttarakhand’s languages and culture, don’t sit on the sidelines — let’s learn and build this together.”
             </p>
           </blockquote>
         </div>
@@ -780,7 +772,7 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
               </div>
             </div>
             <p>
-              An open-source non-profit cultural revival sanctuary founded by Vineet Kukreti. Dedicated to the
+              An open-source non-profit cultural revival initiative led by Research Engineer Vineet Kukreti. Dedicated to the
               digital survival and artistic flourishing of Garhwali, Kumaoni, and Jaunsari.
             </p>
             <p className="lp-footer-fine">
@@ -800,6 +792,7 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
 
           <div className="lp-footer-col">
             <h4>Community &amp; Repositories</h4>
+            <span className="lp-footer-static">Direct Contact: <a href="mailto:vineetkukreti34@gmail.com" style={{ color: 'inherit', textDecoration: 'underline' }}>vineetkukreti34@gmail.com</a></span>
             <span className="lp-footer-static">Elder Audio Drive: oral-archive@kafal.ai</span>
             <span className="lp-footer-static">Hugging Face: @vineetkukreti</span>
             <span className="lp-footer-static">GitHub: @vineetkukreti/garhwaliLLM</span>
