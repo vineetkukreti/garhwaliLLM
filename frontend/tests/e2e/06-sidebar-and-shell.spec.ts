@@ -102,7 +102,7 @@ test.describe('Sidebar & Topbar Shell - Automated Button Click Navigation', () =
     // 1. Assert PUBLIC & HERITAGE is NOT in the sidebar side panel
     await expect(sidebar.getByText('PUBLIC & HERITAGE')).toHaveCount(0);
     await expect(sidebar.getByRole('button', { name: 'Public Portal' })).toHaveCount(0);
-    await expect(sidebar.getByRole('button', { name: 'About Founder' })).toHaveCount(0);
+    await expect(sidebar.getByRole('button', { name: 'About Researcher' })).toHaveCount(0);
     await expect(sidebar.getByRole('button', { name: 'Cultural Manifesto' })).toHaveCount(0);
     await expect(sidebar.getByRole('button', { name: 'Open Research' })).toHaveCount(0);
     await expect(sidebar.getByRole('button', { name: 'Contact Us' })).toHaveCount(0);
@@ -117,6 +117,6 @@ test.describe('Sidebar & Topbar Shell - Automated Button Click Navigation', () =
 
     // 3. Landing page contains Public & Heritage navigation and footer
     await expect(page.locator('.lp-footer')).toBeVisible();
-    await expect(page.locator('.lp-footer').getByRole('button', { name: /About Founder/i })).toBeVisible();
+    await expect(page.locator('.lp-footer').getByRole('button', { name: /About Researcher/i })).toBeVisible();
   });
 });

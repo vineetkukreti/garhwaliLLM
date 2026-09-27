@@ -25,7 +25,7 @@ const RBAC_MATRIX: MatrixRow[] = [
   {
     category: 'Model & Testing',
     feature: 'Interactive Model Playground',
-    description: 'Real-time IndicTrans2 bilingual translation with dialect tuning & Sarvam audio playback.',
+    description: 'Real-time IndicTrans2 bilingual translation with dialect tuning & Kafal Voice Engine audio playback.',
     route: 'playground',
     admin: { status: 'full', label: 'Full Access' },
     reviewer: { status: 'full', label: 'Full Access' },
@@ -148,7 +148,7 @@ const RBAC_MATRIX: MatrixRow[] = [
   {
     category: 'Speech & Tools',
     feature: 'Voice & Song Studio',
-    description: 'Sarvam AI speech synthesis (TTS) and speech-to-text (STT) for mountain folk chants.',
+    description: 'Kafal Speech Engine speech synthesis (TTS) and speech-to-text (STT) for mountain folk chants.',
     route: 'voice',
     admin: { status: 'full', label: 'Full Audio Engine' },
     reviewer: { status: 'full', label: 'Synthesize & Validate' },
@@ -266,7 +266,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
       unlockedCount: '5 of 27 Modules Unlocked (19%)',
       primaryRoute: 'playground' as Route,
       primaryLabel: 'Open Model Playground →',
-      description: 'Public community tier with interactive exploration privileges: test foundation model translations En/Hi ↔ Garhwali, experiment with Sarvam voice synthesis, and inspect cultural preservation manifests.'
+      description: 'Public community tier with interactive exploration privileges: test foundation model translations En/Hi ↔ Garhwali, experiment with Kafal voice synthesis, and inspect cultural preservation manifests.'
     }
   }[activeRole];
 
@@ -660,7 +660,7 @@ export const AccessPermissions: React.FC<AccessPermissionsProps> = ({
                   </div>
                   <strong style={{ fontSize: '15px', display: 'block', marginBottom: '4px' }}>Voice & Song Studio</strong>
                   <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-64748b, #64748B)', lineHeight: '1.5' }}>
-                    Listen to Garhwali folk chants, oral poems, and synthesized speech with Sarvam AI voices.
+                    Listen to Garhwali folk chants, oral poems, and synthesized speech with Kafal Voice Engine voices.
                   </p>
                 </div>
                 <Button variant="secondary" onClick={() => onNavigate('voice')}>Listen & Explore →</Button>

@@ -23,7 +23,7 @@ const ACTION_DATABASE: ActionRow[] = [
   { screen: '01 · Public Landing Page', route: 'portal', control: 'Garhwali · Srinagariya ▾ (dCzcI)', trigger: 'click', target: 'Public · Language options (zHy4W)', contract: 'Client state dropdown', zone: 'Public' },
   { screen: '01 · Public Landing Page', route: 'portal', control: 'Translate (QVkVx)', trigger: 'click', target: 'Public · Inference loading (Hg6TU)', contract: 'POST /v1/translate', zone: 'Public' },
   { screen: '01 · Public Landing Page', route: 'portal', control: 'Explore evaluation reports (V4oDCS)', trigger: 'click', target: '51 · Open Research (ez15rV)', contract: 'GET /v1/benchmarks/reports', zone: 'Public' },
-  { screen: '01 · Public Landing Page', route: 'portal', control: 'Founder & mission (y4Cu5H)', trigger: 'click', target: '48 · About the Founder (cTAu1c)', contract: 'Client navigation', zone: 'Public' },
+  { screen: '01 · Public Landing Page', route: 'portal', control: 'Researcher & mission (y4Cu5H)', trigger: 'click', target: '48 · About the Researcher (cTAu1c)', contract: 'Client navigation', zone: 'Public' },
   { screen: '01 · Public Landing Page', route: 'portal', control: 'Cultural manifesto (vgigl)', trigger: 'click', target: '50 · Cultural AI Manifesto (c7JO3W)', contract: 'Client navigation', zone: 'Public' },
   { screen: '02 · Sign In', route: 'login', control: 'Sign in to workspace (NOC8M)', trigger: 'submit', target: '04 · Workspace & Project Selector (mtESy)', contract: 'POST /api/auth/signin', zone: 'Public' },
   { screen: '03 · Request Access', route: 'login', control: 'Submit request (qH06G)', trigger: 'submit', target: 'Public · Access request receipt (KAQpI)', contract: 'Proposed: access request API', zone: 'Public' },
@@ -36,7 +36,7 @@ const ACTION_DATABASE: ActionRow[] = [
   { screen: '09 · Annotation Studio', route: 'annotate', control: 'Add record manually (kPPJB)', trigger: 'click', target: 'Annotator · Modal · Add Record (H5OPj)', contract: 'Client modal state', zone: 'Contributor' },
   { screen: '09 · Annotation Studio', route: 'annotate', control: 'Guidelines cheat sheet (umJmt)', trigger: 'click', target: '43 · Translation Guidelines (YVCuxn)', contract: 'Client drawer toggle', zone: 'Contributor' },
   { screen: '46 · Himalayan Voice Studio', route: 'voice', control: 'Record New Oral Session (YioWTv)', trigger: 'click', target: 'Voice STT Audio Recording Modal', contract: 'POST /v1/transcribe (16kHz WAV)', zone: 'Contributor' },
-  { screen: '46 · Himalayan Voice Studio', route: 'voice', control: 'Listen Pronunciation (cwIrEn)', trigger: 'click', target: 'Shared · Audio playback', contract: 'POST /v1/tts (Sarvam AI)', zone: 'Contributor' },
+  { screen: '46 · Himalayan Voice Studio', route: 'voice', control: 'Listen Pronunciation (cwIrEn)', trigger: 'click', target: 'Shared · Audio playback', contract: 'POST /v1/tts (Kafal Voice Engine)', zone: 'Contributor' },
   { screen: '47 · Vision & OCR Lab', route: 'vision', control: 'Upload Manuscript Scan (iv64IB)', trigger: 'click', target: 'Import Upload dialog', contract: 'Browser file picker / POST /api/imports', zone: 'Contributor' },
 
   // Review
@@ -55,7 +55,7 @@ const ACTION_DATABASE: ActionRow[] = [
   // Admin
   { screen: '06 · Import Data Wizard', route: 'import', control: 'Import valid rows → (pab0i)', trigger: 'click', target: '07 · Import Progress & Summary (zgwSO)', contract: 'POST /api/imports', zone: 'Admin' },
   { screen: '22 · Quality Drill-Down', route: 'analytics', control: 'Create cleanup batch (hx2Kf)', trigger: 'click', target: 'Shared · Confirm action (HawYg)', contract: 'POST /api/cleanup-batches', zone: 'Admin' },
-  { screen: '23 · Model Playground', route: 'playground', control: 'Speak / Listen audio (DZwKY)', trigger: 'click', target: 'Shared · Audio playback', contract: 'POST /v1/tts (Sarvam AI)', zone: 'Admin' },
+  { screen: '23 · Model Playground', route: 'playground', control: 'Speak / Listen audio (DZwKY)', trigger: 'click', target: 'Shared · Audio playback', contract: 'POST /v1/tts (Kafal Voice Engine)', zone: 'Admin' },
   { screen: '25 · Compare Checkpoints', route: 'benchmark', control: 'Trigger Evaluation Run (q37CR)', trigger: 'click', target: 'Shared · Loading (a5mn1)', contract: 'POST /v1/benchmark/run', zone: 'Admin' },
   { screen: '25 · Compare Checkpoints', route: 'benchmark', control: 'Download Report (Lj4o9)', trigger: 'click', target: 'Shared · Artifact download (AzYPa)', contract: 'LaTeX / Markdown export', zone: 'Admin' },
   { screen: '28 · Quality Gates & Release', route: 'release', control: 'Request gate exception (qhUKv)', trigger: 'click', target: 'Admin · Modal · Gate Override (NxcBe)', contract: 'Client authorization modal', zone: 'Admin' },

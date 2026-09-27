@@ -40,7 +40,7 @@ const DEFAULT_PREFS: UserPreferences = {
 
 const SHORTCUTS = [
   { key: 'Ctrl + Enter', label: 'Approve & Advance', desc: 'Saves your decision; independent review and release gates still apply.' },
-  { key: 'Ctrl + Space', label: 'Play Synthetic TTS Audio', desc: 'Synthesizes Garhwali audio via Sarvam bulbul:v3.' },
+  { key: 'Ctrl + Space', label: 'Play Synthetic TTS Audio', desc: 'Synthesizes Garhwali audio via Kafal Voice Engine.' },
   { key: 'Ctrl + Shift + A', label: 'Flag for Adjudication Desk', desc: 'Routes contested translation to senior linguist.' },
   { key: 'Ctrl + R', label: 'Reject Sentence', desc: 'Opens revision feedback modal with reason tags.' },
   { key: 'Ctrl + L', label: "Insert Retroflex 'ळ' (U+0933)", desc: 'Enforces Chatak 1959 intervocalic orthography.' },
@@ -97,7 +97,7 @@ export const AnnotatorPreferences: React.FC<AnnotatorPreferencesProps> = ({ onNa
       <PageTitle
         eyebrow="USER PREFERENCES & PRODUCTIVITY / 42 · ANNOTATOR PREFERENCES & SHORTCUTS"
         title="Annotator Preferences & Keyboard Shortcuts"
-        subtitle="Personalize your translation workspace, dialect defaults, Sarvam AI audio playback, and speed-mode keyboard controls."
+        subtitle="Personalize your translation workspace, dialect defaults, Kafal Voice Engine audio playback, and speed-mode keyboard controls."
         action={
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <Button variant="secondary" onClick={() => setShowResetModal(true)}>
@@ -213,8 +213,8 @@ export const AnnotatorPreferences: React.FC<AnnotatorPreferencesProps> = ({ onNa
           </div>
         </Section>
 
-        {/* Sarvam AI Speech & Daily Targets */}
-        <Section title="Sarvam AI Speech & Daily Target">
+        {/* Kafal Speech Engine & Daily Targets */}
+        <Section title="Kafal Speech Engine & Daily Target">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>

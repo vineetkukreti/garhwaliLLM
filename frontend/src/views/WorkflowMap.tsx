@@ -327,7 +327,7 @@ export const WorkflowMap: React.FC<WorkflowMapProps> = ({ onNavigate }) => {
               <button onClick={() => onNavigate('portal')} className="btn btn-secondary" style={{ fontSize: '12px' }}>01 · Public Landing</button>
               <button onClick={() => onNavigate('manifesto')} className="btn btn-secondary" style={{ fontSize: '12px' }}>50 · Cultural Manifesto</button>
               <button onClick={() => onNavigate('research')} className="btn btn-secondary" style={{ fontSize: '12px' }}>51 · Open Research</button>
-              <button onClick={() => onNavigate('about')} className="btn btn-secondary" style={{ fontSize: '12px' }}>48 · About Founder</button>
+              <button onClick={() => onNavigate('about')} className="btn btn-secondary" style={{ fontSize: '12px' }}>48 · About Researcher</button>
             </div>
           </div>
 

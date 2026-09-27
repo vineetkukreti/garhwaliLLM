@@ -122,7 +122,7 @@ export const VoiceStudio: React.FC = () => {
       if (recordTimerRef.current) clearInterval(recordTimerRef.current);
       try {
         const audioBlob = await recorderService.stopRecording();
-        showToast('POST /v1/transcribe · Audio captured; transcribing via Sarvam saaras:v3...');
+        showToast('POST /v1/transcribe · Audio captured; transcribing via Kafal Speech Engine...');
         const text = await transcribeAudio(audioBlob, 'hi-IN');
         if (text) {
           setAudioTranscript(text);
@@ -245,7 +245,7 @@ export const VoiceStudio: React.FC = () => {
 
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <span style={{ background: 'var(--mint)', color: 'var(--forest)', fontSize: 11, fontWeight: 600, padding: '6px 12px', borderRadius: 99 }}>
-            ● Sarvam saaras:v3 & bulbul:v3 Active
+            ● Kafal Speech Engine Active
           </span>
 
           <Button
@@ -306,7 +306,7 @@ export const VoiceStudio: React.FC = () => {
 
         <div style={{ background: 'var(--panel)', border: '1px solid var(--line)', borderRadius: 10, padding: 14 }}>
           <div style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', marginBottom: 4 }}>
-            SARVAM STT ACCURACY
+            VOICE ENGINE ACCURACY
           </div>
           <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--forest)' }}>91.4% Word Acc</div>
           <div className="devanagari" style={{ fontSize: 11, color: 'var(--forest)', marginTop: 2 }}>
@@ -495,7 +495,7 @@ export const VoiceStudio: React.FC = () => {
               </button>
               <div>
                 <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink)' }}>
-                  Vocal Synth: Sarvam Bulbul v3 + Mountain Inflection
+                  Vocal Synth: Kafal Voice Engine + Mountain Inflection
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--forest)' }}>
                   Instrumental: Authentic Dhol, Damau & Hurka backing track enabled

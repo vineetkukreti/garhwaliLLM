@@ -13,7 +13,7 @@ type Probe = { name: string; path: string; state: 'checking' | 'up' | 'down'; de
 
 const ENDPOINTS: { name: string; path: string }[] = [
   { name: 'Inference API', path: '/health' },
-  { name: 'Speech (Sarvam STT/TTS)', path: '/v1/speech/status' },
+  { name: 'Speech (Kafal Speech Engine)', path: '/v1/speech/status' },
   { name: 'Annotation service', path: '/config' },
   { name: 'Review & adjudication', path: '/v1/dashboard' }
 ];
@@ -32,11 +32,11 @@ const PERSONAS: Record<UserRole, UserProfile> = {
     nativeDialect: 'Srinagariya (Literary Standard)',
     dialectFluency: 'native',
     affiliation: 'BITS Pilani WILP MTech · Graphic Era University Alum',
-    bio: 'Founder and lead AI researcher building the open-source Devanagari foundation model for Garhwali and Himalayan oral heritage.',
+    bio: 'AI/ML Engineer researching and building the open-source Devanagari foundation model for Garhwali and Himalayan oral heritage.',
     initials: 'VK',
     avatarColor: 'coral',
     isPublicProfile: true,
-    specializations: ['Subword Tokenization', 'Copula Guardrails', 'Sarvam Acoustic Tuning', 'Chatak 1959 Standards']
+    specializations: ['Subword Tokenization', 'Copula Guardrails', 'Himalayan Acoustic Tuning', 'Chatak 1959 Standards']
   },
   reviewer: {
     name: 'Anita Sharma',
@@ -85,7 +85,7 @@ const SHORTCUTS = [
   { key: 'R', action: 'Reject candidate', desc: 'Marks as unusable with Hindi leakage / hallucination' },
   { key: 'S', action: 'Skip record', desc: 'Bypasses record to next in queue' },
   { key: 'J / K', action: 'Next / previous candidate', desc: 'Navigate between records in current batch' },
-  { key: 'Space', action: 'Play pronunciation audio', desc: 'Synthesize Himalayan voice with Sarvam Bulbul' },
+  { key: 'Space', action: 'Play pronunciation audio', desc: 'Synthesize Himalayan voice with Kafal Voice Engine' },
   { key: '?', action: 'Toggle keyboard shortcuts', desc: 'Display on-screen quick reference' }
 ];
 
@@ -128,7 +128,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
 
   // AI Endpoint state
   const [indictransUrl, setIndictransUrl] = useState('http://127.0.0.1:8000');
-  const [sarvamApiKey, setSarvamApiKey] = useState('sk_sarvam_9a82f3c7b1e45901');
+  const [sarvamApiKey, setSarvamApiKey] = useState('sk_kafal_9a82f3c7b1e45901');
   const [hfToken, setHfToken] = useState('hf_27d89ab10c4f83e5');
   const [webhookUrl, setWebhookUrl] = useState('https://hooks.slack.com/services/T00/B00/XXXX');
   const [pingStatus, setPingStatus] = useState<string | null>(null);
@@ -479,7 +479,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                       'Subword Tokenization',
                       'Copula Guardrails',
                       'Chatak 1959 Standards',
-                      'Sarvam Acoustic Tuning',
+                      'Himalayan Acoustic Tuning',
                       'Oral Jagars & Folk Songs',
                       'Devanagari OCR',
                       'Folk Metrical Concord',
@@ -550,7 +550,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                   />
                   <div>
                     <strong>Auto-play Pronunciation Audio</strong>
-                    <span>Automatically play Sarvam Bulbul mountain voice when a candidate sentence loads.</span>
+                    <span>Automatically play Kafal Voice Engine mountain voice when a candidate sentence loads.</span>
                   </div>
                 </label>
 
@@ -594,7 +594,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
               <div style={{ marginTop: '20px', borderTop: '1px solid var(--c-eef3ef, #eef3ef)', paddingTop: '16px' }}>
                 <div className="form-grid-2col">
                   <div className="field-item">
-                    <label>Sarvam Speech Voice Preset</label>
+                    <label>Kafal Speech Voice Preset</label>
                     <select
                       value={prefs.ttsVoice}
                       onChange={(e) => setPrefs({ ...prefs, ttsVoice: e.target.value as ReviewerPreferences['ttsVoice'] })}
@@ -838,17 +838,17 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                   </div>
                 </div>
 
-                {/* Sarvam Bulbul */}
+                {/* Kafal Voice Engine */}
                 <div className="integration-card">
                   <div className="integration-head">
                     <div>
-                      <strong>Sarvam AI (Bulbul v3 & Saaras STT)</strong>
+                      <strong>Kafal Speech Engine (Voice & Transcription)</strong>
                       <span className="field-hint" style={{ display: 'block' }}>Himalayan speech synthesis & acoustic recognition</span>
                     </div>
                     <Badge tone="green">Online</Badge>
                   </div>
                   <div className="field-item">
-                    <label>Sarvam API Key (Masked)</label>
+                    <label>Kafal Speech API Key (Masked)</label>
                     <input
                       type="password"
                       value={sarvamApiKey}
@@ -1093,7 +1093,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
                 <div><span>Model Checkpoint</span><strong>v4.0-production (IndicTrans2)</strong></div>
                 <div><span>Model BLEU Score</span><strong>28.4 BLEU · 54.2 chrF++</strong></div>
                 <div><span>Serving Device</span><strong>{status?.device || 'CUDA GPU (6GB VRAM)'}</strong></div>
-                <div><span>Sarvam Speech Status</span><strong>{status?.sarvam_configured ? 'Configured (Bulbul v3)' : 'Ready'}</strong></div>
+                <div><span>Kafal Speech Status</span><strong>{status?.sarvam_configured ? 'Configured (Voice Engine)' : 'Ready'}</strong></div>
                 <div><span>Vocabulary Size</span><strong>64,000 subwords</strong></div>
                 <div><span>Contamination Split</span><strong>MD5 isolation (0.00% train/test leakage)</strong></div>
               </div>
@@ -1157,7 +1157,7 @@ export const SystemSettings: React.FC<SystemSettingsProps> = ({
             <div className="explorer-card" onClick={() => onNavigate && onNavigate('portal')}>
               <span className="explorer-icon">◎</span>
               <h4>Public Landing Portal</h4>
-              <p>Explore the cultural initiative, model milestones (v1 to v5), founder vision, and generative folk verses.</p>
+              <p>Explore the cultural initiative, model milestones (v1 to v5), researcher vision, and generative folk verses.</p>
               <Button variant="ghost">Visit Portal →</Button>
             </div>
 

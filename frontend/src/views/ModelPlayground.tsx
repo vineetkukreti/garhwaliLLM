@@ -146,7 +146,7 @@ export const ModelPlayground: React.FC = () => {
   const handlePlayTTS = async () => {
     if (!translationResult?.translation) return;
     setIsPlayingAudio(true);
-    setTtsStatus('Synthesizing speech via Sarvam…');
+    setTtsStatus('Synthesizing speech via Kafal Voice Engine…');
     try {
       const data = await generateTTS(translationResult.translation, tgtLang, 'shubh');
       if (data.audio_base64) {

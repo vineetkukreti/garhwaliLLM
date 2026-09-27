@@ -161,7 +161,7 @@ export const CopilotDesk: React.FC<{ onNavigate?: (route: any) => void }> = ({ o
   };
 
   const handleListenTTS = async () => {
-    setActionFeedback('🔊 Synthesizing pronunciation with Sarvam speech model…');
+    setActionFeedback('🔊 Synthesizing pronunciation with Kafal Voice Engine…');
     try {
       const data = await generateTTS('वै तैं या पुराणी काथ पर कभै बिस्वास नी छौ।', 'gbm', 'shubh');
       if (data.audio_base64) {

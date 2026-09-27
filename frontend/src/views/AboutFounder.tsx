@@ -3,6 +3,8 @@ import { Route } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
 import kafalLogo from '../assets/kafal_ai_logo.jpg';
 import kafalBrandLogo from '../assets/kafal_brand_logo.png';
+import { PublicNav } from '../components/layout/PublicNav';
+import { RESEARCHER_PROFILES, RESEARCHER_EMAIL } from '../constants/researcherProfiles';
 
 interface Props {
   onNavigate: (route: Route) => void;
@@ -12,40 +14,19 @@ export const AboutFounder: React.FC<Props> = ({ onNavigate }) => {
   return (
     <div className="public-page-container">
       {/* Public Header */}
-      <header className="public-nav">
-        <div className="public-nav-left" onClick={() => onNavigate('portal')}>
-          <div className="public-brand-wrap">
-            <img src={kafalBrandLogo} alt="कafal AI" className="public-brand-logo-img" />
-            <div className="public-brand-sub">Uttarakhand Cultural AI Foundation</div>
-          </div>
-        </div>
-
-        <nav className="public-nav-links">
-          <button className="public-nav-link" onClick={() => onNavigate('portal')}>Home</button>
-          <button className="public-nav-link" onClick={() => onNavigate('manifesto')}>Manifesto</button>
-          <button className="public-nav-link" onClick={() => onNavigate('research')}>Open Research</button>
-          <button className="public-nav-link active" onClick={() => onNavigate('about')}>About Researcher</button>
-          <button className="public-nav-link" onClick={() => onNavigate('contact')}>Contact</button>
-        </nav>
-
-        <div className="public-nav-right">
-          <button className="public-cta-primary" onClick={() => onNavigate('playground')}>
-            Launch Playground
-          </button>
-        </div>
-      </header>
+      <PublicNav current="about" onNavigate={onNavigate} />
 
       {/* Main Content */}
       <section className="public-hero-section">
         <div className="public-hero-badge">
-          <span>Research Engineer · Learning in Public &amp; Building for Uttarakhand</span>
+          <span>Vineet Kukreti &lt;AI/ML Engineer&gt; · Building for Uttarakhand</span>
         </div>
 
         <h1 className="public-hero-title">
           Vineet Kukreti
         </h1>
         <p className="public-hero-subtitle">
-          Research Engineer &amp; Lead Researcher · Dedicated to the Languages &amp; Cultural Heritage of Devbhoomi Uttarakhand
+          AI/ML Engineer · Researching Garhwali &amp; Himalayan Languages · Devbhoomi Uttarakhand
         </p>
 
         <div className="about-grid">
@@ -53,9 +34,9 @@ export const AboutFounder: React.FC<Props> = ({ onNavigate }) => {
           <div className="about-story-card">
             <div className="quote-block">
               <p>
-                “I don’t call myself a founder or claim to have everything figured out. Right now, our model isn’t 100% accurate, and giant foundation models exist that can do all kinds of things. People might even ask why bother, or think it’s just a timepass. But to me, what matters is that I am actively doing it — taking whatever knowledge and skills I have learned and applying them where they count: to give back to my state, preserve our mother tongue, and honor our roots. If you care about this too, let’s learn and build it together.”
+                “I don’t claim to have everything figured out. Right now, our model isn’t 100% accurate, and giant foundation models exist that can do all kinds of things. People might even ask why bother, or think it’s just a timepass. But to me, what matters is that I am actively doing it — taking whatever knowledge and skills I have learned and applying them where they count: to give back to my state, preserve our mother tongue, and honor our roots. If you care about this too, let’s learn and build it together.”
               </p>
-              <span>— Vineet Kukreti (Research Engineer &amp; Lead Researcher)</span>
+              <span>— Vineet Kukreti &lt;AI/ML Engineer&gt;</span>
             </div>
 
             <h3>Why I Am Building कafal AI</h3>
@@ -111,10 +92,30 @@ export const AboutFounder: React.FC<Props> = ({ onNavigate }) => {
             </div>
 
             <div className="about-contact-box">
-              <h4>Direct Inquiries &amp; Collaborations</h4>
-              <p><strong>Email:</strong> <a href="mailto:vineetkukreti34@gmail.com">vineetkukreti34@gmail.com</a></p>
-              <p><strong>Location:</strong> Dehradun &amp; Pauri Garhwal, Uttarakhand</p>
-              <p><strong>Open Door:</strong> Always happy to connect with anyone who wants to learn, share feedback, or contribute data for Uttarakhand.</p>
+              <h4>Research Profiles &amp; Connect</h4>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: '12px 0' }}>
+                {RESEARCHER_PROFILES.map((profile) => (
+                  <a
+                    key={profile.label}
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'var(--forest)', fontWeight: 600, textDecoration: 'none', fontSize: '13px' }}
+                  >
+                    <span style={{ fontSize: '16px' }}>{profile.icon}</span> <span>{profile.label}: {profile.handle}</span> <span style={{ opacity: 0.7 }}>↗</span>
+                  </a>
+                ))}
+                <a
+                  href={`mailto:${RESEARCHER_EMAIL}`}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'var(--forest)', fontWeight: 600, textDecoration: 'none', fontSize: '13px' }}
+                >
+                  <span style={{ fontSize: '16px' }}>✉</span> <span>Email: {RESEARCHER_EMAIL}</span>
+                </a>
+              </div>
+              <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid var(--line)', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>
+                <p style={{ margin: '0 0 4px 0' }}><strong>Location:</strong> Dehradun &amp; Pauri Garhwal, Uttarakhand</p>
+                <p style={{ margin: 0 }}><strong>Open Invitation:</strong> Happy to connect, exchange knowledge, or collaborate with anyone who wants to contribute.</p>
+              </div>
             </div>
           </div>
         </div>

@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Route } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
 import kafalBrandLogo from '../assets/kafal_brand_logo.png';
-import { LIVE_SPACE_CONFIG } from '../config/space';
 import { translateText, generateTTS } from '../services/api';
 import { audioService } from '../services/audio';
+import { PUBLIC_NAV_LINKS } from '../components/layout/PublicNav';
+import { RESEARCHER_PROFILES, RESEARCHER_EMAIL } from '../constants/researcherProfiles';
 
 interface PublicPageProps {
   onNavigate: (route: Route) => void;
@@ -13,7 +14,7 @@ interface PublicPageProps {
 const HERO_STATS = [
   { value: 'IndicTrans2-Garhwali v4', label: 'Live production checkpoint' },
   { value: '28.4 BLEU · 54.2 chrF++', label: 'Held-out test set' },
-  { value: 'Sarvam Bulbul v3', label: 'Himalayan speech synthesis' },
+  { value: 'Kafal Voice Engine', label: 'Himalayan speech synthesis' },
   { value: '14,820', label: 'Curated gold pairs' },
 ];
 
@@ -35,7 +36,7 @@ const SCOPE_PILLARS = [
   {
     n: '2',
     title: 'Himalayan Voice & Song AI',
-    body: "STT to transcribe village elders' spoken lore; Sarvam Bulbul v3 TTS for authentic mountain pitch; AI generation of traditional Jagars, Mangal wedding songs, and Chhopati couplets.",
+    body: "STT to transcribe village elders' spoken lore; Kafal Voice Engine TTS for authentic mountain pitch; AI generation of traditional Jagars, Mangal wedding songs, and Chhopati couplets.",
     tone: 'violet',
     route: 'voice' as Route,
   },
@@ -64,7 +65,7 @@ const TRACKS = [
     items: [
       'Model Playground: Test live Hindi ↔ Garhwali translation across v1, v2, v3, and v4 checkpoints.',
       'Folk Song & Poetry Generator: Prompt traditional verses, Chhopati duets, and folk sayings.',
-      'Sarvam Speech Audio: Listen to natural Himalayan accent audio pronunciation for any translation.',
+      'Kafal Speech Audio: Listen to natural Himalayan accent audio pronunciation for any translation.',
       'Benchmark Evaluation Explorer: Deep dive into BLEU, chrF++, and 6-tier linguistic test suites.',
       'Open Weights & Kaggle Recipes: Download fine-tuned model checkpoints and training code.',
     ],
@@ -92,14 +93,14 @@ const TIMELINE = [
   { v: 'v1 Baseline', stage: 'Pilot Stage', date: 'July 2026', bleu: '12.1', chrf: '31.4 · 5,200 pairs', note: 'Rule-based dictionary substitutions and morphological root extraction.' },
   { v: 'v2 Morphology', stage: 'Lexicon Expansion', date: 'August 2026', bleu: '18.6', chrf: '41.2 · 8,950 pairs', note: 'Affix mapping rules and POS tagging for Srinagariya dialect.' },
   { v: 'v3 Curated', stage: 'mT5 Kaggle Fine-Tuning', date: 'August 2026', bleu: '24.2', chrf: '48.7 · 12,400 pairs', note: 'First neural MT fine-tuned on Kaggle dual-T4 GPU cluster.' },
-  { v: 'v4 Production', stage: 'CURRENT PRODUCTION', date: 'September 2026', bleu: '28.4', chrf: '54.2 · 14,820 pairs', note: '14.8k gold pairs, zero 4-gram leakage, Sarvam TTS audio.', current: true },
+  { v: 'v4 Production', stage: 'CURRENT PRODUCTION', date: 'September 2026', bleu: '28.4', chrf: '54.2 · 14,820 pairs', note: '14.8k gold pairs, zero 4-gram leakage, Kafal Voice Engine TTS audio.', current: true },
   { v: 'v5 Frontier', stage: 'UPCOMING FRONTIER', date: 'Late 2026', bleu: '34.0+ (Est)', chrf: '62.0+ (Est) · 25k+ Gold', note: 'Song composition, folk story generation, and multi-dialect synthesis.', future: true },
 ];
 
 const LABS = [
   {
     title: 'Folk Song & Jagar Generation',
-    model: 'Sarvam Bulbul v3',
+    model: 'Kafal Voice Engine',
     body: 'Prompt traditional rhythmic epics, seasonal Chhopati duets, and auspicious Mangal songs tuned to authentic Hurka and Dhol-Damau meters.',
     sample: 'जै बदरी, जै केदार! औंदा जांदा काफल पाका...',
     meta: ['Meter: Jagar Invocation · 16 Matras · Hurka 4/4 Beat'],
@@ -109,7 +110,7 @@ const LABS = [
   },
   {
     title: 'Elder Oral Speech-to-Text',
-    model: 'Sarvam saaras STT',
+    model: 'Kafal Speech Engine',
     body: 'Digitizing grandparent stories, herbal remedies, and mountain weather wisdom before they are lost to migration and linguistic shift.',
     sample: 'हमार जमाना मा बुरांश का फूंळ सुकैकै चटणी बणौंदा छा...',
     meta: ['Audio: Village Marora Elder (Chachi Gomti Devi, 78y)', '94.2% word accuracy'],
@@ -151,7 +152,7 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; route: Route }[
     heading: 'Public Portals',
     links: [
       { label: 'Public Landing Page (Home)', route: 'portal' },
-      { label: 'About Researcher Vineet Kukreti', route: 'about' },
+      { label: 'About the Researcher', route: 'about' },
       { label: 'Cultural AI Manifesto & Dialects', route: 'manifesto' },
       { label: 'Contact Us & Collaborations', route: 'contact' },
     ],
@@ -167,12 +168,14 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; route: Route }[
   },
 ];
 
+const publicNavByRoute = (route: Route) => PUBLIC_NAV_LINKS.find((l) => l.route === route)!;
+
 const NAV_LINKS: { label: string; route: Route }[] = [
-  { label: 'Vision & Ethos', route: 'manifesto' },
-  { label: 'About Researcher', route: 'about' },
+  publicNavByRoute('manifesto'),
+  publicNavByRoute('about'),
   { label: 'Voice & Vision', route: 'voice' },
-  { label: 'Open Research', route: 'research' },
-  { label: 'Contact Us', route: 'contact' },
+  publicNavByRoute('research'),
+  publicNavByRoute('contact'),
 ];
 
 const FOLK_VERSE = `हिट दीदी बौं मा, बांज-बुरांश का फूंळ खिल्याँ छन।
@@ -300,35 +303,8 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
       <section className="lp-hero">
         <div className="lp-hero-copy">
           <div className="lp-eyebrow-row">
-            <span className="lp-eyebrow dark"><i className="lp-dot" />Open Research Initiative · Vineet Kukreti</span>
+            <span className="lp-eyebrow dark"><i className="lp-dot" />Open Research Initiative</span>
             <span className="lp-eyebrow">Uttarakhand Himalayan Language Revival</span>
-          </div>
-
-          {/* Live Space Callout Banner */}
-          <div style={{ marginTop: '10px', marginBottom: '12px' }}>
-            <a
-              href={LIVE_SPACE_CONFIG.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '7px 16px',
-                borderRadius: '9999px',
-                background: 'linear-gradient(135deg, rgba(27, 67, 50, 0.08), rgba(82, 183, 136, 0.15))',
-                border: '1px solid rgba(82, 183, 136, 0.35)',
-                color: '#1B4332',
-                textDecoration: 'none',
-                fontWeight: 600,
-                fontSize: '13px',
-                boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
-              }}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#52B788', boxShadow: '0 0 8px #52B788' }} />
-              <span>🚀 <strong>Use My Model Live:</strong> Visit the Space to Test v4</span>
-              <span style={{ fontSize: '11px', opacity: 0.8 }}>↗</span>
-            </a>
           </div>
 
           <h1 className="lp-title">
@@ -344,23 +320,6 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
             <button className="lp-btn solid lg" onClick={() => onNavigate('playground')}>
               Explore Models &amp; Create in Playground
             </button>
-            <a
-              href={LIVE_SPACE_CONFIG.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lp-btn solid lg"
-              style={{
-                background: 'linear-gradient(135deg, #1B4332, #2D6A4F)',
-                color: '#ffffff',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-              }}
-            >
-              <span>🌐 Visit Live Space to Test</span>
-              <span>↗</span>
-            </a>
             <button className="lp-btn outline lg" onClick={() => onNavigate('login')}>
               Join as Native Reviewer
             </button>
@@ -580,12 +539,27 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
               <div className="lp-avatar">VK</div>
               <div>
                 <strong>Vineet Kukreti</strong>
-                <span>Research Engineer &amp; Lead Researcher · Uttarakhand Heritage Mission</span>
+                <span>AI/ML Engineer · Uttarakhand Heritage Mission</span>
               </div>
             </div>
             <span className="lp-chip ok">Public Cultural Initiative · Non-Commercial</span>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', margin: '4px 0 8px 0' }}>
+              {RESEARCHER_PROFILES.map((profile) => (
+                <a
+                  key={profile.label}
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: '12.5px', color: 'var(--forest)', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}
+                >
+                  <span>{profile.icon}</span> {profile.label} ↗
+                </a>
+              ))}
+            </div>
+
             <button className="lp-btn outline" onClick={() => onNavigate('about')}>
-              Read the full story →
+              Read researcher story →
             </button>
 
             <dl className="lp-founder-facts">
@@ -598,7 +572,7 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
 
           <blockquote className="lp-quote">
             <p>
-              “I don’t call myself a founder or claim to have solved everything. Right now, our model isn’t 100% accurate, and giant foundation models exist that can do all kinds of things. People might even ask why bother, or think it’s just a timepass.
+              “I don’t claim to have everything figured out. Right now, our model isn’t 100% accurate, and giant foundation models exist that can do all kinds of things. People might even ask why bother, or think it’s just a timepass.
             </p>
             <p>
               But to me, what matters is that I am actively doing it — taking whatever knowledge, engineering skills, and time I have, and applying them where they truly count: to give back to my state, revive our mother tongue, and preserve our living culture.
@@ -772,7 +746,7 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
               </div>
             </div>
             <p>
-              An open-source non-profit cultural revival initiative led by Research Engineer Vineet Kukreti. Dedicated to the
+              An open-source non-profit cultural revival initiative dedicated to the
               digital survival and artistic flourishing of Garhwali, Kumaoni, and Jaunsari.
             </p>
             <p className="lp-footer-fine">
@@ -791,11 +765,8 @@ export const LandingPortal: React.FC<PublicPageProps> = ({ onNavigate }) => {
           ))}
 
           <div className="lp-footer-col">
-            <h4>Community &amp; Repositories</h4>
-            <span className="lp-footer-static">Direct Contact: <a href="mailto:vineetkukreti34@gmail.com" style={{ color: 'inherit', textDecoration: 'underline' }}>vineetkukreti34@gmail.com</a></span>
-            <span className="lp-footer-static">Elder Audio Drive: oral-archive@kafal.ai</span>
-            <span className="lp-footer-static">Hugging Face: @vineetkukreti</span>
-            <span className="lp-footer-static">GitHub: @vineetkukreti/garhwaliLLM</span>
+            <h4>Get in Touch</h4>
+            <span className="lp-footer-static">✉ Email: <a href={`mailto:${RESEARCHER_EMAIL}`} style={{ color: 'inherit', textDecoration: 'underline' }}>{RESEARCHER_EMAIL}</a></span>
             <button className="lp-btn solid sm" onClick={() => onNavigate('playground')}>
               Launch Translation Studio
             </button>

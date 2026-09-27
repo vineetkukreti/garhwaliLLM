@@ -145,7 +145,7 @@ export async function generateTTS(
     }
   } catch (e) {}
 
-  // Synthesize Web Audio beep/tone as fallback if Sarvam is offline
+  // Synthesize Web Audio beep/tone as fallback if Kafal Speech Engine is offline
   return { audio_base64: '', mime_type: 'audio/wav' };
 }
 

@@ -199,7 +199,7 @@ export class AudioRecorder {
         offset += chunk.length;
       }
 
-      // Resample to exact 16000 Hz for Sarvam AI
+      // Resample to exact 16000 Hz for Kafal Speech Engine
       const resampled = downsample(mergedSamples, sampleRate, 16000);
       const wavBlob = encodeWAV(resampled, 16000);
 

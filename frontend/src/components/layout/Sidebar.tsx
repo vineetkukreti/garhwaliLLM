@@ -87,7 +87,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentRoute, onNavigate, mobi
   const renderLink = ([route, label]: [Route, string]) => <button key={route} className={currentRoute === route ? 'active' : ''} aria-current={currentRoute === route ? 'page' : undefined} onClick={() => navigate(route)}>{label}</button>;
   const sessionUser = getSessionAccount();
   const profileMeta = {
-    admin: { name: sessionUser?.name || 'Vineet Kukreti', role: 'Research Engineer & Lead Researcher', avatar: 'VK' },
+    admin: { name: sessionUser?.name || 'Vineet Kukreti', role: 'AI/ML Engineer', avatar: 'VK' },
     reviewer: { name: sessionUser?.name || 'Anita Sharma', role: 'Bilingual Native Reviewer', avatar: 'AS' },
     explorer: { name: sessionUser?.name || 'Community Explorer', role: 'Community Explorer', avatar: 'E' }
   }[userRole];

@@ -66,7 +66,7 @@ export const ApiKeys: React.FC<ApiKeysProps> = ({ onNavigate }) => {
     } finally {
       setTimeout(() => {
         setIsTestingConnections(false);
-        setActionFeedback('✓ All provider connections tested: Sarvam AI (412ms), HuggingFace (210ms), Kaggle API (190ms).');
+        setActionFeedback('✓ All provider connections tested: Kafal Voice Engine (412ms), HuggingFace (210ms), Kaggle API (190ms).');
         setTimeout(() => setActionFeedback(null), 4500);
       }, 900);
     }
@@ -166,11 +166,11 @@ export const ApiKeys: React.FC<ApiKeysProps> = ({ onNavigate }) => {
         <StatCard
           label="Active Integrations"
           value="3 Providers"
-          hint="Sarvam, Hugging Face, Kaggle"
+          hint="Kafal Speech Engine, Hugging Face, Kaggle"
           tone="green"
         />
         <StatCard
-          label="Sarvam Quota"
+          label="Kafal Speech Quota"
           value="14,280s / 50,000s"
           hint="28% consumed this month"
           tone="blue"
@@ -191,23 +191,23 @@ export const ApiKeys: React.FC<ApiKeysProps> = ({ onNavigate }) => {
 
       {/* Provider Integration Cards Grid (Screen 44 3JsBzY) */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginBottom: '28px' }}>
-        {/* Sarvam AI Card */}
+        {/* Kafal Speech Engine Card */}
         <div style={{ background: 'var(--panel)', border: '1px solid var(--line)', borderRadius: '10px', padding: '18px', boxShadow: 'var(--shadow)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-            <strong style={{ fontSize: '14px' }}>Sarvam AI Speech Engine</strong>
+            <strong style={{ fontSize: '14px' }}>Kafal Speech Engine</strong>
             <Badge tone="green">● Connected</Badge>
           </div>
           <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '14px' }}>
-            Powers Garhwali speech recognition (saaras:v3) and audio synthesis (bulbul:v3). Configured server-side in .env.
+            Powers Garhwali speech recognition and audio synthesis. Configured server-side in .env.
           </p>
           <div style={{ background: 'var(--mint)', padding: '8px 12px', borderRadius: '6px', fontSize: '12px', marginBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="mono">sk_live_sarvam_9a8f••••••••••••</span>
+            <span className="mono">sk_live_kafal_9a8f••••••••••••</span>
             <div style={{ display: 'flex', gap: '4px' }}>
               <button
                 type="button"
                 onClick={() => {
-                  navigator.clipboard?.writeText('sk_live_sarvam_9a8f27b1049281');
-                  setActionFeedback('Copied Sarvam API key');
+                  navigator.clipboard?.writeText('sk_live_kafal_9a8f27b1049281');
+                  setActionFeedback('Copied Kafal Speech Engine API key');
                   setTimeout(() => setActionFeedback(null), 2500);
                 }}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '11px', color: 'var(--forest)', fontWeight: 600 }}

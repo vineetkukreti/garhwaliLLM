@@ -1,7 +1,7 @@
 import React from 'react';
 import { Route } from '../types';
 import kafalIcon from '../assets/kafal_ai_icon.png';
-import kafalBrandLogo from '../assets/kafal_brand_logo.png';
+import { PublicNav } from '../components/layout/PublicNav';
 
 interface Props {
   onNavigate: (route: Route) => void;
@@ -11,28 +11,7 @@ export const CulturalManifesto: React.FC<Props> = ({ onNavigate }) => {
   return (
     <div className="public-page-container">
       {/* Public Header */}
-      <header className="public-nav">
-        <div className="public-nav-left" onClick={() => onNavigate('portal')}>
-          <div className="public-brand-wrap">
-            <img src={kafalBrandLogo} alt="कafal AI" className="public-brand-logo-img" />
-            <div className="public-brand-sub">Uttarakhand Cultural AI Foundation</div>
-          </div>
-        </div>
-
-        <nav className="public-nav-links">
-          <button className="public-nav-link" onClick={() => onNavigate('portal')}>Home</button>
-          <button className="public-nav-link active" onClick={() => onNavigate('manifesto')}>Manifesto</button>
-          <button className="public-nav-link" onClick={() => onNavigate('research')}>Open Research</button>
-          <button className="public-nav-link" onClick={() => onNavigate('about')}>About Researcher</button>
-          <button className="public-nav-link" onClick={() => onNavigate('contact')}>Contact</button>
-        </nav>
-
-        <div className="public-nav-right">
-          <button className="public-cta-primary" onClick={() => onNavigate('playground')}>
-            Launch Playground
-          </button>
-        </div>
-      </header>
+      <PublicNav current="manifesto" onNavigate={onNavigate} />
 
       {/* Main Content */}
       <section className="public-hero-section">

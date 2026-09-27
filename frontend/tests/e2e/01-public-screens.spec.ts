@@ -17,7 +17,7 @@ test.describe('Public Screens - Automated Button Click Testing', () => {
     await expect(page).toHaveURL(/#\/manifesto$/);
 
     await page.goto('/#/portal');
-    await page.locator('.lp-nav-link', { hasText: 'About Founder' }).evaluate((b: HTMLElement) => b.click());
+    await page.locator('.lp-nav-link', { hasText: 'About Researcher' }).evaluate((b: HTMLElement) => b.click());
     await expect(page).toHaveURL(/#\/about$/);
 
     await page.goto('/#/portal');
@@ -41,9 +41,9 @@ test.describe('Public Screens - Automated Button Click Testing', () => {
     await page.getByRole('button', { name: /Join as Native Reviewer/i }).click({ force: true });
     await expect(page).toHaveURL(/#\/login$/);
 
-    // 5. Test "Read the full story →" button in founder section
+    // 5. Test "Read researcher story →" button in researcher section
     await page.goto('/#/portal');
-    await page.getByRole('button', { name: /Read the full story →/i }).click({ force: true });
+    await page.getByRole('button', { name: /Read researcher story →/i }).click({ force: true });
     await expect(page).toHaveURL(/#\/about$/);
 
     // 6. Test Track 2 button
@@ -64,18 +64,12 @@ test.describe('Public Screens - Automated Button Click Testing', () => {
     await expect(page).toHaveURL(/#\/manifesto$/);
   });
 
-  test('About Founder screen: all buttons click and navigate', async ({ page }) => {
+  test('About Researcher screen: all buttons click and navigate', async ({ page }) => {
     await page.goto('/#/about');
     await expect(page.getByRole('heading', { name: 'Vineet Kukreti' })).toBeVisible();
 
-    // Test "Read the 7 Linguistic Tenets →" button
-    await page.getByRole('button', { name: /Read the 7 Linguistic Tenets →/i }).click({ force: true });
-    await expect(page).toHaveURL(/#\/manifesto$/);
-
-    // Return to about
-    await page.goto('/#/about');
-    // Test "Reach Out Directly ✉" button
-    await page.getByRole('button', { name: /Reach Out Directly ✉/i }).click({ force: true });
+    // Test "Collaborate & Build Together" CTA
+    await page.getByRole('button', { name: /Collaborate & Build Together/i }).click({ force: true });
     await expect(page).toHaveURL(/#\/contact$/);
 
     // Test header nav button
@@ -133,7 +127,7 @@ test.describe('Public Screens - Automated Button Click Testing', () => {
     await expect(page.getByRole('button', { name: /✓ Copied!/i })).toBeVisible();
 
     // 2. Test nav links in header
-    await page.locator('.public-nav').getByRole('button', { name: 'About Founder' }).click({ force: true });
+    await page.locator('.public-nav').getByRole('button', { name: 'About Researcher' }).click({ force: true });
     await expect(page).toHaveURL(/#\/about$/);
   });
 

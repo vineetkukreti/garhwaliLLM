@@ -38,7 +38,7 @@ const PERSONA_OPTIONS: PersonaOption[] = [
       'Model Checkpoint Promotion',
       'HuggingFace Release Gates',
       'Zero-Leakage Split Gating',
-      'Kaggle Dual-T4 & Sarvam API Keys',
+      'Kaggle Dual-T4 & Speech API Keys',
       'User Management & Team RBAC'
     ],
     restrictedFeatures: []
